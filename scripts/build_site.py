@@ -312,11 +312,129 @@ def compute_json(comp: pl.DataFrame) -> dict:
     return out
 
 
+# ----------------------------------------------------------- diagram: what was tested
+
+def _ico(inner: str, cls: str = "", size: int = 26) -> str:
+    return (f'<svg class="ico {cls}" width="{size}" height="{size}" viewBox="0 0 24 24" fill="none" '
+            f'stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" '
+            f'aria-hidden="true">{inner}</svg>')
+
+
+_SOLID = 'fill="currentColor" stroke="none"'
+ICONS = {
+    "person": '<circle cx="12" cy="6.5" r="3.4"/><path d="M5 21.5c0-5.5 2.8-8.5 7-8.5s7 3 7 8.5"/>',
+    # One icon per kind of method; it takes the kind's colour.
+    "letters": f'<text x="12" y="16.4" text-anchor="middle" font-size="11.5" font-weight="700" '
+               f'font-family="Fantasque Sans Mono,ui-monospace,monospace" {_SOLID}>ACD</text>',
+    "profiles": f'<g {_SOLID}><rect x="2.5" y="5" width="4" height="15"/><rect x="7.7" y="13" width="4" height="7"/>'
+                f'<rect x="12.9" y="9" width="4" height="11"/><rect x="18.1" y="3" width="4" height="17"/></g>',
+    "shapes": '<path d="M2 12c1.7-9 3.3-9 5 0s3.3 9 5 0 3.3-9 5 0 3.3 9 5 0" stroke-width="2.2"/>',
+    "kmers": f'<g {_SOLID}><rect x="2" y="4.5" width="13" height="3.6" rx="1"/>'
+             f'<rect x="5.5" y="10.2" width="13" height="3.6" rx="1"/>'
+             f'<rect x="9" y="15.9" width="13" height="3.6" rx="1"/></g>',
+    "models": '<rect x="4.5" y="2.5" width="15" height="19" rx="1.8"/><path d="M8 8h8M8 12h8M8 16h5"/>',
+    "mammals": '<path d="M7 18.5h9.5c3.3 0 5.5-1.6 5.5-3.3 0-.9-1.1-1.5-2.3-2.1-1.6-.9-3.2-2.6-6.2-2.6C9 10.5 7 13.5 7 18.5z"/>'
+               '<circle cx="14.6" cy="9.3" r="2.3"/><path d="M7 18.5H4.500c-3 0-3-4 0-4"/>'
+               f'<circle cx="18.2" cy="13.6" r=".9" {_SOLID}/>',
+    "other vertebrates": '<path d="M2.5 12c3.5-5.5 10-5.5 13.5 0-3.5 5.5-10 5.5-13.5 0z"/><path d="M16 12l5.5-4.500v9z"/>'
+                         f'<circle cx="6.5" cy="11" r=".9" {_SOLID}/>',
+    "invertebrates": '<ellipse cx="12" cy="14.5" rx="2.4" ry="5.5"/><circle cx="12" cy="6.8" r="2"/>'
+                     '<ellipse cx="6.3" cy="12" rx="5" ry="2.2" transform="rotate(-32 6.3 12)"/>'
+                     '<ellipse cx="17.7" cy="12" rx="5" ry="2.2" transform="rotate(32 17.7 12)"/>',
+    "yeast": '<circle cx="10" cy="14" r="6.5"/><circle cx="18" cy="6.8" r="3.2"/>',
+    "arabidopsis": '<path d="M12 21.5V12"/><path d="M12 14c-5.5 0-8-2.5-8-7 5 0 8 2.5 8 7z"/>'
+                   '<path d="M12 11.5c0-4 2.5-7 8-7 0 4.5-3 7-8 7z"/>',
+    "ecoli": '<rect x="2.5" y="8" width="13" height="8" rx="4"/><path d="M15.5 12c1.5-2.5 2.5 2.5 4 0s1.8 1.5 2.5 0"/>',
+    "check": '<circle cx="12" cy="12" r="9.2"/><path d="M7.5 12.4l3.1 3.1 6-7"/>',
+    "clock": '<circle cx="12" cy="12" r="9.2"/><path d="M12 6.800V12l3.6 2.2"/>',
+}
+
+# Proteins are a line with a box for a known annotation; a tool's call is an outlined bar
+# under the line. The key above the steps shows both marks.
+COPY_SVG = """<svg class="prot" viewBox="0 0 220 92" role="img"
+aria-label="An annotated region on the relative's protein is copied onto the matching stretch of the human protein as a call">
+<text x="2" y="10">relative's protein</text>
+<line x1="2" y1="24" x2="218" y2="24"/><rect class="known" x="72" y="17" width="70" height="14" rx="2"/>
+<path class="arrow" d="M107 35v17"/><path class="head" d="M102.5 50l4.5 6 4.5-6z"/>
+<text x="116" y="49">copied</text>
+<text x="2" y="66">human protein</text>
+<line x1="2" y1="77" x2="218" y2="77"/><rect class="call" x="64" y="82" width="70" height="8" rx="2"/>
+</svg>"""
+GRADE_SVG = """<svg class="prot" viewBox="0 0 220 46" role="img"
+aria-label="A call that overlaps most of the human protein's own known annotation">
+<text x="2" y="10">human protein</text>
+<line x1="2" y1="24" x2="218" y2="24"/><rect class="known" x="72" y="17" width="70" height="14" rx="2"/>
+<rect class="call" x="86" y="36" width="70" height="8" rx="2"/>
+</svg>"""
+
+
+def diagram_tested(n_queries: int, tools_used: set[str], n_settings: dict, species_mya: dict) -> str:
+    """The run in five steps, drawn. Every count comes from the tables."""
+    kinds = []
+    for kind, k in KINDS.items():
+        names = []
+        for t in TOOLS:
+            if TOOLS[t]["kind"] == kind and t in tools_used:
+                n = n_settings[t]
+                names.append(TOOLS[t]["name"] + (f" ({n} settings)" if n > 1 else ""))
+        if names:
+            kinds.append(f'<li>{_ico(ICONS[kind], f"c-{kind}")}<span><b>{esc(", ".join(names))}</b><br>'
+                         f'{esc(k["label"])}</span></li>')
+    groups = dict(SPECIES_GROUPS)
+    rel = [(g, f"{len(groups[g])} {g}") for g in ("mammals", "other vertebrates", "invertebrates")]
+    rel += [(s, SPECIES[s]) for s in groups["fungus, plant, bacterium"]]
+    assert sum(len(groups[g]) for g, _ in rel[:3]) + 3 == len(species_mya) == 15
+    relatives = "".join(f'<li>{_ico(ICONS[i])}<span>{esc(w)}</span></li>' for i, w in rel)
+    near = min(species_mya, key=species_mya.get)
+    far = max(species_mya, key=species_mya.get)
+    truths = ", ".join(TRUTH[t] for t in ("pfam", "pfamn", "swissprot"))
+    return f"""<figure class="tested" id="what-was-tested">
+<figcaption><b>Figure 1.</b> What was tested, in five steps.</figcaption>
+<div class="legend" aria-label="Key to the marks in Figure 1">
+<span class="item"><svg class="prot key" viewBox="0 0 44 14" aria-hidden="true"><line x1="1" y1="7" x2="43" y2="7"/></svg> a protein</span>
+<span class="item"><svg class="prot key" viewBox="0 0 30 14" aria-hidden="true"><rect class="known" x="1" y="1" width="28" height="12" rx="2"/></svg>
+a known domain or feature (an annotation)</span>
+<span class="item"><svg class="prot key" viewBox="0 0 30 14" aria-hidden="true"><rect class="call" x="1" y="3" width="28" height="8" rx="2"/></svg>
+a call: where a tool says that annotation is</span>
+<span class="item"><span class="kind k-letters" aria-hidden="true"></span><span class="kind k-profiles" aria-hidden="true"></span><span
+class="kind k-shapes" aria-hidden="true"></span><span class="kind k-kmers" aria-hidden="true"></span><span class="kind k-models" aria-hidden="true"></span>
+colour: what a tool compares, named in step 2</span>
+</div>
+<ol class="steps">
+<li><p class="st"><span class="n">1</span> {n_queries:,} human proteins</p>
+<div class="big">{_ico(ICONS["person"], size=40)}<svg class="prot" viewBox="0 0 110 20" aria-hidden="true"><line x1="2" y1="10" x2="108" y2="10"/><rect
+class="known" x="22" y="4" width="30" height="12" rx="2"/><rect class="known" x="68" y="4" width="20" height="12" rx="2"/></svg></div>
+<p>The queries. 964 are encoded on chromosome 6; the other 34 are immune proteins.</p></li>
+<li><p class="st"><span class="n">2</span> searched by {len(tools_used)} tools at {sum(n_settings.values())} settings</p>
+<ul class="icons">{"".join(kinds)}</ul></li>
+<li><p class="st"><span class="n">3</span> against {len(species_mya)} relatives, one at a time</p>
+<ul class="icons tight">{relatives}</ul>
+<p>Each search reads one relative's whole proteome. The relatives' lines split from ours
+{int(species_mya[near])} million years ago (Mya) for {esc(SPECIES[near])}, up to {int(species_mya[far]):,} Mya for
+{esc(SPECIES[far])}. hmmscan searches no relative; it scans Pfam's family models.</p></li>
+<li><p class="st"><span class="n">4</span> the relative's annotation is copied</p>
+{COPY_SVG}
+<p>When a tool matches a stretch of a human protein to at least half of an annotation on the
+relative's protein, that stretch becomes a call with the annotation's name.</p></li>
+<li><p class="st"><span class="n">5</span> calls are graded, searches are timed</p>
+{GRADE_SVG}
+<p>A call is correct when the human protein has that annotation and the two overlap: residues
+they share ÷ residues either covers, at least 0.5.</p>
+<ul class="icons"><li>{_ico(ICONS["check"])}<span>Graded against 3 sets of known annotations (truth sets): {esc(truths)}.
+Scores: Fmax, AUPRC, median IoU.</span></li>
+<li>{_ico(ICONS["clock"])}<span>Cost of each search: CPU-hours, GPU-hours, peak memory.</span></li></ul></li>
+</ol>
+</figure>"""
+
+
+
 # --------------------------------------------------------------------------- pages
 
-def page_leaderboard(meta_json: str, src: dict, n_queries: int, tools_used: set[str], dd: dict) -> str:
+def page_leaderboard(meta_json: str, src: dict, n_queries: int, tools_used: set[str], dd: dict,
+                     tested: str) -> str:
     body = f"""
 <h1>{SITE}</h1>
+{tested}
 <p class="lede">Which tool finds the known domains and features of a protein, and what does it
 cost? Each row is one tool at one setting. It searched {n_queries:,} human proteins against the
 proteome of one relative and copied the relative's annotations onto them. The scores say how many
@@ -1067,7 +1185,9 @@ def main() -> None:
     phm = res.filter((pl.col("tool") == "hmmer3_phmmer") & (pl.col("truth_set") == "pfam")
                      & (pl.col("species") == "zebrafish") & (pl.col("stratum_axis") == "all"))
     dd = {f"{k}_{m}": phm.filter(pl.col("calls") == k)[m][0] for k in ("raw", "dedup") for m in ("fmax", "auprc")}
-    (out / "index.html").write_text(page_leaderboard(payload, src, n_q, tools_used, dd))
+    n_settings = dict(res.select("tool", "setting").unique().group_by("tool").len().iter_rows())
+    tested = diagram_tested(n_q, tools_used, n_settings, species_mya)
+    (out / "index.html").write_text(page_leaderboard(payload, src, n_q, tools_used, dd, tested))
     (out / "cost.html").write_text(page_cost(payload, src, n_q, tools_used))
     (out / "coverage.html").write_text(page_coverage(cov, src, species_mya))
     (out / "methods.html").write_text(page_methods(res, comp, src, prov))
