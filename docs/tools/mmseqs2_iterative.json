@@ -1,7 +1,7 @@
 {
  "tool": "mmseqs2_iterative",
  "name": "MMseqs2, three rounds",
- "kind": "builds a profile of a protein family",
+ "kind": "searches with a profile: the amino acids seen at each position",
  "compares": "A profile of a protein family, built by MMseqs2 from its own hits over three rounds of search, as jackhmmer does.",
  "needs": {
   "sequence only": true,

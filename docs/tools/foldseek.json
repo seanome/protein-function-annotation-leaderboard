@@ -1,7 +1,7 @@
 {
  "tool": "foldseek",
  "name": "Foldseek",
- "kind": "compares 3-D shape letters (3Di)",
+ "kind": "aligns 3-D shape letters (3Di) together with amino acids",
  "compares": "Predicted 3-D shapes. Each residue of an AlphaFold model gets one of 20 shape letters (3Di) from its local fold. The shape letters are aligned together with the amino acids.",
  "needs": {
   "sequence only": false,

@@ -13,9 +13,9 @@ QFO = "Quest for Orthologs reference proteomes, release 2020_04"
 # and differ by marker shape.
 KINDS = {
     "letters": {"label": "aligns amino-acid letters", "color": "#0072B2"},
-    "profiles": {"label": "builds a profile of a protein family", "color": "#E69F00"},
-    "shapes": {"label": "compares 3-D shape letters (3Di)", "color": "#009E73"},
-    "kmers": {"label": "counts shared k-mers in a reduced alphabet", "color": "#CC3311"},
+    "profiles": {"label": "searches with a profile: the amino acids seen at each position", "color": "#E69F00"},
+    "shapes": {"label": "aligns 3-D shape letters (3Di) together with amino acids", "color": "#009E73"},
+    "kmers": {"label": "counts shared k-mers, in the 20 amino acids or a reduced alphabet", "color": "#CC3311"},
     "models": {"label": "scans curated Pfam family models", "color": "#6B4C9A"},
 }
 
@@ -25,10 +25,11 @@ TOOLS = {
         "kind": "kmers",
         "shape": "circle",
         "compares": (
-            "Short words of k letters (k-mers) shared between two proteins. First, each "
-            "amino acid is replaced by a letter from a smaller alphabet, for example H for "
-            "hydrophobic and P for polar. Two proteins can then match where their residues "
-            "differ but their pattern of residue types is the same."
+            "Short words of k letters (k-mers) shared between two proteins. In the settings "
+            "with a reduced alphabet, each amino acid is first replaced by a letter from a "
+            "smaller alphabet, for example H for hydrophobic and P for polar. Two proteins "
+            "can then match where their residues differ but their pattern of residue types "
+            "is the same. The protein20 settings keep all 20 amino acids."
         ),
         "needs": {"sequence only": True, "AlphaFold model": False, "GPU": False},
         "reference": (
