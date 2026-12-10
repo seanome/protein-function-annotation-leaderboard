@@ -358,7 +358,7 @@ aria-label="An annotated region on the relative's protein is copied onto the mat
 <path class="arrow" d="M107 35v17"/><path class="head" d="M102.5 50l4.5 6 4.5-6z"/>
 <text x="116" y="49">copied</text>
 <text x="2" y="66">human protein</text>
-<line x1="2" y1="77" x2="218" y2="77"/><rect class="call" x="64" y="82" width="70" height="8" rx="2"/>
+<line x1="2" y1="77" x2="218" y2="77"/><rect class="call" x="86" y="82" width="70" height="8" rx="2"/>
 </svg>"""
 GRADE_SVG = """<svg class="prot" viewBox="0 0 220 46" role="img"
 aria-label="A call that overlaps most of the human protein's own known annotation">
@@ -368,7 +368,8 @@ aria-label="A call that overlaps most of the human protein's own known annotatio
 </svg>"""
 
 
-def diagram_tested(n_queries: int, tools_used: set[str], n_settings: dict, species_mya: dict) -> str:
+def diagram_tested(n_queries: int, tools_used: set[str], n_settings: dict, species_mya: dict,
+                   n_relatives: dict, truth_sets: dict) -> str:
     """The run in five steps, drawn. Every count comes from the tables."""
     kinds = []
     for kind, k in KINDS.items():
@@ -388,6 +389,14 @@ def diagram_tested(n_queries: int, tools_used: set[str], n_settings: dict, speci
     near = min(species_mya, key=species_mya.get)
     far = max(species_mya, key=species_mya.get)
     truths = ", ".join(TRUTH[t] for t in ("pfam", "pfamn", "swissprot"))
+    # Exceptions, read from the tables: a tool run against fewer relatives than the rest,
+    # and a tool graded against fewer truth sets.
+    fewer = "".join(f" {TOOLS[t]['name']} was run against {n_relatives[t]} of the {len(species_mya)}."
+                    for t in TOOLS if t in tools_used and 0 < n_relatives[t] < len(species_mya))
+    none = [t for t in TOOLS if t in tools_used and n_relatives[t] == 0]
+    assert none == ["hmmscan"], none
+    part = [t for t in TOOLS if t in tools_used and truth_sets[t] != set(TRUTH)]
+    assert part == ["hmmscan"] and truth_sets["hmmscan"] == {"pfam"}, part
     return f"""<figure class="tested" id="what-was-tested">
 <figcaption><b>Figure 1.</b> What was tested, in five steps.</figcaption>
 <div class="legend" aria-label="Key to the marks in Figure 1">
@@ -409,9 +418,9 @@ class="known" x="22" y="4" width="30" height="12" rx="2"/><rect class="known" x=
 <ul class="icons">{"".join(kinds)}</ul></li>
 <li><p class="st"><span class="n">3</span> against {len(species_mya)} relatives, one at a time</p>
 <ul class="icons tight">{relatives}</ul>
-<p>Each search reads one relative's whole proteome. The relatives' lines split from ours
+<p>Each search is against the proteome of one relative. The relatives' lines split from ours
 {int(species_mya[near])} million years ago (Mya) for {esc(SPECIES[near])}, up to {int(species_mya[far]):,} Mya for
-{esc(SPECIES[far])}. hmmscan searches no relative; it scans Pfam's family models.</p></li>
+{esc(SPECIES[far])}.{esc(fewer)} hmmscan searches no relative; it scans Pfam's family models.</p></li>
 <li><p class="st"><span class="n">4</span> the relative's annotation is copied</p>
 {COPY_SVG}
 <p>When a tool matches a stretch of a human protein to at least half of an annotation on the
@@ -419,10 +428,11 @@ relative's protein, that stretch becomes a call with the annotation's name.</p><
 <li><p class="st"><span class="n">5</span> calls are graded, searches are timed</p>
 {GRADE_SVG}
 <p>A call is correct when the human protein has that annotation and the two overlap: residues
-they share ÷ residues either covers, at least 0.5.</p>
+they share ÷ residues either covers, at least 0.5. A single-residue site is found when the call covers it.</p>
 <ul class="icons"><li>{_ico(ICONS["check"])}<span>Graded against 3 sets of known annotations (truth sets): {esc(truths)}.
-Scores: Fmax, AUPRC, median IoU.</span></li>
-<li>{_ico(ICONS["clock"])}<span>Cost of each search: CPU-hours, GPU-hours, peak memory.</span></li></ul></li>
+hmmscan is graded against Pfam only. Scores: Fmax, AUPRC, median IoU.</span></li>
+<li>{_ico(ICONS["clock"])}<span>Cost of each search: CPU-hours and peak memory. ProstT5 also uses GPU-hours, to predict
+3Di letters before its search.</span></li></ul></li>
 </ol>
 </figure>"""
 
@@ -1186,7 +1196,10 @@ def main() -> None:
                      & (pl.col("species") == "zebrafish") & (pl.col("stratum_axis") == "all"))
     dd = {f"{k}_{m}": phm.filter(pl.col("calls") == k)[m][0] for k in ("raw", "dedup") for m in ("fmax", "auprc")}
     n_settings = dict(res.select("tool", "setting").unique().group_by("tool").len().iter_rows())
-    tested = diagram_tested(n_q, tools_used, n_settings, species_mya)
+    real = res.filter(pl.col("species") != "all")
+    n_relatives = {t: real.filter(pl.col("tool") == t)["species"].n_unique() for t in tools_used}
+    truth_sets = {t: set(res.filter(pl.col("tool") == t)["truth_set"].unique()) for t in tools_used}
+    tested = diagram_tested(n_q, tools_used, n_settings, species_mya, n_relatives, truth_sets)
     (out / "index.html").write_text(page_leaderboard(payload, src, n_q, tools_used, dd, tested))
     (out / "cost.html").write_text(page_cost(payload, src, n_q, tools_used))
     (out / "coverage.html").write_text(page_coverage(cov, src, species_mya))
