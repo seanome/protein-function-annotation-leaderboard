@@ -191,7 +191,7 @@
  "data": {
   "tool": "prostt5",
   "name": "ProstT5 + Foldseek",
-  "kind": "compares 3-D shape letters (3Di)",
+  "kind": "aligns 3-D shape letters (3Di) together with amino acids",
   "compares": "Shape letters (3Di) predicted from the amino-acid sequence by the ProstT5 protein language model, then searched with Foldseek, so no AlphaFold model is needed.",
   "needs": {
    "sequence only": true,

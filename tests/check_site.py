@@ -180,6 +180,58 @@ def main() -> int:
                 if snap["dashes"] != n_missing_cells:
                     failures.append(f"{s}: {snap['dashes']} dashes on the page but {n_missing_cells} missing cells")
 
+        # ---- 1b. Figure 1, what was tested: its counts against the tables ----
+        prov = json.loads((a.data / "provenance.json").read_text())
+        real = res.filter(pl.col("species") != "all")
+        mya = dict(real.select("species", "species_mya").unique().iter_rows())
+        n_rel = len(mya)
+        per_tool = dict(res.select("tool", "setting").unique().group_by("tool").len().iter_rows())
+        want_text = [
+            f"{prov['n_queries']:,} human proteins",
+            f"searched by {len(per_tool)} tools at {sum(per_tool.values())} settings",
+            f"against {n_rel} relatives",
+            f"{int(min(mya.values()))} million years ago",
+            f"up to {int(max(mya.values())):,} Mya",
+            f"Graded against {res['truth_set'].n_unique()} sets",
+        ]
+        want_text += [f"({n} settings)" for n in per_tool.values() if n > 1]
+        for tool in per_tool:
+            k = real.filter(pl.col("tool") == tool)["species"].n_unique()
+            name = meta["tools"][tool]["name"]
+            if 0 < k < n_rel:
+                want_text.append(f"{name} was run against {k} of the {n_rel}.")
+            if k == 0:
+                want_text.append(f"{name} searches no relative")
+            # Every tool is named in step 2, with its count of settings when it has several.
+            want_text.append(name + (f" ({per_tool[tool]} settings)" if per_tool[tool] > 1 else ""))
+            mine = set(res.filter(pl.col("tool") == tool)["truth_set"].unique())
+            if len(mine) < res["truth_set"].n_unique():
+                listed = " and ".join(meta["truthNames"][x] for x in ("pfam", "pfamn", "swissprot") if x in mine)
+                want_text.append(f"{name} is graded against {listed} only.")
+            if comp.filter((pl.col("tool") == tool) & (pl.col("gpu_h") > 0)).height:
+                want_text.append(f"{name} also uses GPU-hours")
+        fig = " ".join(page.evaluate("document.getElementById('what-was-tested').textContent").split())
+        # No tool beyond those with GPU-hours in the cost table is said to use a GPU.
+        n_gpu = comp.filter(pl.col("gpu_h") > 0)["tool"].n_unique()
+        fig_gpu = fig.count("also uses GPU-hours")
+        if fig_gpu != n_gpu:
+            failures.append(f"Figure 1: {fig_gpu} tools said to use GPU-hours, the cost table has {n_gpu}")
+        # The same text is in the page's JSON copy.
+        twin = " ".join(x["text"] for x in json.loads((a.site / "index.html.json").read_text(encoding="utf-8"))["text"])
+        for w in want_text:
+            if w not in twin:
+                failures.append(f"index.html.json: Figure 1 text {w!r} is missing")
+        for w in want_text:
+            if w not in fig:
+                failures.append(f"Figure 1: expected {w!r} from the tables, not on the page")
+        stats["figure1_facts"] = len(want_text)
+        for width, want_open in ((1280, True), (375, False)):
+            page.set_viewport_size({"width": width, "height": 900})
+            page.goto(base + "index.html")
+            if page.evaluate("document.getElementById('tested-steps').open") != want_open:
+                failures.append(f"Figure 1 at {width}px: steps should be {'open' if want_open else 'folded'}")
+        page.set_viewport_size({"width": 1280, "height": 900})
+
         # ---- 2. score against cost ----
         page.goto(base + "cost.html")
         plot_combos = [dict(c, metric=m["id"]) for c in all_combos for m in meta["metrics"]]

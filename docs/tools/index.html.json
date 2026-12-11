@@ -37,27 +37,27 @@
   },
   {
    "tag": "li",
-   "text": "jackhmmerbuilds a profile of a protein family"
+   "text": "jackhmmersearches with a profile: the amino acids seen at each position"
   },
   {
    "tag": "li",
-   "text": "MMseqs2, three roundsbuilds a profile of a protein family"
+   "text": "MMseqs2, three roundssearches with a profile: the amino acids seen at each position"
   },
   {
    "tag": "li",
-   "text": "HH-suite (hhsearch)builds a profile of a protein family"
+   "text": "HH-suite (hhsearch)searches with a profile: the amino acids seen at each position"
   },
   {
    "tag": "li",
-   "text": "Foldseekcompares 3-D shape letters (3Di)"
+   "text": "Foldseekaligns 3-D shape letters (3Di) together with amino acids"
   },
   {
    "tag": "li",
-   "text": "ProstT5 + Foldseekcompares 3-D shape letters (3Di)"
+   "text": "ProstT5 + Foldseekaligns 3-D shape letters (3Di) together with amino acids"
   },
   {
    "tag": "li",
-   "text": "kmerseekcounts shared k-mers in a reduced alphabet"
+   "text": "kmerseekcounts shared k-mers, in the 20 amino acids or a reduced alphabet"
   },
   {
    "tag": "li",

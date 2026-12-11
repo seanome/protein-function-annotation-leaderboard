@@ -37,6 +37,7 @@ R_CPU = 0.08925 / 2
 R_GPU = 1.006
 
 TRUTH = {"swissprot": "Swiss-Prot features", "pfam": "Pfam", "pfamn": "Pfam-N"}
+TRUTH_ORDER = ("pfam", "pfamn", "swissprot")
 DEFAULTS = {
     "truth": "pfam", "calls": "raw", "species": "zebrafish", "axis": "all",
     "stratum": "all", "metric": "fmax", "sort": "fmax", "dir": "desc",
@@ -46,6 +47,9 @@ DEFAULT_WORDS = "Pfam truth set, raw calls, zebrafish (430 Mya) as the relative 
 # A stratum enters a card's comparisons and questions only with at least this many true
 # instances; below it one or two calls swing Fmax from 0 to 1.
 MIN_N = 30
+# Of the 998 query proteins, 964 are encoded on chromosome 6. No table in data/ holds this
+# split; it is typed here from the source run and the build stops if the query count changes.
+N_QUERIES_TYPED, N_CHR6 = 998, 964
 
 IDENTITY = [("0-20%", "0–20%"), ("20-30%", "20–30%"), ("30-40%", "30–40%"),
             ("40-60%", "40–60%"), ("60-100%", "60–100%"),
@@ -97,7 +101,7 @@ def setting_words(tool: str, setting: str) -> str:
     return setting
 
 
-# Marker shape for each kmerseek alphabet on Figure 1; other tools take theirs from TOOLS.
+# Marker shape for each kmerseek alphabet on Figure 2 (the cost page); other tools take theirs from TOOLS.
 KMERSEEK_SHAPES = {"protein20": "circle", "gbmr4": "square", "wwmj5": "triangle",
                    "hp_thomas_dill2": "diamond"}
 
@@ -312,11 +316,172 @@ def compute_json(comp: pl.DataFrame) -> dict:
     return out
 
 
+# ----------------------------------------------------------- diagram: what was tested
+
+def _ico(inner: str, cls: str = "", size: int = 26) -> str:
+    return (f'<svg class="ico {cls}" width="{size}" height="{size}" viewBox="0 0 24 24" fill="none" '
+            f'stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" '
+            f'aria-hidden="true">{inner}</svg>')
+
+
+_SOLID = 'fill="currentColor" stroke="none"'
+ICONS = {
+    "person": '<circle cx="12" cy="6.5" r="3.4"/><path d="M5 21.5c0-5.5 2.8-8.5 7-8.5s7 3 7 8.5"/>',
+    # One icon per kind of method; it takes the kind's colour.
+    "letters": f'<text x="12" y="16.4" text-anchor="middle" font-size="11.5" font-weight="700" '
+               f'font-family="Fantasque Sans Mono,ui-monospace,monospace" {_SOLID}>ACD</text>',
+    "profiles": f'<g {_SOLID}><rect x="2.5" y="5" width="4" height="15"/><rect x="7.7" y="13" width="4" height="7"/>'
+                f'<rect x="12.9" y="9" width="4" height="11"/><rect x="18.1" y="3" width="4" height="17"/></g>',
+    "shapes": '<path d="M2 12c1.7-9 3.3-9 5 0s3.3 9 5 0 3.3-9 5 0 3.3 9 5 0" stroke-width="2.2"/>',
+    "kmers": f'<g {_SOLID}><rect x="2" y="4.5" width="13" height="3.6" rx="1"/>'
+             f'<rect x="5.5" y="10.2" width="13" height="3.6" rx="1"/>'
+             f'<rect x="9" y="15.9" width="13" height="3.6" rx="1"/></g>',
+    "models": '<rect x="4.5" y="2.5" width="15" height="19" rx="1.8"/><path d="M8 8h8M8 12h8M8 16h5"/>',
+    "mammals": '<path d="M7 18.5h9.5c3.3 0 5.5-1.6 5.5-3.3 0-.9-1.1-1.5-2.3-2.1-1.6-.9-3.2-2.6-6.2-2.6C9 10.5 7 13.5 7 18.5z"/>'
+               '<circle cx="14.6" cy="9.3" r="2.3"/><path d="M7 18.5H4.5c-3 0-3-4 0-4"/>'
+               f'<circle cx="18.2" cy="13.6" r=".9" {_SOLID}/>',
+    "other vertebrates": '<path d="M2.5 12c3.5-5.5 10-5.5 13.5 0-3.5 5.5-10 5.5-13.5 0z"/><path d="M16 12l5.5-4.5v9z"/>'
+                         f'<circle cx="6.5" cy="11" r=".9" {_SOLID}/>',
+    "invertebrates": '<ellipse cx="12" cy="14.5" rx="2.4" ry="5.5"/><circle cx="12" cy="6.8" r="2"/>'
+                     '<ellipse cx="6.3" cy="12" rx="5" ry="2.2" transform="rotate(-32 6.3 12)"/>'
+                     '<ellipse cx="17.7" cy="12" rx="5" ry="2.2" transform="rotate(32 17.7 12)"/>',
+    "yeast": '<circle cx="10" cy="14" r="6.5"/><circle cx="18" cy="6.8" r="3.2"/>',
+    "arabidopsis": '<path d="M12 21.5V12"/><path d="M12 14c-5.5 0-8-2.5-8-7 5 0 8 2.5 8 7z"/>'
+                   '<path d="M12 11.5c0-4 2.5-7 8-7 0 4.5-3 7-8 7z"/>',
+    "ecoli": '<rect x="2.5" y="8" width="13" height="8" rx="4"/><path d="M15.5 12c1.5-2.5 2.5 2.5 4 0s1.8 1.5 2.5 0"/>',
+    "check": '<circle cx="12" cy="12" r="9.2"/><path d="M7.5 12.4l3.1 3.1 6-7"/>',
+    "clock": '<circle cx="12" cy="12" r="9.2"/><path d="M12 6.8V12l3.6 2.2"/>',
+}
+
+# Proteins are a line with a box for a known annotation; a tool's call is an outlined bar
+# under the line. The key above the steps shows both marks.
+COPY_SVG = """<svg class="prot" viewBox="0 0 220 92" role="img"
+aria-label="An annotated region on the relative's protein is copied onto the matching stretch of the human protein as a call">
+<text x="2" y="10">relative's protein</text>
+<line x1="2" y1="24" x2="218" y2="24"/><rect class="known" x="72" y="17" width="70" height="14" rx="2"/>
+<path class="arrow" d="M107 35v17"/><path class="head" d="M102.5 50l4.5 6 4.5-6z"/>
+<text x="116" y="49">copied</text>
+<text x="2" y="66">human protein</text>
+<line x1="2" y1="77" x2="218" y2="77"/><rect class="call" x="86" y="82" width="70" height="8" rx="2"/>
+</svg>"""
+GRADE_SVG = """<svg class="prot" viewBox="0 0 220 46" role="img"
+aria-label="A call that overlaps most of the human protein's own known annotation">
+<text x="2" y="10">human protein</text>
+<line x1="2" y1="24" x2="218" y2="24"/><rect class="known" x="72" y="17" width="70" height="14" rx="2"/>
+<rect class="call" x="86" y="36" width="70" height="8" rx="2"/>
+</svg>"""
+
+
+def diagram_tested(n_queries: int, tools_used: set[str], n_settings: dict, species_mya: dict,
+                   n_relatives: dict, truth_sets: dict, gpu_tools: set[str]) -> str:
+    """The run in five steps, drawn. Counts come from the tables, except the chromosome 6
+    split (N_CHR6), which no table holds."""
+    if n_queries != N_QUERIES_TYPED:
+        raise SystemExit(f"Figure 1: the chromosome 6 split ({N_CHR6}) is typed in for {N_QUERIES_TYPED} "
+                         f"queries, but the tables have {n_queries}. Update N_QUERIES_TYPED and N_CHR6.")
+    used = [t for t in TOOLS if t in tools_used]
+    kinds = []
+    for kind, k in KINDS.items():
+        names = []
+        for t in used:
+            if TOOLS[t]["kind"] == kind:
+                n = n_settings[t]
+                names.append(TOOLS[t]["name"] + (f" ({n} settings)" if n > 1 else ""))
+        if names:
+            kinds.append(f'<li>{_ico(ICONS[kind], f"c-{kind}")}<span><b>{esc(", ".join(names))}:</b><br>'
+                         f'{esc(k["label"])}</span></li>')
+    # Relatives: a count for each animal group, then the fungus, plant and bacterium by name.
+    groups = dict(SPECIES_GROUPS)
+    counted, named = ("mammals", "other vertebrates", "invertebrates"), "fungus, plant, bacterium"
+    gone = [g for g in (*counted, named) if g not in groups]
+    if gone:
+        raise SystemExit(f"Figure 1: SPECIES_GROUPS no longer has the group(s) {gone}; update diagram_tested().")
+    rel = [(g, f"{len(groups[g])} {g}") for g in counted] + [(s, SPECIES[s]) for s in groups[named]]
+    drawn = {s for g in groups if g != "no relative" for s in groups[g]}
+    if drawn != set(species_mya):
+        raise SystemExit(f"Figure 1: SPECIES_GROUPS and the tables disagree on the relatives: "
+                         f"{sorted(drawn ^ set(species_mya))}")
+    no_icon = [i for i, _ in rel if i not in ICONS]
+    if no_icon:
+        raise SystemExit(f"Figure 1: no icon in ICONS for {no_icon}")
+    relatives = "".join(f'<li>{_ico(ICONS[i])}<span>{esc(w)}</span></li>' for i, w in rel)
+    near = min(species_mya, key=species_mya.get)
+    far = max(species_mya, key=species_mya.get)
+    truths = ", ".join(TRUTH[t] for t in TRUTH_ORDER)
+    # Exceptions, each read from the tables: a tool run against fewer relatives than the
+    # rest, a tool that searches no relative, and a tool graded against fewer truth sets.
+    n_rel = len(species_mya)
+    fewer = "".join(f" {TOOLS[t]['name']} was run against {n_relatives[t]} of the {n_rel}."
+                    for t in used if 0 < n_relatives[t] < n_rel)
+    no_rel = "".join(f" {TOOLS[t]['name']} searches no relative"
+                     + ("; it scans Pfam's family models." if TOOLS[t]["kind"] == "models" else ".")
+                     for t in used if n_relatives[t] == 0)
+    part = "".join(f" {TOOLS[t]['name']} is graded against "
+                   f"{' and '.join(TRUTH[x] for x in TRUTH_ORDER if x in truth_sets[t])} only."
+                   for t in used if truth_sets[t] != set(TRUTH))
+    # Tools with GPU-hours in the cost table. ProstT5's are for predicting 3Di letters (Methods).
+    gpu = "".join(f" {TOOLS[t]['name']} also uses GPU-hours"
+                  + (", to predict 3Di letters before its search." if t == "prostt5" else ".")
+                  for t in used if t in gpu_tools)
+    summary = f"{n_queries:,} human proteins, {len(used)} tools, {n_rel} relatives"
+    return f"""<figure class="tested" id="what-was-tested">
+<figcaption><b>Figure 1.</b> What was tested, in five steps.</figcaption>
+<details open id="tested-steps"><summary>{esc(summary)}</summary>
+<p class="legend" aria-label="Key to the marks in Figure 1">
+<span class="item"><svg class="prot key" viewBox="0 0 44 14" aria-hidden="true"><line x1="1" y1="7" x2="43" y2="7"/></svg> a protein</span>
+<span class="item"><svg class="prot key" viewBox="0 0 30 14" aria-hidden="true"><rect class="known" x="1" y="1" width="28" height="12" rx="2"/></svg>
+a known domain or feature (an annotation)</span>
+<span class="item"><svg class="prot key" viewBox="0 0 30 14" aria-hidden="true"><rect class="call" x="1" y="3" width="28" height="8" rx="2"/></svg>
+a call: where a tool says that annotation is</span>
+<span class="item"><span class="kind k-letters" aria-hidden="true"></span><span class="kind k-profiles" aria-hidden="true"></span><span
+class="kind k-shapes" aria-hidden="true"></span><span class="kind k-kmers" aria-hidden="true"></span><span class="kind k-models" aria-hidden="true"></span>
+colour: what a tool compares, named in step 2</span>
+</p>
+<ol class="steps">
+<li><p class="st"><span class="n">1</span> {n_queries:,} human proteins</p>
+<div class="big">{_ico(ICONS["person"], size=40)}<svg class="prot" viewBox="0 0 110 20" aria-hidden="true"><line x1="2" y1="10" x2="108" y2="10"/><rect
+class="known" x="22" y="4" width="30" height="12" rx="2"/><rect class="known" x="68" y="4" width="20" height="12" rx="2"/></svg></div>
+<p>The queries. {N_CHR6} are encoded on chromosome 6; the other {n_queries - N_CHR6} are immune proteins.</p></li>
+<li><p class="st"><span class="n">2</span> searched by {len(tools_used)} tools at {sum(n_settings.values())} settings</p>
+<ul class="icons">{"".join(kinds)}</ul></li>
+<li><p class="st"><span class="n">3</span> against {len(species_mya)} relatives, one at a time</p>
+<ul class="icons tight">{relatives}</ul>
+<p>Each search is against the proteome of one relative. The relatives' lines split from ours
+{int(species_mya[near])} million years ago (Mya) for {esc(SPECIES[near])}, up to {int(species_mya[far]):,} Mya for
+{esc(SPECIES[far])}.{esc(fewer)}{esc(no_rel)}</p></li>
+<li><p class="st"><span class="n">4</span> the relative's annotation is copied</p>
+{COPY_SVG}
+<p>When a tool matches a stretch of a human protein to at least half of an annotation on the
+relative's protein, that stretch becomes a call with the annotation's name.</p></li>
+<li><p class="st"><span class="n">5</span> calls are graded, searches are timed</p>
+{GRADE_SVG}
+<p>A call is correct when the human protein has that annotation and the two overlap: residues
+they share ÷ residues either covers, at least 0.5. A call on a single-residue site is correct when it
+covers the residue.</p>
+<ul class="icons"><li>{_ico(ICONS["check"])}<span>Graded against {len(TRUTH)} sets of known annotations (truth sets): {esc(truths)}.{esc(part)}
+Scores: Fmax, AUPRC, median IoU.</span></li>
+<li>{_ico(ICONS["clock"])}<span>Cost of each search: CPU-hours and peak memory.{esc(gpu)}</span></li></ul></li>
+</ol>
+</details>
+<script>(function () {{
+  // Below 1080 px the steps stack in one column, so they start folded; the summary line opens them.
+  var d = document.getElementById("tested-steps"), q = window.matchMedia("(max-width:1080px)");
+  function fold() {{ d.open = !q.matches; }}
+  fold(); q.addEventListener("change", fold);
+  window.addEventListener("beforeprint", function () {{ d.open = true; }});
+  window.addEventListener("afterprint", fold);
+}})();</script>
+</figure>"""
+
+
+
 # --------------------------------------------------------------------------- pages
 
-def page_leaderboard(meta_json: str, src: dict, n_queries: int, tools_used: set[str], dd: dict) -> str:
+def page_leaderboard(meta_json: str, src: dict, n_queries: int, tools_used: set[str], dd: dict,
+                     tested: str) -> str:
     body = f"""
 <h1>{SITE}</h1>
+{tested}
 <p class="lede">Which tool finds the known domains and features of a protein, and what does it
 cost? Each row is one tool at one setting. It searched {n_queries:,} human proteins against the
 proteome of one relative and copied the relative's annotations onto them. The scores say how many
@@ -399,7 +564,8 @@ def page_cost(meta_json: str, src: dict, n_queries: int, tools_used: set[str]) -
 <p class="lede">The same tools and filters as the leaderboard, drawn as score against CPU time.
 The line joins the tools that no other tool beats on both: none is both cheaper and better.
 Colour is the kind of method; within a kind, marker shape is the tool, and for kmerseek the
-alphabet. Peak memory is not on this figure; it is in Table 1.</p>
+alphabet. Peak memory is not on this figure; it is in Table 1. Figure 1, a diagram of what was
+tested, is on the <a href="index.html#what-was-tested">leaderboard page</a>.</p>
 <form class="filters" onsubmit="return false" aria-label="Filters"><div id="filters"></div>
 <p class="axisnote">The benchmark split the proteins along one of the last four rows at a time,
 so picking a value in one of them sets the other three back to "any".</p></form>
@@ -410,11 +576,11 @@ so picking a value in one of them sets the other three back to "any".</p></form>
 <button type="button" class="chip" data-metric="iou">Median IoU</button>
 </div>
 <figure>
-<figcaption><b>Figure 1.</b> Score against CPU-hours per 1,000 queries, one marker per tool and
+<figcaption><b>Figure 2.</b> Score against CPU-hours per 1,000 queries, one marker per tool and
 setting: <span id="filterline"></span> Right is more expensive, up is better. Each step along the
 horizontal axis is ten times more CPU time than the last. Hover or focus a marker to see its row;
 click it to open the tool's card.</figcaption>
-<div class="legend" aria-label="Key to Figure 1">
+<div class="legend" aria-label="Key to Figure 2">
 {"".join(legend)}
 <span class="item"><svg width="28" height="10" aria-hidden="true"><line x1="1" y1="5" x2="27" y2="5" stroke="var(--ink)" stroke-width="1.6"/></svg>
 no other tool is both cheaper and better</span>
@@ -514,6 +680,27 @@ def stratum_words(axis, stratum):
     return v
 
 
+UNREDUCED = {"protein20"}  # kmerseek alphabets that keep all 20 amino acids
+
+
+def compares_words(tool: str, res: pl.DataFrame) -> str:
+    """What the tool compares. For kmerseek, adds how many settings keep all 20 amino acids."""
+    words = TOOLS[tool]["compares"]
+    if tool != "kmerseek":
+        return words
+    settings = res.filter(pl.col("tool") == tool)["setting"].unique().to_list()
+    # A setting name that does not fit the pattern is counted as a setting but not as unreduced,
+    # as setting_words() also falls back to the raw name.
+    found = [re.fullmatch(r"(.+)_k\d+_lc(False|True)", x) for x in settings]
+    alpha = [m[1] for m in found if m]
+    full = sorted({a for a in alpha if a in UNREDUCED})
+    if not full:
+        return words
+    n = sum(a in UNREDUCED for a in alpha)
+    return (f"{words} Of the {len(settings)} settings here, {n} (alphabet {', '.join(full)}) keep all 20 "
+            "amino acids.")
+
+
 def card_markdown(tool: str, nums: dict, src: dict) -> str:
     t = TOOLS[tool]
     sp_name = SPECIES[nums["species"]]
@@ -521,7 +708,7 @@ def card_markdown(tool: str, nums: dict, src: dict) -> str:
              if nums["species"] == "all" else DEFAULT_WORDS)
     L = [f"# {t['name']}", "",
          f"Tool id `{tool}`. Numbers from {src['repo']} commit `{src['commit'][:8]}`.", "",
-         "## What it compares", "", t["compares"], "",
+         "## What it compares", "", nums["compares"], "",
          "## What it needs", ""]
     for k, v in t["needs"].items():
         L.append(f"- {k}: {'yes' if v else 'no'}")
@@ -842,9 +1029,11 @@ recall is the true annotations found divided by its true annotations. Precision 
 the \(m(t)\) proteins with at least one call at or above \(t\). Recall is averaged over all \(n\)
 proteins with an annotation, and counts every true annotation, whether or not the relative could
 supply it:</p>
-<p>\[\text{{Pr}}(t) = \frac{{1}}{{m(t)}}\sum_{{i}} \frac{{\text{{correct}}_i(t)}}{{\text{{calls}}_i(t)}}, \qquad
-\text{{Rc}}(t) = \frac{{1}}{{n}}\sum_{{i}} \frac{{\text{{found}}_i(t)}}{{\text{{true}}_i}}, \qquad
-F_{{\max}} = \max_t \frac{{2\,\text{{Pr}}(t)\,\text{{Rc}}(t)}}{{\text{{Pr}}(t)+\text{{Rc}}(t)}}\]</p>
+<p>\[\begin{{aligned}}
+\text{{Pr}}(t) &= \frac{{1}}{{m(t)}}\sum_{{i}} \frac{{\text{{correct}}_i(t)}}{{\text{{calls}}_i(t)}} \\[8pt]
+\text{{Rc}}(t) &= \frac{{1}}{{n}}\sum_{{i}} \frac{{\text{{found}}_i(t)}}{{\text{{true}}_i}} \\[8pt]
+F_{{\max}} &= \max_t \frac{{2\,\text{{Pr}}(t)\,\text{{Rc}}(t)}}{{\text{{Pr}}(t)+\text{{Rc}}(t)}}
+\end{{aligned}}\]</p>
 <p>The cutoffs tried are 101 evenly spaced quantiles of the tool's call scores. Worked example:
 phmmer searching zebrafish, Pfam truth set, raw calls, all proteins. At the best cutoff (bit score
 {ex['fmax_threshold']:.4g}) precision is {P:.4f} and recall is {R:.4f}. So
@@ -1067,18 +1256,25 @@ def main() -> None:
     phm = res.filter((pl.col("tool") == "hmmer3_phmmer") & (pl.col("truth_set") == "pfam")
                      & (pl.col("species") == "zebrafish") & (pl.col("stratum_axis") == "all"))
     dd = {f"{k}_{m}": phm.filter(pl.col("calls") == k)[m][0] for k in ("raw", "dedup") for m in ("fmax", "auprc")}
-    (out / "index.html").write_text(page_leaderboard(payload, src, n_q, tools_used, dd))
+    n_settings = dict(res.select("tool", "setting").unique().group_by("tool").len().iter_rows())
+    real = res.filter(pl.col("species") != "all")
+    n_relatives = {t: real.filter(pl.col("tool") == t)["species"].n_unique() for t in tools_used}
+    truth_sets = {t: set(res.filter(pl.col("tool") == t)["truth_set"].unique()) for t in tools_used}
+    gpu_tools = set(comp.filter(pl.col("gpu_h") > 0)["tool"].unique())
+    tested = diagram_tested(n_q, tools_used, n_settings, species_mya, n_relatives, truth_sets, gpu_tools)
+    (out / "index.html").write_text(page_leaderboard(payload, src, n_q, tools_used, dd, tested))
     (out / "cost.html").write_text(page_cost(payload, src, n_q, tools_used))
     (out / "coverage.html").write_text(page_coverage(cov, src, species_mya))
     (out / "methods.html").write_text(page_methods(res, comp, src, prov))
     (out / "tools" / "index.html").write_text(page_tools_index(src, tools_used))
     for t in sorted(tools_used):
         nums = card_numbers(t, res, comp)
+        nums["compares"] = compares_words(t, res)
         md = card_markdown(t, nums, src)
         (out / "tools" / f"{t}.md").write_text(md)
         card = {
             "tool": t, "name": TOOLS[t]["name"], "kind": KINDS[TOOLS[t]["kind"]]["label"],
-            "compares": TOOLS[t]["compares"], "needs": TOOLS[t]["needs"],
+            "compares": nums["compares"], "needs": TOOLS[t]["needs"],
             "reference": TOOLS[t]["reference"], "score": TOOLS[t]["score"],
             "failure_modes": TOOLS[t]["failure_modes"], "version": TOOLS[t]["version"],
             "licence": TOOLS[t]["licence"], "commercial_use": TOOLS[t]["commercial"],

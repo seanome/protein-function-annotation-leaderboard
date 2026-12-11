@@ -1,7 +1,7 @@
 {
  "tool": "hmmer3_jackhmmer",
  "name": "jackhmmer",
- "kind": "builds a profile of a protein family",
+ "kind": "searches with a profile: the amino acids seen at each position",
  "compares": "A profile of a protein family: it searches with one protein, builds a profile from the hits, and searches again with that profile, three rounds in all.",
  "needs": {
   "sequence only": true,
