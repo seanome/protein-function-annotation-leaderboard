@@ -202,9 +202,25 @@ def main() -> int:
                 want_text.append(f"{name} was run against {k} of the {n_rel}.")
             if k == 0:
                 want_text.append(f"{name} searches no relative")
-            if res.filter(pl.col("tool") == tool)["truth_set"].n_unique() < res["truth_set"].n_unique():
-                want_text.append(f"{name} is graded against")
+            # Every tool is named in step 2, with its count of settings when it has several.
+            want_text.append(name + (f" ({per_tool[tool]} settings)" if per_tool[tool] > 1 else ""))
+            mine = set(res.filter(pl.col("tool") == tool)["truth_set"].unique())
+            if len(mine) < res["truth_set"].n_unique():
+                listed = " and ".join(meta["truthNames"][x] for x in ("pfam", "pfamn", "swissprot") if x in mine)
+                want_text.append(f"{name} is graded against {listed} only.")
+            if comp.filter((pl.col("tool") == tool) & (pl.col("gpu_h") > 0)).height:
+                want_text.append(f"{name} also uses GPU-hours")
         fig = " ".join(page.evaluate("document.getElementById('what-was-tested').textContent").split())
+        # No tool beyond those with GPU-hours in the cost table is said to use a GPU.
+        n_gpu = comp.filter(pl.col("gpu_h") > 0)["tool"].n_unique()
+        fig_gpu = fig.count("also uses GPU-hours")
+        if fig_gpu != n_gpu:
+            failures.append(f"Figure 1: {fig_gpu} tools said to use GPU-hours, the cost table has {n_gpu}")
+        # The same text is in the page's JSON copy.
+        twin = " ".join(x["text"] for x in json.loads((a.site / "index.html.json").read_text(encoding="utf-8"))["text"])
+        for w in want_text:
+            if w not in twin:
+                failures.append(f"index.html.json: Figure 1 text {w!r} is missing")
         for w in want_text:
             if w not in fig:
                 failures.append(f"Figure 1: expected {w!r} from the tables, not on the page")

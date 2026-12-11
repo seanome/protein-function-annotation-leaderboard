@@ -373,7 +373,7 @@ aria-label="A call that overlaps most of the human protein's own known annotatio
 
 
 def diagram_tested(n_queries: int, tools_used: set[str], n_settings: dict, species_mya: dict,
-                   n_relatives: dict, truth_sets: dict) -> str:
+                   n_relatives: dict, truth_sets: dict, gpu_tools: set[str]) -> str:
     """The run in five steps, drawn. Counts come from the tables, except the chromosome 6
     split (N_CHR6), which no table holds."""
     if n_queries != N_QUERIES_TYPED:
@@ -388,16 +388,22 @@ def diagram_tested(n_queries: int, tools_used: set[str], n_settings: dict, speci
                 n = n_settings[t]
                 names.append(TOOLS[t]["name"] + (f" ({n} settings)" if n > 1 else ""))
         if names:
-            kinds.append(f'<li>{_ico(ICONS[kind], f"c-{kind}")}<span><b>{esc(", ".join(names))}</b><br>'
+            kinds.append(f'<li>{_ico(ICONS[kind], f"c-{kind}")}<span><b>{esc(", ".join(names))}:</b><br>'
                          f'{esc(k["label"])}</span></li>')
     # Relatives: a count for each animal group, then the fungus, plant and bacterium by name.
     groups = dict(SPECIES_GROUPS)
-    rel = [(g, f"{len(groups[g])} {g}") for g in ("mammals", "other vertebrates", "invertebrates")]
-    rel += [(s, SPECIES[s]) for s in groups["fungus, plant, bacterium"]]
+    counted, named = ("mammals", "other vertebrates", "invertebrates"), "fungus, plant, bacterium"
+    gone = [g for g in (*counted, named) if g not in groups]
+    if gone:
+        raise SystemExit(f"Figure 1: SPECIES_GROUPS no longer has the group(s) {gone}; update diagram_tested().")
+    rel = [(g, f"{len(groups[g])} {g}") for g in counted] + [(s, SPECIES[s]) for s in groups[named]]
     drawn = {s for g in groups if g != "no relative" for s in groups[g]}
-    if drawn != set(species_mya) or any(i not in ICONS for i, _ in rel):
-        raise SystemExit(f"Figure 1: SPECIES_GROUPS and ICONS do not cover the relatives in the tables: "
+    if drawn != set(species_mya):
+        raise SystemExit(f"Figure 1: SPECIES_GROUPS and the tables disagree on the relatives: "
                          f"{sorted(drawn ^ set(species_mya))}")
+    no_icon = [i for i, _ in rel if i not in ICONS]
+    if no_icon:
+        raise SystemExit(f"Figure 1: no icon in ICONS for {no_icon}")
     relatives = "".join(f'<li>{_ico(ICONS[i])}<span>{esc(w)}</span></li>' for i, w in rel)
     near = min(species_mya, key=species_mya.get)
     far = max(species_mya, key=species_mya.get)
@@ -413,11 +419,15 @@ def diagram_tested(n_queries: int, tools_used: set[str], n_settings: dict, speci
     part = "".join(f" {TOOLS[t]['name']} is graded against "
                    f"{' and '.join(TRUTH[x] for x in TRUTH_ORDER if x in truth_sets[t])} only."
                    for t in used if truth_sets[t] != set(TRUTH))
-    summary = (f"The five steps: {n_queries:,} human proteins, {len(used)} tools, {n_rel} relatives")
+    # Tools with GPU-hours in the cost table. ProstT5's are for predicting 3Di letters (Methods).
+    gpu = "".join(f" {TOOLS[t]['name']} also uses GPU-hours"
+                  + (", to predict 3Di letters before its search." if t == "prostt5" else ".")
+                  for t in used if t in gpu_tools)
+    summary = f"{n_queries:,} human proteins, {len(used)} tools, {n_rel} relatives"
     return f"""<figure class="tested" id="what-was-tested">
 <figcaption><b>Figure 1.</b> What was tested, in five steps.</figcaption>
 <details open id="tested-steps"><summary>{esc(summary)}</summary>
-<div class="legend" aria-label="Key to the marks in Figure 1">
+<p class="legend" aria-label="Key to the marks in Figure 1">
 <span class="item"><svg class="prot key" viewBox="0 0 44 14" aria-hidden="true"><line x1="1" y1="7" x2="43" y2="7"/></svg> a protein</span>
 <span class="item"><svg class="prot key" viewBox="0 0 30 14" aria-hidden="true"><rect class="known" x="1" y="1" width="28" height="12" rx="2"/></svg>
 a known domain or feature (an annotation)</span>
@@ -426,7 +436,7 @@ a call: where a tool says that annotation is</span>
 <span class="item"><span class="kind k-letters" aria-hidden="true"></span><span class="kind k-profiles" aria-hidden="true"></span><span
 class="kind k-shapes" aria-hidden="true"></span><span class="kind k-kmers" aria-hidden="true"></span><span class="kind k-models" aria-hidden="true"></span>
 colour: what a tool compares, named in step 2</span>
-</div>
+</p>
 <ol class="steps">
 <li><p class="st"><span class="n">1</span> {n_queries:,} human proteins</p>
 <div class="big">{_ico(ICONS["person"], size=40)}<svg class="prot" viewBox="0 0 110 20" aria-hidden="true"><line x1="2" y1="10" x2="108" y2="10"/><rect
@@ -450,8 +460,7 @@ they share ÷ residues either covers, at least 0.5. A call on a single-residue s
 covers the residue.</p>
 <ul class="icons"><li>{_ico(ICONS["check"])}<span>Graded against {len(TRUTH)} sets of known annotations (truth sets): {esc(truths)}.{esc(part)}
 Scores: Fmax, AUPRC, median IoU.</span></li>
-<li>{_ico(ICONS["clock"])}<span>Cost of each search: CPU-hours and peak memory. ProstT5 also uses GPU-hours, to predict
-3Di letters before its search.</span></li></ul></li>
+<li>{_ico(ICONS["clock"])}<span>Cost of each search: CPU-hours and peak memory.{esc(gpu)}</span></li></ul></li>
 </ol>
 </details>
 <script>(function () {{
@@ -459,6 +468,8 @@ Scores: Fmax, AUPRC, median IoU.</span></li>
   var d = document.getElementById("tested-steps"), q = window.matchMedia("(max-width:1080px)");
   function fold() {{ d.open = !q.matches; }}
   fold(); q.addEventListener("change", fold);
+  window.addEventListener("beforeprint", function () {{ d.open = true; }});
+  window.addEventListener("afterprint", fold);
 }})();</script>
 </figure>"""
 
@@ -553,7 +564,8 @@ def page_cost(meta_json: str, src: dict, n_queries: int, tools_used: set[str]) -
 <p class="lede">The same tools and filters as the leaderboard, drawn as score against CPU time.
 The line joins the tools that no other tool beats on both: none is both cheaper and better.
 Colour is the kind of method; within a kind, marker shape is the tool, and for kmerseek the
-alphabet. Peak memory is not on this figure; it is in Table 1.</p>
+alphabet. Peak memory is not on this figure; it is in Table 1. Figure 1, a diagram of what was
+tested, is on the <a href="index.html#what-was-tested">leaderboard page</a>.</p>
 <form class="filters" onsubmit="return false" aria-label="Filters"><div id="filters"></div>
 <p class="axisnote">The benchmark split the proteins along one of the last four rows at a time,
 so picking a value in one of them sets the other three back to "any".</p></form>
@@ -677,12 +689,15 @@ def compares_words(tool: str, res: pl.DataFrame) -> str:
     if tool != "kmerseek":
         return words
     settings = res.filter(pl.col("tool") == tool)["setting"].unique().to_list()
-    alpha = [re.fullmatch(r"(.+)_k\d+_lc(False|True)", x)[1] for x in settings]
+    # A setting name that does not fit the pattern is counted as a setting but not as unreduced,
+    # as setting_words() also falls back to the raw name.
+    found = [re.fullmatch(r"(.+)_k\d+_lc(False|True)", x) for x in settings]
+    alpha = [m[1] for m in found if m]
     full = sorted({a for a in alpha if a in UNREDUCED})
     if not full:
         return words
     n = sum(a in UNREDUCED for a in alpha)
-    return (f"{words} {n} of the {len(settings)} settings here (alphabet {', '.join(full)}) keep all 20 "
+    return (f"{words} Of the {len(settings)} settings here, {n} (alphabet {', '.join(full)}) keep all 20 "
             "amino acids.")
 
 
@@ -1245,7 +1260,8 @@ def main() -> None:
     real = res.filter(pl.col("species") != "all")
     n_relatives = {t: real.filter(pl.col("tool") == t)["species"].n_unique() for t in tools_used}
     truth_sets = {t: set(res.filter(pl.col("tool") == t)["truth_set"].unique()) for t in tools_used}
-    tested = diagram_tested(n_q, tools_used, n_settings, species_mya, n_relatives, truth_sets)
+    gpu_tools = set(comp.filter(pl.col("gpu_h") > 0)["tool"].unique())
+    tested = diagram_tested(n_q, tools_used, n_settings, species_mya, n_relatives, truth_sets, gpu_tools)
     (out / "index.html").write_text(page_leaderboard(payload, src, n_q, tools_used, dd, tested))
     (out / "cost.html").write_text(page_cost(payload, src, n_q, tools_used))
     (out / "coverage.html").write_text(page_coverage(cov, src, species_mya))

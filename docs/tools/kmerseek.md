@@ -4,7 +4,7 @@ Tool id `kmerseek`. Numbers from seanome/2024-kmerseek-analysis commit `548ec5b8
 
 ## What it compares
 
-Short words of k letters (k-mers) shared between two proteins. In the settings with a reduced alphabet, each amino acid is first replaced by a letter from a smaller alphabet, for example H for hydrophobic and P for polar. Two proteins can then match where their residues differ but their pattern of residue types is the same. 3 of the 15 settings here (alphabet protein20) keep all 20 amino acids.
+Short words of k letters (k-mers) shared between two proteins. In the settings with a reduced alphabet, each amino acid is first replaced by a letter from a smaller alphabet, for example H for hydrophobic and P for polar. Two proteins can then match where their residues differ but their pattern of residue types is the same. Of the 15 settings here, 3 (alphabet protein20) keep all 20 amino acids.
 
 ## What it needs
 

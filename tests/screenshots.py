@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Full-page screenshots of each page at 1280 px, light theme, into screenshots/."""
+"""Full-page screenshots of each page at 1280 px, light theme, into screenshots/, plus
+Figure 1 alone and the leaderboard at phone width."""
 
 import functools
 import http.server
@@ -40,6 +41,20 @@ def main() -> None:
             page.wait_for_timeout(800)
             page.screenshot(path=str(out / f"{name}.png"), full_page=True)
             print(out / f"{name}.png")
+        # Figure 1 alone at twice the pixel density, and the top of the leaderboard on a phone,
+        # where the figure's steps start folded.
+        fig = b.new_page(viewport={"width": 1280, "height": 900}, color_scheme="light", device_scale_factor=2)
+        fig.goto(base + "index.html")
+        fig.wait_for_load_state("networkidle")
+        fig.wait_for_timeout(800)
+        fig.locator("#what-was-tested").screenshot(path=str(out / "figure1_what_was_tested.png"))
+        print(out / "figure1_what_was_tested.png")
+        phone = b.new_page(viewport={"width": 375, "height": 700}, color_scheme="light", device_scale_factor=2)
+        phone.goto(base + "index.html")
+        phone.wait_for_load_state("networkidle")
+        phone.wait_for_timeout(800)
+        phone.screenshot(path=str(out / "figure1_phone_folded.png"))
+        print(out / "figure1_phone_folded.png")
         b.close()
     httpd.shutdown()
 
