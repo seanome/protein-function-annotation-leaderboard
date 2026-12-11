@@ -170,7 +170,11 @@ svg.prot .known{fill:var(--ink)}
 svg.prot .call{fill:var(--surface);stroke:var(--ink);stroke-width:1.6}
 svg.prot .arrow{stroke:var(--muted);stroke-width:1.6;stroke-dasharray:3 3;fill:none}
 svg.prot .head{fill:var(--muted)}
-svg.prot text{font:12px "Source Sans 3",sans-serif;fill:var(--muted)}
+svg.prot text{font:14px "Source Sans 3",sans-serif;fill:var(--muted)}
 figure.tested .legend .kind{margin-right:2px}
-@media (max-width:1080px){ol.steps{grid-template-columns:1fr;gap:30px}
+/* The steps sit in a <details>. On a wide screen it is always open and its summary line is hidden;
+   below 1080 px the page script folds it and the summary line opens it. */
+figure.tested summary{display:none;cursor:pointer;color:var(--accent);font-size:.95rem;padding:2px 0}
+@media (max-width:1080px){figure.tested summary{display:list-item}
+  ol.steps{grid-template-columns:1fr;gap:30px}
   ol.steps>li+li::before{content:"\2193";left:4px;top:-27px}}
