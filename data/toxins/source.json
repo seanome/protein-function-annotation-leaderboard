@@ -1,0 +1,24 @@
+{
+  "source_repo": "seanome/2024-kmerseek-analysis",
+  "source_commit": "83060dfdd14a5ce2e3efe896c928b089da106fcd",
+  "source_path": "tables/venom_retrieval/pilot",
+  "source_pr": 180,
+  "input_sha256": {
+    "ranked_results.parquet": "12e82e57fae7598c5f12aebd00cf9ff93b1dc0d08eccb042373635f222727df2",
+    "summary.csv": "f476ccd7f1073e06a324779a71e74e55c3227c20f8f4f35c827adb462cedd640",
+    "config.used.json": "fa116f073596a308be384c70e7afc057a066717c7bcfe17399b29771ea5b62b6",
+    "query_metadata.csv": "4c0034600b8a27f04647583e887e12c9b680ed8043dfec834287123f8c6ca369"
+  },
+  "sherlock_verified_sha256": {
+    "ranked_results.parquet": "12e82e57fae7598c5f12aebd00cf9ff93b1dc0d08eccb042373635f222727df2",
+    "summary.csv": "f476ccd7f1073e06a324779a71e74e55c3227c20f8f4f35c827adb462cedd640"
+  },
+  "audit_date": "2026-12-17",
+  "n_distinct_reference_peptides": 9571,
+  "n_queries_requested_per_endpoint": 150,
+  "budget": 10,
+  "query_metadata_source_sha256": {
+    "peptides.parquet": "8c8339cd873d643a111c6dbdfbe6d6658d9d4f187261b1689cee13a090d119fe",
+    "queries.csv": "1eab3c34594597e5ed554f8ab3ccf010fb67fb787cf3b20a3059f3903972270c"
+  }
+}

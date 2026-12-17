@@ -82,6 +82,7 @@ gene-groups:
 	$(PY) scripts/build_gene_groups.py
 	$(PY) tests/test_gene_groups.py
 	$(PY) tests/test_saved_gene_groups.py
+	$(PY) tests/test_toxin_scores.py
 
 site:
 	$(PY) scripts/build_site.py --data data --out docs
@@ -89,7 +90,9 @@ site:
 check:
 	$(PY) tests/test_gene_groups.py
 	$(PY) tests/test_saved_gene_groups.py
+	$(PY) tests/test_toxin_scores.py
 	$(PY) tests/check_gene_groups_ui.py
+	$(PY) tests/check_toxin_ui.py
 	$(PY) scripts/claims.py --data data --check
 	$(PY) tests/check_claims.py
 	$(PY) scripts/failure_modes.py --check

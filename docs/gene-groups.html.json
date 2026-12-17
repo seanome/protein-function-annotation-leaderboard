@@ -176,15 +176,15 @@
   },
   {
    "tag": "h2",
-   "text": "Why toxin scores are unavailable"
+   "text": "Toxins use a separate query set"
   },
   {
    "tag": "p",
-   "text": "No query in this human benchmark carries the reviewed UniProt Toxin keyword. The toxin view therefore has no score; this is not zero performance."
+   "text": "No query in this human benchmark carries the reviewed UniProt Toxin keyword. The toxin page instead uses toxin-labelled peptides from the saved venom retrieval pilot."
   },
   {
    "tag": "p",
-   "text": "A toxin benchmark needs toxin query proteins, their reference annotations, and complete predictions from each tool. Existing toxin searches require a separate input audit."
+   "text": "Its scores measure retrieval of shared annotations, not Pfam domain boundaries. The page records which saved results were validated and which still need work."
   },
   {
    "tag": "h2",

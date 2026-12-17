@@ -113,7 +113,8 @@ def main():
         page.get_by_role('link',name='Toxins',exact=True).click()
         page.wait_for_url('**/gene-group-toxin.html*')
         assert page.get_by_role('heading',name='Toxins',exact=True).is_visible()
-        assert page.get_by_role('heading',name='No toxin proteins in the current query set').is_visible()
+        assert page.get_by_role('heading',name='Retrieval from saved results').is_visible()
+        assert page.locator('#toxin-results tbody tr').count() == 17
         assert page.locator('#group-results').count() == 0
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         page.goto(url + 'leaderboard.html')
