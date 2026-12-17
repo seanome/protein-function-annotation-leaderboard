@@ -1181,8 +1181,8 @@ def page_leaderboard(meta_json: str, src: dict, n_queries: int, tools_used: set[
 <p class="lede">Which tool puts the known domains and features of human proteins in the right
 place, and what does it cost?</p>
 {tested}
-<p>Explore a gene group: <a href="#truth=pfam&amp;species=zebrafish&amp;axis=gene_group&amp;stratum=immune">Immune genes</a> ·
-<a href="#truth=pfam&amp;species=zebrafish&amp;axis=gene_group&amp;stratum=toxin">Toxins</a>.
+<p>Open a gene group: <a href="gene-group-immune.html" aria-label="Immune genes">Immune genes →</a> ·
+<a href="gene-group-toxin.html" aria-label="Toxins">Toxins →</a>.
 <a href="gene-groups.html">Membership, evidence and available scores</a>.</p>
 <p class="verdict" id="verdict" aria-live="polite"></p>
 <p id="gene-group-note" class="axisnote" aria-live="polite"></p>
@@ -3795,6 +3795,7 @@ def main() -> None:
 
     import gene_groups_page
     gene_groups_page.build(a.data, out, layout, src)
+    gene_groups_page.build_detail_pages(a.data, out, layout, src, page_json)
     page_json(out, "gene-groups.html", src, json.loads((a.data / "gene_groups/summary.json").read_text()))
 
     # Every page also as JSON at its path plus .json.

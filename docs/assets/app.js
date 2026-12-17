@@ -141,6 +141,10 @@
           }
           grp.appendChild(
             chip(c.empty ? c.label + (row.id === "gene_group" ? " (not scored)" : " (not run)") : c.label, pressed, () => {
+              if (row.id === "gene_group" && c.value !== "all") {
+                location.href = "gene-group-" + c.value + ".html#species=" + state.species + "&calls=" + state.calls;
+                return;
+              }
               if (row.kind === "stratum") {
                 // The run cut the queries along one stratum axis at a time, so picking a
                 // value here clears every other stratum row.

@@ -167,7 +167,9 @@ publishes the Zenodo record (DOI) and mirrors it to the Hugging Face dataset
 
 ## Gene groups
 
-The leaderboard filters immune genes and toxins using reviewed UniProt keywords.
+The leaderboard opens a dedicated page for each gene group. Immune genes have species
+and call controls, a scores table, and a searchable protein list. Toxins have an explicit
+empty state. Membership uses reviewed UniProt keywords.
 `data/gene_groups/` freezes the annotation responses, membership, complete December pilot
 calls, matching truth, and input hashes. The current human query set has 89 immune
 proteins with 217 Pfam domains and no toxin-labelled proteins.

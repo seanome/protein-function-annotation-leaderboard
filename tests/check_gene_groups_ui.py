@@ -45,21 +45,55 @@ def main():
         page.goto(url + 'leaderboard.html#truth=pfam&species=zebrafish&axis=gene_group&stratum=immune')
         page.wait_for_function('document.querySelector("#gene-group-note").textContent.includes("89 of 998")')
         assert 'Only one tool' in page.locator('#verdict').inner_text()
-        page.locator('#gene-group-note').scroll_into_view_if_needed()
+        page.get_by_role('link',name='Immune genes',exact=True).click()
+        page.wait_for_url('**/gene-group-immune.html*')
+        assert page.get_by_role('heading',name='Immune genes',exact=True).is_visible()
+        assert page.locator('[data-member]').count() == 89
+        for species, calls in itertools.product(['mouse','zebrafish'], ['raw','dedup']):
+            page.locator('#group-species').select_option(species)
+            page.locator('#group-calls').select_option(calls)
+            expected = rows.filter((pl.col('target_db')=='QfO '+species)&(pl.col('dedup_or_raw')==calls))
+            actual = page.locator('#group-results tbody tr').evaluate_all('rs => rs.map(r => ({setting:r.dataset.setting, values:[...r.querySelectorAll("td")].slice(1).map(td=>td.textContent)}))')
+            assert len(actual) == 4
+            for r in actual:
+                for metric, value in zip(['fmax','auprc','median_iou_tp'],r['values']):
+                    expected_value=expected.filter((pl.col('setting')==r['setting'])&(pl.col('metric')==metric))['value'][0]
+                    assert value == f'{expected_value:.3f}', (species,calls,r,metric)
+        page.locator('#group-search').fill('HLA')
+        assert 0 < page.locator('[data-member]:visible').count() < 89
+        assert all('HLA' in t for t in page.locator('[data-member]:visible').all_text_contents())
+        page.locator('#group-search').fill('no-such-gene-123')
+        assert page.locator('[data-member]:visible').count() == 0
+        assert page.locator('#group-member-count').inner_text() == '0 of 89 proteins'
+        page.locator('#group-search').fill('')
+        page.locator('#group-species').select_option('zebrafish')
+        page.locator('#group-calls').select_option('raw')
+        page.evaluate('window.scrollTo(0, 0)')
         page.screenshot(path=str(ROOT / 'screenshots/gene-groups-immune.png'))
-        page.get_by_role('link',name='Toxins',exact=True).click()
-        page.wait_for_function('document.querySelector("#gene-group-note").textContent.includes("0 of 998")')
-        assert 'No tool has results' in page.locator('#verdict').inner_text()
-        page.get_by_role('link',name='Membership, evidence and available scores').click()
-        assert page.get_by_role('heading',name='Immune genes and toxins',exact=True).is_visible()
+        page.emulate_media(color_scheme='dark')
+        assert page.locator('#group-species').evaluate('e => getComputedStyle(e).backgroundColor') == 'rgb(27, 31, 30)'
+        page.emulate_media(color_scheme='light')
+        page.reload()
+        assert page.locator('#group-species').input_value() == 'zebrafish'
         page.set_viewport_size({'width':375,'height':900})
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+        page.goto(url + 'leaderboard.html')
+        page.get_by_role('link',name='Toxins',exact=True).click()
+        page.wait_for_url('**/gene-group-toxin.html')
+        assert page.get_by_role('heading',name='Toxins',exact=True).is_visible()
+        assert page.get_by_role('heading',name='No toxin proteins in the current query set').is_visible()
+        assert page.locator('#group-results').count() == 0
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+        page.goto(url + 'leaderboard.html')
+        page.locator('#choices summary').click()
+        page.locator('[data-row="gene_group"]').get_by_role('button', name='Immune genes',exact=True).click()
+        page.wait_for_url('**/gene-group-immune.html*')
         page.goto(url + 'cost.html#truth=pfam&species=mouse&axis=gene_group&stratum=immune')
         page.wait_for_function('document.querySelector("#gene-group-note").textContent.includes("89 of 998")')
         assert not errors, errors
         browser.close()
     server.shutdown()
-    print(f'Passed {checked} group/filter combinations, missing scores, links, evidence page, mobile width and cost view.')
+    print(f'Passed {checked} legacy combinations, dedicated-page navigation, all 48 displayed metric values, member search, URL state and mobile layouts.')
 
 
 if __name__ == '__main__':
