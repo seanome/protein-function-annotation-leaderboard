@@ -1,6 +1,6 @@
 {
  "page": "organism.html",
- "title": "Search NCBI Taxonomy",
+ "title": "My organism",
  "source": {
   "repo": "seanome/2024-kmerseek-analysis",
   "commit": "7eca428b763ccb5b4209d5b76ca2f7db1e0f6ab0",
@@ -72,7 +72,7 @@
  "text": [
   {
    "tag": "h1",
-   "text": "Find a taxon"
+   "text": "My organism"
   },
   {
    "tag": "p",

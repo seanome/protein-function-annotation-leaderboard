@@ -1,0 +1,229 @@
+{
+  "query_set": "human_midi_plus",
+  "n_queries": 998,
+  "groups": {
+    "immune": {
+      "label": "Immune genes",
+      "keyword": "KW-0391",
+      "n_queries": 89,
+      "n_eligible": 89,
+      "n_instances": 217
+    },
+    "toxin": {
+      "label": "Toxins",
+      "keyword": "KW-0800",
+      "n_queries": 0,
+      "n_eligible": 0,
+      "n_instances": 0
+    }
+  },
+  "sources": {
+    "immune": {
+      "url": "https://rest.uniprot.org/uniprotkb/stream?query=organism_id%3A9606+AND+reviewed%3Atrue+AND+keyword%3AKW-0391&format=tsv&fields=accession%2Cgene_primary%2Ckeywordid",
+      "release": "2026_04",
+      "retrieved": "Thu, 17 Dec 2026 14:55:38 GMT",
+      "sha256": "b45c38bd0d7106a13ae162f8aa02cb2f393307bdd977d4b72aaaa7e37103c2b6"
+    },
+    "toxin": {
+      "url": "https://rest.uniprot.org/uniprotkb/stream?query=organism_id%3A9606+AND+reviewed%3Atrue+AND+keyword%3AKW-0800&format=tsv&fields=accession%2Cgene_primary%2Ckeywordid",
+      "release": "2026_04",
+      "retrieved": "Thu, 17 Dec 2026 14:55:39 GMT",
+      "sha256": "0fe090d12d8b7cba9c5e173cc7dbd1c7c5d263649d83abc017a9dc8795a62965"
+    }
+  },
+  "checks": [
+    {
+      "calls": "pfam.kmerseek.protein20_k5_lcFalse.mouse.dedup.calls.parquet",
+      "metrics_reproduced": [
+        "fmax",
+        "fmax_precision",
+        "fmax_recall",
+        "auprc",
+        "median_iou_tp"
+      ]
+    },
+    {
+      "calls": "pfam.kmerseek.dayhoff6_k9_lcFalse.mouse.dedup.calls.parquet",
+      "metrics_reproduced": [
+        "fmax",
+        "fmax_precision",
+        "fmax_recall",
+        "auprc",
+        "median_iou_tp"
+      ]
+    },
+    {
+      "calls": "pfam.kmerseek.hp_thomas_dill2_k30_lcFalse.mouse.dedup.calls.parquet",
+      "metrics_reproduced": [
+        "fmax",
+        "fmax_precision",
+        "fmax_recall",
+        "auprc",
+        "median_iou_tp"
+      ]
+    },
+    {
+      "calls": "pfam.kmerseek.protein20_k5_lcFalse.mouse.calls.parquet",
+      "metrics_reproduced": [
+        "fmax",
+        "fmax_precision",
+        "fmax_recall",
+        "auprc",
+        "median_iou_tp"
+      ]
+    },
+    {
+      "calls": "pfam.kmerseek.hp_thomas_dill2_k30_lcFalse.mouse.calls.parquet",
+      "metrics_reproduced": [
+        "fmax",
+        "fmax_precision",
+        "fmax_recall",
+        "auprc",
+        "median_iou_tp"
+      ]
+    },
+    {
+      "calls": "pfam.kmerseek.dayhoff6_k9_lcFalse.mouse.calls.parquet",
+      "metrics_reproduced": [
+        "fmax",
+        "fmax_precision",
+        "fmax_recall",
+        "auprc",
+        "median_iou_tp"
+      ]
+    },
+    {
+      "calls": "pfam.kmerseek.dayhoff6_k9_lcFalse.zebrafish.dedup.calls.parquet",
+      "metrics_reproduced": [
+        "fmax",
+        "fmax_precision",
+        "fmax_recall",
+        "auprc",
+        "median_iou_tp"
+      ]
+    },
+    {
+      "calls": "pfam.kmerseek.protein20_k5_lcFalse.zebrafish.dedup.calls.parquet",
+      "metrics_reproduced": [
+        "fmax",
+        "fmax_precision",
+        "fmax_recall",
+        "auprc",
+        "median_iou_tp"
+      ]
+    },
+    {
+      "calls": "pfam.kmerseek.dayhoff6_k9_lcFalse.zebrafish.calls.parquet",
+      "metrics_reproduced": [
+        "fmax",
+        "fmax_precision",
+        "fmax_recall",
+        "auprc",
+        "median_iou_tp"
+      ]
+    },
+    {
+      "calls": "pfam.kmerseek.protein20_k5_lcFalse.zebrafish.calls.parquet",
+      "metrics_reproduced": [
+        "fmax",
+        "fmax_precision",
+        "fmax_recall",
+        "auprc",
+        "median_iou_tp"
+      ]
+    },
+    {
+      "calls": "pfam.kmerseek.hp_thomas_dill2_k30_lcFalse.zebrafish.dedup.calls.parquet",
+      "metrics_reproduced": [
+        "fmax",
+        "fmax_precision",
+        "fmax_recall",
+        "auprc",
+        "median_iou_tp"
+      ]
+    },
+    {
+      "calls": "pfam.kmerseek.hp_thomas_dill2_k30_lcFalse.zebrafish.calls.parquet",
+      "metrics_reproduced": [
+        "fmax",
+        "fmax_precision",
+        "fmax_recall",
+        "auprc",
+        "median_iou_tp"
+      ]
+    },
+    {
+      "calls": "pfam.kmerseek.hp_thomas_dill2_k19_lcFalse.mouse.dedup.calls.parquet",
+      "metrics_reproduced": [
+        "fmax",
+        "fmax_precision",
+        "fmax_recall",
+        "auprc",
+        "median_iou_tp"
+      ]
+    },
+    {
+      "calls": "pfam.kmerseek.hp_thomas_dill2_k19_lcFalse.mouse.calls.parquet",
+      "metrics_reproduced": [
+        "fmax",
+        "fmax_precision",
+        "fmax_recall",
+        "auprc",
+        "median_iou_tp"
+      ]
+    },
+    {
+      "calls": "pfam.kmerseek.hp_thomas_dill2_k19_lcFalse.zebrafish.dedup.calls.parquet",
+      "metrics_reproduced": [
+        "fmax",
+        "fmax_precision",
+        "fmax_recall",
+        "auprc",
+        "median_iou_tp"
+      ]
+    },
+    {
+      "calls": "pfam.kmerseek.hp_thomas_dill2_k19_lcFalse.zebrafish.calls.parquet",
+      "metrics_reproduced": [
+        "fmax",
+        "fmax_precision",
+        "fmax_recall",
+        "auprc",
+        "median_iou_tp"
+      ]
+    }
+  ],
+  "input_sha256": {
+    "data/gene_groups/calls/pfam.kmerseek.dayhoff6_k9_lcFalse.mouse.calls.parquet": "ab9a9a43947733f3dc8fe379bc7362112dc39891a9b4ddd7c3c5b61f53fe6379",
+    "data/gene_groups/calls/pfam.kmerseek.dayhoff6_k9_lcFalse.mouse.dedup.calls.parquet": "5268839776e68b2c4ed5f96a031f1f0b3ac702fc9e6624e12fb57cbd77f117f1",
+    "data/gene_groups/calls/pfam.kmerseek.dayhoff6_k9_lcFalse.zebrafish.calls.parquet": "4571054cc60dfc82eb857401d4a14ed8ee7b391b4aa26b3f22decb5c2d9d6f2a",
+    "data/gene_groups/calls/pfam.kmerseek.dayhoff6_k9_lcFalse.zebrafish.dedup.calls.parquet": "16024ad61088d8b0c813878c32df5f8c2edaa03a5ed34e71c9391b90bdb07d92",
+    "data/gene_groups/calls/pfam.kmerseek.hp_thomas_dill2_k19_lcFalse.mouse.calls.parquet": "d8c9f17dceb21c5456567708317dd00534fbecb6c6fffefa38128ad4ee1f25c0",
+    "data/gene_groups/calls/pfam.kmerseek.hp_thomas_dill2_k19_lcFalse.mouse.dedup.calls.parquet": "0c0b3d3a98ee54548c69848e039e58e634d39716a3450b1c4dd14258683c8c66",
+    "data/gene_groups/calls/pfam.kmerseek.hp_thomas_dill2_k19_lcFalse.zebrafish.calls.parquet": "8907c1ca2bc4df3966dd825ed2b2de707f67df13a2fc1d40988d0bea52abdccf",
+    "data/gene_groups/calls/pfam.kmerseek.hp_thomas_dill2_k19_lcFalse.zebrafish.dedup.calls.parquet": "cd799932138b35b80ca460d1679e5cb5d0962422bf403f1f3f6de5398a48744c",
+    "data/gene_groups/calls/pfam.kmerseek.hp_thomas_dill2_k30_lcFalse.mouse.calls.parquet": "94d53c4bbe201ead5f8266004c2af58f2427c561b22ad0538bdd98c41dee3749",
+    "data/gene_groups/calls/pfam.kmerseek.hp_thomas_dill2_k30_lcFalse.mouse.dedup.calls.parquet": "9165b0b32e0f2b5a8da6611929e58e934c5b0946519a61f6b87b2a0c8e851d24",
+    "data/gene_groups/calls/pfam.kmerseek.hp_thomas_dill2_k30_lcFalse.zebrafish.calls.parquet": "14693e26ac44e8883f73326924336e1e382d39784924409c4af3d04ce40e1c69",
+    "data/gene_groups/calls/pfam.kmerseek.hp_thomas_dill2_k30_lcFalse.zebrafish.dedup.calls.parquet": "4c31215a66ec09f400f37a2e784cfa35ad6dd0ee022228f2bc9300adde3d2ec2",
+    "data/gene_groups/calls/pfam.kmerseek.protein20_k5_lcFalse.mouse.calls.parquet": "e6e992ffad169a5b8b91a8332878cc9753b55b386183d63001d013bda2f8b89f",
+    "data/gene_groups/calls/pfam.kmerseek.protein20_k5_lcFalse.mouse.dedup.calls.parquet": "9745ae0164aabfb061fd31a1c15389dab008148a4074c35b998d67b2ae332635",
+    "data/gene_groups/calls/pfam.kmerseek.protein20_k5_lcFalse.zebrafish.calls.parquet": "6a26273b6bf725ad0b0febff302511104b99c0c9ccf2301d1c093631e8d6aee2",
+    "data/gene_groups/calls/pfam.kmerseek.protein20_k5_lcFalse.zebrafish.dedup.calls.parquet": "688c2edf6d38ddb50d770e77817468631c90647e9001617e5d64e3be9ede3bf5",
+    "data/gene_groups/immune.tsv": "b45c38bd0d7106a13ae162f8aa02cb2f393307bdd977d4b72aaaa7e37103c2b6",
+    "data/gene_groups/pilot_truth.parquet": "5f9b2a24018ad0d44da37def62770697a5362387cf8eee59e246b571be205531",
+    "data/gene_groups/toxin.tsv": "0fe090d12d8b7cba9c5e173cc7dbd1c7c5d263649d83abc017a9dc8795a62965",
+    "data/midi06-pilot/metrics.parquet": "12fdccc0155621164a2264d8569d1e0d2396607755ba06ae552763891caf2caa",
+    "data/query_sets/human_midi_plus/covariates.parquet": "0426136476103ee0e818c81fe4a18f99899044262870717dac8738ffb3cd8ef0",
+    "data/query_sets/human_midi_plus/truth/pfam/maps/mouse.parquet": "9a258627024d4e161051562a3ccaca28af3e665e745d67fbbc99b6bb6711fab1",
+    "data/query_sets/human_midi_plus/truth/pfam/maps/zebrafish.parquet": "e01876098b39c54b1050b24142980e6c569808a670b97b334720297849539810"
+  },
+  "scorer_sha256": {
+    "scorer/cafa_metrics.py": "e8f97c34326549acdf150fd018688e54d4076db73609f22e4e19f63c9d847525",
+    "scorer/evaluate_domain_calls.py": "9e630486853c46d26867e7e3fd8103d70914af484354b3eb002205f20271a801"
+  },
+  "remote_inputs": "/scratch/users/olgabot/2024-kmerseek-analysis/nextflow-runs/qfo-pfam-region-benchmark/data/midi-plus/results-0.6-extend-pilot",
+  "run_code_commit": "b3a0b83d26734de22830f30b5429e3488a9af910",
+  "scope": "Pfam; December 2026 kmerseek pilot; mouse and zebrafish; raw and deduplicated calls",
+  "membership_note": "Reviewed UniProt keyword assignments, applied after the searches. Groups may overlap. Absence of a keyword does not establish absence of a function."
+}

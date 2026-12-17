@@ -40,6 +40,10 @@ jobs:
         with:
           python-version: "3.13"
       - run: pip install polars==1.44.2 pyarrow==26.0.0 Markdown==3.11.1 pyyaml==6.0.2 jsonschema==4.23.0 numpy==2.3.5
+      - run: python scripts/build_gene_groups.py --check
+      - run: python tests/test_gene_groups.py
+      - run: python tests/test_saved_gene_groups.py
+      - run: git diff --exit-code -- data/gene_groups
       - run: python scripts/build_site.py --data data --out docs
       - run: python tests/check_organism_pairs.py
       - run: node tests/check_organism_references.cjs

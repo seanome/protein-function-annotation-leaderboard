@@ -1284,5 +1284,926 @@
   "page": null,
   "source": null,
   "ok": true
+ },
+ {
+  "species": 29159,
+  "check": "live: relative",
+  "page": 1736779,
+  "source": 1736779,
+  "ok": true
+ },
+ {
+  "species": 29159,
+  "check": "live: order entries",
+  "page": {
+   "taxid": 6562,
+   "name": "Ostreida",
+   "entries": 31
+  },
+  "source": {
+   "taxid": 6562,
+   "name": "Ostreida",
+   "entries": 31
+  },
+  "ok": true
+ },
+ {
+  "species": 29159,
+  "check": "live: class entries",
+  "page": {
+   "taxid": 6544,
+   "name": "Bivalvia",
+   "entries": 270
+  },
+  "source": {
+   "taxid": 6544,
+   "name": "Bivalvia",
+   "entries": 270
+  },
+  "ok": true
+ },
+ {
+  "species": 29159,
+  "check": "live: proteome",
+  "page": "UP000005408",
+  "source": "UP000005408",
+  "ok": true
+ },
+ {
+  "species": 29159,
+  "check": "live: mean pLDDT estimate",
+  "page": 73.17308823776624,
+  "source": 73.17308823776624,
+  "ok": true
+ },
+ {
+  "species": 29159,
+  "check": "live: EBP list",
+  "page": true,
+  "source": true,
+  "ok": true
+ },
+ {
+  "species": 29159,
+  "check": "live: verdict tools (same measured relative)",
+  "page": [
+   "hmmer3_phmmer",
+   "mmseqs2_seqseq",
+   "mmseqs2_iterative"
+  ],
+  "source": [
+   "hmmer3_phmmer",
+   "mmseqs2_seqseq",
+   "mmseqs2_iterative"
+  ],
+  "ok": true
+ },
+ {
+  "species": 29159,
+  "check": "live: AlphaFold share from current counts",
+  "page": 0.9654594463835229,
+  "source": 0.9654594463835229,
+  "ok": true
+ },
+ {
+  "species": 29159,
+  "check": "live: AlphaFold snapshot comparison (informational; inputs can change)",
+  "page": 0.9654594463835229,
+  "source": 0.9654594463835229,
+  "live_counts": {
+   "with_model": 55875,
+   "proteome_entries": 57874
+  },
+  "changed": false,
+  "ok": true
+ },
+ {
+  "species": 29159,
+  "check": "live: distance (not compared; method differs)",
+  "page": [
+   534.25641443889,
+   "node",
+   "ciona",
+   [
+    "hmmer3_phmmer",
+    "mmseqs2_seqseq",
+    "mmseqs2_iterative"
+   ]
+  ],
+  "source": [
+   519.49346,
+   "pairwise",
+   "ciona",
+   [
+    "hmmer3_phmmer",
+    "mmseqs2_seqseq",
+    "mmseqs2_iterative"
+   ]
+  ],
+  "ok": true
+ },
+ {
+  "species": 46731,
+  "check": "live: relative",
+  "page": 45351,
+  "source": 45351,
+  "ok": true
+ },
+ {
+  "species": 46731,
+  "check": "live: order entries",
+  "page": {
+   "taxid": 6125,
+   "name": "Scleractinia",
+   "entries": 76
+  },
+  "source": {
+   "taxid": 6125,
+   "name": "Scleractinia",
+   "entries": 76
+  },
+  "ok": true
+ },
+ {
+  "species": 46731,
+  "check": "live: class entries",
+  "page": {
+   "taxid": 6101,
+   "name": "Anthozoa",
+   "entries": 597
+  },
+  "source": {
+   "taxid": 6101,
+   "name": "Anthozoa",
+   "entries": 597
+  },
+  "ok": true
+ },
+ {
+  "species": 46731,
+  "check": "live: proteome",
+  "page": "UP000275408",
+  "source": "UP000275408",
+  "ok": true
+ },
+ {
+  "species": 46731,
+  "check": "live: mean pLDDT estimate",
+  "page": 68.4193746557641,
+  "source": 68.4193746557641,
+  "ok": true
+ },
+ {
+  "species": 46731,
+  "check": "live: EBP list",
+  "page": true,
+  "source": true,
+  "ok": true
+ },
+ {
+  "species": 46731,
+  "check": "live: verdict tools (same measured relative)",
+  "page": [
+   "hmmer3_phmmer",
+   "mmseqs2_seqseq",
+   "mmseqs2_iterative"
+  ],
+  "source": [
+   "hmmer3_phmmer",
+   "mmseqs2_seqseq",
+   "mmseqs2_iterative"
+  ],
+  "ok": true
+ },
+ {
+  "species": 46731,
+  "check": "live: AlphaFold share from current counts",
+  "page": 0.9288497107551847,
+  "source": 0.9288497107551847,
+  "ok": true
+ },
+ {
+  "species": 46731,
+  "check": "live: AlphaFold snapshot comparison (informational; inputs can change)",
+  "page": 0.9288497107551847,
+  "source": 0.9288497107551847,
+  "live_counts": {
+   "with_model": 23603,
+   "proteome_entries": 25411
+  },
+  "changed": false,
+  "ok": true
+ },
+ {
+  "species": 46731,
+  "check": "live: distance (not compared; method differs)",
+  "page": [
+   446.87607,
+   "node",
+   "zebrafish",
+   [
+    "hmmer3_phmmer",
+    "mmseqs2_seqseq",
+    "mmseqs2_iterative"
+   ]
+  ],
+  "source": [
+   467.24451,
+   "pairwise",
+   "zebrafish",
+   [
+    "hmmer3_phmmer",
+    "mmseqs2_seqseq",
+    "mmseqs2_iterative"
+   ]
+  ],
+  "ok": true
+ },
+ {
+  "species": 2850,
+  "check": "live: relative",
+  "page": 1514140,
+  "source": 1514140,
+  "ok": true
+ },
+ {
+  "species": 2850,
+  "check": "live: order entries",
+  "page": {
+   "taxid": 216751,
+   "name": "Surirellales",
+   "entries": 125
+  },
+  "source": {
+   "taxid": 216751,
+   "name": "Surirellales",
+   "entries": 125
+  },
+  "ok": true
+ },
+ {
+  "species": 2850,
+  "check": "live: class entries",
+  "page": {
+   "taxid": 33849,
+   "name": "Bacillariophyceae",
+   "entries": 135
+  },
+  "source": {
+   "taxid": 33849,
+   "name": "Bacillariophyceae",
+   "entries": 135
+  },
+  "ok": true
+ },
+ {
+  "species": 2850,
+  "check": "live: proteome",
+  "page": "UP000000759",
+  "source": "UP000000759",
+  "ok": true
+ },
+ {
+  "species": 2850,
+  "check": "live: mean pLDDT estimate",
+  "page": 75.66009719222463,
+  "source": 75.66009719222463,
+  "ok": true
+ },
+ {
+  "species": 2850,
+  "check": "live: EBP list",
+  "page": true,
+  "source": true,
+  "ok": true
+ },
+ {
+  "species": 2850,
+  "check": "live: AlphaFold share from current counts",
+  "page": 0.9693145970748495,
+  "source": 0.9693145970748495,
+  "ok": true
+ },
+ {
+  "species": 2850,
+  "check": "live: AlphaFold snapshot comparison (informational; inputs can change)",
+  "page": 0.9693145970748495,
+  "source": 0.969326325848065,
+  "live_counts": {
+   "with_model": 10140,
+   "proteome_entries": 10461
+  },
+  "changed": true,
+  "ok": true
+ },
+ {
+  "species": 2850,
+  "check": "live: distance (not compared; method differs)",
+  "page": [
+   30.17072,
+   "node",
+   "ptroglodytes",
+   [
+    "kmerseek",
+    "hhblits",
+    "mmseqs2_iterative"
+   ]
+  ],
+  "source": [
+   147.94649,
+   "pairwise",
+   "mdomestica",
+   [
+    "kmerseek",
+    "hmmer3_phmmer",
+    "mmseqs2_seqseq"
+   ]
+  ],
+  "ok": true
+ },
+ {
+  "species": 5141,
+  "check": "live: relative",
+  "page": 38033,
+  "source": 38033,
+  "ok": true
+ },
+ {
+  "species": 5141,
+  "check": "live: order entries",
+  "page": {
+   "taxid": 5139,
+   "name": "Sordariales",
+   "entries": 1649
+  },
+  "source": {
+   "taxid": 5139,
+   "name": "Sordariales",
+   "entries": 1649
+  },
+  "ok": true
+ },
+ {
+  "species": 5141,
+  "check": "live: class entries",
+  "page": {
+   "taxid": 147550,
+   "name": "Sordariomycetes",
+   "entries": 4481
+  },
+  "source": {
+   "taxid": 147550,
+   "name": "Sordariomycetes",
+   "entries": 4481
+  },
+  "ok": true
+ },
+ {
+  "species": 5141,
+  "check": "live: proteome",
+  "page": "UP000001805",
+  "source": "UP000001805",
+  "ok": true
+ },
+ {
+  "species": 5141,
+  "check": "live: mean pLDDT estimate",
+  "page": 70.77496342355523,
+  "source": 70.77496342355523,
+  "ok": true
+ },
+ {
+  "species": 5141,
+  "check": "live: EBP list",
+  "page": true,
+  "source": true,
+  "ok": true
+ },
+ {
+  "species": 5141,
+  "check": "live: verdict tools (same measured relative)",
+  "page": [
+   "kmerseek",
+   "hmmer3_phmmer",
+   "mmseqs2_seqseq"
+  ],
+  "source": [
+   "kmerseek",
+   "hmmer3_phmmer",
+   "mmseqs2_seqseq"
+  ],
+  "ok": true
+ },
+ {
+  "species": 5141,
+  "check": "live: AlphaFold share from current counts",
+  "page": 0.9600195026816187,
+  "source": 0.9600195026816187,
+  "ok": true
+ },
+ {
+  "species": 5141,
+  "check": "live: AlphaFold snapshot comparison (informational; inputs can change)",
+  "page": 0.9600195026816187,
+  "source": 0.9600195026816187,
+  "live_counts": {
+   "with_model": 9845,
+   "proteome_entries": 10255
+  },
+  "changed": false,
+  "ok": true
+ },
+ {
+  "species": 5141,
+  "check": "live: distance (not compared; method differs)",
+  "page": [
+   131.93257,
+   "node_pair",
+   "mdomestica",
+   [
+    "kmerseek",
+    "hmmer3_phmmer",
+    "mmseqs2_seqseq"
+   ]
+  ],
+  "source": [
+   131.93257,
+   "pairwise",
+   "mdomestica",
+   [
+    "kmerseek",
+    "hmmer3_phmmer",
+    "mmseqs2_seqseq"
+   ]
+  ],
+  "ok": true
+ },
+ {
+  "species": 59729,
+  "check": "live: relative",
+  "page": 9031,
+  "source": 9031,
+  "ok": true
+ },
+ {
+  "species": 59729,
+  "check": "live: order entries",
+  "page": {
+   "taxid": 9126,
+   "name": "Passeriformes",
+   "entries": 115
+  },
+  "source": {
+   "taxid": 9126,
+   "name": "Passeriformes",
+   "entries": 115
+  },
+  "ok": true
+ },
+ {
+  "species": 59729,
+  "check": "live: class entries",
+  "page": {
+   "taxid": 8782,
+   "name": "Aves",
+   "entries": 3193
+  },
+  "source": {
+   "taxid": 8782,
+   "name": "Aves",
+   "entries": 3193
+  },
+  "ok": true
+ },
+ {
+  "species": 59729,
+  "check": "live: proteome",
+  "page": "UP000007754",
+  "source": "UP000007754",
+  "ok": true
+ },
+ {
+  "species": 59729,
+  "check": "live: mean pLDDT estimate",
+  "page": 71.5638346803338,
+  "source": 71.5638346803338,
+  "ok": true
+ },
+ {
+  "species": 59729,
+  "check": "live: EBP list",
+  "page": true,
+  "source": true,
+  "ok": true
+ },
+ {
+  "species": 59729,
+  "check": "live: verdict tools (same measured relative)",
+  "page": [
+   "kmerseek",
+   "hhblits",
+   "hmmer3_phmmer"
+  ],
+  "source": [
+   "kmerseek",
+   "hhblits",
+   "hmmer3_phmmer"
+  ],
+  "ok": true
+ },
+ {
+  "species": 59729,
+  "check": "live: AlphaFold share from current counts",
+  "page": 0.8844644395520245,
+  "source": 0.8844644395520245,
+  "ok": true
+ },
+ {
+  "species": 59729,
+  "check": "live: AlphaFold snapshot comparison (informational; inputs can change)",
+  "page": 0.8844644395520245,
+  "source": 0.8844644395520245,
+  "live_counts": {
+   "with_model": 27720,
+   "proteome_entries": 31341
+  },
+  "changed": false,
+  "ok": true
+ },
+ {
+  "species": 59729,
+  "check": "live: distance (not compared; method differs)",
+  "page": [
+   96.406695716143,
+   "node",
+   "btaurus",
+   [
+    "kmerseek",
+    "hhblits",
+    "hmmer3_phmmer"
+   ]
+  ],
+  "source": [
+   96.4067,
+   "pairwise",
+   "btaurus",
+   [
+    "kmerseek",
+    "hhblits",
+    "hmmer3_phmmer"
+   ]
+  ],
+  "ok": true
+ },
+ {
+  "species": 81824,
+  "check": "live: relative",
+  "page": 9606,
+  "source": 9606,
+  "ok": true
+ },
+ {
+  "species": 81824,
+  "check": "live: order entries",
+  "page": {
+   "taxid": 1924738,
+   "name": "Craspedida",
+   "entries": 35
+  },
+  "source": {
+   "taxid": 1924738,
+   "name": "Craspedida",
+   "entries": 35
+  },
+  "ok": true
+ },
+ {
+  "species": 81824,
+  "check": "live: class entries",
+  "page": {
+   "taxid": 28009,
+   "name": "Choanoflagellata",
+   "entries": 35
+  },
+  "source": {
+   "taxid": 28009,
+   "name": "Choanoflagellata",
+   "entries": 35
+  },
+  "ok": true
+ },
+ {
+  "species": 81824,
+  "check": "live: proteome",
+  "page": "UP000001357",
+  "source": "UP000001357",
+  "ok": true
+ },
+ {
+  "species": 81824,
+  "check": "live: mean pLDDT estimate",
+  "page": 69.34632754932255,
+  "source": 69.34632754932255,
+  "ok": true
+ },
+ {
+  "species": 81824,
+  "check": "live: EBP list",
+  "page": false,
+  "source": false,
+  "ok": true
+ },
+ {
+  "species": 81824,
+  "check": "live: verdict tools (same measured relative)",
+  "page": [
+   "hhblits",
+   "hmmer3_phmmer",
+   "mmseqs2_seqseq"
+  ],
+  "source": [
+   "hhblits",
+   "hmmer3_phmmer",
+   "mmseqs2_seqseq"
+  ],
+  "ok": true
+ },
+ {
+  "species": 81824,
+  "check": "live: AlphaFold share from current counts",
+  "page": 0.9182513661202186,
+  "source": 0.9182513661202186,
+  "ok": true
+ },
+ {
+  "species": 81824,
+  "check": "live: AlphaFold snapshot comparison (informational; inputs can change)",
+  "page": 0.9182513661202186,
+  "source": 0.9182513661202186,
+  "live_counts": {
+   "with_model": 8402,
+   "proteome_entries": 9150
+  },
+  "changed": false,
+  "ok": true
+ },
+ {
+  "species": 81824,
+  "check": "live: distance (not compared; method differs)",
+  "page": [
+   1164.29781,
+   "node_pair",
+   "yeast",
+   [
+    "hhblits",
+    "hmmer3_phmmer",
+    "mmseqs2_seqseq"
+   ]
+  ],
+  "source": [
+   1164.29781,
+   "node_pair",
+   "yeast",
+   [
+    "hhblits",
+    "hmmer3_phmmer",
+    "mmseqs2_seqseq"
+   ]
+  ],
+  "ok": true
+ },
+ {
+  "species": 946362,
+  "check": "live: relative",
+  "page": 9606,
+  "source": 9606,
+  "ok": true
+ },
+ {
+  "species": 946362,
+  "check": "live: order entries",
+  "page": {
+   "taxid": 1924738,
+   "name": "Craspedida",
+   "entries": 35
+  },
+  "source": {
+   "taxid": 1924738,
+   "name": "Craspedida",
+   "entries": 35
+  },
+  "ok": true
+ },
+ {
+  "species": 946362,
+  "check": "live: class entries",
+  "page": {
+   "taxid": 28009,
+   "name": "Choanoflagellata",
+   "entries": 35
+  },
+  "source": {
+   "taxid": 28009,
+   "name": "Choanoflagellata",
+   "entries": 35
+  },
+  "ok": true
+ },
+ {
+  "species": 946362,
+  "check": "live: proteome",
+  "page": "UP000007799",
+  "source": "UP000007799",
+  "ok": true
+ },
+ {
+  "species": 946362,
+  "check": "live: mean pLDDT estimate",
+  "page": 69.40342198420623,
+  "source": 69.40342198420623,
+  "ok": true
+ },
+ {
+  "species": 946362,
+  "check": "live: EBP list",
+  "page": false,
+  "source": false,
+  "ok": true
+ },
+ {
+  "species": 946362,
+  "check": "live: verdict tools (same measured relative)",
+  "page": [
+   "hhblits",
+   "hmmer3_phmmer",
+   "mmseqs2_seqseq"
+  ],
+  "source": [
+   "hhblits",
+   "hmmer3_phmmer",
+   "mmseqs2_seqseq"
+  ],
+  "ok": true
+ },
+ {
+  "species": 946362,
+  "check": "live: AlphaFold share from current counts",
+  "page": 0.8900290747391825,
+  "source": 0.8900290747391825,
+  "ok": true
+ },
+ {
+  "species": 946362,
+  "check": "live: AlphaFold snapshot comparison (informational; inputs can change)",
+  "page": 0.8900290747391825,
+  "source": 0.8900290747391825,
+  "live_counts": {
+   "with_model": 10408,
+   "proteome_entries": 11694
+  },
+  "changed": false,
+  "ok": true
+ },
+ {
+  "species": 946362,
+  "check": "live: distance (not compared; method differs)",
+  "page": [
+   1164.29781,
+   "node_pair",
+   "yeast",
+   [
+    "hhblits",
+    "hmmer3_phmmer",
+    "mmseqs2_seqseq"
+   ]
+  ],
+  "source": [
+   1164.29781,
+   "node_pair",
+   "yeast",
+   [
+    "hhblits",
+    "hmmer3_phmmer",
+    "mmseqs2_seqseq"
+   ]
+  ],
+  "ok": true
+ },
+ {
+  "species": 1628268,
+  "check": "live: relative",
+  "page": 5833,
+  "source": 5833,
+  "ok": true
+ },
+ {
+  "species": 1628268,
+  "check": "live: order entries",
+  "page": {
+   "taxid": 89954,
+   "name": "Suessiales",
+   "entries": 4
+  },
+  "source": {
+   "taxid": 89954,
+   "name": "Suessiales",
+   "entries": 4
+  },
+  "ok": true
+ },
+ {
+  "species": 1628268,
+  "check": "live: class entries",
+  "page": {
+   "taxid": 2864,
+   "name": "Dinophyceae",
+   "entries": 46
+  },
+  "source": {
+   "taxid": 2864,
+   "name": "Dinophyceae",
+   "entries": 46
+  },
+  "ok": true
+ },
+ {
+  "species": 1628268,
+  "check": "live: proteome",
+  "page": "UP000601435",
+  "source": "UP000601435",
+  "ok": true
+ },
+ {
+  "species": 1628268,
+  "check": "live: mean pLDDT estimate",
+  "page": 67.11503705042472,
+  "source": 67.11503705042472,
+  "ok": true
+ },
+ {
+  "species": 1628268,
+  "check": "live: EBP list",
+  "page": false,
+  "source": false,
+  "ok": true
+ },
+ {
+  "species": 1628268,
+  "check": "live: verdict tools (same measured relative)",
+  "page": [
+   "hhblits",
+   "hmmer3_phmmer",
+   "mmseqs2_seqseq"
+  ],
+  "source": [
+   "hhblits",
+   "hmmer3_phmmer",
+   "mmseqs2_seqseq"
+  ],
+  "ok": true
+ },
+ {
+  "species": 1628268,
+  "check": "live: AlphaFold share from current counts",
+  "page": 0.9309851650354749,
+  "source": 0.9309851650354749,
+  "ok": true
+ },
+ {
+  "species": 1628268,
+  "check": "live: AlphaFold snapshot comparison (informational; inputs can change)",
+  "page": 0.9309851650354749,
+  "source": 0.9309851650354749,
+  "live_counts": {
+   "with_model": 33198,
+   "proteome_entries": 35659
+  },
+  "changed": false,
+  "ok": true
+ },
+ {
+  "species": 1628268,
+  "check": "live: distance (not compared; method differs)",
+  "page": [
+   1082.3919285259,
+   "node",
+   "yeast",
+   [
+    "hhblits",
+    "hmmer3_phmmer",
+    "mmseqs2_seqseq"
+   ]
+  ],
+  "source": [
+   1082.3919285259,
+   "node",
+   "yeast",
+   [
+    "hhblits",
+    "hmmer3_phmmer",
+    "mmseqs2_seqseq"
+   ]
+  ],
+  "ok": true
  }
 ]

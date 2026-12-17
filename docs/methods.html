@@ -17,10 +17,10 @@
 <body data-page="methods">
 <header class="site"><div class="wrap">
 <a class="brand" href="index.html">Protein annotation leaderboard</a>
-<nav class="site" aria-label="Pages"><a href="index.html" data-keep-filters>Leaderboard</a><a href="organism.html">Taxonomy</a><a href="tools/index.html">Tool cards</a><a href="cost.html" data-keep-filters>Compare two columns</a><a href="explainers.html">How the scores work</a><a href="pileup.html">Region pile-up</a><a href="methods.html" aria-current="page">Methods</a><a href="why.html">Why this project</a><details class="navmore"><summary>More</summary>
+<nav class="site" aria-label="Pages"><a href="index.html" data-keep-filters>Leaderboard</a><a href="organism.html">My organism</a><a href="tools/index.html">Tool cards</a><a href="cost.html" data-keep-filters>Compare two columns</a><a href="explainers.html">How the scores work</a><a href="pileup.html">Region pile-up</a><a href="methods.html" aria-current="page">Methods</a><a href="why.html">Why this project</a><details class="navmore"><summary>More</summary>
 <div class="navpop"><a href="failure-modes.html">Known failure modes</a><a href="alphabets.html">Reduced alphabets</a><a href="scope40.html">SCOPe40 ranking</a><a href="known-cases.html">Known cases</a><a href="proteins.html">Protein map</a><a href="claims.html">Claims</a><a href="coverage.html">Coverage</a><a href="contribute/index.html">Contribute</a></div></details></nav>
 <details class="navmenu"><summary aria-label="Pages: Methods">Methods</summary>
-<div class="navpop"><a href="index.html" data-keep-filters>Leaderboard</a><a href="organism.html">Taxonomy</a><a href="tools/index.html">Tool cards</a><a href="cost.html" data-keep-filters>Compare two columns</a><a href="explainers.html">How the scores work</a><a href="pileup.html">Region pile-up</a><a href="methods.html" aria-current="page">Methods</a><a href="why.html">Why this project</a><a href="failure-modes.html">Known failure modes</a><a href="alphabets.html">Reduced alphabets</a><a href="scope40.html">SCOPe40 ranking</a><a href="known-cases.html">Known cases</a><a href="proteins.html">Protein map</a><a href="claims.html">Claims</a><a href="coverage.html">Coverage</a><a href="contribute/index.html">Contribute</a></div></details>
+<div class="navpop"><a href="index.html" data-keep-filters>Leaderboard</a><a href="organism.html">My organism</a><a href="tools/index.html">Tool cards</a><a href="cost.html" data-keep-filters>Compare two columns</a><a href="explainers.html">How the scores work</a><a href="pileup.html">Region pile-up</a><a href="methods.html" aria-current="page">Methods</a><a href="why.html">Why this project</a><a href="failure-modes.html">Known failure modes</a><a href="alphabets.html">Reduced alphabets</a><a href="scope40.html">SCOPe40 ranking</a><a href="known-cases.html">Known cases</a><a href="proteins.html">Protein map</a><a href="claims.html">Claims</a><a href="coverage.html">Coverage</a><a href="contribute/index.html">Contribute</a></div></details>
 </div></header>
 <main class="wrap" data-page="methods">
 <h1>Methods</h1>
@@ -40,8 +40,8 @@ how the truth sets were built.</p>
 <li><a href="#experiments">Experiments in the tables</a></li></ol></nav>
 <div class="prose">
 <h2 id="data">The benchmark run</h2>
-<p>Everything on this site except the coverage page comes from one experiment,
-<span class="mono">qfo_region_midi_plus</span>, a single benchmark run. It searched 998 human
+<p>The historical leaderboard uses experiment
+<span class="mono">qfo_region_midi_plus</span>. It searched 998 human
 proteins against the proteomes of 15 relatives from the Quest for Orthologs reference proteomes,
 release 2020_04. Most of the human proteins are encoded on chromosome 6; the rest are immune
 proteins (KIR and LILR receptors, CD1 and MR1, and β2-microglobulin). The copied tables do not
@@ -53,6 +53,12 @@ tables were built by
 <span class="mono">make leaderboard-tables</span> in seanome/2024-kmerseek-analysis at commit
 <a class="mono" href="https://github.com/seanome/2024-kmerseek-analysis/commit/7eca428b763ccb5b4209d5b76ca2f7db1e0f6ab0">7eca428b</a>.
 These 998 proteins are not a random sample of the human proteome.</p>
+<p>The immune supplement adds 16 combinations from
+<span class="mono">gene_groups/results.parquet</span>, scored from the December kmerseek pilot.
+The <a href="gene-group-immune.html">dedicated immune page</a> also includes saved November
+baseline calls. Those calls reproduced their original scores before immune scoring; no searches
+were rerun. See <a href="gene-groups.html">membership and validation</a> for the separate sources,
+input hashes and scoring rules. These supplements are not part of the historical row counts above.</p>
 
 <h2 id="no-winner">No tool wins everywhere</h2>
 <p>No tool wins everywhere. So this board ranks tools within a subset of the proteins (by

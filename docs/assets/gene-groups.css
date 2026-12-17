@@ -1,0 +1,19 @@
+.group-breadcrumb {margin: 1rem 0; font-size: .95rem}
+.group-intro {font-size: 1.25rem; max-width: 52rem}
+.group-facts {display: flex; flex-wrap: wrap; gap: 1rem; margin: 1.5rem 0 2rem}
+.group-facts > div {padding: 1rem 1.4rem; border: 1px solid var(--hair); border-radius: .5rem; min-width: 10rem}
+.group-facts dt {font-size: .95rem}
+.group-facts dd {font-size: 2.2rem; font-weight: 600; margin: .25rem 0 0}
+body[data-page="gene-group"] section {margin: 2rem 0}
+.group-controls {display: flex; flex-wrap: wrap; gap: 1rem 2rem; margin: 1rem 0}
+.group-controls label {display: grid; gap: .4rem; font-weight: 600}
+.group-controls select, #group-search {font: inherit; padding: .6rem; border: 1px solid #879c9b; border-radius: .3rem; background: var(--surface); color: var(--ink)}
+#group-results, #group-members {width: 100%; border-collapse: collapse}
+#group-results th, #group-results td, #group-members th, #group-members td {padding: .7rem; text-align: right; border-bottom: 1px solid var(--hair)}
+#group-results th:first-child, #group-results td:first-child, #group-members th:first-child, #group-members td:first-child {text-align: left}
+#group-results td:not(:first-child) {font-variant-numeric: tabular-nums}
+#group-search {display: block; width: min(100%, 28rem); margin-top: .5rem; box-sizing: border-box}
+.group-members {max-height: 30rem; overflow: auto}
+.group-empty {border-left: 4px solid var(--accent); padding: 0 1.25rem}
+.group-evidence {border-top: 1px solid var(--hair); padding-top: 1rem}
+@media(max-width: 600px) {.group-facts {gap: .5rem}.group-facts > div {min-width: 0; padding: .6rem}.group-facts dd {font-size: 1.7rem}.group-controls label {width: 100%}}

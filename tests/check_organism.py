@@ -17,8 +17,10 @@
    tool's best setting scores higher in the stratum.
 3. With --live: the same species built in headless Chrome from live lookups
    (organism/live.html#taxid=…&live=1) must give the same relative, counts, AlphaFold
-   numbers and verdict as the pre-built page. Both use the saved exact species-pair
-   estimate; neither substitutes an ancestral-clade age or another species pair.
+   numbers and verdict as the pre-built page, except live AlphaFold coverage is checked
+   against freshly fetched counts and snapshot drift is reported separately. Both use
+   the saved exact species-pair estimate; neither substitutes an ancestral-clade age
+   or another species pair.
 Writes tests/organism_check.json with every comparison.
 """
 
@@ -185,13 +187,27 @@ def check_live(rep, site, pages):
                 ("live: order entries", A["cards"]["reviewed"]["order"], P["cards"]["reviewed"]["order"]),
                 ("live: class entries", A["cards"]["reviewed"]["class"], P["cards"]["reviewed"]["class"]),
                 ("live: proteome", A["proteome"]["upid"] if A["proteome"] else None, P["proteome"]["upid"]),
-                ("live: AlphaFold share", (A["cards"]["alphafold"] or {}).get("share_with_model"), (P["cards"]["alphafold"] or {}).get("share_with_model")),
                 ("live: mean pLDDT estimate", (A["cards"]["alphafold"] or {}).get("mean_plddt_est"), (P["cards"]["alphafold"] or {}).get("mean_plddt_est")),
                 ("live: EBP list", (A["cards"]["ebp"] or {}).get("on_list"), P["cards"]["ebp"]["on_list"]),
             ) + ((("live: verdict tools (same measured relative)", [v["tool"] for v in A["verdict"]], [v["tool"] for v in P["verdict"]]),)
                  if (A["stratum"].get("relative") or {}).get("id") == (P["stratum"].get("relative") or {}).get("id") else ()):
                 ok = close(a, b_, 1e-6) if isinstance(a, float) or isinstance(b_, float) else a == b_
                 rep.add(t, what, a, b_, ok)
+            # Live UniProt counts can change after the frozen snapshot. Check the
+            # displayed fraction against the current numerator and denominator;
+            # keep snapshot drift visible without calling a data update a UI bug.
+            af = L.get("alphafold")
+            got_share = (A["cards"]["alphafold"] or {}).get("share_with_model")
+            want_share = af["with_model"] / af["proteome_entries"] if af and af["proteome_entries"] else None
+            valid_counts = af is None or (isinstance(af["with_model"], int) and
+                isinstance(af["proteome_entries"], int) and 0 <= af["with_model"] <= af["proteome_entries"])
+            rep.add(t, "live: AlphaFold share from current counts", got_share, want_share,
+                    valid_counts and (close(got_share, want_share, 1e-12) if want_share is not None else got_share is None))
+            frozen_share = (P["cards"]["alphafold"] or {}).get("share_with_model")
+            rep.rows.append({"species": t, "check": "live: AlphaFold snapshot comparison (informational; inputs can change)",
+                             "page": got_share, "source": frozen_share,
+                             "live_counts": af and {k: af[k] for k in ("with_model", "proteome_entries")},
+                             "changed": got_share != frozen_share, "ok": True})
             rep.rows.append({"species": t, "check": "live: distance (not compared; method differs)",
                              "page": [A["cards"]["relative"]["mya"], A["cards"]["relative"]["mya_method"],
                                       (A["stratum"].get("relative") or {}).get("id"), [v["tool"] for v in A["verdict"]]],

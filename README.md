@@ -164,3 +164,39 @@ checks it with `scripts/validate_rows.py`; CI does the same. `make release VERSI
 builds a release and prints every upload; `ZENODO_TOKEN=... HF_TOKEN=... make release VERSION=v1`
 publishes the Zenodo record (DOI) and mirrors it to the Hugging Face dataset
 `seanome/protein-function-annotation-leaderboard`, then writes `releases/v1.json` to commit.
+
+## Gene groups
+
+The leaderboard opens a dedicated page for each gene group. Immune genes have species
+and call controls, a scores table, and a searchable protein list. Toxins have an explicit
+empty state. Membership uses reviewed UniProt keywords.
+`data/gene_groups/` freezes the annotation responses, membership, complete December pilot
+calls, matching truth, and input hashes. The current human query set has 89 immune
+proteins with 217 Pfam domains and no toxin-labelled proteins.
+
+Run `make gene-groups` before `make site` to recompute the group rows.
+The script first reproduces all 80 displayed pilot metrics from the complete call tables.
+It then scores each group with the same scorer, retaining false positives and no-hit proteins.
+Group results are a separate supplement; historical aggregate rows stay unchanged.
+
+The pilot supplement covers Pfam, mouse and zebrafish, four December settings, and raw
+or merged calls. The dedicated immune page adds validated baseline calls as described
+below. Toxins have no score because this query set contains none. `gene-groups.html` records membership rules and the input audit.
+Run `python tests/test_gene_groups.py` to check empty groups, no hits, false positives and hashes.
+
+### Immune scores from saved baseline calls
+
+The dedicated immune page also reads `data/gene_groups/baseline_validation.json`.
+Sherlock validates each saved full-cohort call table against five original metrics
+before scoring the 89 immune proteins. `scripts/rescore_saved_gene_groups.py` uses
+the pinned evaluator and frozen truth/maps; it never invokes a search tool. The
+original evaluator's cohort filter is applied before comparing call counts.
+Failed task attempts and mismatched metrics are excluded, with reasons recorded.
+Only aggregate scores and validation metadata are copied back from Sherlock.
+
+The page checks hashes for the scorer, rescoring script, membership, truth and
+maps before accepting the supplement. `tests/test_saved_gene_groups.py` checks
+false-positive and no-hit denominators and rejects altered validation inputs.
+The original leaderboard aggregate rows stay unchanged; the dedicated immune
+page compares the November saved baseline calls with the December pilot using
+the same domain-transfer rule.

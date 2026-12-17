@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build the static site in docs/ from the tables in data/.
 
-Every number on every page comes from data/results.parquet or data/compute.parquet. A
+Scores and costs come from the frozen tables in data/, including gene-group supplements. A
 filter combination with no row has no entry in the JSON the pages read, and the pages show
 "—" with "not run" for it. Nothing is averaged, filled or estimated here except
 cost_usd_est, whose formula and prices are printed beside it.
@@ -430,6 +430,10 @@ def chiprows(species_mya: dict) -> list[dict]:
              else c(s, SPECIES[s], None if s == "all" else
                     "TimeTree 5 gives no divergence time for human and a bacterium")
              for s in members]} for g, members in SPECIES_GROUPS]},
+        {"id": "gene_group", "kind": "stratum", "axis": "gene_group", "label": "Gene group",
+         "help": "reviewed UniProt keywords; a protein may belong to several groups. "
+                 "Selecting a group clears the other protein subsets",
+         "groups": [{"chips": [c("all", "all proteins"), c("immune", "Immune genes"), c("toxin", "Toxins")]}]},
         {"id": "identity", "kind": "stratum", "axis": "identity",
          "label": "Nearest reviewed relative: % identity",
          "help": "% identity of each human domain to the closest domain of the same family "
@@ -471,7 +475,7 @@ def mark_empty(rows: list[dict], res: pl.DataFrame) -> list[dict]:
 
 
 # The site's pages in reading order. The last two sit under "More" in the header.
-NAV = [("index.html", "Leaderboard", "leaderboard"), ("organism.html", "Taxonomy", "organism"), ("tools/index.html", "Tool cards", "tools"),
+NAV = [("index.html", "Leaderboard", "leaderboard"), ("organism.html", "My organism", "organism"), ("tools/index.html", "Tool cards", "tools"),
        ("cost.html", "Compare two columns", "cost"), ("explainers.html", "How the scores work", "explainers"),
        ("pileup.html", "Region pile-up", "pileup"), ("methods.html", "Methods", "methods"), ("why.html", "Why this project", "why")]
 NAV_MORE = [("failure-modes.html", "Known failure modes", "failure-modes"), ("alphabets.html", "Reduced alphabets", "alphabets"), ("scope40.html", "SCOPe40 ranking", "scope40"), ("known-cases.html", "Known cases", "known-cases"),
@@ -636,6 +640,9 @@ def load(data: Path):
     """Read the long tables (one row per experiment, tool, setting, target, truth, stratum and
     metric) and shape the leaderboard's experiment into the columns the pages use."""
     long = pl.read_parquet(data / "results.parquet")
+    group_results = data / "gene_groups/results.parquet"
+    if group_results.exists():
+        long = pl.concat([long, pl.read_parquet(group_results)])
     exp = long.filter(pl.col("experiment") == EXPERIMENT)
     res = (
         exp.filter(pl.col("metric").is_in(["fmax", "fmax_precision", "fmax_recall", "auprc", "median_iou_tp"]))
@@ -1174,14 +1181,17 @@ def page_leaderboard(meta_json: str, src: dict, n_queries: int, tools_used: set[
 <p class="lede">Which tool puts the known domains and features of human proteins in the right
 place, and what does it cost?</p>
 {tested}
+<p>Open a gene group: <a href="gene-group-immune.html" data-keep-filters aria-label="Immune genes">Immune genes →</a> ·
+<a href="gene-group-toxin.html" data-keep-filters aria-label="Toxins">Toxins →</a>.
+<a href="gene-groups.html">Membership, evidence and available scores</a>.</p>
 <p class="verdict" id="verdict" aria-live="polite"></p>
+<p id="gene-group-note" class="axisnote" aria-live="polite"></p>
 <details class="choices" id="choices">
 <summary><span class="choices-label">Change what is ranked</span>
 <span class="choices-now" id="filtersummary"></span></summary>
 <form class="filters" id="filters-form" onsubmit="return false" aria-label="Filters">
 <div id="filters"></div>
-<p class="axisnote">The benchmark split the proteins along one of the last four rows at a time,
-so picking a value in one of them sets the other three back to "any".</p>
+<p class="axisnote">Protein subsets are scored one at a time. Selecting one clears the other subset filters.</p>
 </form>
 <div class="prices" aria-label="Prices used for the cost column">
 <span class="pricehead">Prices for the estimated cost {term_btn("cost", "prices")}</span>
@@ -1289,13 +1299,13 @@ Linux, from AWS's <a href="{PRICE_FILE}">public price file</a> published 2026-10
 GPU: $1.006 per GPU-hour (a g5.xlarge with one NVIDIA A10G). Both can be changed.</p>
 </section>
 <div class="axispick" id="axispick" aria-label="Columns on the axes"></div>
+<p id="gene-group-note" class="axisnote" aria-live="polite"></p>
 <details class="choices" id="choices">
 <summary><span class="choices-label">Change what is plotted</span>
 <span class="choices-now" id="filtersummary"></span></summary>
 <form class="filters" id="filters-form" onsubmit="return false" aria-label="Filters">
 <div id="filters"></div>
-<p class="axisnote">The benchmark split the proteins along one of the last four rows at a time,
-so picking a value in one of them sets the other three back to "any".</p>
+<p class="axisnote">Protein subsets are scored one at a time. Selecting one clears the other subset filters.</p>
 </form>
 </details>
 <figure>
@@ -2522,7 +2532,8 @@ def page_methods(res: pl.DataFrame, comp: pl.DataFrame, src: dict, prov: dict, g
     cost = per1k * R_CPU
     ded = best_by(res, tool="hmmer3_phmmer", setting="default", truth_set="pfam", calls="dedup",
                   species="zebrafish", stratum_axis="all", stratum="all").row(0, named=True)
-    n_rows = res.height
+    n_group_rows = res.filter(pl.col("stratum_axis") == "gene_group").height
+    n_rows = res.height - n_group_rows
     pr5 = comp.filter(pl.col("tool") == "prostt5").row(0, named=True)
     long = pl.read_parquet(Path(DATA_DIR) / "results.parquet")
     n_long = long.height
@@ -2551,8 +2562,8 @@ how the truth sets were built.</p>
 <li><a href="#experiments">Experiments in the tables</a></li></ol></nav>
 <div class="prose">
 <h2 id="data">The benchmark run</h2>
-<p>Everything on this site except the coverage page comes from one experiment,
-<span class="mono">{EXPERIMENT}</span>, a single benchmark run. It searched {prov['n_queries']:,} human
+<p>The historical leaderboard uses experiment
+<span class="mono">{EXPERIMENT}</span>. It searched {prov['n_queries']:,} human
 proteins against the proteomes of {n_rel} relatives from the Quest for Orthologs reference proteomes,
 release 2020_04. Most of the human proteins are encoded on chromosome 6; the rest are immune
 proteins (KIR and LILR receptors, CD1 and MR1, and β2-microglobulin). The copied tables do not
@@ -2564,6 +2575,12 @@ tables were built by
 <span class="mono">make leaderboard-tables</span> in {src['repo']} at commit
 <a class="mono" href="https://github.com/{src['repo']}/commit/{src['commit']}">{src['commit'][:8]}</a>.
 These {prov['n_queries']:,} proteins are not a random sample of the human proteome.</p>
+<p>The immune supplement adds {n_group_rows:,} combinations from
+<span class="mono">gene_groups/results.parquet</span>, scored from the December kmerseek pilot.
+The <a href="gene-group-immune.html">dedicated immune page</a> also includes saved November
+baseline calls. Those calls reproduced their original scores before immune scoring; no searches
+were rerun. See <a href="gene-groups.html">membership and validation</a> for the separate sources,
+input hashes and scoring rules. These supplements are not part of the historical row counts above.</p>
 
 <h2 id="no-winner">No tool wins everywhere</h2>
 <p>No tool wins everywhere. So this board ranks tools within a subset of the proteins (by
@@ -3576,6 +3593,8 @@ def main() -> None:
                        for f in ([res] if base is None else [res, base.filter(pl.col("applicable"))])
                        for r in f.select("tool", "setting", "species").unique().iter_rows(named=True)})
     meta = {
+        "geneGroups": json.loads((a.data / "gene_groups/summary.json").read_text())
+                      if (a.data / "gene_groups/summary.json").exists() else None,
         "defaults": DEFAULTS,
         "chiprows": mark_empty(chiprows(species_mya), res),
         "rows": rows,
@@ -3780,6 +3799,11 @@ def main() -> None:
         (out / "data" / "why_map.json").write_text(json.dumps(why_map, separators=(",", ":")))
     else:
         (out / "data" / "why_map.json").unlink(missing_ok=True)
+
+    import gene_groups_page
+    gene_groups_page.build(a.data, out, layout, src)
+    gene_groups_page.build_detail_pages(a.data, out, layout, src, page_json)
+    page_json(out, "gene-groups.html", src, json.loads((a.data / "gene_groups/summary.json").read_text()))
 
     # Every page also as JSON at its path plus .json.
     page_json(out, "leaderboard.html", src, {"note": "The table is drawn from these rows: results keyed "
