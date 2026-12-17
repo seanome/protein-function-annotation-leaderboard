@@ -12,6 +12,10 @@ Exact k-mer seeds in the original or reduced amino-acid alphabet, extended acros
 
 Under the Pfam truth set, raw calls, zebrafish (435 Mya) as the relative searched, its best setting is dayhoff6, k = 9 (`dayhoff6_k9_lcFalse`): Fmax 0.539 over 2,435 true instances. Searching costs about $0.0204 per 1,000 queries (0.458 core-hours), for each relative searched.
 
+## Known failure modes
+
+None recorded yet.
+
 ## Where it is strong and weak
 
 Each line compares this setting with the best setting of any other tool on the same subset of the proteins, so the other tool's setting can change from line to line. Only subsets with at least 30 true instances are compared.
@@ -51,11 +55,11 @@ An index of the relative's proteome (Quest for Orthologs reference proteomes, re
 
 Ranks region_enrichment; corrected region-tail-probability filtering. Transfers use projected intervals, with at least 0.5 overlap. These scores do not test E-value calibration.
 
-## Known failure modes {#failure-modes}
+## Caveats of how this run was set up {#caveats}
 
-- Only two target species and four settings were tested. Other combinations are not run.
-- This pilot uses the December evaluator; the older rows retain their original evaluator. A version difference alone does not identify the cause of a score change.
-- Core-hours use reserved cores times elapsed time, averaged over the two targets. Database construction is shown separately; evaluation is excluded.
+- A feature shorter than k residues contains no complete k-mer, so it cannot be found. Figure 2 above shows how Fmax changes with region length.
+- The task script records a kmerseek search that exits with an error as a search with no hits, so a crash would look like a miss. How often that happened in this run: not measured.
+- Setting hp_thomas_dill2 k33 was scored, but no trace row holds its search task, so its cost is not measured, and the scoring task for it was not found either.
 
 ## Cost per 1,000 queries
 
@@ -63,6 +67,14 @@ Setting `dayhoff6_k9_lcFalse`, searching one relative (mean over the 2 relatives
 Building its databases took 0.766 core-hours over 2 databases. A database is built once and reused, so this is not in the per-query cost.
 
 The per-query cost counts the search only. The run recorded cost per tool and setting, summed over all relatives, so the cost for one relative is the mean.
+
+## Hardware
+
+Hardware of the search (setting `dayhoff6_k9_lcFalse`, every task): Sherlock partition hns, from the trace. Host name: not recorded in the trace, so the node is the one SLURM's job record (sacct) gives. 15 tasks on 14 nodes. CPU: AMD 8224P (8 tasks); AMD 7742 (3 tasks); not recorded, as scontrol no longer finds the node (2 tasks); AMD 7543 (1 task); AMD 9754 (1 task). GPU: none allocated.
+
+Hardware of the database build: Sherlock partition hns, from the trace. Host name: not recorded in the trace, so the node is the one SLURM's job record (sacct) gives. 6 tasks on 5 nodes. CPU: AMD 8224P (6 tasks). GPU: none allocated.
+
+Sources, read 2026-10-16: the partition is the `queue` column of the run's Nextflow traces. The traces have no `hostname` column, so the node is the one SLURM's job record (`sacct`) gives for the trace's job id. CPU and GPU are that node's features in SLURM (`scontrol show node`: CPU_MNF, CPU_SKU, GPU_SKU), named as on Sherlock's [node features page](https://www.sherlock.stanford.edu/docs/advanced-topics/node-features/). Partition hns is owned by a research group, and Sherlock's [tech specs page](https://www.sherlock.stanford.edu/docs/tech/) lists no CPU models for such partitions. Script: `scripts/read_hardware.py`.
 
 ## Licence
 

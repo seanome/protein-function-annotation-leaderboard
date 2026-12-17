@@ -27,7 +27,7 @@
    the queries fall in; on Methods, the commands box is commands.sh byte for byte and every
    count of queries per bin is recounted here from the two TSV files with the csv module.
    A leaderboard row whose subset has fewer than 30 true instances is grey, and no other.
-   Core-hours, cost and wall-clock time are checked at the default 20,000 proteins.
+   Core-hours, cost and wall-clock time are checked at the default 50,000 proteins.
 2b. The cost calculator: for ten random (proteins, budget) pairs on random relatives, every
    scaled cost and the set of rows that fit the budget are recomputed from compute.parquet;
    markers are filled exactly for those rows and the caption names each tool that fits.
@@ -806,7 +806,7 @@ def main() -> int:
             if k not in expect or cw is None:
                 return None
             # Core-hours, cost and wall-clock time are drawn for the calculator's n proteins
-            # (default 20,000): the value per 1,000 queries times n / 1000.
+            # (default 50,000): the value per 1,000 queries times n / 1000.
             f = meta["defaults"]["n"] / 1000
             return {"cpu": cw["cpu_h_per_1000_queries"] * f,
                     "cost": (cw["cpu_h_per_1000_queries"] * 0.044625 + cw["gpu_h_per_1000_queries"] * 1.006) * f,
@@ -988,7 +988,7 @@ def main() -> int:
             got_rows = {r["tool"] + "|" + r["setting"]: r for r in snap["calc"]["rows"]}
             for r in meta["rows"]:
                 k = ("pfam", "raw", sp, "all", "all", r["tool"], r["setting"])
-                if k not in expect:
+                if k not in expect or expect[k].get("na"):
                     if r["tool"] + "|" + r["setting"] in got_rows:
                         failures.append(f"calc {s}: {r['tool']} {r['setting']} has no result but is in the calculator")
                     continue

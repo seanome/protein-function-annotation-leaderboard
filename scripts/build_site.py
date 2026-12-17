@@ -803,7 +803,8 @@ def compute_json(comp: pl.DataFrame, base_comp: list[dict] | None = None) -> dic
             "cpu_h_per_1000": r["cpu_h_per_1000"], "cpu_h_reported_per_1000": None,
             "peak_rss_gb": r["peak_rss_gb"], "gpu": "none", "gpu_h_per_1000": 0.0,
             "hardware": HARDWARE, "n_relatives": 0, "cores": None,
-            "wall_h_per_1000": r["wall_h_per_1000"], "db_cpu_h_per_db": None, "db_n": None,
+            "wall_h_per_1000": r["wall_h_per_1000"], "db_cpu_h_per_db": None,
+            "db_gpu_h_per_db": None, "db_n": None,
         }
     for r in comp.iter_rows(named=True):
         rep = r["cpu_h_reported"]
@@ -1126,14 +1127,15 @@ def calculator(results: dict, compute: dict, rows: list[dict], s: dict) -> dict:
 
     A row is a tool and setting with a result for the filters. Its search cost scales in a
     straight line from the measured value per 1,000 queries: x N / 1000. It fits when that
-    cost is at most the budget. The database build is per relative's database, not scaled.
+    cost is at most the budget. The database build is per recorded database, not scaled.
     """
     key = "|".join([s["truth"], s["calls"], s["species"], s["axis"], s["stratum"]])
     block = results.get(key, {})
     f = s["n"] / 1000
     out = []
     for r in rows:
-        if f'{r["tool"]}|{r["setting"]}' not in block:
+        cell = block.get(f'{r["tool"]}|{r["setting"]}')
+        if cell is None or (len(cell) > 4 and cell[4] == "na"):
             continue
         c = compute.get(f'{r["tool"]}|{r["setting"]}|{s["species"]}')
         if c is None or c["cpu_h_per_1000"] is None:
@@ -3794,9 +3796,10 @@ def main() -> None:
               "calculator": calculator(full["results"], full["compute"], full["meta"]["rows"], DEFAULTS),
               "results": full["results"],
               "compute": full["compute"], "rows": full["meta"]["rows"]})
-    cov_tools, cov_rows = parse_coverage(cov)
-    page_json(out, "coverage.html", src, {"tools": cov_tools, "rows": [
-        {"axis": r[0], "value": r[1], "measured": {t: c == "■" for t, c in zip(cov_tools, r[2:])}} for r in cov_rows]})
+    page_json(out, "coverage.html", src, {"tables": [
+        {"columns": h[1:], "rows": [{"tool": r[0], "instances": {c: (int(v.replace(",", "")) if v else None)
+                                                             for c, v in zip(h[1:], r[1:])}} for r in rows]}
+        for h, rows in parse_tables(cov)[:2]]})
     if (a.data / "inventory.md").exists():
         (out / "data" / "inventory.md").write_text((a.data / "inventory.md").read_text())
     else:

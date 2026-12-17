@@ -19,7 +19,7 @@
  "known_failure_modes": [
   {
    "tool": "kmerseek",
-   "tool_name": "kmerseek",
+   "tool_name": "kmerseek 0.3.1",
    "file": "failure_modes/kmerseek.yaml",
    "id": "index-merges-equal-kmer-sets",
    "shown_on_cards": [
@@ -80,7 +80,7 @@
   },
   {
    "tool": "kmerseek",
-   "tool_name": "kmerseek",
+   "tool_name": "kmerseek 0.3.1",
    "file": "failure_modes/kmerseek.yaml",
    "id": "poisson-score-ceiling",
    "shown_on_cards": [

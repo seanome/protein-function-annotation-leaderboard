@@ -506,7 +506,7 @@
     const rows = [];
     for (const row of M.rows) {
       const v = rowValues(state, row);
-      if (v.r) rows.push(calcRow(v));
+      if (v.r && !v.na) rows.push(calcRow(v));
     }
     const inputs = {};
     for (const k of ["n", "budget", "r_cpu", "r_gpu", "truth", "calls", "species", "axis", "stratum"]) inputs[k] = state[k];
@@ -549,7 +549,7 @@
     const head = tbl.createTHead().insertRow();
     for (const [h, cls] of [["Tool", "txt"], ["Settings within the budget", ""], [`Search cost, ${fmtInt(state.n)} proteins`, ""],
       ["Core-hours reserved", ""], ["Wall-clock hours, at the cores the run used", ""],
-      ["Database build, per relative's database (not in the budget)", ""]]) {
+      ["Database build, per recorded database (not in the budget)", ""]]) {
       const th = document.createElement("th");
       th.textContent = h;
       if (cls) th.className = cls;
@@ -572,7 +572,7 @@
       cell(range(m.map((r) => r.usd), money));
       cell(range(m.map((r) => r.core_h), (x) => sig(x, 3)));
       const cores = [...new Set(m.map((r) => r.cores))].sort((a, b) => a - b).join(" or ");
-      cell(range(m.map((r) => r.wall_h), (x) => sig(x, 3)) + ` on ${cores} cores`);
+      cell(range(m.map((r) => r.wall_h), (x) => sig(x, 3)) + (cores ? ` on ${cores} cores` : " (core count not recorded)"));
       const db = m.filter((r) => r.db_core_h_per_db != null);
       if (!db.length) {
         const td = cell("— no build in the run's records", "missing");

@@ -55,7 +55,19 @@
   "nosearch_path": "results/leaderboard",
   "besthit_commit": "f0802ebe12a15d752580798f37a32c0033d6a81a",
   "query_strata_commit": "275e195e230a2a808881d320b036365af41beee9",
-  "weak_hits_commit": "cc33016e578f4cf2440f249b10992670347978cb"
+  "weak_hits_commit": "cc33016e578f4cf2440f249b10992670347978cb",
+  "alphabets_commit": "98e9bccb9a4e2c7fda2583065730e3a51291ee22",
+  "alphabets_commit_date": "2026-10-16T17:14:15Z",
+  "alphabets_sha256": {
+   "alphabets/classes.parquet": "ba64bbfba0c5804f0e6181dfc95a93444e3e6dd8ef1cf6a6f40deef041a3285a",
+   "alphabets/evidence.parquet": "947b79a951cde9015f7e1de8eab40964e82990d8de34617eb604f2ec8714c49e",
+   "alphabets/kappa.parquet": "fc07558b430578a41afc7bb03c632a7f777ba6ff4383f7de326f9aeec5ba83b7",
+   "alphabets/usable_k.parquet": "7c5a1b4e7d20c0194ac4c0113ecbef888ee77117cee44b07a5573e0ec10f1659",
+   "alphabets/k_reach.parquet": "1f96063abf11db04948837c2e5783d733659b7e1629077a492ba5a9d6f2ed4c2",
+   "alphabets/provenance.json": "e8adcff2584cc73a425b303e22eb89606d921da2f3abda70de83ea4a9061b929",
+   "alphabets/hp_borderline_residues.csv": "a9ee91d6c88db8e4343bd337de297626106720c4c7bf9a36d1194099ffdf0a38"
+  },
+  "alphabets_copied_at": "2026-10-16T17:21:13Z"
  },
  "text": [
   {
@@ -148,6 +160,34 @@
   },
   {
    "tag": "h2",
+   "text": "Foldseek"
+  },
+  {
+   "tag": "p",
+   "text": "each row: the claim, the result that would disprove it, the verdict with its number, the evidence"
+  },
+  {
+   "tag": "h3",
+   "text": "⊘ Disproved (1)"
+  },
+  {
+   "tag": "summary",
+   "text": "Scope and related numbers"
+  },
+  {
+   "tag": "p",
+   "text": "Pfam-A domain instances, raw calls, 998 human queries, the 10 relatives with Foldseek rows (setting 3di_aa against AlphaFold structures). Tests the \"sensitive\" half only; speed is on the Cost page and is not part of this test. Pfam domains are defined from sequence, which favours sequence searches like phmmer; a structure-based truth set would be the fairer test and is not on this site yet."
+  },
+  {
+   "tag": "p",
+   "text": "Source: seanome/2024-kmerseek-analysis@7eca428b results.parquet"
+  },
+  {
+   "tag": "li",
+   "text": "⊘Foldseek is sensitiveThe authors' words: “Foldseek enables fast and sensitive comparisons of large protein structure sets” (github.com/steineggerlab/foldseek, fetched 16 Oct 2026)Disproved if: Foldseek's Fmax on Pfam domains is more than 0.05 below phmmer's, a sequence-only search, on any relative Foldseek searcheddisproved · −0.100 to +0.000 across 10 of 10; furthest: fly −0.100 · leaderboard"
+  },
+  {
+   "tag": "h2",
    "text": "Known failure modes"
   },
   {
@@ -177,34 +217,6 @@
   {
    "tag": "li",
    "text": "phmmer Aligner calls run past the domain, because a call spans the whole aligned stretch. Over correct calls, they start a median 5 to 21 residues early. Over all calls, 45% to 60% start more than 100 residues early.open · the number: median 5 to 21 residues early; 45% to 60% more than 100 residues early · reported 15 Oct 2026 in seanome/2024-kmerseek-analysis PR 146, PR 3Also on the cards of: jackhmmer, MMseqs2, MMseqs2, three rounds, HH-suite (hhsearch), Foldseek, ProstT5 + FoldseekWhat to do: Read a call's ends as the alignment's ends, not the domain's. To score where a domain sits, place the target's domain through the alignment.Over correct calls, the median of call start minus true start is 0 for hmmscan, whose models define the Pfam truth, so the 1-based reading of truth and aligners holds. Aligners start a median 5 to 21 residues early, because a call spans the whole aligned stretch.seanome/2024-kmerseek-analysis PR 14645% to 60% of aligner calls start more than 100 residues early, not \"most\"PR 3, comment 6193138553"
-  },
-  {
-   "tag": "h2",
-   "text": "Foldseek"
-  },
-  {
-   "tag": "p",
-   "text": "each row: the claim, the result that would disprove it, the verdict with its number, the evidence"
-  },
-  {
-   "tag": "h3",
-   "text": "⊘ Disproved (1)"
-  },
-  {
-   "tag": "summary",
-   "text": "Scope and related numbers"
-  },
-  {
-   "tag": "p",
-   "text": "Pfam-A domain instances, raw calls, 998 human queries, the 10 relatives with Foldseek rows (setting 3di_aa against AlphaFold structures). Tests the \"sensitive\" half only; speed is on the Cost page and is not part of this test. Pfam domains are defined from sequence, which favours sequence searches like phmmer; a structure-based truth set would be the fairer test and is not on this site yet."
-  },
-  {
-   "tag": "p",
-   "text": "Source: seanome/2024-kmerseek-analysis@7eca428b results.parquet"
-  },
-  {
-   "tag": "li",
-   "text": "⊘Foldseek is sensitiveThe authors' words: “Foldseek enables fast and sensitive comparisons of large protein structure sets” (github.com/steineggerlab/foldseek, fetched 16 Oct 2026)Disproved if: Foldseek's Fmax on Pfam domains is more than 0.05 below phmmer's, a sequence-only search, on any relative Foldseek searcheddisproved · −0.100 to +0.000 across 10 of 10; furthest: fly −0.100 · leaderboard"
   },
   {
    "tag": "h2",

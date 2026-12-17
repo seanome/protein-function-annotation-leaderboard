@@ -55,7 +55,19 @@
   "nosearch_path": "results/leaderboard",
   "besthit_commit": "f0802ebe12a15d752580798f37a32c0033d6a81a",
   "query_strata_commit": "275e195e230a2a808881d320b036365af41beee9",
-  "weak_hits_commit": "cc33016e578f4cf2440f249b10992670347978cb"
+  "weak_hits_commit": "cc33016e578f4cf2440f249b10992670347978cb",
+  "alphabets_commit": "98e9bccb9a4e2c7fda2583065730e3a51291ee22",
+  "alphabets_commit_date": "2026-10-16T17:14:15Z",
+  "alphabets_sha256": {
+   "alphabets/classes.parquet": "ba64bbfba0c5804f0e6181dfc95a93444e3e6dd8ef1cf6a6f40deef041a3285a",
+   "alphabets/evidence.parquet": "947b79a951cde9015f7e1de8eab40964e82990d8de34617eb604f2ec8714c49e",
+   "alphabets/kappa.parquet": "fc07558b430578a41afc7bb03c632a7f777ba6ff4383f7de326f9aeec5ba83b7",
+   "alphabets/usable_k.parquet": "7c5a1b4e7d20c0194ac4c0113ecbef888ee77117cee44b07a5573e0ec10f1659",
+   "alphabets/k_reach.parquet": "1f96063abf11db04948837c2e5783d733659b7e1629077a492ba5a9d6f2ed4c2",
+   "alphabets/provenance.json": "e8adcff2584cc73a425b303e22eb89606d921da2f3abda70de83ea4a9061b929",
+   "alphabets/hp_borderline_residues.csv": "a9ee91d6c88db8e4343bd337de297626106720c4c7bf9a36d1194099ffdf0a38"
+  },
+  "alphabets_copied_at": "2026-10-16T17:21:13Z"
  },
  "text": [
   {
@@ -64,7 +76,7 @@
   },
   {
    "tag": "p",
-   "text": "Any two columns of the leaderboard, drawn against each other: a score against what the search cost, or one score against another. Pick the column for each axis below; the ? beside each gives its definition."
+   "text": "Any two columns of the leaderboard, drawn against each other: a score against what the search cost, or one score against another. Enter how many proteins you have and what you can spend, and the figure shows which tools fit."
   },
   {
    "tag": "p",
@@ -73,6 +85,10 @@
   {
    "tag": "p",
    "text": "Includes kmerseek 0.6.0-rc1 pilot: Pfam, mouse and zebrafish, December 15, 2026. Core-hours are averaged over those two targets."
+  },
+  {
+   "tag": "p",
+   "text": "Core-hours, cost and wall-clock time scale in a straight line with the number of proteins, N / 1,000 times the measured value per 1,000 queries; nothing else is scaled. Costs are for searching your proteins against one relative's proteome; the budget counts the search only. The default prices are AWS on-demand, US East (N. Virginia), Linux, from AWS's public price file published 2026-10-12 and read 2026-10-15 (price page). CPU: $0.044625 per CPU-hour (a c7i.large, $0.08925 per hour for 2 vCPU). GPU: $1.006 per GPU-hour (a g5.xlarge with one NVIDIA A10G). Both can be changed."
   },
   {
    "tag": "summary",
@@ -84,15 +100,27 @@
   },
   {
    "tag": "figcaption",
-   "text": "Figure 3. One marker per tool and setting, for the filters above. Hover or focus a marker to see its row; click it to open the tool's card."
+   "text": "Figure 3. One marker per tool and setting: Hover or focus a marker to see its row; click it to open the tool's card."
+  },
+  {
+   "tag": "h2",
+   "text": "Each tool at this size and budget"
   },
   {
    "tag": "p",
-   "text": "Colour is the kind of method; within a kind, marker shape is the tool, and for kmerseek the alphabet. Every cost here was measured on Sherlock; none was reported by a submitter. Core-hours and wall-clock time are per 1,000 queries. Estimated cost is per 50k proteins (20k protein-coding genes, 2.5 isoforms/gene). Each is for searching one relative, the mean over the relatives each tool searched on Stanford's Sherlock cluster. Peak RAM is the largest memory any one search task used. Wall-clock time is on the cores each tool was given (between 4 and 16; hover a marker for the number), so it can rank tools differently from core-hours. The database build is the mean over the builds the run's task records hold; a database reused from an earlier run left no record. Definitions: Methods."
+   "text": "One row per tool, for the filters above. Search cost is for your proteins against one relative; where a tool has several settings, the row gives the cheapest and the dearest. Building a relative's database is paid once per relative, not per protein, so it is shown on its own and is not in the budget. \"No build in the run's records\" means the run's task records hold no build for that tool. Either it reads the relative's FASTA file directly, or its database was reused from an earlier run. ProstT5 + Foldseek's database build includes one GPU task that converts the human query proteins. That step grows with the number of proteins. The run's table sums it with the builds for the relatives, so it is not in ProstT5 + Foldseek's search cost or the budget. Core-hours are reserved cores times wall time, each priced as one CPU-hour."
+  },
+  {
+   "tag": "p",
+   "text": "Download these inputs and outputs as JSON The same numbers for the default inputs are in cost.html.json, under \"data\", then \"calculator\"."
+  },
+  {
+   "tag": "p",
+   "text": "Colour is the kind of method; within a kind, marker shape is the tool, and for kmerseek the alphabet. Core-hours, cost and wall-clock time start from the value measured on Stanford's Sherlock cluster per 1,000 queries for searching one relative. That value is the mean over the relatives each tool searched. The page scales it to the number of proteins entered above. Peak RAM is the largest memory any one search task used. Wall-clock time is on the cores each tool was given (between 4 and 16; hover a marker for the number), so it can rank tools differently from core-hours. The database build is the mean over the builds the run's task records hold; a database reused from an earlier run left no record. Definitions: Methods."
   }
  ],
  "data": {
-  "note": "Same rows as leaderboard.html.json. Figure 1 plots any two of the columns in 'axes' for every tool and setting that has both: scores from results [fmax, auprc, median_iou_tp], cpu = cpu_h_per_1000, cost = 50 * (cpu_h_per_1000 * r_cpu + gpu_h_per_1000 * r_gpu) per 50k proteins, wall = wall_h_per_1000, ram = peak_rss_gb, db = db_cpu_h_per_db.",
+  "note": "Same rows as leaderboard.html.json. Figure 1 plots any two of the columns in 'axes' for every tool and setting that has both: scores from results [fmax, auprc, median_iou_tp], cpu = cpu_h_per_1000 * n / 1000, cost = (cpu_h_per_1000 * r_cpu + gpu_h_per_1000 * r_gpu) * n / 1000, wall = wall_h_per_1000 * n / 1000, ram = peak_rss_gb, db = db_cpu_h_per_db. A marker is filled when its cost is at most the budget. 'calculator' holds the calculator's inputs and outputs at the default inputs.",
   "axes": [
    {
     "id": "fmax",
@@ -116,28 +144,31 @@
     "better": "higher"
    },
    {
-    "id": "cpu",
-    "label": "Core-hours per 1,000 queries, per relative searched",
-    "short": "core-hours",
-    "kind": "cost",
-    "better": "lower",
-    "less": "cheaper in core-hours"
-   },
-   {
     "id": "cost",
-    "label": "Estimated cost, USD per 50k proteins (20k protein-coding genes, 2.5 isoforms/gene), per relative searched",
+    "label": "Estimated cost, USD, to search {n} proteins against one relative",
     "short": "cost",
     "kind": "cost",
     "better": "lower",
-    "less": "cheaper"
+    "less": "cheaper",
+    "scales": true
+   },
+   {
+    "id": "cpu",
+    "label": "Core-hours to search {n} proteins against one relative",
+    "short": "core-hours",
+    "kind": "cost",
+    "better": "lower",
+    "less": "cheaper in core-hours",
+    "scales": true
    },
    {
     "id": "wall",
-    "label": "Wall-clock hours per 1,000 queries, per relative searched",
+    "label": "Wall-clock hours to search {n} proteins against one relative, at the cores the run used",
     "short": "wall-clock time",
     "kind": "cost",
     "better": "lower",
-    "less": "faster"
+    "less": "faster",
+    "scales": true
    },
    {
     "id": "ram",
@@ -158,7 +189,497 @@
   ],
   "prices": {
    "r_cpu": 0.044625,
-   "r_gpu": 1.006
+   "r_gpu": 1.006,
+   "source": "https://b0.p.awsstatic.com/pricing/2.0/meteredUnitMaps/ec2/USD/current/ec2-ondemand-without-sec-sel/US%20East%20(N.%20Virginia)/Linux/index.json",
+   "published": "2026-10-12",
+   "read": "2026-10-15"
+  },
+  "calculator": {
+   "inputs": {
+    "n": 50000,
+    "budget": 10,
+    "r_cpu": 0.044625,
+    "r_gpu": 1.006,
+    "truth": "pfam",
+    "calls": "raw",
+    "species": "zebrafish",
+    "axis": "all",
+    "stratum": "all"
+   },
+   "scaling": "Core-hours, cost and wall-clock time scale in a straight line with the number of proteins, N / 1,000 times the measured value per 1,000 queries; nothing else is scaled.",
+   "rows": [
+    {
+     "tool": "hmmer3_phmmer",
+     "setting": "default",
+     "measured": true,
+     "core_h": 20.826838862911007,
+     "gpu_h": 0.0,
+     "usd": 0.9293976842574038,
+     "wall_h": 2.6033548578638763,
+     "cores": 8,
+     "fits": true,
+     "db_core_h_per_db": null,
+     "db_gpu_h_per_db": null,
+     "db_usd_per_db": null
+    },
+    {
+     "tool": "mmseqs2_seqseq",
+     "setting": "s7",
+     "measured": true,
+     "core_h": 1.2617828249090774,
+     "gpu_h": 0.0,
+     "usd": 0.05630705856156758,
+     "wall_h": 0.07886142655681734,
+     "cores": 16,
+     "fits": true,
+     "db_core_h_per_db": 0.0012698412698412698,
+     "db_gpu_h_per_db": null,
+     "db_usd_per_db": 5.6666666666666664e-05
+    },
+    {
+     "tool": "hmmer3_jackhmmer",
+     "setting": "n3",
+     "measured": true,
+     "core_h": 122.25191122986713,
+     "gpu_h": 0.0,
+     "usd": 5.45549153863282,
+     "wall_h": 15.281488903733392,
+     "cores": 8,
+     "fits": true,
+     "db_core_h_per_db": null,
+     "db_gpu_h_per_db": null,
+     "db_usd_per_db": null
+    },
+    {
+     "tool": "mmseqs2_iterative",
+     "setting": "s7",
+     "measured": true,
+     "core_h": 3.9337935129518296,
+     "gpu_h": 0.0,
+     "usd": 0.1755455355154754,
+     "wall_h": 0.24586209455948935,
+     "cores": 16,
+     "fits": true,
+     "db_core_h_per_db": 0.0012698412698412698,
+     "db_gpu_h_per_db": null,
+     "db_usd_per_db": 5.6666666666666664e-05
+    },
+    {
+     "tool": "hhblits",
+     "setting": "single_seq",
+     "measured": true,
+     "core_h": 1241.9357232984485,
+     "gpu_h": 0.0,
+     "usd": 55.42138165219326,
+     "wall_h": 77.62098270615304,
+     "cores": 16,
+     "fits": false,
+     "db_core_h_per_db": 4.41047619047619,
+     "db_gpu_h_per_db": null,
+     "db_usd_per_db": 0.19681749999999998
+    },
+    {
+     "tool": "foldseek",
+     "setting": "3di_aa",
+     "measured": true,
+     "core_h": 6.435092407036295,
+     "gpu_h": 0.0,
+     "usd": 0.28716599866399467,
+     "wall_h": 0.40219327543976846,
+     "cores": 16,
+     "fits": true,
+     "db_core_h_per_db": 0.13333333333333333,
+     "db_gpu_h_per_db": null,
+     "db_usd_per_db": 0.0059499999999999996
+    },
+    {
+     "tool": "prostt5",
+     "setting": "3di_from_seq",
+     "measured": true,
+     "core_h": 5.447932902842723,
+     "gpu_h": 0.0,
+     "usd": 0.2431140057893565,
+     "wall_h": 0.3404958064276702,
+     "cores": 16,
+     "fits": true,
+     "db_core_h_per_db": 1.771111111111111,
+     "db_gpu_h_per_db": 0.22138888888888889,
+     "db_usd_per_db": 0.30175305555555554
+    },
+    {
+     "tool": "kmerseek",
+     "setting": "hp_thomas_dill2_k24_lcFalse",
+     "measured": true,
+     "core_h": 4.877161730869145,
+     "gpu_h": 0.0,
+     "usd": 0.21764334224003556,
+     "wall_h": 1.2192904327172864,
+     "cores": 4,
+     "fits": true,
+     "db_core_h_per_db": 0.02151851851851852,
+     "db_gpu_h_per_db": null,
+     "db_usd_per_db": 0.000960263888888889
+    },
+    {
+     "tool": "kmerseek",
+     "setting": "hp_thomas_dill2_k27_lcFalse",
+     "measured": true,
+     "core_h": 3.2635641653677725,
+     "gpu_h": 0.0,
+     "usd": 0.14563655087953684,
+     "wall_h": 0.8158910413419432,
+     "cores": 4,
+     "fits": true,
+     "db_core_h_per_db": 0.024555555555555553,
+     "db_gpu_h_per_db": null,
+     "db_usd_per_db": 0.0010957916666666666
+    },
+    {
+     "tool": "kmerseek",
+     "setting": "hp_thomas_dill2_k30_lcFalse",
+     "measured": true,
+     "core_h": 2.588139241445855,
+     "gpu_h": 0.0,
+     "usd": 0.11549571364952128,
+     "wall_h": 0.6470348103614637,
+     "cores": 4,
+     "fits": true,
+     "db_core_h_per_db": 0.025703703703703704,
+     "db_gpu_h_per_db": null,
+     "db_usd_per_db": 0.0011470277777777778
+    },
+    {
+     "tool": "kmerseek",
+     "setting": "hp_thomas_dill2_k33_lcFalse",
+     "measured": false
+    },
+    {
+     "tool": "kmerseek",
+     "setting": "gbmr4_k15_lcFalse",
+     "measured": true,
+     "core_h": 10.482817486825502,
+     "gpu_h": 0.0,
+     "usd": 0.46779573034958805,
+     "wall_h": 2.6207043717063754,
+     "cores": 4,
+     "fits": true,
+     "db_core_h_per_db": 0.019962962962962964,
+     "db_gpu_h_per_db": null,
+     "db_usd_per_db": 0.0008908472222222222
+    },
+    {
+     "tool": "kmerseek",
+     "setting": "gbmr4_k17_lcFalse",
+     "measured": true,
+     "core_h": 5.1343427595932605,
+     "gpu_h": 0.0,
+     "usd": 0.22912004564684926,
+     "wall_h": 1.2835856898983151,
+     "cores": 4,
+     "fits": true,
+     "db_core_h_per_db": 0.023685185185185188,
+     "db_gpu_h_per_db": null,
+     "db_usd_per_db": 0.001056951388888889
+    },
+    {
+     "tool": "kmerseek",
+     "setting": "gbmr4_k19_lcFalse",
+     "measured": true,
+     "core_h": 3.132190306539004,
+     "gpu_h": 0.0,
+     "usd": 0.13977399242930305,
+     "wall_h": 0.783047576634751,
+     "cores": 4,
+     "fits": true,
+     "db_core_h_per_db": 0.024055555555555552,
+     "db_gpu_h_per_db": null,
+     "db_usd_per_db": 0.0010734791666666664
+    },
+    {
+     "tool": "kmerseek",
+     "setting": "gbmr4_k21_lcFalse",
+     "measured": true,
+     "core_h": 2.75847992280858,
+     "gpu_h": 0.0,
+     "usd": 0.12309716655533288,
+     "wall_h": 0.6896199807021451,
+     "cores": 4,
+     "fits": true,
+     "db_core_h_per_db": 0.024444444444444446,
+     "db_gpu_h_per_db": null,
+     "db_usd_per_db": 0.0010908333333333334
+    },
+    {
+     "tool": "kmerseek",
+     "setting": "wwmj5_k11_lcFalse",
+     "measured": true,
+     "core_h": 3.0665033771246195,
+     "gpu_h": 0.0,
+     "usd": 0.13684271320418614,
+     "wall_h": 0.7666258442811548,
+     "cores": 4,
+     "fits": true,
+     "db_core_h_per_db": 0.020851851851851854,
+     "db_gpu_h_per_db": null,
+     "db_usd_per_db": 0.0009305138888888889
+    },
+    {
+     "tool": "kmerseek",
+     "setting": "wwmj5_k12_lcFalse",
+     "measured": true,
+     "core_h": 2.787055592666815,
+     "gpu_h": 0.0,
+     "usd": 0.12437235582275662,
+     "wall_h": 0.6967638981667037,
+     "cores": 4,
+     "fits": true,
+     "db_core_h_per_db": 0.023407407407407408,
+     "db_gpu_h_per_db": null,
+     "db_usd_per_db": 0.0010445555555555555
+    },
+    {
+     "tool": "kmerseek",
+     "setting": "wwmj5_k14_lcFalse",
+     "measured": true,
+     "core_h": 2.011430267943294,
+     "gpu_h": 0.0,
+     "usd": 0.08976007570696949,
+     "wall_h": 0.5028575669858235,
+     "cores": 4,
+     "fits": true,
+     "db_core_h_per_db": 0.026777777777777775,
+     "db_gpu_h_per_db": null,
+     "db_usd_per_db": 0.0011949583333333332
+    },
+    {
+     "tool": "kmerseek",
+     "setting": "wwmj5_k15_lcFalse",
+     "measured": true,
+     "core_h": 1.9075187411860761,
+     "gpu_h": 0.0,
+     "usd": 0.08512302382542865,
+     "wall_h": 0.47687968529651903,
+     "cores": 4,
+     "fits": true,
+     "db_core_h_per_db": 0.024240740740740743,
+     "db_gpu_h_per_db": null,
+     "db_usd_per_db": 0.0010817430555555556
+    },
+    {
+     "tool": "kmerseek",
+     "setting": "protein20_k6_lcFalse",
+     "measured": true,
+     "core_h": 2.9236250278334452,
+     "gpu_h": 0.0,
+     "usd": 0.13046676686706749,
+     "wall_h": 0.7309062569583612,
+     "cores": 4,
+     "fits": true,
+     "db_core_h_per_db": 0.025462962962962965,
+     "db_gpu_h_per_db": null,
+     "db_usd_per_db": 0.0011362847222222223
+    },
+    {
+     "tool": "kmerseek",
+     "setting": "protein20_k7_lcFalse",
+     "measured": true,
+     "core_h": 2.4129740963408297,
+     "gpu_h": 0.0,
+     "usd": 0.10767896904920952,
+     "wall_h": 0.6032435240852074,
+     "cores": 4,
+     "fits": true,
+     "db_core_h_per_db": 0.024388888888888887,
+     "db_gpu_h_per_db": null,
+     "db_usd_per_db": 0.0010883541666666665
+    },
+    {
+     "tool": "kmerseek",
+     "setting": "protein20_k8_lcFalse",
+     "measured": true,
+     "core_h": 1.8696652564388037,
+     "gpu_h": 0.0,
+     "usd": 0.08343381206858162,
+     "wall_h": 0.4674163141097009,
+     "cores": 4,
+     "fits": true,
+     "db_core_h_per_db": 0.02785185185185185,
+     "db_gpu_h_per_db": null,
+     "db_usd_per_db": 0.0012428888888888886
+    },
+    {
+     "tool": "kmerseek_06_pilot",
+     "setting": "hp_thomas_dill2_k19_lcFalse",
+     "measured": true,
+     "core_h": 30.561122244488974,
+     "gpu_h": 0.0,
+     "usd": 1.3637900801603204,
+     "wall_h": 7.6402805611222435,
+     "cores": 4,
+     "fits": true,
+     "db_core_h_per_db": 0.5161111111111111,
+     "db_gpu_h_per_db": 0.0,
+     "db_usd_per_db": 0.02303145833333333
+    },
+    {
+     "tool": "kmerseek_06_pilot",
+     "setting": "hp_thomas_dill2_k30_lcFalse",
+     "measured": true,
+     "core_h": 1.4000222667557336,
+     "gpu_h": 0.0,
+     "usd": 0.062475993653974604,
+     "wall_h": 0.3500055666889334,
+     "cores": 4,
+     "fits": true,
+     "db_core_h_per_db": 0.024388888888888887,
+     "db_gpu_h_per_db": 0.0,
+     "db_usd_per_db": 0.0010883541666666665
+    },
+    {
+     "tool": "kmerseek_06_pilot",
+     "setting": "protein20_k5_lcFalse",
+     "measured": true,
+     "core_h": 8.21086617679804,
+     "gpu_h": 0.0,
+     "usd": 0.3664099031396125,
+     "wall_h": 2.05271654419951,
+     "cores": 4,
+     "fits": true,
+     "db_core_h_per_db": 0.3838888888888889,
+     "db_gpu_h_per_db": 0.0,
+     "db_usd_per_db": 0.017131041666666666
+    },
+    {
+     "tool": "kmerseek_06_pilot",
+     "setting": "dayhoff6_k9_lcFalse",
+     "measured": true,
+     "core_h": 22.906924961033177,
+     "gpu_h": 0.0,
+     "usd": 1.0222215263861054,
+     "wall_h": 5.726731240258294,
+     "cores": 4,
+     "fits": true,
+     "db_core_h_per_db": 0.3827777777777778,
+     "db_gpu_h_per_db": 0.0,
+     "db_usd_per_db": 0.017081458333333334
+    },
+    {
+     "tool": "kyte_doolittle",
+     "setting": "w19_t1.6_intramem",
+     "measured": true,
+     "core_h": 0.012594633711868182,
+     "gpu_h": 0.0,
+     "usd": 0.0005620355293921175,
+     "wall_h": 0.012594633711868182,
+     "cores": null,
+     "fits": true,
+     "db_core_h_per_db": null,
+     "db_gpu_h_per_db": null,
+     "db_usd_per_db": null
+    },
+    {
+     "tool": "kyte_doolittle",
+     "setting": "w19_t1.6_transmem",
+     "measured": true,
+     "core_h": 0.012594633711868182,
+     "gpu_h": 0.0,
+     "usd": 0.0005620355293921175,
+     "wall_h": 0.012594633711868182,
+     "cores": null,
+     "fits": true,
+     "db_core_h_per_db": null,
+     "db_gpu_h_per_db": null,
+     "db_usd_per_db": null
+    },
+    {
+     "tool": "iupred",
+     "setting": "long_t0.5_min20_region",
+     "measured": true,
+     "core_h": 0.08980460921843687,
+     "gpu_h": 0.0,
+     "usd": 0.0040075306863727456,
+     "wall_h": 0.08980460921843687,
+     "cores": null,
+     "fits": true,
+     "db_core_h_per_db": null,
+     "db_gpu_h_per_db": null,
+     "db_usd_per_db": null
+    },
+    {
+     "tool": "metapredict",
+     "setting": "v3_t0.5_min20_region",
+     "measured": true,
+     "core_h": 0.5783093965709196,
+     "gpu_h": 0.0,
+     "usd": 0.025807056821977287,
+     "wall_h": 0.5783093965709195,
+     "cores": null,
+     "fits": true,
+     "db_core_h_per_db": null,
+     "db_gpu_h_per_db": null,
+     "db_usd_per_db": null
+    },
+    {
+     "tool": "seg",
+     "setting": "segmasker_default_repeat",
+     "measured": true,
+     "core_h": 0.0248274326430639,
+     "gpu_h": 0.0,
+     "usd": 0.0011079241816967264,
+     "wall_h": 0.024827432643063908,
+     "cores": null,
+     "fits": true,
+     "db_core_h_per_db": null,
+     "db_gpu_h_per_db": null,
+     "db_usd_per_db": null
+    },
+    {
+     "tool": "pfam_family_frequency",
+     "setting": "length_bin",
+     "measured": true,
+     "core_h": 0.020875083500334,
+     "gpu_h": 0.0,
+     "usd": 0.0009315506012024047,
+     "wall_h": 0.020875083500334003,
+     "cores": null,
+     "fits": true,
+     "db_core_h_per_db": null,
+     "db_gpu_h_per_db": null,
+     "db_usd_per_db": null
+    }
+   ],
+   "fit": [
+    "foldseek|3di_aa",
+    "hmmer3_jackhmmer|n3",
+    "hmmer3_phmmer|default",
+    "iupred|long_t0.5_min20_region",
+    "kmerseek_06_pilot|dayhoff6_k9_lcFalse",
+    "kmerseek_06_pilot|hp_thomas_dill2_k19_lcFalse",
+    "kmerseek_06_pilot|hp_thomas_dill2_k30_lcFalse",
+    "kmerseek_06_pilot|protein20_k5_lcFalse",
+    "kmerseek|gbmr4_k15_lcFalse",
+    "kmerseek|gbmr4_k17_lcFalse",
+    "kmerseek|gbmr4_k19_lcFalse",
+    "kmerseek|gbmr4_k21_lcFalse",
+    "kmerseek|hp_thomas_dill2_k24_lcFalse",
+    "kmerseek|hp_thomas_dill2_k27_lcFalse",
+    "kmerseek|hp_thomas_dill2_k30_lcFalse",
+    "kmerseek|protein20_k6_lcFalse",
+    "kmerseek|protein20_k7_lcFalse",
+    "kmerseek|protein20_k8_lcFalse",
+    "kmerseek|wwmj5_k11_lcFalse",
+    "kmerseek|wwmj5_k12_lcFalse",
+    "kmerseek|wwmj5_k14_lcFalse",
+    "kmerseek|wwmj5_k15_lcFalse",
+    "kyte_doolittle|w19_t1.6_intramem",
+    "kyte_doolittle|w19_t1.6_transmem",
+    "metapredict|v3_t0.5_min20_region",
+    "mmseqs2_iterative|s7",
+    "mmseqs2_seqseq|s7",
+    "pfam_family_frequency|length_bin",
+    "prostt5|3di_from_seq",
+    "seg|segmasker_default_repeat"
+   ]
   },
   "results": {
    "pfam|dedup|arabidopsis|all|all": {
@@ -231048,6 +231569,7 @@
     "cores": null,
     "wall_h_per_1000": 0.0017960921843687375,
     "db_cpu_h_per_db": null,
+    "db_gpu_h_per_db": null,
     "db_n": null
    },
    "iupred|long_t0.5_min20_region|arabidopsis": {
@@ -231061,6 +231583,7 @@
     "cores": null,
     "wall_h_per_1000": 0.0017960921843687375,
     "db_cpu_h_per_db": null,
+    "db_gpu_h_per_db": null,
     "db_n": null
    },
    "iupred|long_t0.5_min20_region|btaurus": {
@@ -231074,6 +231597,7 @@
     "cores": null,
     "wall_h_per_1000": 0.0017960921843687375,
     "db_cpu_h_per_db": null,
+    "db_gpu_h_per_db": null,
     "db_n": null
    },
    "iupred|long_t0.5_min20_region|chicken": {
@@ -231087,6 +231611,7 @@
     "cores": null,
     "wall_h_per_1000": 0.0017960921843687375,
     "db_cpu_h_per_db": null,
+    "db_gpu_h_per_db": null,
     "db_n": null
    },
    "iupred|long_t0.5_min20_region|ciona": {
@@ -231100,6 +231625,7 @@
     "cores": null,
     "wall_h_per_1000": 0.0017960921843687375,
     "db_cpu_h_per_db": null,
+    "db_gpu_h_per_db": null,
     "db_n": null
    },
    "iupred|long_t0.5_min20_region|clupus": {
@@ -231113,6 +231639,7 @@
     "cores": null,
     "wall_h_per_1000": 0.0017960921843687375,
     "db_cpu_h_per_db": null,
+    "db_gpu_h_per_db": null,
     "db_n": null
    },
    "iupred|long_t0.5_min20_region|ecoli": {
@@ -231126,6 +231653,7 @@
     "cores": null,
     "wall_h_per_1000": 0.0017960921843687375,
     "db_cpu_h_per_db": null,
+    "db_gpu_h_per_db": null,
     "db_n": null
    },
    "iupred|long_t0.5_min20_region|fly": {
@@ -231139,6 +231667,7 @@
     "cores": null,
     "wall_h_per_1000": 0.0017960921843687375,
     "db_cpu_h_per_db": null,
+    "db_gpu_h_per_db": null,
     "db_n": null
    },
    "iupred|long_t0.5_min20_region|mdomestica": {
@@ -231152,6 +231681,7 @@
     "cores": null,
     "wall_h_per_1000": 0.0017960921843687375,
     "db_cpu_h_per_db": null,
+    "db_gpu_h_per_db": null,
     "db_n": null
    },
    "iupred|long_t0.5_min20_region|mouse": {
@@ -231165,6 +231695,7 @@
     "cores": null,
     "wall_h_per_1000": 0.0017960921843687375,
     "db_cpu_h_per_db": null,
+    "db_gpu_h_per_db": null,
     "db_n": null
    },
    "iupred|long_t0.5_min20_region|ptroglodytes": {
@@ -231178,6 +231709,7 @@
     "cores": null,
     "wall_h_per_1000": 0.0017960921843687375,
     "db_cpu_h_per_db": null,
+    "db_gpu_h_per_db": null,
     "db_n": null
    },
    "iupred|long_t0.5_min20_region|rnorvegicus": {
@@ -231191,6 +231723,7 @@
     "cores": null,
     "wall_h_per_1000": 0.0017960921843687375,
     "db_cpu_h_per_db": null,
+    "db_gpu_h_per_db": null,
     "db_n": null
    },
    "iupred|long_t0.5_min20_region|worm": {
@@ -231204,6 +231737,7 @@
     "cores": null,
     "wall_h_per_1000": 0.0017960921843687375,
     "db_cpu_h_per_db": null,
+    "db_gpu_h_per_db": null,
     "db_n": null
    },
    "iupred|long_t0.5_min20_region|xtropicalis": {
@@ -231217,6 +231751,7 @@
     "cores": null,
     "wall_h_per_1000": 0.0017960921843687375,
     "db_cpu_h_per_db": null,
+    "db_gpu_h_per_db": null,
     "db_n": null
    },
    "iupred|long_t0.5_min20_region|yeast": {
@@ -231230,6 +231765,7 @@
     "cores": null,
     "wall_h_per_1000": 0.0017960921843687375,
     "db_cpu_h_per_db": null,
+    "db_gpu_h_per_db": null,
     "db_n": null
    },
    "iupred|long_t0.5_min20_region|zebrafish": {
@@ -231243,6 +231779,7 @@
     "cores": null,
     "wall_h_per_1000": 0.0017960921843687375,
     "db_cpu_h_per_db": null,
+    "db_gpu_h_per_db": null,
     "db_n": null
    },
    "kyte_doolittle|w19_t1.6_intramem|all": {
@@ -231256,6 +231793,7 @@
     "cores": null,
     "wall_h_per_1000": 0.0002518926742373636,
     "db_cpu_h_per_db": null,
+    "db_gpu_h_per_db": null,
     "db_n": null
    },
    "kyte_doolittle|w19_t1.6_intramem|arabidopsis": {
@@ -231269,6 +231807,7 @@
     "cores": null,
     "wall_h_per_1000": 0.0002518926742373636,
     "db_cpu_h_per_db": null,
+    "db_gpu_h_per_db": null,
     "db_n": null
    },
    "kyte_doolittle|w19_t1.6_intramem|btaurus": {
@@ -231282,6 +231821,7 @@
     "cores": null,
     "wall_h_per_1000": 0.0002518926742373636,
     "db_cpu_h_per_db": null,
+    "db_gpu_h_per_db": null,
     "db_n": null
    },
    "kyte_doolittle|w19_t1.6_intramem|chicken": {
@@ -231295,6 +231835,7 @@
     "cores": null,
     "wall_h_per_1000": 0.0002518926742373636,
     "db_cpu_h_per_db": null,
+    "db_gpu_h_per_db": null,
     "db_n": null
    },
    "kyte_doolittle|w19_t1.6_intramem|ciona": {
@@ -231308,6 +231849,7 @@
     "cores": null,
     "wall_h_per_1000": 0.0002518926742373636,
     "db_cpu_h_per_db": null,
+    "db_gpu_h_per_db": null,
     "db_n": null
    },
    "kyte_doolittle|w19_t1.6_intramem|clupus": {
@@ -231321,6 +231863,7 @@
     "cores": null,
     "wall_h_per_1000": 0.0002518926742373636,
     "db_cpu_h_per_db": null,
+    "db_gpu_h_per_db": null,
     "db_n": null
    },
    "kyte_doolittle|w19_t1.6_intramem|ecoli": {
@@ -231334,6 +231877,7 @@
     "cores": null,
     "wall_h_per_1000": 0.0002518926742373636,
     "db_cpu_h_per_db": null,
+    "db_gpu_h_per_db": null,
     "db_n": null
    },
    "kyte_doolittle|w19_t1.6_intramem|fly": {
@@ -231347,6 +231891,7 @@
     "cores": null,
     "wall_h_per_1000": 0.0002518926742373636,
     "db_cpu_h_per_db": null,
+    "db_gpu_h_per_db": null,
     "db_n": null
    },
    "kyte_doolittle|w19_t1.6_intramem|mdomestica": {
@@ -231360,6 +231905,7 @@
     "cores": null,
     "wall_h_per_1000": 0.0002518926742373636,
     "db_cpu_h_per_db": null,
+    "db_gpu_h_per_db": null,
     "db_n": null
    },
    "kyte_doolittle|w19_t1.6_intramem|mouse": {
@@ -231373,6 +231919,7 @@
     "cores": null,
     "wall_h_per_1000": 0.0002518926742373636,
     "db_cpu_h_per_db": null,
+    "db_gpu_h_per_db": null,
     "db_n": null
    },
    "kyte_doolittle|w19_t1.6_intramem|ptroglodytes": {
@@ -231386,6 +231933,7 @@
     "cores": null,
     "wall_h_per_1000": 0.0002518926742373636,
     "db_cpu_h_per_db": null,
+    "db_gpu_h_per_db": null,
     "db_n": null
    },
    "kyte_doolittle|w19_t1.6_intramem|rnorvegicus": {
@@ -231399,6 +231947,7 @@
     "cores": null,
     "wall_h_per_1000": 0.0002518926742373636,
     "db_cpu_h_per_db": null,
+    "db_gpu_h_per_db": null,
     "db_n": null
    },
    "kyte_doolittle|w19_t1.6_intramem|worm": {
@@ -231412,6 +231961,7 @@
     "cores": null,
     "wall_h_per_1000": 0.0002518926742373636,
     "db_cpu_h_per_db": null,
+    "db_gpu_h_per_db": null,
     "db_n": null
    },
    "kyte_doolittle|w19_t1.6_intramem|xtropicalis": {
@@ -231425,6 +231975,7 @@
     "cores": null,
     "wall_h_per_1000": 0.0002518926742373636,
     "db_cpu_h_per_db": null,
+    "db_gpu_h_per_db": null,
     "db_n": null
    },
    "kyte_doolittle|w19_t1.6_intramem|yeast": {
@@ -231438,6 +231989,7 @@
     "cores": null,
     "wall_h_per_1000": 0.0002518926742373636,
     "db_cpu_h_per_db": null,
+    "db_gpu_h_per_db": null,
     "db_n": null
    },
    "kyte_doolittle|w19_t1.6_intramem|zebrafish": {
@@ -231451,6 +232003,7 @@
     "cores": null,
     "wall_h_per_1000": 0.0002518926742373636,
     "db_cpu_h_per_db": null,
+    "db_gpu_h_per_db": null,
     "db_n": null
    },
    "kyte_doolittle|w19_t1.6_transmem|all": {
@@ -231464,6 +232017,7 @@
     "cores": null,
     "wall_h_per_1000": 0.0002518926742373636,
     "db_cpu_h_per_db": null,
+    "db_gpu_h_per_db": null,
     "db_n": null
    },
    "kyte_doolittle|w19_t1.6_transmem|arabidopsis": {
@@ -231477,6 +232031,7 @@
     "cores": null,
     "wall_h_per_1000": 0.0002518926742373636,
     "db_cpu_h_per_db": null,
+    "db_gpu_h_per_db": null,
     "db_n": null
    },
    "kyte_doolittle|w19_t1.6_transmem|btaurus": {
@@ -231490,6 +232045,7 @@
     "cores": null,
     "wall_h_per_1000": 0.0002518926742373636,
     "db_cpu_h_per_db": null,
+    "db_gpu_h_per_db": null,
     "db_n": null
    },
    "kyte_doolittle|w19_t1.6_transmem|chicken": {
@@ -231503,6 +232059,7 @@
     "cores": null,
     "wall_h_per_1000": 0.0002518926742373636,
     "db_cpu_h_per_db": null,
+    "db_gpu_h_per_db": null,
     "db_n": null
    },
    "kyte_doolittle|w19_t1.6_transmem|ciona": {
@@ -231516,6 +232073,7 @@
     "cores": null,
     "wall_h_per_1000": 0.0002518926742373636,
     "db_cpu_h_per_db": null,
+    "db_gpu_h_per_db": null,
     "db_n": null
    },
    "kyte_doolittle|w19_t1.6_transmem|clupus": {
@@ -231529,6 +232087,7 @@
     "cores": null,
     "wall_h_per_1000": 0.0002518926742373636,
     "db_cpu_h_per_db": null,
+    "db_gpu_h_per_db": null,
     "db_n": null
    },
    "kyte_doolittle|w19_t1.6_transmem|ecoli": {
@@ -231542,6 +232101,7 @@
     "cores": null,
     "wall_h_per_1000": 0.0002518926742373636,
     "db_cpu_h_per_db": null,
+    "db_gpu_h_per_db": null,
     "db_n": null
    },
    "kyte_doolittle|w19_t1.6_transmem|fly": {
@@ -231555,6 +232115,7 @@
     "cores": null,
     "wall_h_per_1000": 0.0002518926742373636,
     "db_cpu_h_per_db": null,
+    "db_gpu_h_per_db": null,
     "db_n": null
    },
    "kyte_doolittle|w19_t1.6_transmem|mdomestica": {
@@ -231568,6 +232129,7 @@
     "cores": null,
     "wall_h_per_1000": 0.0002518926742373636,
     "db_cpu_h_per_db": null,
+    "db_gpu_h_per_db": null,
     "db_n": null
    },
    "kyte_doolittle|w19_t1.6_transmem|mouse": {
@@ -231581,6 +232143,7 @@
     "cores": null,
     "wall_h_per_1000": 0.0002518926742373636,
     "db_cpu_h_per_db": null,
+    "db_gpu_h_per_db": null,
     "db_n": null
    },
    "kyte_doolittle|w19_t1.6_transmem|ptroglodytes": {
@@ -231594,6 +232157,7 @@
     "cores": null,
     "wall_h_per_1000": 0.0002518926742373636,
     "db_cpu_h_per_db": null,
+    "db_gpu_h_per_db": null,
     "db_n": null
    },
    "kyte_doolittle|w19_t1.6_transmem|rnorvegicus": {
@@ -231607,6 +232171,7 @@
     "cores": null,
     "wall_h_per_1000": 0.0002518926742373636,
     "db_cpu_h_per_db": null,
+    "db_gpu_h_per_db": null,
     "db_n": null
    },
    "kyte_doolittle|w19_t1.6_transmem|worm": {
@@ -231620,6 +232185,7 @@
     "cores": null,
     "wall_h_per_1000": 0.0002518926742373636,
     "db_cpu_h_per_db": null,
+    "db_gpu_h_per_db": null,
     "db_n": null
    },
    "kyte_doolittle|w19_t1.6_transmem|xtropicalis": {
@@ -231633,6 +232199,7 @@
     "cores": null,
     "wall_h_per_1000": 0.0002518926742373636,
     "db_cpu_h_per_db": null,
+    "db_gpu_h_per_db": null,
     "db_n": null
    },
    "kyte_doolittle|w19_t1.6_transmem|yeast": {
@@ -231646,6 +232213,7 @@
     "cores": null,
     "wall_h_per_1000": 0.0002518926742373636,
     "db_cpu_h_per_db": null,
+    "db_gpu_h_per_db": null,
     "db_n": null
    },
    "kyte_doolittle|w19_t1.6_transmem|zebrafish": {
@@ -231659,6 +232227,7 @@
     "cores": null,
     "wall_h_per_1000": 0.0002518926742373636,
     "db_cpu_h_per_db": null,
+    "db_gpu_h_per_db": null,
     "db_n": null
    },
    "metapredict|v3_t0.5_min20_region|all": {
@@ -231672,6 +232241,7 @@
     "cores": null,
     "wall_h_per_1000": 0.01156618793141839,
     "db_cpu_h_per_db": null,
+    "db_gpu_h_per_db": null,
     "db_n": null
    },
    "metapredict|v3_t0.5_min20_region|arabidopsis": {
@@ -231685,6 +232255,7 @@
     "cores": null,
     "wall_h_per_1000": 0.01156618793141839,
     "db_cpu_h_per_db": null,
+    "db_gpu_h_per_db": null,
     "db_n": null
    },
    "metapredict|v3_t0.5_min20_region|btaurus": {
@@ -231698,6 +232269,7 @@
     "cores": null,
     "wall_h_per_1000": 0.01156618793141839,
     "db_cpu_h_per_db": null,
+    "db_gpu_h_per_db": null,
     "db_n": null
    },
    "metapredict|v3_t0.5_min20_region|chicken": {
@@ -231711,6 +232283,7 @@
     "cores": null,
     "wall_h_per_1000": 0.01156618793141839,
     "db_cpu_h_per_db": null,
+    "db_gpu_h_per_db": null,
     "db_n": null
    },
    "metapredict|v3_t0.5_min20_region|ciona": {
@@ -231724,6 +232297,7 @@
     "cores": null,
     "wall_h_per_1000": 0.01156618793141839,
     "db_cpu_h_per_db": null,
+    "db_gpu_h_per_db": null,
     "db_n": null
    },
    "metapredict|v3_t0.5_min20_region|clupus": {
@@ -231737,6 +232311,7 @@
     "cores": null,
     "wall_h_per_1000": 0.01156618793141839,
     "db_cpu_h_per_db": null,
+    "db_gpu_h_per_db": null,
     "db_n": null
    },
    "metapredict|v3_t0.5_min20_region|ecoli": {
@@ -231750,6 +232325,7 @@
     "cores": null,
     "wall_h_per_1000": 0.01156618793141839,
     "db_cpu_h_per_db": null,
+    "db_gpu_h_per_db": null,
     "db_n": null
    },
    "metapredict|v3_t0.5_min20_region|fly": {
@@ -231763,6 +232339,7 @@
     "cores": null,
     "wall_h_per_1000": 0.01156618793141839,
     "db_cpu_h_per_db": null,
+    "db_gpu_h_per_db": null,
     "db_n": null
    },
    "metapredict|v3_t0.5_min20_region|mdomestica": {
@@ -231776,6 +232353,7 @@
     "cores": null,
     "wall_h_per_1000": 0.01156618793141839,
     "db_cpu_h_per_db": null,
+    "db_gpu_h_per_db": null,
     "db_n": null
    },
    "metapredict|v3_t0.5_min20_region|mouse": {
@@ -231789,6 +232367,7 @@
     "cores": null,
     "wall_h_per_1000": 0.01156618793141839,
     "db_cpu_h_per_db": null,
+    "db_gpu_h_per_db": null,
     "db_n": null
    },
    "metapredict|v3_t0.5_min20_region|ptroglodytes": {
@@ -231802,6 +232381,7 @@
     "cores": null,
     "wall_h_per_1000": 0.01156618793141839,
     "db_cpu_h_per_db": null,
+    "db_gpu_h_per_db": null,
     "db_n": null
    },
    "metapredict|v3_t0.5_min20_region|rnorvegicus": {
@@ -231815,6 +232395,7 @@
     "cores": null,
     "wall_h_per_1000": 0.01156618793141839,
     "db_cpu_h_per_db": null,
+    "db_gpu_h_per_db": null,
     "db_n": null
    },
    "metapredict|v3_t0.5_min20_region|worm": {
@@ -231828,6 +232409,7 @@
     "cores": null,
     "wall_h_per_1000": 0.01156618793141839,
     "db_cpu_h_per_db": null,
+    "db_gpu_h_per_db": null,
     "db_n": null
    },
    "metapredict|v3_t0.5_min20_region|xtropicalis": {
@@ -231841,6 +232423,7 @@
     "cores": null,
     "wall_h_per_1000": 0.01156618793141839,
     "db_cpu_h_per_db": null,
+    "db_gpu_h_per_db": null,
     "db_n": null
    },
    "metapredict|v3_t0.5_min20_region|yeast": {
@@ -231854,6 +232437,7 @@
     "cores": null,
     "wall_h_per_1000": 0.01156618793141839,
     "db_cpu_h_per_db": null,
+    "db_gpu_h_per_db": null,
     "db_n": null
    },
    "metapredict|v3_t0.5_min20_region|zebrafish": {
@@ -231867,6 +232451,7 @@
     "cores": null,
     "wall_h_per_1000": 0.01156618793141839,
     "db_cpu_h_per_db": null,
+    "db_gpu_h_per_db": null,
     "db_n": null
    },
    "pfam_family_frequency|length_bin|all": {
@@ -231880,6 +232465,7 @@
     "cores": null,
     "wall_h_per_1000": 0.00041750167000668005,
     "db_cpu_h_per_db": null,
+    "db_gpu_h_per_db": null,
     "db_n": null
    },
    "pfam_family_frequency|length_bin|arabidopsis": {
@@ -231893,6 +232479,7 @@
     "cores": null,
     "wall_h_per_1000": 0.00041750167000668005,
     "db_cpu_h_per_db": null,
+    "db_gpu_h_per_db": null,
     "db_n": null
    },
    "pfam_family_frequency|length_bin|btaurus": {
@@ -231906,6 +232493,7 @@
     "cores": null,
     "wall_h_per_1000": 0.00041750167000668005,
     "db_cpu_h_per_db": null,
+    "db_gpu_h_per_db": null,
     "db_n": null
    },
    "pfam_family_frequency|length_bin|chicken": {
@@ -231919,6 +232507,7 @@
     "cores": null,
     "wall_h_per_1000": 0.00041750167000668005,
     "db_cpu_h_per_db": null,
+    "db_gpu_h_per_db": null,
     "db_n": null
    },
    "pfam_family_frequency|length_bin|ciona": {
@@ -231932,6 +232521,7 @@
     "cores": null,
     "wall_h_per_1000": 0.00041750167000668005,
     "db_cpu_h_per_db": null,
+    "db_gpu_h_per_db": null,
     "db_n": null
    },
    "pfam_family_frequency|length_bin|clupus": {
@@ -231945,6 +232535,7 @@
     "cores": null,
     "wall_h_per_1000": 0.00041750167000668005,
     "db_cpu_h_per_db": null,
+    "db_gpu_h_per_db": null,
     "db_n": null
    },
    "pfam_family_frequency|length_bin|ecoli": {
@@ -231958,6 +232549,7 @@
     "cores": null,
     "wall_h_per_1000": 0.00041750167000668005,
     "db_cpu_h_per_db": null,
+    "db_gpu_h_per_db": null,
     "db_n": null
    },
    "pfam_family_frequency|length_bin|fly": {
@@ -231971,6 +232563,7 @@
     "cores": null,
     "wall_h_per_1000": 0.00041750167000668005,
     "db_cpu_h_per_db": null,
+    "db_gpu_h_per_db": null,
     "db_n": null
    },
    "pfam_family_frequency|length_bin|mdomestica": {
@@ -231984,6 +232577,7 @@
     "cores": null,
     "wall_h_per_1000": 0.00041750167000668005,
     "db_cpu_h_per_db": null,
+    "db_gpu_h_per_db": null,
     "db_n": null
    },
    "pfam_family_frequency|length_bin|mouse": {
@@ -231997,6 +232591,7 @@
     "cores": null,
     "wall_h_per_1000": 0.00041750167000668005,
     "db_cpu_h_per_db": null,
+    "db_gpu_h_per_db": null,
     "db_n": null
    },
    "pfam_family_frequency|length_bin|ptroglodytes": {
@@ -232010,6 +232605,7 @@
     "cores": null,
     "wall_h_per_1000": 0.00041750167000668005,
     "db_cpu_h_per_db": null,
+    "db_gpu_h_per_db": null,
     "db_n": null
    },
    "pfam_family_frequency|length_bin|rnorvegicus": {
@@ -232023,6 +232619,7 @@
     "cores": null,
     "wall_h_per_1000": 0.00041750167000668005,
     "db_cpu_h_per_db": null,
+    "db_gpu_h_per_db": null,
     "db_n": null
    },
    "pfam_family_frequency|length_bin|worm": {
@@ -232036,6 +232633,7 @@
     "cores": null,
     "wall_h_per_1000": 0.00041750167000668005,
     "db_cpu_h_per_db": null,
+    "db_gpu_h_per_db": null,
     "db_n": null
    },
    "pfam_family_frequency|length_bin|xtropicalis": {
@@ -232049,6 +232647,7 @@
     "cores": null,
     "wall_h_per_1000": 0.00041750167000668005,
     "db_cpu_h_per_db": null,
+    "db_gpu_h_per_db": null,
     "db_n": null
    },
    "pfam_family_frequency|length_bin|yeast": {
@@ -232062,6 +232661,7 @@
     "cores": null,
     "wall_h_per_1000": 0.00041750167000668005,
     "db_cpu_h_per_db": null,
+    "db_gpu_h_per_db": null,
     "db_n": null
    },
    "pfam_family_frequency|length_bin|zebrafish": {
@@ -232075,6 +232675,7 @@
     "cores": null,
     "wall_h_per_1000": 0.00041750167000668005,
     "db_cpu_h_per_db": null,
+    "db_gpu_h_per_db": null,
     "db_n": null
    },
    "seg|segmasker_default_repeat|all": {
@@ -232088,6 +232689,7 @@
     "cores": null,
     "wall_h_per_1000": 0.0004965486528612781,
     "db_cpu_h_per_db": null,
+    "db_gpu_h_per_db": null,
     "db_n": null
    },
    "seg|segmasker_default_repeat|arabidopsis": {
@@ -232101,6 +232703,7 @@
     "cores": null,
     "wall_h_per_1000": 0.0004965486528612781,
     "db_cpu_h_per_db": null,
+    "db_gpu_h_per_db": null,
     "db_n": null
    },
    "seg|segmasker_default_repeat|btaurus": {
@@ -232114,6 +232717,7 @@
     "cores": null,
     "wall_h_per_1000": 0.0004965486528612781,
     "db_cpu_h_per_db": null,
+    "db_gpu_h_per_db": null,
     "db_n": null
    },
    "seg|segmasker_default_repeat|chicken": {
@@ -232127,6 +232731,7 @@
     "cores": null,
     "wall_h_per_1000": 0.0004965486528612781,
     "db_cpu_h_per_db": null,
+    "db_gpu_h_per_db": null,
     "db_n": null
    },
    "seg|segmasker_default_repeat|ciona": {
@@ -232140,6 +232745,7 @@
     "cores": null,
     "wall_h_per_1000": 0.0004965486528612781,
     "db_cpu_h_per_db": null,
+    "db_gpu_h_per_db": null,
     "db_n": null
    },
    "seg|segmasker_default_repeat|clupus": {
@@ -232153,6 +232759,7 @@
     "cores": null,
     "wall_h_per_1000": 0.0004965486528612781,
     "db_cpu_h_per_db": null,
+    "db_gpu_h_per_db": null,
     "db_n": null
    },
    "seg|segmasker_default_repeat|ecoli": {
@@ -232166,6 +232773,7 @@
     "cores": null,
     "wall_h_per_1000": 0.0004965486528612781,
     "db_cpu_h_per_db": null,
+    "db_gpu_h_per_db": null,
     "db_n": null
    },
    "seg|segmasker_default_repeat|fly": {
@@ -232179,6 +232787,7 @@
     "cores": null,
     "wall_h_per_1000": 0.0004965486528612781,
     "db_cpu_h_per_db": null,
+    "db_gpu_h_per_db": null,
     "db_n": null
    },
    "seg|segmasker_default_repeat|mdomestica": {
@@ -232192,6 +232801,7 @@
     "cores": null,
     "wall_h_per_1000": 0.0004965486528612781,
     "db_cpu_h_per_db": null,
+    "db_gpu_h_per_db": null,
     "db_n": null
    },
    "seg|segmasker_default_repeat|mouse": {
@@ -232205,6 +232815,7 @@
     "cores": null,
     "wall_h_per_1000": 0.0004965486528612781,
     "db_cpu_h_per_db": null,
+    "db_gpu_h_per_db": null,
     "db_n": null
    },
    "seg|segmasker_default_repeat|ptroglodytes": {
@@ -232218,6 +232829,7 @@
     "cores": null,
     "wall_h_per_1000": 0.0004965486528612781,
     "db_cpu_h_per_db": null,
+    "db_gpu_h_per_db": null,
     "db_n": null
    },
    "seg|segmasker_default_repeat|rnorvegicus": {
@@ -232231,6 +232843,7 @@
     "cores": null,
     "wall_h_per_1000": 0.0004965486528612781,
     "db_cpu_h_per_db": null,
+    "db_gpu_h_per_db": null,
     "db_n": null
    },
    "seg|segmasker_default_repeat|worm": {
@@ -232244,6 +232857,7 @@
     "cores": null,
     "wall_h_per_1000": 0.0004965486528612781,
     "db_cpu_h_per_db": null,
+    "db_gpu_h_per_db": null,
     "db_n": null
    },
    "seg|segmasker_default_repeat|xtropicalis": {
@@ -232257,6 +232871,7 @@
     "cores": null,
     "wall_h_per_1000": 0.0004965486528612781,
     "db_cpu_h_per_db": null,
+    "db_gpu_h_per_db": null,
     "db_n": null
    },
    "seg|segmasker_default_repeat|yeast": {
@@ -232270,6 +232885,7 @@
     "cores": null,
     "wall_h_per_1000": 0.0004965486528612781,
     "db_cpu_h_per_db": null,
+    "db_gpu_h_per_db": null,
     "db_n": null
    },
    "seg|segmasker_default_repeat|zebrafish": {
@@ -232283,6 +232899,7 @@
     "cores": null,
     "wall_h_per_1000": 0.0004965486528612781,
     "db_cpu_h_per_db": null,
+    "db_gpu_h_per_db": null,
     "db_n": null
    },
    "foldseek|3di_aa|arabidopsis": {
@@ -232296,6 +232913,7 @@
     "cores": 16,
     "wall_h_per_1000": 0.00804386550879537,
     "db_cpu_h_per_db": 0.13333333333333333,
+    "db_gpu_h_per_db": null,
     "db_n": 2
    },
    "foldseek|3di_aa|chicken": {
@@ -232309,6 +232927,7 @@
     "cores": 16,
     "wall_h_per_1000": 0.00804386550879537,
     "db_cpu_h_per_db": 0.13333333333333333,
+    "db_gpu_h_per_db": null,
     "db_n": 2
    },
    "foldseek|3di_aa|ciona": {
@@ -232322,6 +232941,7 @@
     "cores": 16,
     "wall_h_per_1000": 0.00804386550879537,
     "db_cpu_h_per_db": 0.13333333333333333,
+    "db_gpu_h_per_db": null,
     "db_n": 2
    },
    "foldseek|3di_aa|ecoli": {
@@ -232335,6 +232955,7 @@
     "cores": 16,
     "wall_h_per_1000": 0.00804386550879537,
     "db_cpu_h_per_db": 0.13333333333333333,
+    "db_gpu_h_per_db": null,
     "db_n": 2
    },
    "foldseek|3di_aa|fly": {
@@ -232348,6 +232969,7 @@
     "cores": 16,
     "wall_h_per_1000": 0.00804386550879537,
     "db_cpu_h_per_db": 0.13333333333333333,
+    "db_gpu_h_per_db": null,
     "db_n": 2
    },
    "foldseek|3di_aa|mouse": {
@@ -232361,6 +232983,7 @@
     "cores": 16,
     "wall_h_per_1000": 0.00804386550879537,
     "db_cpu_h_per_db": 0.13333333333333333,
+    "db_gpu_h_per_db": null,
     "db_n": 2
    },
    "foldseek|3di_aa|rnorvegicus": {
@@ -232374,6 +232997,7 @@
     "cores": 16,
     "wall_h_per_1000": 0.00804386550879537,
     "db_cpu_h_per_db": 0.13333333333333333,
+    "db_gpu_h_per_db": null,
     "db_n": 2
    },
    "foldseek|3di_aa|worm": {
@@ -232387,6 +233011,7 @@
     "cores": 16,
     "wall_h_per_1000": 0.00804386550879537,
     "db_cpu_h_per_db": 0.13333333333333333,
+    "db_gpu_h_per_db": null,
     "db_n": 2
    },
    "foldseek|3di_aa|yeast": {
@@ -232400,6 +233025,7 @@
     "cores": 16,
     "wall_h_per_1000": 0.00804386550879537,
     "db_cpu_h_per_db": 0.13333333333333333,
+    "db_gpu_h_per_db": null,
     "db_n": 2
    },
    "foldseek|3di_aa|zebrafish": {
@@ -232413,6 +233039,7 @@
     "cores": 16,
     "wall_h_per_1000": 0.00804386550879537,
     "db_cpu_h_per_db": 0.13333333333333333,
+    "db_gpu_h_per_db": null,
     "db_n": 2
    },
    "hhblits|single_seq|arabidopsis": {
@@ -232426,6 +233053,7 @@
     "cores": 16,
     "wall_h_per_1000": 1.5524196541230608,
     "db_cpu_h_per_db": 4.41047619047619,
+    "db_gpu_h_per_db": null,
     "db_n": 7
    },
    "hhblits|single_seq|btaurus": {
@@ -232439,6 +233067,7 @@
     "cores": 16,
     "wall_h_per_1000": 1.5524196541230608,
     "db_cpu_h_per_db": 4.41047619047619,
+    "db_gpu_h_per_db": null,
     "db_n": 7
    },
    "hhblits|single_seq|chicken": {
@@ -232452,6 +233081,7 @@
     "cores": 16,
     "wall_h_per_1000": 1.5524196541230608,
     "db_cpu_h_per_db": 4.41047619047619,
+    "db_gpu_h_per_db": null,
     "db_n": 7
    },
    "hhblits|single_seq|ciona": {
@@ -232465,6 +233095,7 @@
     "cores": 16,
     "wall_h_per_1000": 1.5524196541230608,
     "db_cpu_h_per_db": 4.41047619047619,
+    "db_gpu_h_per_db": null,
     "db_n": 7
    },
    "hhblits|single_seq|clupus": {
@@ -232478,6 +233109,7 @@
     "cores": 16,
     "wall_h_per_1000": 1.5524196541230608,
     "db_cpu_h_per_db": 4.41047619047619,
+    "db_gpu_h_per_db": null,
     "db_n": 7
    },
    "hhblits|single_seq|ecoli": {
@@ -232491,6 +233123,7 @@
     "cores": 16,
     "wall_h_per_1000": 1.5524196541230608,
     "db_cpu_h_per_db": 4.41047619047619,
+    "db_gpu_h_per_db": null,
     "db_n": 7
    },
    "hhblits|single_seq|fly": {
@@ -232504,6 +233137,7 @@
     "cores": 16,
     "wall_h_per_1000": 1.5524196541230608,
     "db_cpu_h_per_db": 4.41047619047619,
+    "db_gpu_h_per_db": null,
     "db_n": 7
    },
    "hhblits|single_seq|mdomestica": {
@@ -232517,6 +233151,7 @@
     "cores": 16,
     "wall_h_per_1000": 1.5524196541230608,
     "db_cpu_h_per_db": 4.41047619047619,
+    "db_gpu_h_per_db": null,
     "db_n": 7
    },
    "hhblits|single_seq|mouse": {
@@ -232530,6 +233165,7 @@
     "cores": 16,
     "wall_h_per_1000": 1.5524196541230608,
     "db_cpu_h_per_db": 4.41047619047619,
+    "db_gpu_h_per_db": null,
     "db_n": 7
    },
    "hhblits|single_seq|ptroglodytes": {
@@ -232543,6 +233179,7 @@
     "cores": 16,
     "wall_h_per_1000": 1.5524196541230608,
     "db_cpu_h_per_db": 4.41047619047619,
+    "db_gpu_h_per_db": null,
     "db_n": 7
    },
    "hhblits|single_seq|rnorvegicus": {
@@ -232556,6 +233193,7 @@
     "cores": 16,
     "wall_h_per_1000": 1.5524196541230608,
     "db_cpu_h_per_db": 4.41047619047619,
+    "db_gpu_h_per_db": null,
     "db_n": 7
    },
    "hhblits|single_seq|worm": {
@@ -232569,6 +233207,7 @@
     "cores": 16,
     "wall_h_per_1000": 1.5524196541230608,
     "db_cpu_h_per_db": 4.41047619047619,
+    "db_gpu_h_per_db": null,
     "db_n": 7
    },
    "hhblits|single_seq|xtropicalis": {
@@ -232582,6 +233221,7 @@
     "cores": 16,
     "wall_h_per_1000": 1.5524196541230608,
     "db_cpu_h_per_db": 4.41047619047619,
+    "db_gpu_h_per_db": null,
     "db_n": 7
    },
    "hhblits|single_seq|yeast": {
@@ -232595,6 +233235,7 @@
     "cores": 16,
     "wall_h_per_1000": 1.5524196541230608,
     "db_cpu_h_per_db": 4.41047619047619,
+    "db_gpu_h_per_db": null,
     "db_n": 7
    },
    "hhblits|single_seq|zebrafish": {
@@ -232608,6 +233249,7 @@
     "cores": 16,
     "wall_h_per_1000": 1.5524196541230608,
     "db_cpu_h_per_db": 4.41047619047619,
+    "db_gpu_h_per_db": null,
     "db_n": 7
    },
    "hmmer3_jackhmmer|n3|arabidopsis": {
@@ -232621,6 +233263,7 @@
     "cores": 8,
     "wall_h_per_1000": 0.30562977807466785,
     "db_cpu_h_per_db": null,
+    "db_gpu_h_per_db": null,
     "db_n": null
    },
    "hmmer3_jackhmmer|n3|btaurus": {
@@ -232634,6 +233277,7 @@
     "cores": 8,
     "wall_h_per_1000": 0.30562977807466785,
     "db_cpu_h_per_db": null,
+    "db_gpu_h_per_db": null,
     "db_n": null
    },
    "hmmer3_jackhmmer|n3|chicken": {
@@ -232647,6 +233291,7 @@
     "cores": 8,
     "wall_h_per_1000": 0.30562977807466785,
     "db_cpu_h_per_db": null,
+    "db_gpu_h_per_db": null,
     "db_n": null
    },
    "hmmer3_jackhmmer|n3|ciona": {
@@ -232660,6 +233305,7 @@
     "cores": 8,
     "wall_h_per_1000": 0.30562977807466785,
     "db_cpu_h_per_db": null,
+    "db_gpu_h_per_db": null,
     "db_n": null
    },
    "hmmer3_jackhmmer|n3|clupus": {
@@ -232673,6 +233319,7 @@
     "cores": 8,
     "wall_h_per_1000": 0.30562977807466785,
     "db_cpu_h_per_db": null,
+    "db_gpu_h_per_db": null,
     "db_n": null
    },
    "hmmer3_jackhmmer|n3|ecoli": {
@@ -232686,6 +233333,7 @@
     "cores": 8,
     "wall_h_per_1000": 0.30562977807466785,
     "db_cpu_h_per_db": null,
+    "db_gpu_h_per_db": null,
     "db_n": null
    },
    "hmmer3_jackhmmer|n3|fly": {
@@ -232699,6 +233347,7 @@
     "cores": 8,
     "wall_h_per_1000": 0.30562977807466785,
     "db_cpu_h_per_db": null,
+    "db_gpu_h_per_db": null,
     "db_n": null
    },
    "hmmer3_jackhmmer|n3|mdomestica": {
@@ -232712,6 +233361,7 @@
     "cores": 8,
     "wall_h_per_1000": 0.30562977807466785,
     "db_cpu_h_per_db": null,
+    "db_gpu_h_per_db": null,
     "db_n": null
    },
    "hmmer3_jackhmmer|n3|mouse": {
@@ -232725,6 +233375,7 @@
     "cores": 8,
     "wall_h_per_1000": 0.30562977807466785,
     "db_cpu_h_per_db": null,
+    "db_gpu_h_per_db": null,
     "db_n": null
    },
    "hmmer3_jackhmmer|n3|ptroglodytes": {
@@ -232738,6 +233389,7 @@
     "cores": 8,
     "wall_h_per_1000": 0.30562977807466785,
     "db_cpu_h_per_db": null,
+    "db_gpu_h_per_db": null,
     "db_n": null
    },
    "hmmer3_jackhmmer|n3|rnorvegicus": {
@@ -232751,6 +233403,7 @@
     "cores": 8,
     "wall_h_per_1000": 0.30562977807466785,
     "db_cpu_h_per_db": null,
+    "db_gpu_h_per_db": null,
     "db_n": null
    },
    "hmmer3_jackhmmer|n3|worm": {
@@ -232764,6 +233417,7 @@
     "cores": 8,
     "wall_h_per_1000": 0.30562977807466785,
     "db_cpu_h_per_db": null,
+    "db_gpu_h_per_db": null,
     "db_n": null
    },
    "hmmer3_jackhmmer|n3|xtropicalis": {
@@ -232777,6 +233431,7 @@
     "cores": 8,
     "wall_h_per_1000": 0.30562977807466785,
     "db_cpu_h_per_db": null,
+    "db_gpu_h_per_db": null,
     "db_n": null
    },
    "hmmer3_jackhmmer|n3|yeast": {
@@ -232790,6 +233445,7 @@
     "cores": 8,
     "wall_h_per_1000": 0.30562977807466785,
     "db_cpu_h_per_db": null,
+    "db_gpu_h_per_db": null,
     "db_n": null
    },
    "hmmer3_jackhmmer|n3|zebrafish": {
@@ -232803,6 +233459,7 @@
     "cores": 8,
     "wall_h_per_1000": 0.30562977807466785,
     "db_cpu_h_per_db": null,
+    "db_gpu_h_per_db": null,
     "db_n": null
    },
    "hmmer3_phmmer|default|arabidopsis": {
@@ -232816,6 +233473,7 @@
     "cores": 8,
     "wall_h_per_1000": 0.052067097157277524,
     "db_cpu_h_per_db": null,
+    "db_gpu_h_per_db": null,
     "db_n": null
    },
    "hmmer3_phmmer|default|btaurus": {
@@ -232829,6 +233487,7 @@
     "cores": 8,
     "wall_h_per_1000": 0.052067097157277524,
     "db_cpu_h_per_db": null,
+    "db_gpu_h_per_db": null,
     "db_n": null
    },
    "hmmer3_phmmer|default|chicken": {
@@ -232842,6 +233501,7 @@
     "cores": 8,
     "wall_h_per_1000": 0.052067097157277524,
     "db_cpu_h_per_db": null,
+    "db_gpu_h_per_db": null,
     "db_n": null
    },
    "hmmer3_phmmer|default|ciona": {
@@ -232855,6 +233515,7 @@
     "cores": 8,
     "wall_h_per_1000": 0.052067097157277524,
     "db_cpu_h_per_db": null,
+    "db_gpu_h_per_db": null,
     "db_n": null
    },
    "hmmer3_phmmer|default|clupus": {
@@ -232868,6 +233529,7 @@
     "cores": 8,
     "wall_h_per_1000": 0.052067097157277524,
     "db_cpu_h_per_db": null,
+    "db_gpu_h_per_db": null,
     "db_n": null
    },
    "hmmer3_phmmer|default|ecoli": {
@@ -232881,6 +233543,7 @@
     "cores": 8,
     "wall_h_per_1000": 0.052067097157277524,
     "db_cpu_h_per_db": null,
+    "db_gpu_h_per_db": null,
     "db_n": null
    },
    "hmmer3_phmmer|default|fly": {
@@ -232894,6 +233557,7 @@
     "cores": 8,
     "wall_h_per_1000": 0.052067097157277524,
     "db_cpu_h_per_db": null,
+    "db_gpu_h_per_db": null,
     "db_n": null
    },
    "hmmer3_phmmer|default|mdomestica": {
@@ -232907,6 +233571,7 @@
     "cores": 8,
     "wall_h_per_1000": 0.052067097157277524,
     "db_cpu_h_per_db": null,
+    "db_gpu_h_per_db": null,
     "db_n": null
    },
    "hmmer3_phmmer|default|mouse": {
@@ -232920,6 +233585,7 @@
     "cores": 8,
     "wall_h_per_1000": 0.052067097157277524,
     "db_cpu_h_per_db": null,
+    "db_gpu_h_per_db": null,
     "db_n": null
    },
    "hmmer3_phmmer|default|ptroglodytes": {
@@ -232933,6 +233599,7 @@
     "cores": 8,
     "wall_h_per_1000": 0.052067097157277524,
     "db_cpu_h_per_db": null,
+    "db_gpu_h_per_db": null,
     "db_n": null
    },
    "hmmer3_phmmer|default|rnorvegicus": {
@@ -232946,6 +233613,7 @@
     "cores": 8,
     "wall_h_per_1000": 0.052067097157277524,
     "db_cpu_h_per_db": null,
+    "db_gpu_h_per_db": null,
     "db_n": null
    },
    "hmmer3_phmmer|default|worm": {
@@ -232959,6 +233627,7 @@
     "cores": 8,
     "wall_h_per_1000": 0.052067097157277524,
     "db_cpu_h_per_db": null,
+    "db_gpu_h_per_db": null,
     "db_n": null
    },
    "hmmer3_phmmer|default|xtropicalis": {
@@ -232972,6 +233641,7 @@
     "cores": 8,
     "wall_h_per_1000": 0.052067097157277524,
     "db_cpu_h_per_db": null,
+    "db_gpu_h_per_db": null,
     "db_n": null
    },
    "hmmer3_phmmer|default|yeast": {
@@ -232985,6 +233655,7 @@
     "cores": 8,
     "wall_h_per_1000": 0.052067097157277524,
     "db_cpu_h_per_db": null,
+    "db_gpu_h_per_db": null,
     "db_n": null
    },
    "hmmer3_phmmer|default|zebrafish": {
@@ -232998,6 +233669,7 @@
     "cores": 8,
     "wall_h_per_1000": 0.052067097157277524,
     "db_cpu_h_per_db": null,
+    "db_gpu_h_per_db": null,
     "db_n": null
    },
    "hmmscan|direct|all": {
@@ -233011,6 +233683,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.09713872188822088,
     "db_cpu_h_per_db": null,
+    "db_gpu_h_per_db": null,
     "db_n": null
    },
    "kmerseek|gbmr4_k15_lcFalse|arabidopsis": {
@@ -233024,6 +233697,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.05241408743412751,
     "db_cpu_h_per_db": 0.019962962962962964,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|gbmr4_k15_lcFalse|btaurus": {
@@ -233037,6 +233711,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.05241408743412751,
     "db_cpu_h_per_db": 0.019962962962962964,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|gbmr4_k15_lcFalse|chicken": {
@@ -233050,6 +233725,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.05241408743412751,
     "db_cpu_h_per_db": 0.019962962962962964,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|gbmr4_k15_lcFalse|ciona": {
@@ -233063,6 +233739,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.05241408743412751,
     "db_cpu_h_per_db": 0.019962962962962964,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|gbmr4_k15_lcFalse|clupus": {
@@ -233076,6 +233753,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.05241408743412751,
     "db_cpu_h_per_db": 0.019962962962962964,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|gbmr4_k15_lcFalse|ecoli": {
@@ -233089,6 +233767,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.05241408743412751,
     "db_cpu_h_per_db": 0.019962962962962964,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|gbmr4_k15_lcFalse|fly": {
@@ -233102,6 +233781,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.05241408743412751,
     "db_cpu_h_per_db": 0.019962962962962964,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|gbmr4_k15_lcFalse|mdomestica": {
@@ -233115,6 +233795,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.05241408743412751,
     "db_cpu_h_per_db": 0.019962962962962964,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|gbmr4_k15_lcFalse|mouse": {
@@ -233128,6 +233809,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.05241408743412751,
     "db_cpu_h_per_db": 0.019962962962962964,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|gbmr4_k15_lcFalse|ptroglodytes": {
@@ -233141,6 +233823,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.05241408743412751,
     "db_cpu_h_per_db": 0.019962962962962964,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|gbmr4_k15_lcFalse|rnorvegicus": {
@@ -233154,6 +233837,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.05241408743412751,
     "db_cpu_h_per_db": 0.019962962962962964,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|gbmr4_k15_lcFalse|worm": {
@@ -233167,6 +233851,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.05241408743412751,
     "db_cpu_h_per_db": 0.019962962962962964,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|gbmr4_k15_lcFalse|xtropicalis": {
@@ -233180,6 +233865,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.05241408743412751,
     "db_cpu_h_per_db": 0.019962962962962964,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|gbmr4_k15_lcFalse|yeast": {
@@ -233193,6 +233879,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.05241408743412751,
     "db_cpu_h_per_db": 0.019962962962962964,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|gbmr4_k15_lcFalse|zebrafish": {
@@ -233206,6 +233893,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.05241408743412751,
     "db_cpu_h_per_db": 0.019962962962962964,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|gbmr4_k17_lcFalse|arabidopsis": {
@@ -233219,6 +233907,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.025671713797966303,
     "db_cpu_h_per_db": 0.023685185185185188,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|gbmr4_k17_lcFalse|btaurus": {
@@ -233232,6 +233921,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.025671713797966303,
     "db_cpu_h_per_db": 0.023685185185185188,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|gbmr4_k17_lcFalse|chicken": {
@@ -233245,6 +233935,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.025671713797966303,
     "db_cpu_h_per_db": 0.023685185185185188,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|gbmr4_k17_lcFalse|ciona": {
@@ -233258,6 +233949,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.025671713797966303,
     "db_cpu_h_per_db": 0.023685185185185188,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|gbmr4_k17_lcFalse|clupus": {
@@ -233271,6 +233963,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.025671713797966303,
     "db_cpu_h_per_db": 0.023685185185185188,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|gbmr4_k17_lcFalse|ecoli": {
@@ -233284,6 +233977,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.025671713797966303,
     "db_cpu_h_per_db": 0.023685185185185188,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|gbmr4_k17_lcFalse|fly": {
@@ -233297,6 +233991,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.025671713797966303,
     "db_cpu_h_per_db": 0.023685185185185188,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|gbmr4_k17_lcFalse|mdomestica": {
@@ -233310,6 +234005,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.025671713797966303,
     "db_cpu_h_per_db": 0.023685185185185188,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|gbmr4_k17_lcFalse|mouse": {
@@ -233323,6 +234019,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.025671713797966303,
     "db_cpu_h_per_db": 0.023685185185185188,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|gbmr4_k17_lcFalse|ptroglodytes": {
@@ -233336,6 +234033,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.025671713797966303,
     "db_cpu_h_per_db": 0.023685185185185188,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|gbmr4_k17_lcFalse|rnorvegicus": {
@@ -233349,6 +234047,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.025671713797966303,
     "db_cpu_h_per_db": 0.023685185185185188,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|gbmr4_k17_lcFalse|worm": {
@@ -233362,6 +234061,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.025671713797966303,
     "db_cpu_h_per_db": 0.023685185185185188,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|gbmr4_k17_lcFalse|xtropicalis": {
@@ -233375,6 +234075,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.025671713797966303,
     "db_cpu_h_per_db": 0.023685185185185188,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|gbmr4_k17_lcFalse|yeast": {
@@ -233388,6 +234089,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.025671713797966303,
     "db_cpu_h_per_db": 0.023685185185185188,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|gbmr4_k17_lcFalse|zebrafish": {
@@ -233401,6 +234103,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.025671713797966303,
     "db_cpu_h_per_db": 0.023685185185185188,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|gbmr4_k19_lcFalse|arabidopsis": {
@@ -233414,6 +234117,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.01566095153269502,
     "db_cpu_h_per_db": 0.024055555555555552,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|gbmr4_k19_lcFalse|btaurus": {
@@ -233427,6 +234131,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.01566095153269502,
     "db_cpu_h_per_db": 0.024055555555555552,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|gbmr4_k19_lcFalse|chicken": {
@@ -233440,6 +234145,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.01566095153269502,
     "db_cpu_h_per_db": 0.024055555555555552,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|gbmr4_k19_lcFalse|ciona": {
@@ -233453,6 +234159,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.01566095153269502,
     "db_cpu_h_per_db": 0.024055555555555552,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|gbmr4_k19_lcFalse|clupus": {
@@ -233466,6 +234173,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.01566095153269502,
     "db_cpu_h_per_db": 0.024055555555555552,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|gbmr4_k19_lcFalse|ecoli": {
@@ -233479,6 +234187,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.01566095153269502,
     "db_cpu_h_per_db": 0.024055555555555552,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|gbmr4_k19_lcFalse|fly": {
@@ -233492,6 +234201,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.01566095153269502,
     "db_cpu_h_per_db": 0.024055555555555552,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|gbmr4_k19_lcFalse|mdomestica": {
@@ -233505,6 +234215,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.01566095153269502,
     "db_cpu_h_per_db": 0.024055555555555552,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|gbmr4_k19_lcFalse|mouse": {
@@ -233518,6 +234229,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.01566095153269502,
     "db_cpu_h_per_db": 0.024055555555555552,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|gbmr4_k19_lcFalse|ptroglodytes": {
@@ -233531,6 +234243,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.01566095153269502,
     "db_cpu_h_per_db": 0.024055555555555552,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|gbmr4_k19_lcFalse|rnorvegicus": {
@@ -233544,6 +234257,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.01566095153269502,
     "db_cpu_h_per_db": 0.024055555555555552,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|gbmr4_k19_lcFalse|worm": {
@@ -233557,6 +234271,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.01566095153269502,
     "db_cpu_h_per_db": 0.024055555555555552,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|gbmr4_k19_lcFalse|xtropicalis": {
@@ -233570,6 +234285,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.01566095153269502,
     "db_cpu_h_per_db": 0.024055555555555552,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|gbmr4_k19_lcFalse|yeast": {
@@ -233583,6 +234299,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.01566095153269502,
     "db_cpu_h_per_db": 0.024055555555555552,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|gbmr4_k19_lcFalse|zebrafish": {
@@ -233596,6 +234313,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.01566095153269502,
     "db_cpu_h_per_db": 0.024055555555555552,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|gbmr4_k21_lcFalse|arabidopsis": {
@@ -233609,6 +234327,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.013792399614042902,
     "db_cpu_h_per_db": 0.024444444444444446,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|gbmr4_k21_lcFalse|btaurus": {
@@ -233622,6 +234341,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.013792399614042902,
     "db_cpu_h_per_db": 0.024444444444444446,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|gbmr4_k21_lcFalse|chicken": {
@@ -233635,6 +234355,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.013792399614042902,
     "db_cpu_h_per_db": 0.024444444444444446,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|gbmr4_k21_lcFalse|ciona": {
@@ -233648,6 +234369,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.013792399614042902,
     "db_cpu_h_per_db": 0.024444444444444446,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|gbmr4_k21_lcFalse|clupus": {
@@ -233661,6 +234383,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.013792399614042902,
     "db_cpu_h_per_db": 0.024444444444444446,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|gbmr4_k21_lcFalse|ecoli": {
@@ -233674,6 +234397,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.013792399614042902,
     "db_cpu_h_per_db": 0.024444444444444446,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|gbmr4_k21_lcFalse|fly": {
@@ -233687,6 +234411,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.013792399614042902,
     "db_cpu_h_per_db": 0.024444444444444446,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|gbmr4_k21_lcFalse|mdomestica": {
@@ -233700,6 +234425,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.013792399614042902,
     "db_cpu_h_per_db": 0.024444444444444446,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|gbmr4_k21_lcFalse|mouse": {
@@ -233713,6 +234439,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.013792399614042902,
     "db_cpu_h_per_db": 0.024444444444444446,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|gbmr4_k21_lcFalse|ptroglodytes": {
@@ -233726,6 +234453,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.013792399614042902,
     "db_cpu_h_per_db": 0.024444444444444446,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|gbmr4_k21_lcFalse|rnorvegicus": {
@@ -233739,6 +234467,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.013792399614042902,
     "db_cpu_h_per_db": 0.024444444444444446,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|gbmr4_k21_lcFalse|worm": {
@@ -233752,6 +234481,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.013792399614042902,
     "db_cpu_h_per_db": 0.024444444444444446,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|gbmr4_k21_lcFalse|xtropicalis": {
@@ -233765,6 +234495,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.013792399614042902,
     "db_cpu_h_per_db": 0.024444444444444446,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|gbmr4_k21_lcFalse|yeast": {
@@ -233778,6 +234509,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.013792399614042902,
     "db_cpu_h_per_db": 0.024444444444444446,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|gbmr4_k21_lcFalse|zebrafish": {
@@ -233791,6 +234523,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.013792399614042902,
     "db_cpu_h_per_db": 0.024444444444444446,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|hp_thomas_dill2_k24_lcFalse|arabidopsis": {
@@ -233804,6 +234537,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.02438580865434573,
     "db_cpu_h_per_db": 0.02151851851851852,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|hp_thomas_dill2_k24_lcFalse|btaurus": {
@@ -233817,6 +234551,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.02438580865434573,
     "db_cpu_h_per_db": 0.02151851851851852,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|hp_thomas_dill2_k24_lcFalse|chicken": {
@@ -233830,6 +234565,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.02438580865434573,
     "db_cpu_h_per_db": 0.02151851851851852,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|hp_thomas_dill2_k24_lcFalse|ciona": {
@@ -233843,6 +234579,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.02438580865434573,
     "db_cpu_h_per_db": 0.02151851851851852,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|hp_thomas_dill2_k24_lcFalse|clupus": {
@@ -233856,6 +234593,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.02438580865434573,
     "db_cpu_h_per_db": 0.02151851851851852,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|hp_thomas_dill2_k24_lcFalse|ecoli": {
@@ -233869,6 +234607,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.02438580865434573,
     "db_cpu_h_per_db": 0.02151851851851852,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|hp_thomas_dill2_k24_lcFalse|fly": {
@@ -233882,6 +234621,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.02438580865434573,
     "db_cpu_h_per_db": 0.02151851851851852,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|hp_thomas_dill2_k24_lcFalse|mdomestica": {
@@ -233895,6 +234635,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.02438580865434573,
     "db_cpu_h_per_db": 0.02151851851851852,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|hp_thomas_dill2_k24_lcFalse|mouse": {
@@ -233908,6 +234649,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.02438580865434573,
     "db_cpu_h_per_db": 0.02151851851851852,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|hp_thomas_dill2_k24_lcFalse|ptroglodytes": {
@@ -233921,6 +234663,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.02438580865434573,
     "db_cpu_h_per_db": 0.02151851851851852,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|hp_thomas_dill2_k24_lcFalse|rnorvegicus": {
@@ -233934,6 +234677,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.02438580865434573,
     "db_cpu_h_per_db": 0.02151851851851852,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|hp_thomas_dill2_k24_lcFalse|worm": {
@@ -233947,6 +234691,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.02438580865434573,
     "db_cpu_h_per_db": 0.02151851851851852,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|hp_thomas_dill2_k24_lcFalse|xtropicalis": {
@@ -233960,6 +234705,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.02438580865434573,
     "db_cpu_h_per_db": 0.02151851851851852,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|hp_thomas_dill2_k24_lcFalse|yeast": {
@@ -233973,6 +234719,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.02438580865434573,
     "db_cpu_h_per_db": 0.02151851851851852,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|hp_thomas_dill2_k24_lcFalse|zebrafish": {
@@ -233986,6 +234733,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.02438580865434573,
     "db_cpu_h_per_db": 0.02151851851851852,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|hp_thomas_dill2_k27_lcFalse|arabidopsis": {
@@ -233999,6 +234747,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.016317820826838865,
     "db_cpu_h_per_db": 0.024555555555555553,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|hp_thomas_dill2_k27_lcFalse|btaurus": {
@@ -234012,6 +234761,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.016317820826838865,
     "db_cpu_h_per_db": 0.024555555555555553,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|hp_thomas_dill2_k27_lcFalse|chicken": {
@@ -234025,6 +234775,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.016317820826838865,
     "db_cpu_h_per_db": 0.024555555555555553,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|hp_thomas_dill2_k27_lcFalse|ciona": {
@@ -234038,6 +234789,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.016317820826838865,
     "db_cpu_h_per_db": 0.024555555555555553,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|hp_thomas_dill2_k27_lcFalse|clupus": {
@@ -234051,6 +234803,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.016317820826838865,
     "db_cpu_h_per_db": 0.024555555555555553,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|hp_thomas_dill2_k27_lcFalse|ecoli": {
@@ -234064,6 +234817,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.016317820826838865,
     "db_cpu_h_per_db": 0.024555555555555553,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|hp_thomas_dill2_k27_lcFalse|fly": {
@@ -234077,6 +234831,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.016317820826838865,
     "db_cpu_h_per_db": 0.024555555555555553,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|hp_thomas_dill2_k27_lcFalse|mdomestica": {
@@ -234090,6 +234845,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.016317820826838865,
     "db_cpu_h_per_db": 0.024555555555555553,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|hp_thomas_dill2_k27_lcFalse|mouse": {
@@ -234103,6 +234859,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.016317820826838865,
     "db_cpu_h_per_db": 0.024555555555555553,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|hp_thomas_dill2_k27_lcFalse|ptroglodytes": {
@@ -234116,6 +234873,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.016317820826838865,
     "db_cpu_h_per_db": 0.024555555555555553,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|hp_thomas_dill2_k27_lcFalse|rnorvegicus": {
@@ -234129,6 +234887,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.016317820826838865,
     "db_cpu_h_per_db": 0.024555555555555553,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|hp_thomas_dill2_k27_lcFalse|worm": {
@@ -234142,6 +234901,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.016317820826838865,
     "db_cpu_h_per_db": 0.024555555555555553,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|hp_thomas_dill2_k27_lcFalse|xtropicalis": {
@@ -234155,6 +234915,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.016317820826838865,
     "db_cpu_h_per_db": 0.024555555555555553,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|hp_thomas_dill2_k27_lcFalse|yeast": {
@@ -234168,6 +234929,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.016317820826838865,
     "db_cpu_h_per_db": 0.024555555555555553,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|hp_thomas_dill2_k27_lcFalse|zebrafish": {
@@ -234181,6 +234943,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.016317820826838865,
     "db_cpu_h_per_db": 0.024555555555555553,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|hp_thomas_dill2_k30_lcFalse|arabidopsis": {
@@ -234194,6 +234957,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.012940696207229273,
     "db_cpu_h_per_db": 0.025703703703703704,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|hp_thomas_dill2_k30_lcFalse|btaurus": {
@@ -234207,6 +234971,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.012940696207229273,
     "db_cpu_h_per_db": 0.025703703703703704,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|hp_thomas_dill2_k30_lcFalse|chicken": {
@@ -234220,6 +234985,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.012940696207229273,
     "db_cpu_h_per_db": 0.025703703703703704,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|hp_thomas_dill2_k30_lcFalse|ciona": {
@@ -234233,6 +234999,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.012940696207229273,
     "db_cpu_h_per_db": 0.025703703703703704,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|hp_thomas_dill2_k30_lcFalse|clupus": {
@@ -234246,6 +235013,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.012940696207229273,
     "db_cpu_h_per_db": 0.025703703703703704,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|hp_thomas_dill2_k30_lcFalse|ecoli": {
@@ -234259,6 +235027,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.012940696207229273,
     "db_cpu_h_per_db": 0.025703703703703704,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|hp_thomas_dill2_k30_lcFalse|fly": {
@@ -234272,6 +235041,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.012940696207229273,
     "db_cpu_h_per_db": 0.025703703703703704,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|hp_thomas_dill2_k30_lcFalse|mdomestica": {
@@ -234285,6 +235055,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.012940696207229273,
     "db_cpu_h_per_db": 0.025703703703703704,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|hp_thomas_dill2_k30_lcFalse|mouse": {
@@ -234298,6 +235069,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.012940696207229273,
     "db_cpu_h_per_db": 0.025703703703703704,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|hp_thomas_dill2_k30_lcFalse|ptroglodytes": {
@@ -234311,6 +235083,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.012940696207229273,
     "db_cpu_h_per_db": 0.025703703703703704,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|hp_thomas_dill2_k30_lcFalse|rnorvegicus": {
@@ -234324,6 +235097,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.012940696207229273,
     "db_cpu_h_per_db": 0.025703703703703704,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|hp_thomas_dill2_k30_lcFalse|worm": {
@@ -234337,6 +235111,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.012940696207229273,
     "db_cpu_h_per_db": 0.025703703703703704,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|hp_thomas_dill2_k30_lcFalse|xtropicalis": {
@@ -234350,6 +235125,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.012940696207229273,
     "db_cpu_h_per_db": 0.025703703703703704,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|hp_thomas_dill2_k30_lcFalse|yeast": {
@@ -234363,6 +235139,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.012940696207229273,
     "db_cpu_h_per_db": 0.025703703703703704,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|hp_thomas_dill2_k30_lcFalse|zebrafish": {
@@ -234376,6 +235153,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.012940696207229273,
     "db_cpu_h_per_db": 0.025703703703703704,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|protein20_k6_lcFalse|arabidopsis": {
@@ -234389,6 +235167,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.014618125139167224,
     "db_cpu_h_per_db": 0.025462962962962965,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|protein20_k6_lcFalse|btaurus": {
@@ -234402,6 +235181,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.014618125139167224,
     "db_cpu_h_per_db": 0.025462962962962965,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|protein20_k6_lcFalse|chicken": {
@@ -234415,6 +235195,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.014618125139167224,
     "db_cpu_h_per_db": 0.025462962962962965,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|protein20_k6_lcFalse|ciona": {
@@ -234428,6 +235209,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.014618125139167224,
     "db_cpu_h_per_db": 0.025462962962962965,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|protein20_k6_lcFalse|clupus": {
@@ -234441,6 +235223,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.014618125139167224,
     "db_cpu_h_per_db": 0.025462962962962965,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|protein20_k6_lcFalse|ecoli": {
@@ -234454,6 +235237,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.014618125139167224,
     "db_cpu_h_per_db": 0.025462962962962965,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|protein20_k6_lcFalse|fly": {
@@ -234467,6 +235251,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.014618125139167224,
     "db_cpu_h_per_db": 0.025462962962962965,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|protein20_k6_lcFalse|mdomestica": {
@@ -234480,6 +235265,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.014618125139167224,
     "db_cpu_h_per_db": 0.025462962962962965,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|protein20_k6_lcFalse|mouse": {
@@ -234493,6 +235279,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.014618125139167224,
     "db_cpu_h_per_db": 0.025462962962962965,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|protein20_k6_lcFalse|ptroglodytes": {
@@ -234506,6 +235293,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.014618125139167224,
     "db_cpu_h_per_db": 0.025462962962962965,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|protein20_k6_lcFalse|rnorvegicus": {
@@ -234519,6 +235307,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.014618125139167224,
     "db_cpu_h_per_db": 0.025462962962962965,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|protein20_k6_lcFalse|worm": {
@@ -234532,6 +235321,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.014618125139167224,
     "db_cpu_h_per_db": 0.025462962962962965,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|protein20_k6_lcFalse|xtropicalis": {
@@ -234545,6 +235335,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.014618125139167224,
     "db_cpu_h_per_db": 0.025462962962962965,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|protein20_k6_lcFalse|yeast": {
@@ -234558,6 +235349,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.014618125139167224,
     "db_cpu_h_per_db": 0.025462962962962965,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|protein20_k6_lcFalse|zebrafish": {
@@ -234571,6 +235363,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.014618125139167224,
     "db_cpu_h_per_db": 0.025462962962962965,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|protein20_k7_lcFalse|arabidopsis": {
@@ -234584,6 +235377,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.012064870481704149,
     "db_cpu_h_per_db": 0.024388888888888887,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|protein20_k7_lcFalse|btaurus": {
@@ -234597,6 +235391,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.012064870481704149,
     "db_cpu_h_per_db": 0.024388888888888887,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|protein20_k7_lcFalse|chicken": {
@@ -234610,6 +235405,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.012064870481704149,
     "db_cpu_h_per_db": 0.024388888888888887,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|protein20_k7_lcFalse|ciona": {
@@ -234623,6 +235419,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.012064870481704149,
     "db_cpu_h_per_db": 0.024388888888888887,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|protein20_k7_lcFalse|clupus": {
@@ -234636,6 +235433,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.012064870481704149,
     "db_cpu_h_per_db": 0.024388888888888887,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|protein20_k7_lcFalse|ecoli": {
@@ -234649,6 +235447,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.012064870481704149,
     "db_cpu_h_per_db": 0.024388888888888887,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|protein20_k7_lcFalse|fly": {
@@ -234662,6 +235461,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.012064870481704149,
     "db_cpu_h_per_db": 0.024388888888888887,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|protein20_k7_lcFalse|mdomestica": {
@@ -234675,6 +235475,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.012064870481704149,
     "db_cpu_h_per_db": 0.024388888888888887,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|protein20_k7_lcFalse|mouse": {
@@ -234688,6 +235489,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.012064870481704149,
     "db_cpu_h_per_db": 0.024388888888888887,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|protein20_k7_lcFalse|ptroglodytes": {
@@ -234701,6 +235503,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.012064870481704149,
     "db_cpu_h_per_db": 0.024388888888888887,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|protein20_k7_lcFalse|rnorvegicus": {
@@ -234714,6 +235517,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.012064870481704149,
     "db_cpu_h_per_db": 0.024388888888888887,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|protein20_k7_lcFalse|worm": {
@@ -234727,6 +235531,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.012064870481704149,
     "db_cpu_h_per_db": 0.024388888888888887,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|protein20_k7_lcFalse|xtropicalis": {
@@ -234740,6 +235545,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.012064870481704149,
     "db_cpu_h_per_db": 0.024388888888888887,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|protein20_k7_lcFalse|yeast": {
@@ -234753,6 +235559,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.012064870481704149,
     "db_cpu_h_per_db": 0.024388888888888887,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|protein20_k7_lcFalse|zebrafish": {
@@ -234766,6 +235573,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.012064870481704149,
     "db_cpu_h_per_db": 0.024388888888888887,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|protein20_k8_lcFalse|arabidopsis": {
@@ -234779,6 +235587,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.009348326282194019,
     "db_cpu_h_per_db": 0.02785185185185185,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|protein20_k8_lcFalse|btaurus": {
@@ -234792,6 +235601,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.009348326282194019,
     "db_cpu_h_per_db": 0.02785185185185185,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|protein20_k8_lcFalse|chicken": {
@@ -234805,6 +235615,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.009348326282194019,
     "db_cpu_h_per_db": 0.02785185185185185,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|protein20_k8_lcFalse|ciona": {
@@ -234818,6 +235629,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.009348326282194019,
     "db_cpu_h_per_db": 0.02785185185185185,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|protein20_k8_lcFalse|clupus": {
@@ -234831,6 +235643,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.009348326282194019,
     "db_cpu_h_per_db": 0.02785185185185185,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|protein20_k8_lcFalse|ecoli": {
@@ -234844,6 +235657,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.009348326282194019,
     "db_cpu_h_per_db": 0.02785185185185185,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|protein20_k8_lcFalse|fly": {
@@ -234857,6 +235671,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.009348326282194019,
     "db_cpu_h_per_db": 0.02785185185185185,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|protein20_k8_lcFalse|mdomestica": {
@@ -234870,6 +235685,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.009348326282194019,
     "db_cpu_h_per_db": 0.02785185185185185,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|protein20_k8_lcFalse|mouse": {
@@ -234883,6 +235699,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.009348326282194019,
     "db_cpu_h_per_db": 0.02785185185185185,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|protein20_k8_lcFalse|ptroglodytes": {
@@ -234896,6 +235713,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.009348326282194019,
     "db_cpu_h_per_db": 0.02785185185185185,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|protein20_k8_lcFalse|rnorvegicus": {
@@ -234909,6 +235727,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.009348326282194019,
     "db_cpu_h_per_db": 0.02785185185185185,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|protein20_k8_lcFalse|worm": {
@@ -234922,6 +235741,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.009348326282194019,
     "db_cpu_h_per_db": 0.02785185185185185,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|protein20_k8_lcFalse|xtropicalis": {
@@ -234935,6 +235755,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.009348326282194019,
     "db_cpu_h_per_db": 0.02785185185185185,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|protein20_k8_lcFalse|yeast": {
@@ -234948,6 +235769,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.009348326282194019,
     "db_cpu_h_per_db": 0.02785185185185185,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|protein20_k8_lcFalse|zebrafish": {
@@ -234961,6 +235783,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.009348326282194019,
     "db_cpu_h_per_db": 0.02785185185185185,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|wwmj5_k11_lcFalse|arabidopsis": {
@@ -234974,6 +235797,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.015332516885623095,
     "db_cpu_h_per_db": 0.020851851851851854,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|wwmj5_k11_lcFalse|btaurus": {
@@ -234987,6 +235811,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.015332516885623095,
     "db_cpu_h_per_db": 0.020851851851851854,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|wwmj5_k11_lcFalse|chicken": {
@@ -235000,6 +235825,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.015332516885623095,
     "db_cpu_h_per_db": 0.020851851851851854,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|wwmj5_k11_lcFalse|ciona": {
@@ -235013,6 +235839,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.015332516885623095,
     "db_cpu_h_per_db": 0.020851851851851854,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|wwmj5_k11_lcFalse|clupus": {
@@ -235026,6 +235853,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.015332516885623095,
     "db_cpu_h_per_db": 0.020851851851851854,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|wwmj5_k11_lcFalse|ecoli": {
@@ -235039,6 +235867,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.015332516885623095,
     "db_cpu_h_per_db": 0.020851851851851854,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|wwmj5_k11_lcFalse|fly": {
@@ -235052,6 +235881,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.015332516885623095,
     "db_cpu_h_per_db": 0.020851851851851854,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|wwmj5_k11_lcFalse|mdomestica": {
@@ -235065,6 +235895,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.015332516885623095,
     "db_cpu_h_per_db": 0.020851851851851854,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|wwmj5_k11_lcFalse|mouse": {
@@ -235078,6 +235909,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.015332516885623095,
     "db_cpu_h_per_db": 0.020851851851851854,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|wwmj5_k11_lcFalse|ptroglodytes": {
@@ -235091,6 +235923,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.015332516885623095,
     "db_cpu_h_per_db": 0.020851851851851854,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|wwmj5_k11_lcFalse|rnorvegicus": {
@@ -235104,6 +235937,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.015332516885623095,
     "db_cpu_h_per_db": 0.020851851851851854,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|wwmj5_k11_lcFalse|worm": {
@@ -235117,6 +235951,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.015332516885623095,
     "db_cpu_h_per_db": 0.020851851851851854,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|wwmj5_k11_lcFalse|xtropicalis": {
@@ -235130,6 +235965,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.015332516885623095,
     "db_cpu_h_per_db": 0.020851851851851854,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|wwmj5_k11_lcFalse|yeast": {
@@ -235143,6 +235979,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.015332516885623095,
     "db_cpu_h_per_db": 0.020851851851851854,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|wwmj5_k11_lcFalse|zebrafish": {
@@ -235156,6 +235993,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.015332516885623095,
     "db_cpu_h_per_db": 0.020851851851851854,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|wwmj5_k12_lcFalse|arabidopsis": {
@@ -235169,6 +236007,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.013935277963334075,
     "db_cpu_h_per_db": 0.023407407407407408,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|wwmj5_k12_lcFalse|btaurus": {
@@ -235182,6 +236021,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.013935277963334075,
     "db_cpu_h_per_db": 0.023407407407407408,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|wwmj5_k12_lcFalse|chicken": {
@@ -235195,6 +236035,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.013935277963334075,
     "db_cpu_h_per_db": 0.023407407407407408,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|wwmj5_k12_lcFalse|ciona": {
@@ -235208,6 +236049,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.013935277963334075,
     "db_cpu_h_per_db": 0.023407407407407408,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|wwmj5_k12_lcFalse|clupus": {
@@ -235221,6 +236063,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.013935277963334075,
     "db_cpu_h_per_db": 0.023407407407407408,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|wwmj5_k12_lcFalse|ecoli": {
@@ -235234,6 +236077,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.013935277963334075,
     "db_cpu_h_per_db": 0.023407407407407408,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|wwmj5_k12_lcFalse|fly": {
@@ -235247,6 +236091,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.013935277963334075,
     "db_cpu_h_per_db": 0.023407407407407408,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|wwmj5_k12_lcFalse|mdomestica": {
@@ -235260,6 +236105,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.013935277963334075,
     "db_cpu_h_per_db": 0.023407407407407408,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|wwmj5_k12_lcFalse|mouse": {
@@ -235273,6 +236119,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.013935277963334075,
     "db_cpu_h_per_db": 0.023407407407407408,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|wwmj5_k12_lcFalse|ptroglodytes": {
@@ -235286,6 +236133,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.013935277963334075,
     "db_cpu_h_per_db": 0.023407407407407408,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|wwmj5_k12_lcFalse|rnorvegicus": {
@@ -235299,6 +236147,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.013935277963334075,
     "db_cpu_h_per_db": 0.023407407407407408,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|wwmj5_k12_lcFalse|worm": {
@@ -235312,6 +236161,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.013935277963334075,
     "db_cpu_h_per_db": 0.023407407407407408,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|wwmj5_k12_lcFalse|xtropicalis": {
@@ -235325,6 +236175,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.013935277963334075,
     "db_cpu_h_per_db": 0.023407407407407408,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|wwmj5_k12_lcFalse|yeast": {
@@ -235338,6 +236189,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.013935277963334075,
     "db_cpu_h_per_db": 0.023407407407407408,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|wwmj5_k12_lcFalse|zebrafish": {
@@ -235351,6 +236203,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.013935277963334075,
     "db_cpu_h_per_db": 0.023407407407407408,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|wwmj5_k14_lcFalse|arabidopsis": {
@@ -235364,6 +236217,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.01005715133971647,
     "db_cpu_h_per_db": 0.026777777777777775,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|wwmj5_k14_lcFalse|btaurus": {
@@ -235377,6 +236231,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.01005715133971647,
     "db_cpu_h_per_db": 0.026777777777777775,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|wwmj5_k14_lcFalse|chicken": {
@@ -235390,6 +236245,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.01005715133971647,
     "db_cpu_h_per_db": 0.026777777777777775,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|wwmj5_k14_lcFalse|ciona": {
@@ -235403,6 +236259,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.01005715133971647,
     "db_cpu_h_per_db": 0.026777777777777775,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|wwmj5_k14_lcFalse|clupus": {
@@ -235416,6 +236273,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.01005715133971647,
     "db_cpu_h_per_db": 0.026777777777777775,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|wwmj5_k14_lcFalse|ecoli": {
@@ -235429,6 +236287,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.01005715133971647,
     "db_cpu_h_per_db": 0.026777777777777775,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|wwmj5_k14_lcFalse|fly": {
@@ -235442,6 +236301,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.01005715133971647,
     "db_cpu_h_per_db": 0.026777777777777775,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|wwmj5_k14_lcFalse|mdomestica": {
@@ -235455,6 +236315,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.01005715133971647,
     "db_cpu_h_per_db": 0.026777777777777775,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|wwmj5_k14_lcFalse|mouse": {
@@ -235468,6 +236329,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.01005715133971647,
     "db_cpu_h_per_db": 0.026777777777777775,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|wwmj5_k14_lcFalse|ptroglodytes": {
@@ -235481,6 +236343,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.01005715133971647,
     "db_cpu_h_per_db": 0.026777777777777775,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|wwmj5_k14_lcFalse|rnorvegicus": {
@@ -235494,6 +236357,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.01005715133971647,
     "db_cpu_h_per_db": 0.026777777777777775,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|wwmj5_k14_lcFalse|worm": {
@@ -235507,6 +236371,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.01005715133971647,
     "db_cpu_h_per_db": 0.026777777777777775,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|wwmj5_k14_lcFalse|xtropicalis": {
@@ -235520,6 +236385,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.01005715133971647,
     "db_cpu_h_per_db": 0.026777777777777775,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|wwmj5_k14_lcFalse|yeast": {
@@ -235533,6 +236399,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.01005715133971647,
     "db_cpu_h_per_db": 0.026777777777777775,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|wwmj5_k14_lcFalse|zebrafish": {
@@ -235546,6 +236413,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.01005715133971647,
     "db_cpu_h_per_db": 0.026777777777777775,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|wwmj5_k15_lcFalse|arabidopsis": {
@@ -235559,6 +236427,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.00953759370593038,
     "db_cpu_h_per_db": 0.024240740740740743,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|wwmj5_k15_lcFalse|btaurus": {
@@ -235572,6 +236441,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.00953759370593038,
     "db_cpu_h_per_db": 0.024240740740740743,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|wwmj5_k15_lcFalse|chicken": {
@@ -235585,6 +236455,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.00953759370593038,
     "db_cpu_h_per_db": 0.024240740740740743,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|wwmj5_k15_lcFalse|ciona": {
@@ -235598,6 +236469,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.00953759370593038,
     "db_cpu_h_per_db": 0.024240740740740743,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|wwmj5_k15_lcFalse|clupus": {
@@ -235611,6 +236483,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.00953759370593038,
     "db_cpu_h_per_db": 0.024240740740740743,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|wwmj5_k15_lcFalse|ecoli": {
@@ -235624,6 +236497,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.00953759370593038,
     "db_cpu_h_per_db": 0.024240740740740743,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|wwmj5_k15_lcFalse|fly": {
@@ -235637,6 +236511,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.00953759370593038,
     "db_cpu_h_per_db": 0.024240740740740743,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|wwmj5_k15_lcFalse|mdomestica": {
@@ -235650,6 +236525,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.00953759370593038,
     "db_cpu_h_per_db": 0.024240740740740743,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|wwmj5_k15_lcFalse|mouse": {
@@ -235663,6 +236539,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.00953759370593038,
     "db_cpu_h_per_db": 0.024240740740740743,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|wwmj5_k15_lcFalse|ptroglodytes": {
@@ -235676,6 +236553,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.00953759370593038,
     "db_cpu_h_per_db": 0.024240740740740743,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|wwmj5_k15_lcFalse|rnorvegicus": {
@@ -235689,6 +236567,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.00953759370593038,
     "db_cpu_h_per_db": 0.024240740740740743,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|wwmj5_k15_lcFalse|worm": {
@@ -235702,6 +236581,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.00953759370593038,
     "db_cpu_h_per_db": 0.024240740740740743,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|wwmj5_k15_lcFalse|xtropicalis": {
@@ -235715,6 +236595,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.00953759370593038,
     "db_cpu_h_per_db": 0.024240740740740743,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|wwmj5_k15_lcFalse|yeast": {
@@ -235728,6 +236609,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.00953759370593038,
     "db_cpu_h_per_db": 0.024240740740740743,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek|wwmj5_k15_lcFalse|zebrafish": {
@@ -235741,6 +236623,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.00953759370593038,
     "db_cpu_h_per_db": 0.024240740740740743,
+    "db_gpu_h_per_db": null,
     "db_n": 6
    },
    "kmerseek_06_pilot|dayhoff6_k9_lcFalse|mouse": {
@@ -235754,6 +236637,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.11453462480516588,
     "db_cpu_h_per_db": 0.3827777777777778,
+    "db_gpu_h_per_db": 0.0,
     "db_n": 2
    },
    "kmerseek_06_pilot|dayhoff6_k9_lcFalse|zebrafish": {
@@ -235767,6 +236651,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.11453462480516588,
     "db_cpu_h_per_db": 0.3827777777777778,
+    "db_gpu_h_per_db": 0.0,
     "db_n": 2
    },
    "kmerseek_06_pilot|hp_thomas_dill2_k19_lcFalse|mouse": {
@@ -235780,6 +236665,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.15280561122244488,
     "db_cpu_h_per_db": 0.5161111111111111,
+    "db_gpu_h_per_db": 0.0,
     "db_n": 2
    },
    "kmerseek_06_pilot|hp_thomas_dill2_k19_lcFalse|zebrafish": {
@@ -235793,6 +236679,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.15280561122244488,
     "db_cpu_h_per_db": 0.5161111111111111,
+    "db_gpu_h_per_db": 0.0,
     "db_n": 2
    },
    "kmerseek_06_pilot|hp_thomas_dill2_k30_lcFalse|mouse": {
@@ -235806,6 +236693,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.007000111333778668,
     "db_cpu_h_per_db": 0.024388888888888887,
+    "db_gpu_h_per_db": 0.0,
     "db_n": 2
    },
    "kmerseek_06_pilot|hp_thomas_dill2_k30_lcFalse|zebrafish": {
@@ -235819,6 +236707,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.007000111333778668,
     "db_cpu_h_per_db": 0.024388888888888887,
+    "db_gpu_h_per_db": 0.0,
     "db_n": 2
    },
    "kmerseek_06_pilot|protein20_k5_lcFalse|mouse": {
@@ -235832,6 +236721,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.0410543308839902,
     "db_cpu_h_per_db": 0.3838888888888889,
+    "db_gpu_h_per_db": 0.0,
     "db_n": 2
    },
    "kmerseek_06_pilot|protein20_k5_lcFalse|zebrafish": {
@@ -235845,6 +236735,7 @@
     "cores": 4,
     "wall_h_per_1000": 0.0410543308839902,
     "db_cpu_h_per_db": 0.3838888888888889,
+    "db_gpu_h_per_db": 0.0,
     "db_n": 2
    },
    "mmseqs2_iterative|s7|arabidopsis": {
@@ -235858,6 +236749,7 @@
     "cores": 16,
     "wall_h_per_1000": 0.004917241891189787,
     "db_cpu_h_per_db": 0.0012698412698412698,
+    "db_gpu_h_per_db": null,
     "db_n": 7
    },
    "mmseqs2_iterative|s7|btaurus": {
@@ -235871,6 +236763,7 @@
     "cores": 16,
     "wall_h_per_1000": 0.004917241891189787,
     "db_cpu_h_per_db": 0.0012698412698412698,
+    "db_gpu_h_per_db": null,
     "db_n": 7
    },
    "mmseqs2_iterative|s7|chicken": {
@@ -235884,6 +236777,7 @@
     "cores": 16,
     "wall_h_per_1000": 0.004917241891189787,
     "db_cpu_h_per_db": 0.0012698412698412698,
+    "db_gpu_h_per_db": null,
     "db_n": 7
    },
    "mmseqs2_iterative|s7|ciona": {
@@ -235897,6 +236791,7 @@
     "cores": 16,
     "wall_h_per_1000": 0.004917241891189787,
     "db_cpu_h_per_db": 0.0012698412698412698,
+    "db_gpu_h_per_db": null,
     "db_n": 7
    },
    "mmseqs2_iterative|s7|clupus": {
@@ -235910,6 +236805,7 @@
     "cores": 16,
     "wall_h_per_1000": 0.004917241891189787,
     "db_cpu_h_per_db": 0.0012698412698412698,
+    "db_gpu_h_per_db": null,
     "db_n": 7
    },
    "mmseqs2_iterative|s7|ecoli": {
@@ -235923,6 +236819,7 @@
     "cores": 16,
     "wall_h_per_1000": 0.004917241891189787,
     "db_cpu_h_per_db": 0.0012698412698412698,
+    "db_gpu_h_per_db": null,
     "db_n": 7
    },
    "mmseqs2_iterative|s7|fly": {
@@ -235936,6 +236833,7 @@
     "cores": 16,
     "wall_h_per_1000": 0.004917241891189787,
     "db_cpu_h_per_db": 0.0012698412698412698,
+    "db_gpu_h_per_db": null,
     "db_n": 7
    },
    "mmseqs2_iterative|s7|mdomestica": {
@@ -235949,6 +236847,7 @@
     "cores": 16,
     "wall_h_per_1000": 0.004917241891189787,
     "db_cpu_h_per_db": 0.0012698412698412698,
+    "db_gpu_h_per_db": null,
     "db_n": 7
    },
    "mmseqs2_iterative|s7|mouse": {
@@ -235962,6 +236861,7 @@
     "cores": 16,
     "wall_h_per_1000": 0.004917241891189787,
     "db_cpu_h_per_db": 0.0012698412698412698,
+    "db_gpu_h_per_db": null,
     "db_n": 7
    },
    "mmseqs2_iterative|s7|ptroglodytes": {
@@ -235975,6 +236875,7 @@
     "cores": 16,
     "wall_h_per_1000": 0.004917241891189787,
     "db_cpu_h_per_db": 0.0012698412698412698,
+    "db_gpu_h_per_db": null,
     "db_n": 7
    },
    "mmseqs2_iterative|s7|rnorvegicus": {
@@ -235988,6 +236889,7 @@
     "cores": 16,
     "wall_h_per_1000": 0.004917241891189787,
     "db_cpu_h_per_db": 0.0012698412698412698,
+    "db_gpu_h_per_db": null,
     "db_n": 7
    },
    "mmseqs2_iterative|s7|worm": {
@@ -236001,6 +236903,7 @@
     "cores": 16,
     "wall_h_per_1000": 0.004917241891189787,
     "db_cpu_h_per_db": 0.0012698412698412698,
+    "db_gpu_h_per_db": null,
     "db_n": 7
    },
    "mmseqs2_iterative|s7|xtropicalis": {
@@ -236014,6 +236917,7 @@
     "cores": 16,
     "wall_h_per_1000": 0.004917241891189787,
     "db_cpu_h_per_db": 0.0012698412698412698,
+    "db_gpu_h_per_db": null,
     "db_n": 7
    },
    "mmseqs2_iterative|s7|yeast": {
@@ -236027,6 +236931,7 @@
     "cores": 16,
     "wall_h_per_1000": 0.004917241891189787,
     "db_cpu_h_per_db": 0.0012698412698412698,
+    "db_gpu_h_per_db": null,
     "db_n": 7
    },
    "mmseqs2_iterative|s7|zebrafish": {
@@ -236040,6 +236945,7 @@
     "cores": 16,
     "wall_h_per_1000": 0.004917241891189787,
     "db_cpu_h_per_db": 0.0012698412698412698,
+    "db_gpu_h_per_db": null,
     "db_n": 7
    },
    "mmseqs2_seqseq|s7|arabidopsis": {
@@ -236053,6 +236959,7 @@
     "cores": 16,
     "wall_h_per_1000": 0.0015772285311363469,
     "db_cpu_h_per_db": 0.0012698412698412698,
+    "db_gpu_h_per_db": null,
     "db_n": 7
    },
    "mmseqs2_seqseq|s7|btaurus": {
@@ -236066,6 +236973,7 @@
     "cores": 16,
     "wall_h_per_1000": 0.0015772285311363469,
     "db_cpu_h_per_db": 0.0012698412698412698,
+    "db_gpu_h_per_db": null,
     "db_n": 7
    },
    "mmseqs2_seqseq|s7|chicken": {
@@ -236079,6 +236987,7 @@
     "cores": 16,
     "wall_h_per_1000": 0.0015772285311363469,
     "db_cpu_h_per_db": 0.0012698412698412698,
+    "db_gpu_h_per_db": null,
     "db_n": 7
    },
    "mmseqs2_seqseq|s7|ciona": {
@@ -236092,6 +237001,7 @@
     "cores": 16,
     "wall_h_per_1000": 0.0015772285311363469,
     "db_cpu_h_per_db": 0.0012698412698412698,
+    "db_gpu_h_per_db": null,
     "db_n": 7
    },
    "mmseqs2_seqseq|s7|clupus": {
@@ -236105,6 +237015,7 @@
     "cores": 16,
     "wall_h_per_1000": 0.0015772285311363469,
     "db_cpu_h_per_db": 0.0012698412698412698,
+    "db_gpu_h_per_db": null,
     "db_n": 7
    },
    "mmseqs2_seqseq|s7|ecoli": {
@@ -236118,6 +237029,7 @@
     "cores": 16,
     "wall_h_per_1000": 0.0015772285311363469,
     "db_cpu_h_per_db": 0.0012698412698412698,
+    "db_gpu_h_per_db": null,
     "db_n": 7
    },
    "mmseqs2_seqseq|s7|fly": {
@@ -236131,6 +237043,7 @@
     "cores": 16,
     "wall_h_per_1000": 0.0015772285311363469,
     "db_cpu_h_per_db": 0.0012698412698412698,
+    "db_gpu_h_per_db": null,
     "db_n": 7
    },
    "mmseqs2_seqseq|s7|mdomestica": {
@@ -236144,6 +237057,7 @@
     "cores": 16,
     "wall_h_per_1000": 0.0015772285311363469,
     "db_cpu_h_per_db": 0.0012698412698412698,
+    "db_gpu_h_per_db": null,
     "db_n": 7
    },
    "mmseqs2_seqseq|s7|mouse": {
@@ -236157,6 +237071,7 @@
     "cores": 16,
     "wall_h_per_1000": 0.0015772285311363469,
     "db_cpu_h_per_db": 0.0012698412698412698,
+    "db_gpu_h_per_db": null,
     "db_n": 7
    },
    "mmseqs2_seqseq|s7|ptroglodytes": {
@@ -236170,6 +237085,7 @@
     "cores": 16,
     "wall_h_per_1000": 0.0015772285311363469,
     "db_cpu_h_per_db": 0.0012698412698412698,
+    "db_gpu_h_per_db": null,
     "db_n": 7
    },
    "mmseqs2_seqseq|s7|rnorvegicus": {
@@ -236183,6 +237099,7 @@
     "cores": 16,
     "wall_h_per_1000": 0.0015772285311363469,
     "db_cpu_h_per_db": 0.0012698412698412698,
+    "db_gpu_h_per_db": null,
     "db_n": 7
    },
    "mmseqs2_seqseq|s7|worm": {
@@ -236196,6 +237113,7 @@
     "cores": 16,
     "wall_h_per_1000": 0.0015772285311363469,
     "db_cpu_h_per_db": 0.0012698412698412698,
+    "db_gpu_h_per_db": null,
     "db_n": 7
    },
    "mmseqs2_seqseq|s7|xtropicalis": {
@@ -236209,6 +237127,7 @@
     "cores": 16,
     "wall_h_per_1000": 0.0015772285311363469,
     "db_cpu_h_per_db": 0.0012698412698412698,
+    "db_gpu_h_per_db": null,
     "db_n": 7
    },
    "mmseqs2_seqseq|s7|yeast": {
@@ -236222,6 +237141,7 @@
     "cores": 16,
     "wall_h_per_1000": 0.0015772285311363469,
     "db_cpu_h_per_db": 0.0012698412698412698,
+    "db_gpu_h_per_db": null,
     "db_n": 7
    },
    "mmseqs2_seqseq|s7|zebrafish": {
@@ -236235,6 +237155,7 @@
     "cores": 16,
     "wall_h_per_1000": 0.0015772285311363469,
     "db_cpu_h_per_db": 0.0012698412698412698,
+    "db_gpu_h_per_db": null,
     "db_n": 7
    },
    "prostt5|3di_from_seq|arabidopsis": {
@@ -236248,6 +237169,7 @@
     "cores": 16,
     "wall_h_per_1000": 0.006809916128553403,
     "db_cpu_h_per_db": 1.771111111111111,
+    "db_gpu_h_per_db": 0.22138888888888889,
     "db_n": 3
    },
    "prostt5|3di_from_seq|btaurus": {
@@ -236261,6 +237183,7 @@
     "cores": 16,
     "wall_h_per_1000": 0.006809916128553403,
     "db_cpu_h_per_db": 1.771111111111111,
+    "db_gpu_h_per_db": 0.22138888888888889,
     "db_n": 3
    },
    "prostt5|3di_from_seq|chicken": {
@@ -236274,6 +237197,7 @@
     "cores": 16,
     "wall_h_per_1000": 0.006809916128553403,
     "db_cpu_h_per_db": 1.771111111111111,
+    "db_gpu_h_per_db": 0.22138888888888889,
     "db_n": 3
    },
    "prostt5|3di_from_seq|ciona": {
@@ -236287,6 +237211,7 @@
     "cores": 16,
     "wall_h_per_1000": 0.006809916128553403,
     "db_cpu_h_per_db": 1.771111111111111,
+    "db_gpu_h_per_db": 0.22138888888888889,
     "db_n": 3
    },
    "prostt5|3di_from_seq|clupus": {
@@ -236300,6 +237225,7 @@
     "cores": 16,
     "wall_h_per_1000": 0.006809916128553403,
     "db_cpu_h_per_db": 1.771111111111111,
+    "db_gpu_h_per_db": 0.22138888888888889,
     "db_n": 3
    },
    "prostt5|3di_from_seq|ecoli": {
@@ -236313,6 +237239,7 @@
     "cores": 16,
     "wall_h_per_1000": 0.006809916128553403,
     "db_cpu_h_per_db": 1.771111111111111,
+    "db_gpu_h_per_db": 0.22138888888888889,
     "db_n": 3
    },
    "prostt5|3di_from_seq|fly": {
@@ -236326,6 +237253,7 @@
     "cores": 16,
     "wall_h_per_1000": 0.006809916128553403,
     "db_cpu_h_per_db": 1.771111111111111,
+    "db_gpu_h_per_db": 0.22138888888888889,
     "db_n": 3
    },
    "prostt5|3di_from_seq|mdomestica": {
@@ -236339,6 +237267,7 @@
     "cores": 16,
     "wall_h_per_1000": 0.006809916128553403,
     "db_cpu_h_per_db": 1.771111111111111,
+    "db_gpu_h_per_db": 0.22138888888888889,
     "db_n": 3
    },
    "prostt5|3di_from_seq|mouse": {
@@ -236352,6 +237281,7 @@
     "cores": 16,
     "wall_h_per_1000": 0.006809916128553403,
     "db_cpu_h_per_db": 1.771111111111111,
+    "db_gpu_h_per_db": 0.22138888888888889,
     "db_n": 3
    },
    "prostt5|3di_from_seq|ptroglodytes": {
@@ -236365,6 +237295,7 @@
     "cores": 16,
     "wall_h_per_1000": 0.006809916128553403,
     "db_cpu_h_per_db": 1.771111111111111,
+    "db_gpu_h_per_db": 0.22138888888888889,
     "db_n": 3
    },
    "prostt5|3di_from_seq|rnorvegicus": {
@@ -236378,6 +237309,7 @@
     "cores": 16,
     "wall_h_per_1000": 0.006809916128553403,
     "db_cpu_h_per_db": 1.771111111111111,
+    "db_gpu_h_per_db": 0.22138888888888889,
     "db_n": 3
    },
    "prostt5|3di_from_seq|worm": {
@@ -236391,6 +237323,7 @@
     "cores": 16,
     "wall_h_per_1000": 0.006809916128553403,
     "db_cpu_h_per_db": 1.771111111111111,
+    "db_gpu_h_per_db": 0.22138888888888889,
     "db_n": 3
    },
    "prostt5|3di_from_seq|xtropicalis": {
@@ -236404,6 +237337,7 @@
     "cores": 16,
     "wall_h_per_1000": 0.006809916128553403,
     "db_cpu_h_per_db": 1.771111111111111,
+    "db_gpu_h_per_db": 0.22138888888888889,
     "db_n": 3
    },
    "prostt5|3di_from_seq|yeast": {
@@ -236417,6 +237351,7 @@
     "cores": 16,
     "wall_h_per_1000": 0.006809916128553403,
     "db_cpu_h_per_db": 1.771111111111111,
+    "db_gpu_h_per_db": 0.22138888888888889,
     "db_n": 3
    },
    "prostt5|3di_from_seq|zebrafish": {
@@ -236430,6 +237365,7 @@
     "cores": 16,
     "wall_h_per_1000": 0.006809916128553403,
     "db_cpu_h_per_db": 1.771111111111111,
+    "db_gpu_h_per_db": 0.22138888888888889,
     "db_n": 3
    }
   },
