@@ -16,6 +16,8 @@ NOSEARCH_PATH ?= results/leaderboard
 # figures with TimeTree 5 divergence times (PR 148 at 7eca428b). sha256 of each file is
 # pinned in data/best_hit_pins.json.
 BESTHIT_COMMIT ?= f0802ebe
+# results/leaderboard/weak_hits/ (dark-set weak-hit accuracy), 2024-kmerseek-analysis PR 163
+WEAK_HITS_COMMIT ?= cc33016e
 PY ?= .venv/bin/python
 
 .PHONY: tables site check serve score rescore truth known-cases
@@ -39,7 +41,7 @@ known-cases:
 	$(PY) scripts/known_cases_truth.py
 
 tables:
-	$(PY) scripts/copy_tables.py --repo $(SOURCE_REPO) --commit $(SOURCE_COMMIT) --pileup-commit $(PILEUP_COMMIT) --nosearch-commit $(NOSEARCH_COMMIT) --nosearch-path $(NOSEARCH_PATH) --besthit-commit $(BESTHIT_COMMIT) --out data
+	$(PY) scripts/copy_tables.py --repo $(SOURCE_REPO) --commit $(SOURCE_COMMIT) --pileup-commit $(PILEUP_COMMIT) --nosearch-commit $(NOSEARCH_COMMIT) --nosearch-path $(NOSEARCH_PATH) --besthit-commit $(BESTHIT_COMMIT) --weak-hits-commit $(WEAK_HITS_COMMIT) --query-strata-commit 275e195e --out data
 
 site:
 	$(PY) scripts/build_site.py --data data --out docs

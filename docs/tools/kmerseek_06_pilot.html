@@ -45,7 +45,9 @@
 <li>identity 20–30% to the closest same-family domain: Fmax 0.000 (n = 93); best other: phmmer, default options, 0.359.</li>
 <li>identity 30–40% to the closest same-family domain: Fmax 0.035 (n = 165); best other: MMseqs2, three rounds, sensitivity 7, 3 rounds, 0.209.</li>
 </ul>
-<p>Swiss-Prot feature types: not run.</p><figure class="cardfig">
+<p>Swiss-Prot feature types: not run.</p>
+<h2 id="weak-hits">Can its weak hits be trusted?</h2>
+<p><span class="few">Not run on the dark set.</span> The weak-hit test so far covers phmmer, jackhmmer, MMseqs2 (3 rounds) and kmerseek (<a href="../methods.html#weak-hits">how it was measured</a>).</p><figure class="cardfig">
 <figcaption><b>Figure 2.</b> Where kmerseek 0.6.0-rc1 (pilot) is ahead and behind: its Fmax on each subset of the
 proteins, against the best other tool on that subset (Pfam truth set, raw calls, zebrafish as the relative; its best setting,
 dayhoff6, k = 9). Left out, under 30 true instances: 0–20%.</figcaption>

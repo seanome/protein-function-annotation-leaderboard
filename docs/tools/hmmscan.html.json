@@ -31,7 +31,9 @@
    "query_strata/busco_summary.json": "16475186c75d9e4bab2dfe060d77f39127a93be7f3590fb16adc2474b07f9736",
    "query_strata/commands.sh": "62a48445c2a07a927e44c2704c85f505c4d337aa608fb17aa8b6cebab42e55a4",
    "query_strata/RULES.md": "da15ff78a41ca8a43a64a5cf0cf738569776f274b938be776218923490a44bae",
-   "query_strata/provenance.json": "136f4e6d55028117591cd069e83b63ae543687f0f758630f846e3d703aa4cb0b"
+   "query_strata/provenance.json": "136f4e6d55028117591cd069e83b63ae543687f0f758630f846e3d703aa4cb0b",
+   "weak_hits/weak_hits.parquet": "cec1343e6d18f9dc35eb732e606828462899193ccf10249e2fd15a38b8c7a548",
+   "weak_hits/provenance.json": "2a6293b56b27819a7e934bd62d35b17f9efe97bfe9f073f361996db2fdd6c699"
   },
   "pileup_commit": "39d81ec90815cacbf3744199d1fa8e99ab28c6f4",
   "supplements": [
@@ -52,7 +54,8 @@
   "nosearch_commit": "5b644dc8195cba4535d06d59c6b15748a30874b0",
   "nosearch_path": "results/leaderboard",
   "besthit_commit": "f0802ebe12a15d752580798f37a32c0033d6a81a",
-  "query_strata_commit": "275e195e230a2a808881d320b036365af41beee9"
+  "query_strata_commit": "275e195e230a2a808881d320b036365af41beee9",
+  "weak_hits_commit": "cc33016e578f4cf2440f249b10992670347978cb"
  },
  "text": [
   {
@@ -102,6 +105,14 @@
   {
    "tag": "p",
    "text": "Swiss-Prot feature types: not run."
+  },
+  {
+   "tag": "h2",
+   "text": "Can its weak hits be trusted?"
+  },
+  {
+   "tag": "p",
+   "text": "Not run on the dark set. The weak-hit test so far covers phmmer, jackhmmer, MMseqs2 (3 rounds) and kmerseek (how it was measured)."
   },
   {
    "tag": "figcaption",

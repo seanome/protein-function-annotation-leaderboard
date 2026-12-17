@@ -596,3 +596,5 @@ table.qs{border-collapse:collapse;font-size:.88rem;margin:12px 0;display:block;o
 table.qs caption{text-align:left;font-weight:600;padding-bottom:4px}
 table.qs th,table.qs td{padding:3px 8px;border-bottom:1px solid var(--hair);text-align:left}
 table.qs td.num{text-align:right;font-family:"Fantasque Sans Mono",monospace}
+/* Weak hits right: grey for fewer than 30 judged hits and for "not run" (2026-10-16) */
+.few,td.few,td.few i{color:var(--muted)}

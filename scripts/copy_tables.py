@@ -46,6 +46,9 @@ QUERY_STRATA = ["query_strata/query_strata.tsv", "query_strata/query_nearest_hit
                 "query_strata/busco_summary.json", "query_strata/commands.sh",
                 "query_strata/RULES.md", "query_strata/provenance.json"]
 
+# Weak-hit accuracy on the dark set (seanome/2024-kmerseek-analysis, weak-hits/summarize.py)
+WEAK = ["weak_hits/weak_hits.parquet", "weak_hits/provenance.json"]
+
 
 def gh(*args: str, raw: bool = False) -> bytes:
     cmd = ["gh", "api"]
@@ -83,6 +86,8 @@ def main() -> None:
 
     ap.add_argument("--query-strata-commit", default=None,
                     help="commit holding results/leaderboard/query_strata/, when it is not --commit")
+    ap.add_argument("--weak-hits-commit", default=None,
+                    help="commit holding results/leaderboard/weak_hits/, when it is not --commit")
     a = ap.parse_args()
 
     commit = json.loads(gh(f"repos/{a.repo}/commits/{a.commit}"))
@@ -177,6 +182,23 @@ def main() -> None:
         check_listed({k: v for k, v in want.items() if "query_strata/" + k in QUERY_STRATA},
                      checksums, "query_strata/provenance.json", prefix="query_strata/")
 
+    weak_sha = json.loads(gh(f"repos/{a.repo}/commits/{a.weak_hits_commit}"))["sha"] if a.weak_hits_commit else sha
+    for name in WEAK:
+        try:
+            body = gh(f"repos/{a.repo}/contents/results/leaderboard/{name}?ref={weak_sha}", raw=True)
+        except subprocess.CalledProcessError:
+            (a.out / name).unlink(missing_ok=True)
+            continue
+        (a.out / name).parent.mkdir(parents=True, exist_ok=True)
+        (a.out / name).write_bytes(body)
+        checksums[name] = hashlib.sha256(body).hexdigest()
+    got_weak = [n for n in WEAK if n in checksums]
+    if got_weak and len(got_weak) != len(WEAK):
+        raise SystemExit(f"{weak_sha[:8]} has only some of the weak-hit files ({got_weak})")
+    if "weak_hits/provenance.json" in checksums:
+        want = json.loads((a.out / "weak_hits/provenance.json").read_text())["outputs"]
+        check_listed(want, checksums, "weak_hits/provenance.json", prefix="weak_hits/")
+
     # The source's own provenance.json lists the checksum of each table it wrote.
     expected = json.loads((a.out / "provenance.json").read_text())["outputs"]
     check_listed(expected, checksums, "provenance.json")
@@ -194,6 +216,7 @@ def main() -> None:
         "besthit_commit": besthit_sha,
 
         "query_strata_commit": qs_sha if got_qs else None,
+        "weak_hits_commit": weak_sha if "weak_hits/weak_hits.parquet" in checksums else None,
     }
     (a.out / "SOURCE.json").write_text(json.dumps(source, indent=1) + "\n")
     print(f"copied {len(FILES)} files from {a.repo}@{sha[:8]}")

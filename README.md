@@ -21,6 +21,12 @@ https://seanome.github.io/protein-function-annotation-leaderboard/
 | `no_search_baselines.parquet` | the no-search baseline rows (Kyte-Doolittle, IUPred, metapredict, SEG, Pfam family frequency); `applicable` False marks a cell shown as "not applicable". Copied from its own commit and folder (`NOSEARCH_COMMIT`, `NOSEARCH_PATH` in the Makefile) |
 | `no_search_compute.parquet` | the baselines' run time per 1,000 queries, once the Sherlock run has a trace |
 
+`data/weak_hits/` (`weak_hits.parquet`, `provenance.json`) comes from
+`results/leaderboard/weak_hits/` at `WEAK_HITS_COMMIT`: for phmmer, jackhmmer, MMseqs2 and
+kmerseek on the dark set of four species, how often the best hit is right in each E-value
+band. It feeds the "Weak hits right" columns of Table 1 and the "Can its weak hits be
+trusted?" block on every tool card. A tool with no rows there shows "not run" in grey.
+
 `data/SOURCE.json` records the commit, and every page prints it. The site never fills a gap:
 where the table has no row, the page shows "—" and "not run".
 
