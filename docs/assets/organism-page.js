@@ -88,12 +88,12 @@
       if (!m) { out.innerHTML = `<p>No species chosen. <a href="${base}organism.html">Choose one</a>.</p>`; return; }
       const taxid = Number(m[1]);
       try {
-        const [S, reviewed, mrca, prebuilt] = await Promise.all(["strata", "reviewed", "mrca", "prebuilt"].map((n) =>
+        const [S, reviewed, pairs, prebuilt] = await Promise.all(["strata", "reviewed", "pairs", "prebuilt"].map((n) =>
           fetch(`${base}data/organism/${n}.json`).then((r) => r.json())));
         // A pre-built page exists: go there.
         // (#taxid=…&live=1 builds it here anyway; tests/check_organism.py compares the two.)
         if (prebuilt[String(taxid)] && !/live=1/.test(location.hash)) { location.replace(`${base}organism/${prebuilt[String(taxid)]}.html`); return; }
-        const L = await Organism.lookupSpecies(taxid, { reviewed, mrca }, (what) => { prog.textContent = `Looking up: ${what}…`; });
+        const L = await Organism.lookupSpecies(taxid, { reviewed, pairs }, (what) => { prog.textContent = `Looking up: ${what}…`; });
         const A = Organism.computeAnswer(L, S);
         A.built = "in this browser, " + new Date().toISOString().slice(0, 10);
         document.title = `${L.common_name ? L.common_name + " (" + L.name + ")" : L.name}: which tools to run`;

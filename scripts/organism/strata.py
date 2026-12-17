@@ -5,7 +5,7 @@ same tables the leaderboard reads, through build_site.load(). No number is made 
 the tables do not have is left out, and the page shows a dash and "not run" for it.
 
 Strata. A species is placed by two numbers from its cards:
-  distance  the TimeTree age to its nearest reviewed relative, matched to the measured
+  distance  the TimeTree pairwise age to its selected reviewed reference, matched to the measured
             relative whose age (to human) is closest. The leaderboard searched human proteins
             against 15 relatives, 6 to 1,516 million years (Mya) away by TimeTree 5's
             pairwise ages; E. coli has no TimeTree age and is never matched.

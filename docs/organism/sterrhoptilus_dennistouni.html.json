@@ -76,11 +76,15 @@
   },
   {
    "tag": "p",
-   "text": "The closest species with at least 100 curator-checked (Swiss-Prot) proteins is chicken (Gallus gallus); the two lineages split 96 million years ago (Mya). In human proteins searched against a species that far away (cow, 89 Mya), the three tools with the best Fmax (the balance of finding domains and being right) were kmerseek 0.3.1; HH-suite (hhsearch); phmmer, and kmerseek 0.3.1 found 29% of the known Pfam domains. In the measured organism closest to this one, human (Homo sapiens), 15% of proteins had no hit from any sequence tool, so expect a share like that to stay without a label."
+   "text": "The selected reference with at least 100 curator-checked (Swiss-Prot) proteins is chicken (Gallus gallus); TimeTree estimates the split of this species pair at 96 million years ago (Mya). In the human-protein benchmark selected by the nearest measured split age (cow, 89 Mya), the three tools with the best Fmax (the balance of finding domains and being right) were kmerseek 0.3.1; HH-suite (hhsearch); phmmer, and kmerseek 0.3.1 found 29% of the known Pfam domains. For comparison, 15% of proteins in human (Homo sapiens) had no sequence-tool hit in the benchmark. This is not a prediction for Sterrhoptilus dennistouni."
+  },
+  {
+   "tag": "p",
+   "text": "Reference selection: start with the smallest ancestral group in NCBI Taxonomy containing another species with at least 100 reviewed proteins; choose the species with the most reviewed entries in that group (ties: lowest taxon ID). This selects an annotation reference, not a uniquely closest evolutionary relative. Taxonomy may leave relationships unresolved."
   },
   {
    "tag": "pre",
-   "text": "# Sterrhoptilus dennistouni # UniProt reference proteome UP000572325, 13,232 proteins curl -L -o proteome.fasta.gz 'https://rest.uniprot.org/uniprotkb/stream?query=proteome%3AUP000572325&format=fasta&compressed=true' # All reviewed Swiss-Prot proteins, the source of the labels (they include those of the nearest reviewed relative, Gallus gallus). # Swiss-Prot has about 575,000 proteins; the board measured cost against one relative's proteome of about 20,000, so expect longer runs. curl -L -o swissprot.fasta.gz 'https://ftp.uniprot.org/pub/databases/uniprot/current_release/knowledgebase/complete/uniprot_sprot.fasta.gz' # nf-core/proteinannotator 1.1.0: Pfam, FunFam and InterProScan on your proteome. # Version 1.1.0 has no option to run kmerseek 0.3.1; HH-suite (hhsearch); phmmer; their commands follow. printf 'id,fasta\\nsterrhoptilus_dennistouni,proteome.fasta.gz\\n' > samplesheet.csv nextflow run nf-core/proteinannotator -r 1.1.0 -profile docker --input samplesheet.csv --outdir results # -E 10.0 keeps every hit, as on the board. The board's numbers count calls above the score cut-off # that gives each tool its best Fmax; filter the output before you take labels from it. # kmerseek 0.3.1: its database needs build steps this page does not write out. # The command the board ran is on its tool card: tools/kmerseek.html # HH-suite (hhsearch): its database needs build steps this page does not write out. # The command the board ran is on its tool card: tools/hhblits.html # phmmer (quay.io/biocontainers/hmmer:3.4--hb6cb901_4 (sha256:7a2b317b8d2fd3650b4924a8482cddeb940d4a0746c6a1501ff03ac1b7439e0c)) gunzip -kf proteome.fasta.gz swissprot.fasta.gz phmmer --domtblout phmmer.domtbl --noali -E 10.0 --cpu 8 proteome.fasta swissprot.fasta > /dev/null"
+   "text": "# Sterrhoptilus dennistouni # UniProt reference proteome UP000572325, 13,232 proteins curl -L -o proteome.fasta.gz 'https://rest.uniprot.org/uniprotkb/stream?query=proteome%3AUP000572325&format=fasta&compressed=true' # All reviewed Swiss-Prot proteins, the source of the labels (they include those of the selected reviewed reference, Gallus gallus). # Swiss-Prot has about 575,000 proteins; the board measured cost against one relative's proteome of about 20,000, so expect longer runs. curl -L -o swissprot.fasta.gz 'https://ftp.uniprot.org/pub/databases/uniprot/current_release/knowledgebase/complete/uniprot_sprot.fasta.gz' # nf-core/proteinannotator 1.1.0: Pfam, FunFam and InterProScan on your proteome. # Version 1.1.0 has no option to run kmerseek 0.3.1; HH-suite (hhsearch); phmmer; their commands follow. printf 'id,fasta\\nsterrhoptilus_dennistouni,proteome.fasta.gz\\n' > samplesheet.csv nextflow run nf-core/proteinannotator -r 1.1.0 -profile docker --input samplesheet.csv --outdir results # -E 10.0 keeps every hit, as on the board. The board's numbers count calls above the score cut-off # that gives each tool its best Fmax; filter the output before you take labels from it. # kmerseek 0.3.1: its database needs build steps this page does not write out. # The command the board ran is on its tool card: tools/kmerseek.html # HH-suite (hhsearch): its database needs build steps this page does not write out. # The command the board ran is on its tool card: tools/hhblits.html # phmmer (quay.io/biocontainers/hmmer:3.4--hb6cb901_4 (sha256:7a2b317b8d2fd3650b4924a8482cddeb940d4a0746c6a1501ff03ac1b7439e0c)) gunzip -kf proteome.fasta.gz swissprot.fasta.gz phmmer --domtblout phmmer.domtbl --noali -E 10.0 --cpu 8 proteome.fasta swissprot.fasta > /dev/null"
   },
   {
    "tag": "h2",
@@ -88,11 +92,11 @@
   },
   {
    "tag": "h2",
-   "text": "Three tools, in the order to run them"
+   "text": "Tool ranking from the selected benchmark"
   },
   {
    "tag": "p",
-   "text": "How this was measured: 998 human proteins were searched against the proteome of cow (Bos taurus), whose lineage split from human 89 Mya. Of the 14 relatives measured that have a TimeTree age, its split age is the closest to this species' 96 Mya. Split age is a stand-in for how much proteins have changed; lineages change at different speeds. Counted: 1,399 Pfam domains in human proteins whose mean AlphaFold confidence (pLDDT, 0–100; AlphaFold DB calls 70 to 90 confident and above 90 very high) is 70-90. Tools are ranked by Fmax, the best balance of finding domains (recall) and being right (precision), 1 being perfect; the three differ by 0.069 in Fmax, a gap this one set of proteins cannot settle, so if cost matters pick the cheapest of them."
+   "text": "How this was measured: 998 human proteins were searched against the proteome of cow (Bos taurus), whose lineage split from human 89 Mya. Of the 14 relatives measured that have a TimeTree age, its split age is nearest to the 96 Mya estimate for this species and its selected reference. This is a benchmark comparison, not a measured result for this species. Split age is a stand-in for how much proteins have changed; lineages change at different speeds. Counted: 1,399 Pfam domains in human proteins whose mean AlphaFold confidence (pLDDT, 0–100; AlphaFold DB calls 70 to 90 confident and above 90 very high) is 70-90. Tools are ranked by Fmax, the best balance of finding domains (recall) and being right (precision), 1 being perfect; the three differ by 0.069 in Fmax, a gap this one set of proteins cannot settle, so if cost matters pick the cheapest of them."
   },
   {
    "tag": "h3",
@@ -100,7 +104,7 @@
   },
   {
    "tag": "p",
-   "text": "Finds 29% of Pfam domains at this distance, and 55% of the domains it reports (its calls) are right; starts a found domain a median 35 residues from where the domain starts (measured at zebrafish, 435 Mya); finds 0% of short Swiss-Prot features 2–15 residues long, such as motifs and binding sites (1% of those calls right)."
+   "text": "In this human-protein benchmark, finds 29% of Pfam domains, and 55% of the domains it reports (its calls) are right; starts a found domain a median 35 residues from where the domain starts (measured at zebrafish, 435 Mya); finds 0% of short Swiss-Prot features 2–15 residues long, such as motifs and binding sites (1% of those calls right)."
   },
   {
    "tag": "p",
@@ -116,7 +120,7 @@
   },
   {
    "tag": "pre",
-   "text": "# Sterrhoptilus dennistouni # UniProt reference proteome UP000572325, 13,232 proteins curl -L -o proteome.fasta.gz 'https://rest.uniprot.org/uniprotkb/stream?query=proteome%3AUP000572325&format=fasta&compressed=true' # All reviewed Swiss-Prot proteins, the source of the labels (they include those of the nearest reviewed relative, Gallus gallus). # Swiss-Prot has about 575,000 proteins; the board measured cost against one relative's proteome of about 20,000, so expect longer runs. curl -L -o swissprot.fasta.gz 'https://ftp.uniprot.org/pub/databases/uniprot/current_release/knowledgebase/complete/uniprot_sprot.fasta.gz' # nf-core/proteinannotator 1.1.0: Pfam, FunFam and InterProScan on your proteome. # Version 1.1.0 has no option to run kmerseek 0.3.1; its command follows. printf 'id,fasta\\nsterrhoptilus_dennistouni,proteome.fasta.gz\\n' > samplesheet.csv nextflow run nf-core/proteinannotator -r 1.1.0 -profile docker --input samplesheet.csv --outdir results # -E 10.0 keeps every hit, as on the board. The board's numbers count calls above the score cut-off # that gives each tool its best Fmax; filter the output before you take labels from it. # kmerseek 0.3.1: its database needs build steps this page does not write out. # The command the board ran is on its tool card: tools/kmerseek.html"
+   "text": "# Sterrhoptilus dennistouni # UniProt reference proteome UP000572325, 13,232 proteins curl -L -o proteome.fasta.gz 'https://rest.uniprot.org/uniprotkb/stream?query=proteome%3AUP000572325&format=fasta&compressed=true' # All reviewed Swiss-Prot proteins, the source of the labels (they include those of the selected reviewed reference, Gallus gallus). # Swiss-Prot has about 575,000 proteins; the board measured cost against one relative's proteome of about 20,000, so expect longer runs. curl -L -o swissprot.fasta.gz 'https://ftp.uniprot.org/pub/databases/uniprot/current_release/knowledgebase/complete/uniprot_sprot.fasta.gz' # nf-core/proteinannotator 1.1.0: Pfam, FunFam and InterProScan on your proteome. # Version 1.1.0 has no option to run kmerseek 0.3.1; its command follows. printf 'id,fasta\\nsterrhoptilus_dennistouni,proteome.fasta.gz\\n' > samplesheet.csv nextflow run nf-core/proteinannotator -r 1.1.0 -profile docker --input samplesheet.csv --outdir results # -E 10.0 keeps every hit, as on the board. The board's numbers count calls above the score cut-off # that gives each tool its best Fmax; filter the output before you take labels from it. # kmerseek 0.3.1: its database needs build steps this page does not write out. # The command the board ran is on its tool card: tools/kmerseek.html"
   },
   {
    "tag": "li",
@@ -128,7 +132,7 @@
   },
   {
    "tag": "p",
-   "text": "Finds 33% of Pfam domains at this distance, and 29% of the domains it reports (its calls) are right; starts a found domain a median 26 residues from where the domain starts (measured at zebrafish, 435 Mya); finds 7% of short Swiss-Prot features 2–15 residues long, such as motifs and binding sites (0% of those calls right)."
+   "text": "In this human-protein benchmark, finds 33% of Pfam domains, and 29% of the domains it reports (its calls) are right; starts a found domain a median 26 residues from where the domain starts (measured at zebrafish, 435 Mya); finds 7% of short Swiss-Prot features 2–15 residues long, such as motifs and binding sites (0% of those calls right)."
   },
   {
    "tag": "p",
@@ -144,7 +148,7 @@
   },
   {
    "tag": "pre",
-   "text": "# Sterrhoptilus dennistouni # UniProt reference proteome UP000572325, 13,232 proteins curl -L -o proteome.fasta.gz 'https://rest.uniprot.org/uniprotkb/stream?query=proteome%3AUP000572325&format=fasta&compressed=true' # All reviewed Swiss-Prot proteins, the source of the labels (they include those of the nearest reviewed relative, Gallus gallus). # Swiss-Prot has about 575,000 proteins; the board measured cost against one relative's proteome of about 20,000, so expect longer runs. curl -L -o swissprot.fasta.gz 'https://ftp.uniprot.org/pub/databases/uniprot/current_release/knowledgebase/complete/uniprot_sprot.fasta.gz' # nf-core/proteinannotator 1.1.0: Pfam, FunFam and InterProScan on your proteome. # Version 1.1.0 has no option to run HH-suite (hhsearch); its command follows. printf 'id,fasta\\nsterrhoptilus_dennistouni,proteome.fasta.gz\\n' > samplesheet.csv nextflow run nf-core/proteinannotator -r 1.1.0 -profile docker --input samplesheet.csv --outdir results # -E 10.0 keeps every hit, as on the board. The board's numbers count calls above the score cut-off # that gives each tool its best Fmax; filter the output before you take labels from it. # HH-suite (hhsearch): its database needs build steps this page does not write out. # The command the board ran is on its tool card: tools/hhblits.html"
+   "text": "# Sterrhoptilus dennistouni # UniProt reference proteome UP000572325, 13,232 proteins curl -L -o proteome.fasta.gz 'https://rest.uniprot.org/uniprotkb/stream?query=proteome%3AUP000572325&format=fasta&compressed=true' # All reviewed Swiss-Prot proteins, the source of the labels (they include those of the selected reviewed reference, Gallus gallus). # Swiss-Prot has about 575,000 proteins; the board measured cost against one relative's proteome of about 20,000, so expect longer runs. curl -L -o swissprot.fasta.gz 'https://ftp.uniprot.org/pub/databases/uniprot/current_release/knowledgebase/complete/uniprot_sprot.fasta.gz' # nf-core/proteinannotator 1.1.0: Pfam, FunFam and InterProScan on your proteome. # Version 1.1.0 has no option to run HH-suite (hhsearch); its command follows. printf 'id,fasta\\nsterrhoptilus_dennistouni,proteome.fasta.gz\\n' > samplesheet.csv nextflow run nf-core/proteinannotator -r 1.1.0 -profile docker --input samplesheet.csv --outdir results # -E 10.0 keeps every hit, as on the board. The board's numbers count calls above the score cut-off # that gives each tool its best Fmax; filter the output before you take labels from it. # HH-suite (hhsearch): its database needs build steps this page does not write out. # The command the board ran is on its tool card: tools/hhblits.html"
   },
   {
    "tag": "li",
@@ -156,7 +160,7 @@
   },
   {
    "tag": "p",
-   "text": "Finds 49% of Pfam domains at this distance, and 23% of the domains it reports (its calls) are right; starts a found domain a median 31 residues from where the domain starts (measured at zebrafish, 435 Mya); finds 0% of short Swiss-Prot features 2–15 residues long, such as motifs and binding sites (0% of those calls right)."
+   "text": "In this human-protein benchmark, finds 49% of Pfam domains, and 23% of the domains it reports (its calls) are right; starts a found domain a median 31 residues from where the domain starts (measured at zebrafish, 435 Mya); finds 0% of short Swiss-Prot features 2–15 residues long, such as motifs and binding sites (0% of those calls right)."
   },
   {
    "tag": "p",
@@ -172,7 +176,7 @@
   },
   {
    "tag": "pre",
-   "text": "# Sterrhoptilus dennistouni # UniProt reference proteome UP000572325, 13,232 proteins curl -L -o proteome.fasta.gz 'https://rest.uniprot.org/uniprotkb/stream?query=proteome%3AUP000572325&format=fasta&compressed=true' # All reviewed Swiss-Prot proteins, the source of the labels (they include those of the nearest reviewed relative, Gallus gallus). # Swiss-Prot has about 575,000 proteins; the board measured cost against one relative's proteome of about 20,000, so expect longer runs. curl -L -o swissprot.fasta.gz 'https://ftp.uniprot.org/pub/databases/uniprot/current_release/knowledgebase/complete/uniprot_sprot.fasta.gz' # nf-core/proteinannotator 1.1.0: Pfam, FunFam and InterProScan on your proteome. # Version 1.1.0 has no option to run phmmer; its command follows. printf 'id,fasta\\nsterrhoptilus_dennistouni,proteome.fasta.gz\\n' > samplesheet.csv nextflow run nf-core/proteinannotator -r 1.1.0 -profile docker --input samplesheet.csv --outdir results # -E 10.0 keeps every hit, as on the board. The board's numbers count calls above the score cut-off # that gives each tool its best Fmax; filter the output before you take labels from it. # phmmer (quay.io/biocontainers/hmmer:3.4--hb6cb901_4 (sha256:7a2b317b8d2fd3650b4924a8482cddeb940d4a0746c6a1501ff03ac1b7439e0c)) gunzip -kf proteome.fasta.gz swissprot.fasta.gz phmmer --domtblout phmmer.domtbl --noali -E 10.0 --cpu 8 proteome.fasta swissprot.fasta > /dev/null"
+   "text": "# Sterrhoptilus dennistouni # UniProt reference proteome UP000572325, 13,232 proteins curl -L -o proteome.fasta.gz 'https://rest.uniprot.org/uniprotkb/stream?query=proteome%3AUP000572325&format=fasta&compressed=true' # All reviewed Swiss-Prot proteins, the source of the labels (they include those of the selected reviewed reference, Gallus gallus). # Swiss-Prot has about 575,000 proteins; the board measured cost against one relative's proteome of about 20,000, so expect longer runs. curl -L -o swissprot.fasta.gz 'https://ftp.uniprot.org/pub/databases/uniprot/current_release/knowledgebase/complete/uniprot_sprot.fasta.gz' # nf-core/proteinannotator 1.1.0: Pfam, FunFam and InterProScan on your proteome. # Version 1.1.0 has no option to run phmmer; its command follows. printf 'id,fasta\\nsterrhoptilus_dennistouni,proteome.fasta.gz\\n' > samplesheet.csv nextflow run nf-core/proteinannotator -r 1.1.0 -profile docker --input samplesheet.csv --outdir results # -E 10.0 keeps every hit, as on the board. The board's numbers count calls above the score cut-off # that gives each tool its best Fmax; filter the output before you take labels from it. # phmmer (quay.io/biocontainers/hmmer:3.4--hb6cb901_4 (sha256:7a2b317b8d2fd3650b4924a8482cddeb940d4a0746c6a1501ff03ac1b7439e0c)) gunzip -kf proteome.fasta.gz swissprot.fasta.gz phmmer --domtblout phmmer.domtbl --noali -E 10.0 --cpu 8 proteome.fasta swissprot.fasta > /dev/null"
   },
   {
    "tag": "li",
@@ -184,11 +188,11 @@
   },
   {
    "tag": "h2",
-   "text": "What no tool on this board will find for you"
+   "text": "Proteins with no sequence-tool hit in measured organisms"
   },
   {
    "tag": "p",
-   "text": "15.1% of 20,600 proteins of human (Homo sapiens) had no hit from any sequence tool, even at a loose E-value below 1 (the E-value is the number of hits that size expected by chance). They were searched against Swiss-Prot with the organism's own group removed; we call these proteins dark. Of the five organisms measured, this one is closest to this species: their lineages meet at Amniota."
+   "text": "15.1% of 20,600 proteins of human (Homo sapiens) had no hit from any sequence tool, even at a loose E-value below 1 (the E-value is the number of hits that size expected by chance). They were searched against Swiss-Prot with the organism's own group removed; we call these proteins dark. This example shares the NCBI group Amniota with this species. It does not establish a uniquely closest organism or predict this species’ unannotated fraction."
   },
   {
    "tag": "th",
@@ -421,22 +425,6 @@
   {
    "tag": "td",
    "text": "https://rest.uniprot.org/uniprotkb/stream?query=reviewed:true&fields=organism_id&format=tsv&compressed=true"
-  },
-  {
-   "tag": "td",
-   "text": "timetree_mrca"
-  },
-  {
-   "tag": "td",
-   "text": "TimeTree 5, database version 20260820"
-  },
-  {
-   "tag": "td",
-   "text": "2026-10-16"
-  },
-  {
-   "tag": "td",
-   "text": "https://timetree.org/api/mrca/id/<NCBI taxon id>"
   },
   {
    "tag": "td",
@@ -2197,7 +2185,7 @@
     ],
     "rests_on": "human proteins (Pfam 38.2 domains) searched against cow (Bos taurus), 89 Mya"
    },
-   "command": "# Sterrhoptilus dennistouni\n# UniProt reference proteome UP000572325, 13,232 proteins\ncurl -L -o proteome.fasta.gz 'https://rest.uniprot.org/uniprotkb/stream?query=proteome%3AUP000572325&format=fasta&compressed=true'\n# All reviewed Swiss-Prot proteins, the source of the labels (they include those of the nearest reviewed relative, Gallus gallus).\n# Swiss-Prot has about 575,000 proteins; the board measured cost against one relative's proteome of about 20,000, so expect longer runs.\ncurl -L -o swissprot.fasta.gz 'https://ftp.uniprot.org/pub/databases/uniprot/current_release/knowledgebase/complete/uniprot_sprot.fasta.gz'\n# nf-core/proteinannotator 1.1.0: Pfam, FunFam and InterProScan on your proteome.\n# Version 1.1.0 has no option to run kmerseek 0.3.1; HH-suite (hhsearch); phmmer; their commands follow.\nprintf 'id,fasta\\nsterrhoptilus_dennistouni,proteome.fasta.gz\\n' > samplesheet.csv\nnextflow run nf-core/proteinannotator -r 1.1.0 -profile docker --input samplesheet.csv --outdir results\n\n# -E 10.0 keeps every hit, as on the board. The board's numbers count calls above the score cut-off\n# that gives each tool its best Fmax; filter the output before you take labels from it.\n\n# kmerseek 0.3.1: its database needs build steps this page does not write out.\n# The command the board ran is on its tool card: tools/kmerseek.html\n\n# HH-suite (hhsearch): its database needs build steps this page does not write out.\n# The command the board ran is on its tool card: tools/hhblits.html\n\n# phmmer (quay.io/biocontainers/hmmer:3.4--hb6cb901_4 (sha256:7a2b317b8d2fd3650b4924a8482cddeb940d4a0746c6a1501ff03ac1b7439e0c))\ngunzip -kf proteome.fasta.gz swissprot.fasta.gz\nphmmer --domtblout phmmer.domtbl --noali -E 10.0 --cpu 8 proteome.fasta swissprot.fasta > /dev/null"
+   "command": "# Sterrhoptilus dennistouni\n# UniProt reference proteome UP000572325, 13,232 proteins\ncurl -L -o proteome.fasta.gz 'https://rest.uniprot.org/uniprotkb/stream?query=proteome%3AUP000572325&format=fasta&compressed=true'\n# All reviewed Swiss-Prot proteins, the source of the labels (they include those of the selected reviewed reference, Gallus gallus).\n# Swiss-Prot has about 575,000 proteins; the board measured cost against one relative's proteome of about 20,000, so expect longer runs.\ncurl -L -o swissprot.fasta.gz 'https://ftp.uniprot.org/pub/databases/uniprot/current_release/knowledgebase/complete/uniprot_sprot.fasta.gz'\n# nf-core/proteinannotator 1.1.0: Pfam, FunFam and InterProScan on your proteome.\n# Version 1.1.0 has no option to run kmerseek 0.3.1; HH-suite (hhsearch); phmmer; their commands follow.\nprintf 'id,fasta\\nsterrhoptilus_dennistouni,proteome.fasta.gz\\n' > samplesheet.csv\nnextflow run nf-core/proteinannotator -r 1.1.0 -profile docker --input samplesheet.csv --outdir results\n\n# -E 10.0 keeps every hit, as on the board. The board's numbers count calls above the score cut-off\n# that gives each tool its best Fmax; filter the output before you take labels from it.\n\n# kmerseek 0.3.1: its database needs build steps this page does not write out.\n# The command the board ran is on its tool card: tools/kmerseek.html\n\n# HH-suite (hhsearch): its database needs build steps this page does not write out.\n# The command the board ran is on its tool card: tools/hhblits.html\n\n# phmmer (quay.io/biocontainers/hmmer:3.4--hb6cb901_4 (sha256:7a2b317b8d2fd3650b4924a8482cddeb940d4a0746c6a1501ff03ac1b7439e0c))\ngunzip -kf proteome.fasta.gz swissprot.fasta.gz\nphmmer --domtblout phmmer.domtbl --noali -E 10.0 --cpu 8 proteome.fasta swissprot.fasta > /dev/null"
   }
  }
 }
