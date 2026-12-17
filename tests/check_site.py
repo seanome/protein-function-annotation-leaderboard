@@ -1046,7 +1046,7 @@ def main() -> int:
         stats["phmmer_core_h_at_20000"] = ph[0]["core_h"] if ph else None
 
         # ---- 3. every page: links, errors, phone width ----
-        pages = ["index.html", "leaderboard.html", "cost.html", "coverage.html", "methods.html", "explainers.html", "tools/index.html"] + \
+        pages = ["index.html", "leaderboard.html", "organism.html", "taxonomy.html", "cost.html", "coverage.html", "methods.html", "explainers.html", "tools/index.html"] + \
         [x for x in ("pileup.html", "proteins.html", "alphabets.html") if (a.site / x).exists()] + \
         [x for x in ("claims.html", "claims-schema.html", "failure-modes.html") if (a.site / x).exists()] + \
             [f"tools/{t}.html" for t in sorted(meta["tools"]) if meta["tools"][t]["kind"] != "nosearch"]

@@ -70,9 +70,13 @@ organism-lookups:
 	$(PY) -I scripts/organism/fetch.py --raw $(ORGANISM_RAW) --step pairs
 	$(PY) -I scripts/organism/fetch.py --raw $(ORGANISM_RAW) --step alphafold
 	$(PY) -I scripts/organism/lookups.py --raw $(ORGANISM_RAW) tables
+	$(PY) scripts/organism/taxonomy.py --raw $(ORGANISM_RAW)
 
 alphabet-tables:
 	$(PY) scripts/copy_tables.py --repo $(SOURCE_REPO) --commit $(SOURCE_COMMIT) --alphabets-commit $(ALPHABETS_COMMIT) --alphabets-only --out data
+
+taxonomy-index:
+	$(PY) scripts/organism/taxonomy.py --raw $(ORGANISM_RAW)
 
 site:
 	$(PY) scripts/build_site.py --data data --out docs
@@ -94,6 +98,7 @@ check:
 	$(PY) tests/check_known_cases_page.py --site docs
 	$(PY) tests/check_scope40.py --site docs --data data
 	$(PY) tests/check_organism.py --site docs --data data --raw $(ORGANISM_RAW) --live
+	$(PY) tests/check_taxonomy.py
 	node tests/check_organism_fallback.cjs docs
 	$(PY) tests/check_prose_all.py --site docs
 	$(PY) tests/check_release.py

@@ -30,16 +30,8 @@
     const input = document.getElementById("species");
     const list = document.getElementById("suggest");
     const status = document.getElementById("suggest-status");
-    const shards = {};
     let active = -1, items = [], seq = 0;
-    const key = (s) => { const w = s.toLowerCase().replace(/[^a-z]/g, "").slice(0, 2); return w.length === 2 ? w : "_"; };
-    async function shard(k) {
-      if (!(k in shards)) {
-        shards[k] = fetch(`${base}data/organism/names/${k}.json`).then((r) => (r.ok ? r.json() : [])).catch(() => []);
-      }
-      return shards[k];
-    }
-    function hrefFor(it) { return it[2] ? `${base}organism/${it[2]}.html` : `${base}organism/live.html#taxid=${it[1]}`; }
+    function hrefFor(it) { return Taxonomy.href(it[1]); }
     function draw(text) {
       list.innerHTML = "";
       items.forEach((it, i) => {
@@ -51,7 +43,7 @@
         a.textContent = it[0];
         const tag = document.createElement("span");
         tag.className = "tag";
-        tag.textContent = it.ncbi ? "from NCBI, built when opened" : it[2] ? "page ready" : "built when opened";
+        tag.textContent = it[3];
         a.appendChild(tag);
         li.appendChild(a);
         list.appendChild(li);
@@ -60,45 +52,16 @@
       input.setAttribute("aria-expanded", items.length ? "true" : "false");
       status.textContent = text || "";
     }
-    async function ncbi(text) {
-      // NCBI's own taxonomy search, for a species missing from the site's index.
-      const t = encodeURIComponent(`${text}*[All Names] AND species[Rank]`);
-      const s = await fetch(`https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=taxonomy&retmode=json&retmax=8&term=${t}`).then((r) => r.json());
-      const ids = s.esearchresult.idlist;
-      if (!ids.length) return [];
-      const m = await fetch(`https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=taxonomy&retmode=json&id=${ids.join(",")}`).then((r) => r.json());
-      return ids.map((id) => {
-        const r = m.result[id];
-        const label = r.commonname ? `${r.commonname} (${r.scientificname})` : r.scientificname;
-        const it = [label, Number(id), ""]; it.ncbi = true; return it;
-      });
-    }
     async function update() {
-      const text = input.value.trim();
-      const my = ++seq;
-      if (text.length < 2) { items = []; draw(""); return; }
-      const low = text.toLowerCase();
-      const all = await shard(key(text.split(/\s+/)[0]));
-      if (my !== seq) return;
-      const seen = new Set();
-      items = [];
-      for (const it of all) {
-        const l = it[0].toLowerCase();
-        if ((l.startsWith(low) || l.split(/[\s(]+/).some((w) => w.startsWith(low))) && !seen.has(it[1])) {
-          seen.add(it[1]); items.push(it);
-          if (items.length >= 10) break;
-        }
-      }
-      active = -1;
-      draw(items.length ? `${items.length} suggestions` : "Searching NCBI Taxonomy…");
-      if (items.length < 3 && text.length >= 3) {
-        try {
-          const more = (await ncbi(text)).filter((it) => !seen.has(it[1]));
-          if (my !== seq) return;
-          items = items.concat(more).slice(0, 10);
-          draw(items.length ? `${items.length} suggestions` : "No species found");
-        } catch (e) { if (!items.length) draw("No species found in the site's index, and NCBI did not answer"); }
-      }
+      const text = input.value.trim(), my = ++seq;
+      if (text.length < 2 && !/^\d+$/.test(text)) { items = []; draw(""); return; }
+      try {
+        const found = await Taxonomy.search(text);
+        if (my !== seq) return;
+        items = found; active = -1;
+        draw(items.length === 20 ? "Showing the first 20 taxa. Type more to narrow the search." :
+          items.length ? `${items.length} taxa` : "No matching taxa in this NCBI snapshot.");
+      } catch (e) { if (my === seq) { items = []; draw(`Taxonomy could not be loaded: ${e.message}. Please try again.`); } }
     }
     input.addEventListener("input", update);
     input.addEventListener("keydown", (e) => {
@@ -122,7 +85,7 @@
     const prog = document.getElementById("progress");
     async function run() {
       const m = location.hash.match(/taxid=(\d+)/);
-      if (!m) { out.innerHTML = `<p>No species chosen. <a href="${base}index.html">Choose one</a>.</p>`; return; }
+      if (!m) { out.innerHTML = `<p>No species chosen. <a href="${base}organism.html">Choose one</a>.</p>`; return; }
       const taxid = Number(m[1]);
       try {
         const [S, reviewed, mrca, prebuilt] = await Promise.all(["strata", "reviewed", "mrca", "prebuilt"].map((n) =>

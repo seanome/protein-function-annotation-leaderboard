@@ -1,0 +1,4885 @@
+{
+ "page": "taxonomy.html",
+ "title": "Browse taxonomy",
+ "source": {
+  "repo": "seanome/2024-kmerseek-analysis",
+  "commit": "7eca428b763ccb5b4209d5b76ca2f7db1e0f6ab0",
+  "commit_date": "2026-10-20T13:23:48Z",
+  "path": "results/leaderboard",
+  "copied_at": "2026-10-20T14:15:57Z",
+  "sha256": {
+   "results.parquet": "03cb81a169384868f2d51dd7f55839f47c771e515d0a4a83f81334c3ad6bdc74",
+   "compute.parquet": "163c5b93ac32be77d95998462cf31f3fd7d25329bb1f93c194d2508fa34e4a2c",
+   "coverage.md": "cc1b2273680bd4c39806525bcade5c816506ce70ca1b0a7b5dbad137836d77e2",
+   "provenance.json": "c6061c1f1cc51ce18225a4c9bf9588c9b98f68f8a210e00302d84d7cf5292491",
+   "inventory.md": "24402a32a0b75a1103fa3f9275e9191d2dfaa198075d93f12a0a11b94aea5e1c",
+   "pileup/regions.parquet": "e97701d2fcb601babe25c7d5c6c82760ea19e460e9bc1d555fe5f8f69cb4d6d8",
+   "pileup/calls.parquet": "41bc1f6db7bf54f00370b11db2ffed61031d90a42895aa1697be26fc449ea958",
+   "pileup/provenance.json": "5ed6e70dd9e82b5200f089b9da3afc62d0a10cc6a51da86715f5f26d3aac9b9e",
+   "no_search_baselines.parquet": "977198351dda8a58becfc86819d6c6eba8cc3fb72522f5f7b4193675a8db3f2b",
+   "no_search_compute.parquet": "0b8ecdb9d27a499e5c6fa9f025cf63d347f637c4d7c03483b2b4e563f2bb5b81",
+   "best_hit/rows.parquet": "22492bed2e0b82895e18651a9d3148089f0dba5bf89fd2cc98e8ef6bd6458894",
+   "best_hit/compute.parquet": "af3dd9994ae2b7ab063ffd0faed3bc8dce3c00f5664fba1bff6b897f1b29caf7",
+   "best_hit/call_rules.parquet": "c4ec3c68d8924c8bf67848ba212f84496729a4b3ae871b0899a0636a9a53f25c",
+   "best_hit/cards/diamond_besthit.sensitive.json": "913553aad4f7a1c7f4af63b17fc66a902d2f37c46b6475209ef0c98475be696a",
+   "best_hit/cards/diamond_besthit.ultra-sensitive.json": "ba5121d09f559360f17c2518ccfe5f441507a3ffc66aa74b76087671ea3dea43",
+   "best_hit/cards/mmseqs2_besthit.s7.5.json": "a8437d4451f07dae114eb47eb96160fb0901344c09ac4ad69d331371a5718db6",
+   "best_hit/fmax_best_hit_vs_qfo_relatives_midi_plus.png": "7e52633f4c40cf7d65fd59f126fa03ac6946fc863ec4f2af23fe2fdd0d9588d9",
+   "best_hit/median_iou_best_hit_vs_qfo_relatives_midi_plus.png": "1ff5271264ae492e34f6fbe1e4222fbce67f75093b9b879267d8082020101948",
+   "query_strata/query_strata.tsv": "90cac50229e65df8bda83a26dd256e28e6461b4aa9655391cfaf7ab3d1954024",
+   "query_strata/query_nearest_hits.tsv": "d4ceb1e7a762820fea492cc3a01c810293cf910d2e9a9c51d131a111e3a3862b",
+   "query_strata/busco_summary.json": "16475186c75d9e4bab2dfe060d77f39127a93be7f3590fb16adc2474b07f9736",
+   "query_strata/commands.sh": "62a48445c2a07a927e44c2704c85f505c4d337aa608fb17aa8b6cebab42e55a4",
+   "query_strata/RULES.md": "da15ff78a41ca8a43a64a5cf0cf738569776f274b938be776218923490a44bae",
+   "query_strata/provenance.json": "136f4e6d55028117591cd069e83b63ae543687f0f758630f846e3d703aa4cb0b",
+   "weak_hits/weak_hits.parquet": "cec1343e6d18f9dc35eb732e606828462899193ccf10249e2fd15a38b8c7a548",
+   "weak_hits/provenance.json": "2a6293b56b27819a7e934bd62d35b17f9efe97bfe9f073f361996db2fdd6c699"
+  },
+  "pileup_commit": "39d81ec90815cacbf3744199d1fa8e99ab28c6f4",
+  "supplements": [
+   {
+    "tool": "kmerseek_06_pilot",
+    "repo": "seanome/2024-kmerseek-analysis",
+    "commit": "b3a0b83d26734de22830f30b5429e3488a9af910",
+    "run_date": "2026-12-15",
+    "controller": "55953111",
+    "scope": "Pfam only; 998 human queries; mouse and zebrafish; four extended settings",
+    "cost_convention": "Reserved core-hours averaged over the two searched targets, as on the published site. Database build recorded separately.",
+    "input_sha256": {
+     "metrics.parquet": "12fdccc0155621164a2264d8569d1e0d2396607755ba06ae552763891caf2caa",
+     "trace.tsv": "4de746daabf4c87fc85b0892e30b33ca88731cc18fea09cdd36cfd05bd620b40"
+    }
+   }
+  ],
+  "nosearch_commit": "5b644dc8195cba4535d06d59c6b15748a30874b0",
+  "nosearch_path": "results/leaderboard",
+  "besthit_commit": "f0802ebe12a15d752580798f37a32c0033d6a81a",
+  "query_strata_commit": "275e195e230a2a808881d320b036365af41beee9",
+  "weak_hits_commit": "cc33016e578f4cf2440f249b10992670347978cb",
+  "alphabets_commit": "98e9bccb9a4e2c7fda2583065730e3a51291ee22",
+  "alphabets_commit_date": "2026-10-16T17:14:15Z",
+  "alphabets_sha256": {
+   "alphabets/classes.parquet": "ba64bbfba0c5804f0e6181dfc95a93444e3e6dd8ef1cf6a6f40deef041a3285a",
+   "alphabets/evidence.parquet": "947b79a951cde9015f7e1de8eab40964e82990d8de34617eb604f2ec8714c49e",
+   "alphabets/kappa.parquet": "fc07558b430578a41afc7bb03c632a7f777ba6ff4383f7de326f9aeec5ba83b7",
+   "alphabets/usable_k.parquet": "7c5a1b4e7d20c0194ac4c0113ecbef888ee77117cee44b07a5573e0ec10f1659",
+   "alphabets/k_reach.parquet": "1f96063abf11db04948837c2e5783d733659b7e1629077a492ba5a9d6f2ed4c2",
+   "alphabets/provenance.json": "e8adcff2584cc73a425b303e22eb89606d921da2f3abda70de83ea4a9061b929",
+   "alphabets/hp_borderline_residues.csv": "a9ee91d6c88db8e4343bd337de297626106720c4c7bf9a36d1194099ffdf0a38"
+  },
+  "alphabets_copied_at": "2026-10-16T17:21:13Z"
+ },
+ "text": [
+  {
+   "tag": "p",
+   "text": "Search the taxonomy"
+  },
+  {
+   "tag": "p",
+   "text": "3,022,069 taxa in NCBI Taxonomy taxdump, Last-Modified Fri, 16 Oct 2026 16:29:52 GMT. Annotation data covers a smaller set of species."
+  }
+ ],
+ "data": {
+  "taxonomy": {
+   "taxa": 3022069,
+   "search_entries": 3654520,
+   "source": {
+    "bytes": 79843175,
+    "fetched_utc": "2026-10-16T17:01:37Z",
+    "file": "taxdump.tar.gz",
+    "release": "NCBI Taxonomy taxdump, Last-Modified Fri, 16 Oct 2026 16:29:52 GMT",
+    "rows": 3022069,
+    "sha256": "f75ee3ecfc32d198ff525a5eac76cb85096885dc8bbbcafdb7b3875e06a75994",
+    "url": "https://ftp.ncbi.nlm.nih.gov/pub/taxonomy/taxdump.tar.gz"
+   },
+   "node_bucket_size": 10000,
+   "node_buckets": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    98,
+    99,
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
+    118,
+    119,
+    120,
+    121,
+    122,
+    123,
+    124,
+    125,
+    126,
+    127,
+    128,
+    129,
+    130,
+    131,
+    132,
+    133,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141,
+    142,
+    143,
+    144,
+    145,
+    146,
+    147,
+    148,
+    149,
+    150,
+    151,
+    152,
+    153,
+    154,
+    155,
+    156,
+    157,
+    158,
+    159,
+    160,
+    161,
+    162,
+    163,
+    164,
+    165,
+    166,
+    167,
+    168,
+    169,
+    170,
+    171,
+    172,
+    173,
+    174,
+    175,
+    176,
+    177,
+    178,
+    179,
+    180,
+    181,
+    182,
+    183,
+    184,
+    185,
+    186,
+    187,
+    188,
+    189,
+    190,
+    191,
+    192,
+    193,
+    194,
+    195,
+    196,
+    197,
+    198,
+    199,
+    200,
+    201,
+    202,
+    203,
+    204,
+    205,
+    206,
+    207,
+    208,
+    209,
+    210,
+    211,
+    212,
+    213,
+    214,
+    215,
+    216,
+    217,
+    218,
+    219,
+    220,
+    221,
+    222,
+    223,
+    224,
+    225,
+    226,
+    227,
+    228,
+    229,
+    230,
+    231,
+    232,
+    233,
+    234,
+    235,
+    236,
+    237,
+    238,
+    239,
+    240,
+    241,
+    242,
+    243,
+    244,
+    245,
+    246,
+    247,
+    248,
+    249,
+    250,
+    251,
+    252,
+    253,
+    254,
+    255,
+    256,
+    257,
+    258,
+    259,
+    260,
+    261,
+    262,
+    263,
+    264,
+    265,
+    266,
+    267,
+    268,
+    269,
+    270,
+    271,
+    272,
+    273,
+    274,
+    275,
+    276,
+    277,
+    278,
+    279,
+    280,
+    281,
+    282,
+    283,
+    284,
+    285,
+    286,
+    287,
+    288,
+    289,
+    290,
+    291,
+    292,
+    293,
+    294,
+    295,
+    296,
+    297,
+    298,
+    299,
+    300,
+    301,
+    302,
+    303,
+    304,
+    305,
+    306,
+    307,
+    308,
+    309,
+    310,
+    311,
+    312,
+    313,
+    314,
+    315,
+    316,
+    317,
+    318,
+    319,
+    320,
+    321,
+    322,
+    323,
+    324,
+    325,
+    326,
+    327,
+    328,
+    329,
+    330,
+    331,
+    332,
+    333,
+    334,
+    335,
+    336,
+    337,
+    338,
+    339,
+    340,
+    341,
+    342,
+    343,
+    344,
+    345,
+    346,
+    347,
+    348,
+    349,
+    350,
+    351,
+    352,
+    353,
+    354,
+    355,
+    356,
+    357,
+    358,
+    359,
+    360,
+    361,
+    362,
+    363,
+    364,
+    365,
+    366,
+    367,
+    368,
+    369,
+    370,
+    371,
+    372,
+    373,
+    374,
+    375,
+    376,
+    377,
+    378,
+    379,
+    380,
+    381,
+    382,
+    383,
+    384,
+    385,
+    386,
+    387,
+    388,
+    389,
+    390
+   ],
+   "search_shards": [
+    [
+     "\"acetobacter melanogenum (sic) var. malto-saccharovorans\" frateur 1950",
+     "[candida] sp. skb2",
+     "0.json.gz",
+     5000
+    ],
+    [
+     "[candida] sp. sl 040806",
+     "acacia basedowii",
+     "1.json.gz",
+     5000
+    ],
+    [
+     "acacia baueri",
+     "acanthocarpus delsolari",
+     "2.json.gz",
+     5000
+    ],
+    [
+     "acanthocarpus humilis",
+     "acer caudatum subsp. multiserratum",
+     "3.json.gz",
+     5000
+    ],
+    [
+     "acer caudatum subsp. ukurunduense (trautv. & c.a.mey.) a.e.murray, 1966",
+     "achromobacter xylosoxidans",
+     "4.json.gz",
+     5000
+    ],
+    [
+     "achromobacter xylosoxidans a-6",
+     "acinetobacter haemolyticus atcc 19194",
+     "5.json.gz",
+     5000
+    ],
+    [
+     "acinetobacter haemolyticus cip 64.3",
+     "acinetobacter sp. r14(2010)",
+     "6.json.gz",
+     5000
+    ],
+    [
+     "acinetobacter sp. r15(2010)",
+     "acraspisa sp. ncsu-0300001",
+     "7.json.gz",
+     5000
+    ],
+    [
+     "acraspisa sp.1 mei089456",
+     "actenicerus sp. bold:aci6814",
+     "8.json.gz",
+     5000
+    ],
+    [
+     "actenicerus sp. bold:aci7069",
+     "actinomycetaceae bacterium sh124",
+     "9.json.gz",
+     5000
+    ],
+    [
+     "actinomycetaceae bacterium tae3-eru4",
+     "adelencyrtus sp. yzz-2017",
+     "10.json.gz",
+     5000
+    ],
+    [
+     "adeleorina",
+     "aechmea latifolia",
+     "11.json.gz",
+     5000
+    ],
+    [
+     "aechmea laxiflora",
+     "aergina hilaris",
+     "12.json.gz",
+     5000
+    ],
+    [
+     "aeria",
+     "aeromonas sp. os6",
+     "13.json.gz",
+     5000
+    ],
+    [
+     "aeromonas sp. os6(2015)",
+     "afropinnotheres",
+     "14.json.gz",
+     5000
+    ],
+    [
+     "afropinnotheres monodi",
+     "agathia kuhni",
+     "15.json.gz",
+     5000
+    ],
+    [
+     "agathia lycaenaria",
+     "agrionoptera lineata",
+     "16.json.gz",
+     5000
+    ],
+    [
+     "agrionoptera longitudinalis",
+     "agromyzidae sp. bold:acc2784",
+     "17.json.gz",
+     5000
+    ],
+    [
+     "agromyzidae sp. bold:acc3256",
+     "alaptus sp. bioug25525-c01",
+     "18.json.gz",
+     5000
+    ],
+    [
+     "alaptus sp. bioug25525-c02",
+     "alchornea guatemalensis",
+     "19.json.gz",
+     5000
+    ],
+    [
+     "alchornea hilariana",
+     "aleyrodidae sp. bioug19499-a08",
+     "20.json.gz",
+     5000
+    ],
+    [
+     "aleyrodidae sp. bioug19499-c08",
+     "allium drepanophyllum",
+     "21.json.gz",
+     5000
+    ],
+    [
+     "allium drobovii",
+     "allorchestes latimanus",
+     "22.json.gz",
+     5000
+    ],
+    [
+     "allorchestes littoralis",
+     "alpha proteobacterium s-st(1)-6c",
+     "23.json.gz",
+     5000
+    ],
+    [
+     "alpha proteobacterium s-st(1)-7d1",
+     "altererythrobacter sp. er-34",
+     "24.json.gz",
+     5000
+    ],
+    [
+     "altererythrobacter sp. er-35",
+     "alticini gen. 1 sp. 2 afd-2025a",
+     "25.json.gz",
+     5000
+    ],
+    [
+     "alticini gen. n. 1 sp. n. 1 afd-2021a",
+     "amanita sp. 'in14'",
+     "26.json.gz",
+     5000
+    ],
+    [
+     "amanita sp. 'in15'",
+     "ambrysus parviceps",
+     "27.json.gz",
+     5000
+    ],
+    [
+     "ambrysus planus",
+     "amoebozoa sp. amcp10",
+     "28.json.gz",
+     5000
+    ],
+    [
+     "amoebozoa sp. ammp3",
+     "amphipoda sp. t02-1",
+     "29.json.gz",
+     5000
+    ],
+    [
+     "amphipoda sp. t02-10",
+     "anabaena circinalis awqc150e",
+     "30.json.gz",
+     5000
+    ],
+    [
+     "anabaena circinalis awqc173a",
+     "anagrus sp. bioug07580-h02",
+     "31.json.gz",
+     5000
+    ],
+    [
+     "anagrus sp. bioug07580-h11",
+     "anastrepha nr. minensis usnm ent 00875017",
+     "32.json.gz",
+     5000
+    ],
+    [
+     "anastrepha nr. minensis usnm ent 00875018",
+     "andrena nitidiuscula",
+     "33.json.gz",
+     5000
+    ],
+    [
+     "andrena nitidula",
+     "angularia",
+     "34.json.gz",
+     5000
+    ],
+    [
+     "angularia xanthoceratis",
+     "anolis schiedii",
+     "35.json.gz",
+     5000
+    ],
+    [
+     "anolis schwartzi",
+     "antarctic bacterium r-8022",
+     "36.json.gz",
+     5000
+    ],
+    [
+     "antarctic bacterium r-8160",
+     "anthomyiidae sp. bioug27064-c06",
+     "37.json.gz",
+     5000
+    ],
+    [
+     "anthomyiidae sp. bioug27064-c08",
+     "antiblemma sp. poole04",
+     "38.json.gz",
+     5000
+    ],
+    [
+     "antiblemma sp. poole05",
+     "anystidae sp. bioug22941-c06",
+     "39.json.gz",
+     5000
+    ],
+    [
+     "anystidae sp. bioug22941-c07",
+     "aperileptus sp. bioug22368-a11",
+     "40.json.gz",
+     5000
+    ],
+    [
+     "aperileptus sp. bioug22740-c07",
+     "aphid",
+     "41.json.gz",
+     5000
+    ],
+    [
+     "aphid",
+     "aphytis sp. bioug25615-h07",
+     "42.json.gz",
+     5000
+    ],
+    [
+     "aphytis sp. bioug25743-c08",
+     "apoidea sp. dab064",
+     "43.json.gz",
+     5000
+    ],
+    [
+     "apoidea sp. dab065",
+     "aquaspirillum sp. canine oral taxon 091",
+     "44.json.gz",
+     5000
+    ],
+    [
+     "aquaspirillum sp. cb",
+     "araneae sp. bold:aal8194",
+     "45.json.gz",
+     5000
+    ],
+    [
+     "araneae sp. bold:aal8195",
+     "archispirostreptus sp.",
+     "46.json.gz",
+     5000
+    ],
+    [
+     "archispirostreptus sp. hd-2003",
+     "arenimonas malthae",
+     "47.json.gz",
+     5000
+    ],
+    [
+     "arenimonas malthae cc-jy-1",
+     "arion sp. 1593_5_ii",
+     "48.json.gz",
+     5000
+    ],
+    [
+     "arion sp. 1593_6",
+     "arostrilepis sp. 1 kg-2020",
+     "49.json.gz",
+     5000
+    ],
+    [
+     "arostrilepis sp. 2 kg-2020",
+     "arthrobacter sp. 15g-9",
+     "50.json.gz",
+     5000
+    ],
+    [
+     "arthrobacter sp. 16-13",
+     "arthrobacter sp. smcc b0692",
+     "51.json.gz",
+     5000
+    ],
+    [
+     "arthrobacter sp. smcc b0693",
+     "asaia sp. ae13",
+     "52.json.gz",
+     5000
+    ],
+    [
+     "asaia sp. ae14",
+     "ascomycota sp. pimo_53",
+     "53.json.gz",
+     5000
+    ],
+    [
+     "ascomycota sp. pimo_6",
+     "aspergillus sp. cwbi-f450",
+     "54.json.gz",
+     5000
+    ],
+    [
+     "aspergillus sp. d-10",
+     "assyrian",
+     "55.json.gz",
+     5000
+    ],
+    [
+     "assyrian plum",
+     "astragalus cellatus",
+     "56.json.gz",
+     5000
+    ],
+    [
+     "astragalus cenorrhynchus",
+     "astyanax sp. lbpv-69180",
+     "57.json.gz",
+     5000
+    ],
+    [
+     "astyanax sp. lbpv-69184",
+     "atopomonas",
+     "58.json.gz",
+     5000
+    ],
+    [
+     "atopomonas hussainii",
+     "auleutes epilobii",
+     "59.json.gz",
+     5000
+    ],
+    [
+     "auleutes nebulosus",
+     "austrolimnius sp. 3 mf-2023a",
+     "60.json.gz",
+     5000
+    ],
+    [
+     "austrolimnius sp. 4 mf-2023a",
+     "azadinium cf. galwayense",
+     "61.json.gz",
+     5000
+    ],
+    [
+     "azadinium cf. inconspicuum",
+     "bacillinae sp. 1 sb-2021",
+     "62.json.gz",
+     5000
+    ],
+    [
+     "bacillinae sp. 2 sb-2021",
+     "bacillus sp. 2d03",
+     "63.json.gz",
+     5000
+    ],
+    [
+     "bacillus sp. 2ela",
+     "bacillus sp. bb51c",
+     "64.json.gz",
+     5000
+    ],
+    [
+     "bacillus sp. bb52",
+     "bacillus sp. dyjl7",
+     "65.json.gz",
+     5000
+    ],
+    [
+     "bacillus sp. dyjl8",
+     "bacillus sp. ib05f3",
+     "66.json.gz",
+     5000
+    ],
+    [
+     "bacillus sp. ib05f4",
+     "bacillus sp. mpl_034",
+     "67.json.gz",
+     5000
+    ],
+    [
+     "bacillus sp. mpl_035",
+     "bacillus sp. s521b-48",
+     "68.json.gz",
+     5000
+    ],
+    [
+     "bacillus sp. s521b-54",
+     "bacillus sp. ydwlnr1",
+     "69.json.gz",
+     5000
+    ],
+    [
+     "bacillus sp. ydwlr1",
+     "bacterium 21-l049659-122-016-e03",
+     "70.json.gz",
+     5000
+    ],
+    [
+     "bacterium 21-l049660-122-017-e03",
+     "bacterium bm0507",
+     "71.json.gz",
+     5000
+    ],
+    [
+     "bacterium bm0509",
+     "bacterium enrichment culture clone a12_2-a9_096 (2/59)",
+     "72.json.gz",
+     5000
+    ],
+    [
+     "bacterium enrichment culture clone a207",
+     "bacterium enrichment culture clone alo1_glfrudd03gvpv0",
+     "73.json.gz",
+     5000
+    ],
+    [
+     "bacterium enrichment culture clone alo1_glfrudd03gvpyn",
+     "bacterium enrichment culture clone pah82-p17",
+     "74.json.gz",
+     5000
+    ],
+    [
+     "bacterium enrichment culture clone pah83-p9",
+     "bacterium im_4",
+     "75.json.gz",
+     5000
+    ],
+    [
+     "bacterium im_4b",
+     "bacterium nlae-zl-g179",
+     "76.json.gz",
+     5000
+    ],
+    [
+     "bacterium nlae-zl-g18",
+     "bacterium scsio13196",
+     "77.json.gz",
+     5000
+    ],
+    [
+     "bacterium scsio13198",
+     "bacteroidales bacterium dom-09",
+     "78.json.gz",
+     5000
+    ],
+    [
+     "bacteroidales bacterium e05-023",
+     "baeocera picea",
+     "79.json.gz",
+     5000
+    ],
+    [
+     "baeocera sp.",
+     "balroglanis carolae",
+     "80.json.gz",
+     5000
+    ],
+    [
+     "balroglanis macracanthus",
+     "barea sp. bold:aao7880",
+     "81.json.gz",
+     5000
+    ],
+    [
+     "barea sphaeridias",
+     "basicondyla",
+     "82.json.gz",
+     5000
+    ],
+    [
+     "basicryptus",
+     "bathymodiolus sp. cf. heckerae",
+     "83.json.gz",
+     5000
+    ],
+    [
+     "bathymodiolus sp. cs",
+     "beech",
+     "84.json.gz",
+     5000
+    ],
+    [
+     "beech",
+     "belosynapsis ciliata",
+     "85.json.gz",
+     5000
+    ],
+    [
+     "belosynapsis kewensis",
+     "bertolonia kollmannii",
+     "86.json.gz",
+     5000
+    ],
+    [
+     "bertolonia leuzeana",
+     "bibio sp. bioug26792-a07",
+     "87.json.gz",
+     5000
+    ],
+    [
+     "bibio sp. bioug32546-h06",
+     "biomphalaria virus 3",
+     "88.json.gz",
+     5000
+    ],
+    [
+     "biomphalaria virus 4",
+     "blackfin",
+     "89.json.gz",
+     5000
+    ],
+    [
+     "blackfin",
+     "blepharis hildebrandii",
+     "90.json.gz",
+     5000
+    ],
+    [
+     "blepharis hildebrandtii",
+     "boesrvirus sp.",
+     "91.json.gz",
+     5000
+    ],
+    [
+     "boetersiella",
+     "bombus waltoni",
+     "92.json.gz",
+     5000
+    ],
+    [
+     "bombus weisi",
+     "borreliella sp. s08ts178",
+     "93.json.gz",
+     5000
+    ],
+    [
+     "borreliella sp. s08ts186",
+     "bourletiella sp. bioug14422-f11",
+     "94.json.gz",
+     5000
+    ],
+    [
+     "bourletiella sp. bioug14422-g04",
+     "brachybacterium sp. l13",
+     "95.json.gz",
+     5000
+    ],
+    [
+     "brachybacterium sp. l58",
+     "braconidae sp. bold:aag1352",
+     "96.json.gz",
+     5000
+    ],
+    [
+     "braconidae sp. bold:aag1358",
+     "bradyrhizobium sp. alb2-b-3",
+     "97.json.gz",
+     5000
+    ],
+    [
+     "bradyrhizobium sp. alb2-b-4",
+     "bradyrhizobium sp. semia 6395",
+     "98.json.gz",
+     5000
+    ],
+    [
+     "bradyrhizobium sp. semia 6424",
+     "brechmorhoga praedatrix",
+     "99.json.gz",
+     5000
+    ],
+    [
+     "brechmorhoga sp.",
+     "breweria langsdorffii",
+     "100.json.gz",
+     5000
+    ],
+    [
+     "breweria linearis",
+     "brucella suis bv. 1 str. 63/177",
+     "101.json.gz",
+     5000
+    ],
+    [
+     "brucella suis bv. 1 str. 63/178",
+     "buceros leadbeateri",
+     "102.json.gz",
+     5000
+    ],
+    [
+     "buceros leucocephalus",
+     "bulbophyllum spissum",
+     "103.json.gz",
+     5000
+    ],
+    [
+     "bulbophyllum spongiola",
+     "burkholderia sp. a-12",
+     "104.json.gz",
+     5000
+    ],
+    [
+     "burkholderia sp. a-3",
+     "burkholderia sp. s-53",
+     "105.json.gz",
+     5000
+    ],
+    [
+     "burkholderia sp. s1",
+     "butterflyfish",
+     "106.json.gz",
+     5000
+    ],
+    [
+     "butterflyfish",
+     "caenis luctuosa",
+     "107.json.gz",
+     5000
+    ],
+    [
+     "caenis macafferti",
+     "calceolaria commutata",
+     "108.json.gz",
+     5000
+    ],
+    [
+     "calceolaria comosa",
+     "callionymidae sp. 2 ca-2019",
+     "109.json.gz",
+     5000
+    ],
+    [
+     "callionymidae sp. 2 jp-2017",
+     "calophyllum macrocarpum",
+     "110.json.gz",
+     5000
+    ],
+    [
+     "calophyllum macrophyllum",
+     "camaena haematozona",
+     "111.json.gz",
+     5000
+    ],
+    [
+     "camaena hahni",
+     "camponotus cylindricus s.l. ch",
+     "112.json.gz",
+     5000
+    ],
+    [
+     "camponotus cylindricus s.l. cl",
+     "camptoptera sp. bioug25474-c09",
+     "113.json.gz",
+     5000
+    ],
+    [
+     "camptoptera sp. bioug25474-c11",
+     "candida albicans rna_ctr0-3",
+     "114.json.gz",
+     5000
+    ],
+    [
+     "candida albicans rna_gc75-1",
+     "candidatus electronema sp. tj",
+     "115.json.gz",
+     5000
+    ],
+    [
+     "candidatus electronema sp. v4",
+     "candidatus parvarchaeota archaeon uba265",
+     "116.json.gz",
+     5000
+    ],
+    [
+     "candidatus parvarchaeota archaeon uba446",
+     "canifa sp. bioug24155-d02",
+     "117.json.gz",
+     5000
+    ],
+    [
+     "canifa sp. bioug24155-d07",
+     "capraiella",
+     "118.json.gz",
+     5000
+    ],
+    [
+     "capraiella sp. cbsp.coaby",
+     "carcharhinus sp. cbrg-carc07",
+     "119.json.gz",
+     5000
+    ],
+    [
+     "carcharhinus sp. cbrg-carc08",
+     "carex tsushimensis",
+     "120.json.gz",
+     5000
+    ],
+    [
+     "carex tuberculata",
+     "caryocolum sp. bioug28254-a01",
+     "121.json.gz",
+     5000
+    ],
+    [
+     "caryocolum sp. bioug28254-a02",
+     "catasetum hoehnei",
+     "122.json.gz",
+     5000
+    ],
+    [
+     "catasetum hookeri",
+     "cautaeschra",
+     "123.json.gz",
+     5000
+    ],
+    [
+     "cautatha",
+     "cecidomyiidae sp. bioug14898-a07",
+     "124.json.gz",
+     5000
+    ],
+    [
+     "cecidomyiidae sp. bioug14898-b04",
+     "cecidomyiidae sp. bioug20726-e12",
+     "125.json.gz",
+     5000
+    ],
+    [
+     "cecidomyiidae sp. bioug20726-f05",
+     "cecidomyiidae sp. bioug21264-b03",
+     "126.json.gz",
+     5000
+    ],
+    [
+     "cecidomyiidae sp. bioug21264-b08",
+     "cecidomyiidae sp. bioug22670-e12",
+     "127.json.gz",
+     5000
+    ],
+    [
+     "cecidomyiidae sp. bioug22670-f01",
+     "cecidomyiidae sp. bioug24402-e05",
+     "128.json.gz",
+     5000
+    ],
+    [
+     "cecidomyiidae sp. bioug24402-e06",
+     "cecidomyiidae sp. bioug27043-f11",
+     "129.json.gz",
+     5000
+    ],
+    [
+     "cecidomyiidae sp. bioug27043-f12",
+     "cecidomyiidae sp. bioug32195-c04",
+     "130.json.gz",
+     5000
+    ],
+    [
+     "cecidomyiidae sp. bioug32195-c05",
+     "cecidomyiidae sp. bold:aci5055",
+     "131.json.gz",
+     5000
+    ],
+    [
+     "cecidomyiidae sp. bold:aci5060",
+     "cecidomyiidae sp. ttmdi783-10",
+     "132.json.gz",
+     5000
+    ],
+    [
+     "cecidomyiidae sp. ttmdi791-10",
+     "cenchrus ciliaris",
+     "133.json.gz",
+     5000
+    ],
+    [
+     "cenchrus clandestinus",
+     "cephalodella catellina",
+     "134.json.gz",
+     5000
+    ],
+    [
+     "cephalodella cf. gibba meg-2012",
+     "ceratagallia sp. bioug27524-d11",
+     "135.json.gz",
+     5000
+    ],
+    [
+     "ceratagallia sp. bioug27524-d12",
+     "ceratopogonidae sp. bioug24636-b05",
+     "136.json.gz",
+     5000
+    ],
+    [
+     "ceratopogonidae sp. bioug24636-b08",
+     "cercococcyx",
+     "137.json.gz",
+     5000
+    ],
+    [
+     "cercococcyx mechowi",
+     "cestrum brevifolium",
+     "138.json.gz",
+     5000
+    ],
+    [
+     "cestrum buxifolium",
+     "chaetomiaceae sp. ca_sqmc_254ba",
+     "139.json.gz",
+     5000
+    ],
+    [
+     "chaetomiaceae sp. f144",
+     "chamaedorea sp. a.guadamuz1",
+     "140.json.gz",
+     5000
+    ],
+    [
+     "chamaedorea sp. ac-2019",
+     "chasmatopterus sp. bmnh 747062",
+     "141.json.gz",
+     5000
+    ],
+    [
+     "chasmatopterus villosus",
+     "chenopodium berlandieri subsp. berlandieri",
+     "142.json.gz",
+     5000
+    ],
+    [
+     "chenopodium berlandieri subsp. berlandieri var. boscianum",
+     "chimarra philipponi",
+     "143.json.gz",
+     5000
+    ],
+    [
+     "chimarra phthanorossi",
+     "chironomidae sp. bioug02196-h07",
+     "144.json.gz",
+     5000
+    ],
+    [
+     "chironomidae sp. bioug02196-h08",
+     "chironomidae sp. bioug25090-f09",
+     "145.json.gz",
+     5000
+    ],
+    [
+     "chironomidae sp. bioug25090-f10",
+     "chironomidae sp. bold:acj8018",
+     "146.json.gz",
+     5000
+    ],
+    [
+     "chironomidae sp. bold:acj8377",
+     "chironominae sp. bold:aco2805",
+     "147.json.gz",
+     5000
+    ],
+    [
+     "chironominae sp. bold:aco5328",
+     "chlamydia psittaci 02dc16",
+     "148.json.gz",
+     5000
+    ],
+    [
+     "chlamydia psittaci 02dc18",
+     "chloroflexota bacterium jxl",
+     "149.json.gz",
+     5000
+    ],
+    [
+     "chloroflexota bacterium jz",
+     "chondrostoma nasus",
+     "150.json.gz",
+     5000
+    ],
+    [
+     "chondrostoma nasus angorensis",
+     "chronisvirus chronis",
+     "151.json.gz",
+     5000
+    ],
+    [
+     "chronisvirus sp.",
+     "chrysocoryne drummondii",
+     "152.json.gz",
+     5000
+    ],
+    [
+     "chrysocoryne multiflora",
+     "chrysotus sp. bioug14906-e05",
+     "153.json.gz",
+     5000
+    ],
+    [
+     "chrysotus sp. bioug14906-f06",
+     "cicadellidae sp. bioug21456-e04",
+     "154.json.gz",
+     5000
+    ],
+    [
+     "cicadellidae sp. bioug21456-e05",
+     "cinchona excelsa",
+     "155.json.gz",
+     5000
+    ],
+    [
+     "cinchona firmula",
+     "cistus pouzolzii",
+     "156.json.gz",
+     5000
+    ],
+    [
+     "cistus psilosepalus",
+     "cladophora sp. hun1406",
+     "157.json.gz",
+     5000
+    ],
+    [
+     "cladophora sp. hun1407",
+     "clavaria sp. 'tn02'",
+     "158.json.gz",
+     5000
+    ],
+    [
+     "clavaria sp. 'tn03'",
+     "clidemia dimorphica",
+     "159.json.gz",
+     5000
+    ],
+    [
+     "clidemia discolor",
+     "cloning vector pam1956",
+     "160.json.gz",
+     5000
+    ],
+    [
+     "cloning vector pam2600",
+     "cloning vector psel-ori",
+     "161.json.gz",
+     5000
+    ],
+    [
+     "cloning vector psel-sacb",
+     "clostridium difficile f548",
+     "162.json.gz",
+     5000
+    ],
+    [
+     "clostridium difficile f601",
+     "clypeorrhyncha",
+     "163.json.gz",
+     5000
+    ],
+    [
+     "clypeosectidae",
+     "coccus sp. spq.174b",
+     "164.json.gz",
+     5000
+    ],
+    [
+     "coccus sp. spq.175",
+     "coenipeta sp. 2yb",
+     "165.json.gz",
+     5000
+    ],
+    [
+     "coenipeta sp. biolep01",
+     "coleoptera sp. bold:aag4291",
+     "166.json.gz",
+     5000
+    ],
+    [
+     "coleoptera sp. bold:aag4293",
+     "coleoptera sp. indobiosys-ccdb25937-h04",
+     "167.json.gz",
+     5000
+    ],
+    [
+     "coleoptera sp. indobiosys-ccdb25942-a05",
+     "colletotrichum sp. gm263",
+     "168.json.gz",
+     5000
+    ],
+    [
+     "colletotrichum sp. gm276",
+     "columba luctuosa",
+     "169.json.gz",
+     5000
+    ],
+    [
+     "columba lugens",
+     "common bladderwort",
+     "170.json.gz",
+     5000
+    ],
+    [
+     "common blind snake",
+     "conistra staudingeri",
+     "171.json.gz",
+     5000
+    ],
+    [
+     "conistra torrida",
+     "copadichromis verduyni",
+     "172.json.gz",
+     5000
+    ],
+    [
+     "copadichromis virginalis",
+     "corallina sp. 4frondescens",
+     "173.json.gz",
+     5000
+    ],
+    [
+     "corallina sp. 5",
+     "coriobacteriaceae bacterium am22-12ac-r",
+     "174.json.gz",
+     5000
+    ],
+    [
+     "coriobacteriaceae bacterium am22-20ac",
+     "cortinarius myxoclaricolor",
+     "175.json.gz",
+     5000
+    ],
+    [
+     "cortinarius naevosus",
+     "corymbia opaca",
+     "176.json.gz",
+     5000
+    ],
+    [
+     "corymbia opacula",
+     "corynoptera sp. bioug32046-g03",
+     "177.json.gz",
+     5000
+    ],
+    [
+     "corynoptera sp. bioug32047-d10",
+     "cotinga tschudii",
+     "178.json.gz",
+     5000
+    ],
+    [
+     "cotingacola",
+     "cranichis viereckii",
+     "179.json.gz",
+     5000
+    ],
+    [
+     "cranichis wageneri",
+     "crenarchaeote scgc aaa008-k15",
+     "180.json.gz",
+     5000
+    ],
+    [
+     "crenarchaeote scgc aaa008-k16",
+     "crinipellis sp. 7071514",
+     "181.json.gz",
+     5000
+    ],
+    [
+     "crinipellis sp. cmon49",
+     "crotalaria pumila",
+     "182.json.gz",
+     5000
+    ],
+    [
+     "crotalaria purdiana",
+     "cryptinae sp. bbhyk021-10",
+     "183.json.gz",
+     5000
+    ],
+    [
+     "cryptinae sp. bbhyk036-10",
+     "cryptococcus laurentii f. ater",
+     "184.json.gz",
+     5000
+    ],
+    [
+     "cryptococcus laurentii ry1",
+     "cryptoxyleborus naevus",
+     "185.json.gz",
+     5000
+    ],
+    [
+     "cryptoxyleborus nanus",
+     "culex pseudovishnui negev-like virus",
+     "186.json.gz",
+     5000
+    ],
+    [
+     "culex pseudovishnui partitivirus",
+     "curculio sulcatulus",
+     "187.json.gz",
+     5000
+    ],
+    [
+     "curculio sulcatus",
+     "cuscuta volcanica",
+     "188.json.gz",
+     5000
+    ],
+    [
+     "cuscuta warneri",
+     "cyanotis villosa",
+     "189.json.gz",
+     5000
+    ],
+    [
+     "cyanotis vivipara",
+     "cyclotella sp.mbtd-cmfri-s084",
+     "190.json.gz",
+     5000
+    ],
+    [
+     "cyclotella stelligeroides",
+     "cynanchum warburgii",
+     "191.json.gz",
+     5000
+    ],
+    [
+     "cynanchum wilfordii",
+     "cypriniformes sp. bold:aad0527",
+     "192.json.gz",
+     5000
+    ],
+    [
+     "cypriniformes sp. bold:aad1358",
+     "cytherissa interposita",
+     "193.json.gz",
+     5000
+    ],
+    [
+     "cytherissa lacustris",
+     "dajidae",
+     "194.json.gz",
+     5000
+    ],
+    [
+     "dak nong virus",
+     "darwinia pinifolia",
+     "195.json.gz",
+     5000
+    ],
+    [
+     "darwinia polycephala",
+     "daviesia crassa",
+     "196.json.gz",
+     5000
+    ],
+    [
+     "daviesia crenulata",
+     "deinopis sp. jam_00004002a",
+     "197.json.gz",
+     5000
+    ],
+    [
+     "deinopis sp. jam_00004065a",
+     "delta proteobacterium fm1c-b6",
+     "198.json.gz",
+     5000
+    ],
+    [
+     "delta proteobacterium fm1c-b7",
+     "dendrochilum oxylobum",
+     "199.json.gz",
+     5000
+    ],
+    [
+     "dendrochilum pachyphyllum",
+     "deretrema cf. fuscillus",
+     "200.json.gz",
+     5000
+    ],
+    [
+     "deretrema nahaense",
+     "desoria sp. 1 bold-2017",
+     "201.json.gz",
+     5000
+    ],
+    [
+     "desoria sp. 1 dy-2016",
+     "dhillonvirus",
+     "202.json.gz",
+     5000
+    ],
+    [
+     "dhillonvirus b2",
+     "diaporthe sp. eho005",
+     "203.json.gz",
+     5000
+    ],
+    [
+     "diaporthe sp. eho006",
+     "diapriidae sp. bioug19926-f10",
+     "204.json.gz",
+     5000
+    ],
+    [
+     "diapriidae sp. bioug19927-b09",
+     "dicephalospora rufocornea partitivirus 1",
+     "205.json.gz",
+     5000
+    ],
+    [
+     "dicephalospora sagerae",
+     "dicranophragma sp. bioug14749-b11",
+     "206.json.gz",
+     5000
+    ],
+    [
+     "dicranophragma sp. bioug14749-d05",
+     "didiscus croninianus",
+     "207.json.gz",
+     5000
+    ],
+    [
+     "didiscus dusenii",
+     "dilophus oceanus",
+     "208.json.gz",
+     5000
+    ],
+    [
+     "dilophus okamurae",
+     "diopsis dalmanni",
+     "209.json.gz",
+     5000
+    ],
+    [
+     "diopsis dubia",
+     "diplolaeviopsis cf. ranula diederich 16989",
+     "210.json.gz",
+     5000
+    ],
+    [
+     "diplolaeviopsis ranula",
+     "diptera sp. bold:aaf9868",
+     "211.json.gz",
+     5000
+    ],
+    [
+     "diptera sp. bold:aaf9869",
+     "diptera sp. bold:aan3790",
+     "212.json.gz",
+     5000
+    ],
+    [
+     "diptera sp. bold:aan3826",
+     "dipterocarpus dyeri",
+     "213.json.gz",
+     5000
+    ],
+    [
+     "dipterocarpus elongatus",
+     "ditiola haasii",
+     "214.json.gz",
+     5000
+    ],
+    [
+     "ditiola mucida",
+     "dolichopodidae sp. bioug14911-e12",
+     "215.json.gz",
+     5000
+    ],
+    [
+     "dolichopodidae sp. bioug14911-h10",
+     "dolichos lineatus",
+     "216.json.gz",
+     5000
+    ],
+    [
+     "dolichos lobatus willd., 1802",
+     "dorymyrmex bureni",
+     "217.json.gz",
+     5000
+    ],
+    [
+     "dorymyrmex carettei",
+     "dragon stingray",
+     "218.json.gz",
+     5000
+    ],
+    [
+     "dragon's",
+     "drugera",
+     "219.json.gz",
+     5000
+    ],
+    [
+     "drugera arida",
+     "dugesia sp. d03daf",
+     "220.json.gz",
+     5000
+    ],
+    [
+     "dugesia sp. d03lef",
+     "dypsis tsaravoasira",
+     "221.json.gz",
+     5000
+    ],
+    [
+     "dypsis turkii",
+     "echinobothrium diamanti",
+     "222.json.gz",
+     5000
+    ],
+    [
+     "echinobothrium dorothyae",
+     "ectocarpus chitonicola",
+     "223.json.gz",
+     5000
+    ],
+    [
+     "ectocarpus clade 2d",
+     "eimeria perminuta",
+     "224.json.gz",
+     5000
+    ],
+    [
+     "eimeria peromysci",
+     "elaphomyces sp. hb4",
+     "225.json.gz",
+     5000
+    ],
+    [
+     "elaphomyces sp. its-545ek",
+     "eliokarmos",
+     "226.json.gz",
+     5000
+    ],
+    [
+     "eliokarmos bicornutus",
+     "emma",
+     "227.json.gz",
+     5000
+    ],
+    [
+     "emma",
+     "empoasca sp. bold:aba5876",
+     "228.json.gz",
+     5000
+    ],
+    [
+     "empoasca sp. bold:abv2558",
+     "endophragmiella",
+     "229.json.gz",
+     5000
+    ],
+    [
+     "endophragmiella boewei",
+     "ensifer sp. lmr010",
+     "230.json.gz",
+     5000
+    ],
+    [
+     "ensifer sp. lmr012",
+     "enterobacter sp. iipps850r",
+     "231.json.gz",
+     5000
+    ],
+    [
+     "enterobacter sp. ik-2016",
+     "enterobacteriaceae bacterium pa10",
+     "232.json.gz",
+     5000
+    ],
+    [
+     "enterobacteriaceae bacterium pa15",
+     "enterococcus sp. div2457a",
+     "233.json.gz",
+     5000
+    ],
+    [
+     "enterococcus sp. div2459a",
+     "entomobryidae sp. bioug16604-f09",
+     "234.json.gz",
+     5000
+    ],
+    [
+     "entomobryidae sp. bioug16604-f10",
+     "entrophospora sp. amv55",
+     "235.json.gz",
+     5000
+    ],
+    [
+     "entrophospora sp. amv66",
+     "environmental samples",
+     "236.json.gz",
+     5000
+    ],
+    [
+     "environmental samples",
+     "eotetranychus nomurai",
+     "237.json.gz",
+     5000
+    ],
+    [
+     "eotetranychus palatiensis",
+     "epicaridea sp. kk1819",
+     "238.json.gz",
+     5000
+    ],
+    [
+     "epicaridea sp. kk6159",
+     "epimeriidae sp. anzrs648-08",
+     "239.json.gz",
+     5000
+    ],
+    [
+     "epimeriidae sp. dzmb-hh 52521",
+     "eragrostis macrothyrsa",
+     "240.json.gz",
+     5000
+    ],
+    [
+     "eragrostis maderaspatana",
+     "erica cristiflora",
+     "241.json.gz",
+     5000
+    ],
+    [
+     "erica croceovirens",
+     "eriostemon myoporoides subsp. conduplicatus",
+     "242.json.gz",
+     5000
+    ],
+    [
+     "eriostemon myoporoides subsp. epilosus",
+     "erysiphe necator associated nodavirus 1",
+     "243.json.gz",
+     5000
+    ],
+    [
+     "erysiphe necator associated nodavirus 2",
+     "escherichia coli 19-fs2",
+     "244.json.gz",
+     5000
+    ],
+    [
+     "escherichia coli 19-ss1",
+     "escherichia phage cba120",
+     "245.json.gz",
+     5000
+    ],
+    [
+     "escherichia phage cba6",
+     "escherichia virus pro147",
+     "246.json.gz",
+     5000
+    ],
+    [
+     "escherichia virus pro483",
+     "eucalyptus lanepoolei",
+     "247.json.gz",
+     5000
+    ],
+    [
+     "eucalyptus langleyi",
+     "eudocima sp. colubradhj02",
+     "248.json.gz",
+     5000
+    ],
+    [
+     "eudocima sp. maternadhj01",
+     "eukiefferiella sp. bioug05681-b11",
+     "249.json.gz",
+     5000
+    ],
+    [
+     "eukiefferiella sp. bioug05681-g02",
+     "eulophus pennicornis",
+     "250.json.gz",
+     5000
+    ],
+    [
+     "eulophus pringlei",
+     "euphorbia acuta",
+     "251.json.gz",
+     5000
+    ],
+    [
+     "euphorbia acuta bellard ex a.colla, non englem.",
+     "eupodidae sp. bioug22201-e01",
+     "252.json.gz",
+     5000
+    ],
+    [
+     "eupodidae sp. bioug22261-e03",
+     "eurotium xerophilum",
+     "253.json.gz",
+     5000
+    ],
+    [
+     "euroto campo",
+     "eustheniidae",
+     "254.json.gz",
+     5000
+    ],
+    [
+     "eustheniinae",
+     "eviota sp. ksa_1988",
+     "255.json.gz",
+     5000
+    ],
+    [
+     "eviota sp. ksa_1989",
+     "exothecinae sp. wgp_is_can0088_sl1018",
+     "256.json.gz",
+     5000
+    ],
+    [
+     "exothecinae sp. wgp_is_can0089_sl1011",
+     "false",
+     "257.json.gz",
+     5000
+    ],
+    [
+     "false",
+     "feng",
+     "258.json.gz",
+     5000
+    ],
+    [
+     "feng",
+     "ficus sp. 2021af-a",
+     "259.json.gz",
+     5000
+    ],
+    [
+     "ficus sp. 21 km-2019",
+     "fish",
+     "260.json.gz",
+     5000
+    ],
+    [
+     "fish",
+     "flavobacterium sp. 01wb04.4-61",
+     "261.json.gz",
+     5000
+    ],
+    [
+     "flavobacterium sp. 01wb04.4-65",
+     "flies",
+     "262.json.gz",
+     5000
+    ],
+    [
+     "flies",
+     "forcipomyia sp. bioug30443-a11",
+     "263.json.gz",
+     5000
+    ],
+    [
+     "forcipomyia sp. bioug31023-c05",
+     "formicidae sp. bioug23419-d03",
+     "264.json.gz",
+     5000
+    ],
+    [
+     "formicidae sp. bioug23419-d05",
+     "frankliniella sp. bioug23513-d05",
+     "265.json.gz",
+     5000
+    ],
+    [
+     "frankliniella sp. bioug23513-d06",
+     "frog",
+     "266.json.gz",
+     5000
+    ],
+    [
+     "frog",
+     "fungal endophyte sp. ap398",
+     "267.json.gz",
+     5000
+    ],
+    [
+     "fungal endophyte sp. ap399",
+     "fungal sp. cl01 xz-2010",
+     "268.json.gz",
+     5000
+    ],
+    [
+     "fungal sp. cl015",
+     "fungal sp. trn35",
+     "269.json.gz",
+     5000
+    ],
+    [
+     "fungal sp. trn36",
+     "fusarium sp. fs-56",
+     "270.json.gz",
+     5000
+    ],
+    [
+     "fusarium sp. fs002klpb1-tr",
+     "gadus",
+     "271.json.gz",
+     5000
+    ],
+    [
+     "gadus aeglefinus",
+     "galium sylvestre var. rosellum",
+     "272.json.gz",
+     5000
+    ],
+    [
+     "galium taiwanense",
+     "gamma proteobacterium wd524",
+     "273.json.gz",
+     5000
+    ],
+    [
+     "gamma proteobacterium wd53",
+     "garra cf. dembeensis h241",
+     "274.json.gz",
+     5000
+    ],
+    [
+     "garra cf. dembeensis h242",
+     "gateway expression vector pagrikola-catma5a08130",
+     "275.json.gz",
+     5000
+    ],
+    [
+     "gateway expression vector pagrikola-catma5a08290",
+     "gelechiinae sp. bioug26015-d12",
+     "276.json.gz",
+     5000
+    ],
+    [
+     "gelechiinae sp. bioug26015-e01",
+     "geobacillus sp. n09c018",
+     "277.json.gz",
+     5000
+    ],
+    [
+     "geobacillus sp. n60",
+     "geosmithia sp. 2 fr-2014",
+     "278.json.gz",
+     5000
+    ],
+    [
+     "geosmithia sp. 2 ll-2023",
+     "gigantochloa manggong",
+     "279.json.gz",
+     5000
+    ],
+    [
+     "gigantochloa membranoidea",
+     "gliocladiopsis wuhanensis",
+     "280.json.gz",
+     5000
+    ],
+    [
+     "gliocladium",
+     "glossoscolecidae sp. dpew87638",
+     "281.json.gz",
+     5000
+    ],
+    [
+     "glossoscolecidae sp. dpew88150",
+     "gnathochorisis sp. dcbumo379134",
+     "282.json.gz",
+     5000
+    ],
+    [
+     "gnathochorisis sp. dcbumo379135",
+     "golovinomyces sp. gsww1507",
+     "283.json.gz",
+     5000
+    ],
+    [
+     "golovinomyces sp. hal1922f",
+     "gonolobus zuliensis",
+     "284.json.gz",
+     5000
+    ],
+    [
+     "gonometa",
+     "gracilaria staintoni",
+     "285.json.gz",
+     5000
+    ],
+    [
+     "gracilaria stipitata",
+     "grasshopper",
+     "286.json.gz",
+     5000
+    ],
+    [
+     "grasshopper",
+     "grisebachianthus hypoleucus",
+     "287.json.gz",
+     5000
+    ],
+    [
+     "grisebachianthus lantanifolius",
+     "guizhou warty newt",
+     "288.json.gz",
+     5000
+    ],
+    [
+     "guizhoumyces",
+     "gymnometriocnemus sp. bioug26442-e03",
+     "289.json.gz",
+     5000
+    ],
+    [
+     "gymnometriocnemus sp. bioug26448-g05",
+     "gyrinus natator",
+     "290.json.gz",
+     5000
+    ],
+    [
+     "gyrinus obliquus",
+     "haemaphysalis adleri",
+     "291.json.gz",
+     5000
+    ],
+    [
+     "haemaphysalis aponommoides",
+     "halammohydra sp. r97",
+     "292.json.gz",
+     5000
+    ],
+    [
+     "halammohydra sp. r99",
+     "halobacillus sp. jsm 102017",
+     "293.json.gz",
+     5000
+    ],
+    [
+     "halobacillus sp. jsm 102018",
+     "halomonas sp. nb22",
+     "294.json.gz",
+     5000
+    ],
+    [
+     "halomonas sp. nbrc 100984",
+     "hamelia calycosa",
+     "295.json.gz",
+     5000
+    ],
+    [
+     "hamelia cuprea",
+     "haplotaxida sp. bold:aae4565",
+     "296.json.gz",
+     5000
+    ],
+    [
+     "haplotaxida sp. bold:aae7157",
+     "havinthus rufovarius",
+     "297.json.gz",
+     5000
+    ],
+    [
+     "havinthus sp. 00001515",
+     "heleniella sp. bioug31881-f07",
+     "298.json.gz",
+     5000
+    ],
+    [
+     "heleniella sp. bioug31881-f10",
+     "helicosporidium sp. atcc 50920",
+     "299.json.gz",
+     5000
+    ],
+    [
+     "helicosporidium sp. ex cyrtobagous salviniae",
+     "hellwigia multispica",
+     "300.json.gz",
+     5000
+    ],
+    [
+     "hellwigia musifolia",
+     "hemiglobus planitarsalis",
+     "301.json.gz",
+     5000
+    ],
+    [
+     "hemiglobus porosus",
+     "hendra virus",
+     "302.json.gz",
+     5000
+    ],
+    [
+     "hendra virus (isolate horse/autralia/hendra/1994)",
+     "hermannia pillansii",
+     "303.json.gz",
+     5000
+    ],
+    [
+     "hermannia pinnata",
+     "heterocnemis graeca",
+     "304.json.gz",
+     5000
+    ],
+    [
+     "heterocnemis marginata",
+     "heterotrissocladius sp. cnrob304-13",
+     "305.json.gz",
+     5000
+    ],
+    [
+     "heterotrissocladius sp. cnrok165-13",
+     "hieracium krylovii",
+     "306.json.gz",
+     5000
+    ],
+    [
+     "hieracium kubinskense",
+     "himatismenida sp.",
+     "307.json.gz",
+     5000
+    ],
+    [
+     "himatismus",
+     "hiv-1 m:crf02 k1355",
+     "308.json.gz",
+     5000
+    ],
+    [
+     "hiv-1 m:crf02 k1365",
+     "holothuria fuscogilva",
+     "309.json.gz",
+     5000
+    ],
+    [
+     "holothuria fuscopunctata",
+     "hoplopeltis",
+     "310.json.gz",
+     5000
+    ],
+    [
+     "hoplopeza",
+     "hubera korinti",
+     "311.json.gz",
+     5000
+    ],
+    [
+     "hubera mossambicensis",
+     "humbertioturraea labatii",
+     "312.json.gz",
+     5000
+    ],
+    [
+     "humbertioturraea maculata",
+     "hybotidae sp. bioug24526-g11",
+     "313.json.gz",
+     5000
+    ],
+    [
+     "hybotidae sp. bioug24528-a09",
+     "hydrolagus",
+     "314.json.gz",
+     5000
+    ],
+    [
+     "hydrolagus affinis",
+     "hyla maracaya",
+     "315.json.gz",
+     5000
+    ],
+    [
+     "hyla margaritifera",
+     "hymenoptera sp. asanx758-10",
+     "316.json.gz",
+     5000
+    ],
+    [
+     "hymenoptera sp. asanx867-10",
+     "hymenoptera sp. bold:aag8410",
+     "317.json.gz",
+     5000
+    ],
+    [
+     "hymenoptera sp. bold:aag8411",
+     "hymenoptera sp. bold:aan2825",
+     "318.json.gz",
+     5000
+    ],
+    [
+     "hymenoptera sp. bold:aan2845",
+     "hymenoptera sp. bold:acg6513",
+     "319.json.gz",
+     5000
+    ],
+    [
+     "hymenoptera sp. bold:acg6539",
+     "hyperomyzus rhinanthi",
+     "320.json.gz",
+     5000
+    ],
+    [
+     "hyperomyzus sandilandicus",
+     "hypogastruridae sp. bioug20175-h01",
+     "321.json.gz",
+     5000
+    ],
+    [
+     "hypogastruridae sp. bioug20175-h02",
+     "hypoxylon sp. mf5954",
+     "322.json.gz",
+     5000
+    ],
+    [
+     "hypoxylon sp. mf6230",
+     "ichneumonidae sp. bioug24105-f03",
+     "323.json.gz",
+     5000
+    ],
+    [
+     "ichneumonidae sp. bioug24151-b12",
+     "icica cubensis",
+     "324.json.gz",
+     5000
+    ],
+    [
+     "icica decandra",
+     "illidops sp. 1 sy-2020",
+     "325.json.gz",
+     5000
+    ],
+    [
+     "illidops sp. 2 bfs-2026b",
+     "indigofera woodii",
+     "326.json.gz",
+     5000
+    ],
+    [
+     "indigofera xerophila",
+     "influenza a virus (a/arizona/43/2003(n2))",
+     "327.json.gz",
+     5000
+    ],
+    [
+     "influenza a virus (a/arizona/43/2015(h3n2))",
+     "influenza a virus (a/boston/doa57/2011(h3n2))",
+     "328.json.gz",
+     5000
+    ],
+    [
+     "influenza a virus (a/boston/doa58/2011(h1n1))",
+     "influenza a virus (a/canterbury/400/2003(h3n2))",
+     "329.json.gz",
+     5000
+    ],
+    [
+     "influenza a virus (a/canterbury/401/2003(h3n2))",
+     "influenza a virus (a/chicken/hainan/a8/2011(h9n2))",
+     "330.json.gz",
+     5000
+    ],
+    [
+     "influenza a virus (a/chicken/hainan/a9/2011(h9n2))",
+     "influenza a virus (a/chicken/shandong/766/2013(h9n2))",
+     "331.json.gz",
+     5000
+    ],
+    [
+     "influenza a virus (a/chicken/shandong/77/2012(h9n2))",
+     "influenza a virus (a/czech republic/32/2015(h3n2))",
+     "332.json.gz",
+     5000
+    ],
+    [
+     "influenza a virus (a/czech republic/33/2015(h3n2))",
+     "influenza a virus (a/duck/new york/504372/2007(h5n2))",
+     "333.json.gz",
+     5000
+    ],
+    [
+     "influenza a virus (a/duck/new york/53294-6/2005(h2n3))",
+     "influenza a virus (a/equine/prague/2/1956(h7n7))",
+     "334.json.gz",
+     5000
+    ],
+    [
+     "influenza a virus (a/equine/prague/56(h7n7))",
+     "influenza a virus (a/guangdong/sz2124/2009(h3n2))",
+     "335.json.gz",
+     5000
+    ],
+    [
+     "influenza a virus (a/guangdong/sz2125/2009(h3n2))",
+     "influenza a virus (a/human/brisbane/188/2003(h3n2))",
+     "336.json.gz",
+     5000
+    ],
+    [
+     "influenza a virus (a/human/brisbane/192/2002(h3n2))",
+     "influenza a virus (a/japan/405/2008(h1n1))",
+     "337.json.gz",
+     5000
+    ],
+    [
+     "influenza a virus (a/japan/406/2008(h1n1))",
+     "influenza a virus (a/maine/04/2015(h3n2))",
+     "338.json.gz",
+     5000
+    ],
+    [
+     "influenza a virus (a/maine/04/2016(h3n2))",
+     "influenza a virus (a/mallard/sweden/1869/2003(h4n6))",
+     "339.json.gz",
+     5000
+    ],
+    [
+     "influenza a virus (a/mallard/sweden/1883/2003(h4n3))",
+     "influenza a virus (a/morioka/4/2005(h1n1))",
+     "340.json.gz",
+     5000
+    ],
+    [
+     "influenza a virus (a/morioka/5/2005(h1n1))",
+     "influenza a virus (a/new york/792/1993(h3n2))",
+     "341.json.gz",
+     5000
+    ],
+    [
+     "influenza a virus (a/new york/793/1993(h3n2))",
+     "influenza a virus (a/oregon/27/2015(h3n2))",
+     "342.json.gz",
+     5000
+    ],
+    [
+     "influenza a virus (a/oregon/27/2017(h3n2))",
+     "influenza a virus (a/redhead/alberta/291/94(h6n8))",
+     "343.json.gz",
+     5000
+    ],
+    [
+     "influenza a virus (a/redhead/alberta/337/2007(mixed))",
+     "influenza a virus (a/sichuan/13/1989(h3n2))",
+     "344.json.gz",
+     5000
+    ],
+    [
+     "influenza a virus (a/sichuan/132/1989(h3n2))",
+     "influenza a virus (a/swine/guangdong/01/1998(h3n2))",
+     "345.json.gz",
+     5000
+    ],
+    [
+     "influenza a virus (a/swine/guangdong/01/2002(h3n2))",
+     "influenza a virus (a/swine/iowa/mt_12_07_4290/2012(h3n2))",
+     "346.json.gz",
+     5000
+    ],
+    [
+     "influenza a virus (a/swine/iowa/mt_12_07_4292/2012(h3n2))",
+     "influenza a virus (a/swine/north carolina/a02076944/2015(h1n2))",
+     "347.json.gz",
+     5000
+    ],
+    [
+     "influenza a virus (a/swine/north carolina/a02076945/2015(h1n2))",
+     "influenza a virus (a/texas/110/2016(h1n1))",
+     "348.json.gz",
+     5000
+    ],
+    [
+     "influenza a virus (a/texas/111/2012(h3n2))",
+     "influenza a virus (a/uae/d08/2009(h1n1))",
+     "349.json.gz",
+     5000
+    ],
+    [
+     "influenza a virus (a/uae/e01/2009(h1n1))",
+     "influenza a virus (a/wuzhou/4/93(h3n2))",
+     "350.json.gz",
+     5000
+    ],
+    [
+     "influenza a virus (a/wyoming/01/2006(n2))",
+     "influenza b virus (b/finland/225/2003)",
+     "351.json.gz",
+     5000
+    ],
+    [
+     "influenza b virus (b/finland/227/03)",
+     "influenza b virus (b/lisboa/6/2002)",
+     "352.json.gz",
+     5000
+    ],
+    [
+     "influenza b virus (b/lisboa/6/2005)",
+     "influenza b virus (b/pune/084157-/2008)",
+     "353.json.gz",
+     5000
+    ],
+    [
+     "influenza b virus (b/pune/1043726/2010)",
+     "influenza b virus (b/west virginia/03/2017)",
+     "354.json.gz",
+     5000
+    ],
+    [
+     "influenza b virus (b/west virginia/04/2016)",
+     "inosperma geraniodorum",
+     "355.json.gz",
+     5000
+    ],
+    [
+     "inosperma gracilentum",
+     "iris musulmanica",
+     "356.json.gz",
+     5000
+    ],
+    [
+     "iris mzchetica",
+     "isonema buchholzii",
+     "357.json.gz",
+     5000
+    ],
+    [
+     "isonema infundibuliflorum",
+     "ituglanis cf. eichhorniarum lbp10777",
+     "358.json.gz",
+     5000
+    ],
+    [
+     "ituglanis cf. eichhorniarum lbp1916",
+     "janthinobacterium sp. sun211",
+     "359.json.gz",
+     5000
+    ],
+    [
+     "janthinobacterium sp. sy12",
+     "jorgewrightia ellipsoidea (b.k. cui & p. du) c.r.s. lira & gibertoni, 2021",
+     "360.json.gz",
+     5000
+    ],
+    [
+     "jorgewrightia fusiformis",
+     "justitia",
+     "361.json.gz",
+     5000
+    ],
+    [
+     "justitia japonica",
+     "kefersteinia tolimensis",
+     "362.json.gz",
+     5000
+    ],
+    [
+     "kefersteinia trullata",
+     "kissingeria",
+     "363.json.gz",
+     5000
+    ],
+    [
+     "kissingeria sp. bioug02747-h08",
+     "klebsiella sp. a30-1",
+     "364.json.gz",
+     5000
+    ],
+    [
+     "klebsiella sp. a4",
+     "kneria sp. 'lufubu'",
+     "365.json.gz",
+     5000
+    ],
+    [
+     "kneria sp. 'luiji-us'",
+     "kradibia sp. ex ficus wassa tree 10",
+     "366.json.gz",
+     5000
+    ],
+    [
+     "kradibia sp. ex ficus wassa tree 12r",
+     "laboulbenia giardii",
+     "367.json.gz",
+     5000
+    ],
+    [
+     "laboulbenia gyrinicola",
+     "lactarius cf. gerardii a.verbeken05-309",
+     "368.json.gz",
+     5000
+    ],
+    [
+     "lactarius cf. gerardii a.verbeken05-355",
+     "lactobacillus sp. mardan yazid-1",
+     "369.json.gz",
+     5000
+    ],
+    [
+     "lactobacillus sp. mardanium",
+     "lagenophora strangulata",
+     "370.json.gz",
+     5000
+    ],
+    [
+     "lagenophora sublyrata",
+     "laniatores gen. sp. dna102668",
+     "371.json.gz",
+     5000
+    ],
+    [
+     "laniatores gen. sp. dna102669",
+     "lasiodiplodia",
+     "372.json.gz",
+     5000
+    ],
+    [
+     "lasiodiplodia acaciae",
+     "lathrobium simplex",
+     "373.json.gz",
+     5000
+    ],
+    [
+     "lathrobium smokiense",
+     "lecania nylanderiana",
+     "374.json.gz",
+     5000
+    ],
+    [
+     "lecania pepegospora",
+     "leifsonia",
+     "375.json.gz",
+     5000
+    ],
+    [
+     "leifsonia antarctica",
+     "lentiviral transfer vector pftmgw",
+     "376.json.gz",
+     5000
+    ],
+    [
+     "lentiviral transfer vector phscxw",
+     "lepidocyrtus sp. bioug14422-a09",
+     "377.json.gz",
+     5000
+    ],
+    [
+     "lepidocyrtus sp. bioug14422-a10",
+     "lepidoptera sp. bold:aaa6645",
+     "378.json.gz",
+     5000
+    ],
+    [
+     "lepidoptera sp. bold:aaa6646",
+     "lepidoptera sp. bold:aac1735",
+     "379.json.gz",
+     5000
+    ],
+    [
+     "lepidoptera sp. bold:aac1737",
+     "lepidoptera sp. bold:aad8745",
+     "380.json.gz",
+     5000
+    ],
+    [
+     "lepidoptera sp. bold:aad8746",
+     "lepidoptera sp. bold:aaf7641",
+     "381.json.gz",
+     5000
+    ],
+    [
+     "lepidoptera sp. bold:aaf7643",
+     "lepidoptera sp. bold:aai2925",
+     "382.json.gz",
+     5000
+    ],
+    [
+     "lepidoptera sp. bold:aai2926",
+     "lepidoptera sp. bold:aal2156",
+     "383.json.gz",
+     5000
+    ],
+    [
+     "lepidoptera sp. bold:aal2170",
+     "lepidoptera sp. bold:aam8821",
+     "384.json.gz",
+     5000
+    ],
+    [
+     "lepidoptera sp. bold:aam8822",
+     "lepidoptera sp. bold:aao9126",
+     "385.json.gz",
+     5000
+    ],
+    [
+     "lepidoptera sp. bold:aao9129",
+     "lepidoptera sp. bold:aav0564",
+     "386.json.gz",
+     5000
+    ],
+    [
+     "lepidoptera sp. bold:aav0565",
+     "lepiota aff. castanea ecv3014",
+     "387.json.gz",
+     5000
+    ],
+    [
+     "lepiota aff. castanea ecv3327",
+     "leptodontium sp. 33d",
+     "388.json.gz",
+     5000
+    ],
+    [
+     "leptodontium sp. 33e",
+     "leptonia sabulosa",
+     "389.json.gz",
+     5000
+    ],
+    [
+     "leptonia sarcitula",
+     "leptotrombidium akamushi",
+     "390.json.gz",
+     5000
+    ],
+    [
+     "leptotrombidium arenicola",
+     "leuciminnovirus minnonis",
+     "391.json.gz",
+     5000
+    ],
+    [
+     "leuciminnovirus sp.",
+     "leucosporidiella sp. emi_1_y14",
+     "392.json.gz",
+     5000
+    ],
+    [
+     "leucosporidiella sp. mkotu1",
+     "lighthouse lizardfish",
+     "393.json.gz",
+     5000
+    ],
+    [
+     "lighthovirus",
+     "limnohabitans sp. jgi_mcm14me184",
+     "394.json.gz",
+     5000
+    ],
+    [
+     "limnohabitans sp. jgi_mcm14me254",
+     "limnospira sp. pmc 1294.21",
+     "395.json.gz",
+     5000
+    ],
+    [
+     "limnospira sp. pmc 1295.21",
+     "linhomoeus sp. 7i12k2",
+     "396.json.gz",
+     5000
+    ],
+    [
+     "linhomoeus sp. f44",
+     "lisianthius densiflorus",
+     "397.json.gz",
+     5000
+    ],
+    [
+     "lisianthius domingensis",
+     "litoria darlingtoni",
+     "398.json.gz",
+     5000
+    ],
+    [
+     "litoria daviesae",
+     "lochmorhynchus",
+     "399.json.gz",
+     5000
+    ],
+    [
+     "lochmorhynchus borrori",
+     "longwing",
+     "400.json.gz",
+     5000
+    ],
+    [
+     "longwing",
+     "louteridium purpusii",
+     "401.json.gz",
+     5000
+    ],
+    [
+     "louteridium rzedowskianum",
+     "luoshenia",
+     "402.json.gz",
+     5000
+    ],
+    [
+     "luoshenia tenuis",
+     "lycogala pulchellum",
+     "403.json.gz",
+     5000
+    ],
+    [
+     "lycogala roseosporum",
+     "lyngbya penicillata",
+     "404.json.gz",
+     5000
+    ],
+    [
+     "lyngbya penicilliformis",
+     "mabuya carinata",
+     "405.json.gz",
+     5000
+    ],
+    [
+     "mabuya carvalhoi",
+     "macrocyclops",
+     "406.json.gz",
+     5000
+    ],
+    [
+     "macrocyclops albidus",
+     "madagascar giant treefrog",
+     "407.json.gz",
+     5000
+    ],
+    [
+     "madagascar golden frog",
+     "maladera pseudoexima",
+     "408.json.gz",
+     5000
+    ],
+    [
+     "maladera pseudofuscipes",
+     "mammillaria neopalmeri",
+     "409.json.gz",
+     5000
+    ],
+    [
+     "mammillaria nickelsiae",
+     "marasmius elaeocephalus",
+     "410.json.gz",
+     5000
+    ],
+    [
+     "marasmius elegans",
+     "marine group ii euryarchaeote redsea-s25_b4n5",
+     "411.json.gz",
+     5000
+    ],
+    [
+     "marine group ii euryarchaeote redsea-s29_b8n9",
+     "marinilactibacillus sp. a5_(mb)_89.1mbsf",
+     "412.json.gz",
+     5000
+    ],
+    [
+     "marinilactibacillus sp. b5_(mb)_30.02mbsf",
+     "marsh mouse",
+     "413.json.gz",
+     5000
+    ],
+    [
+     "marsh orchid",
+     "mastus cretensis",
+     "414.json.gz",
+     5000
+    ],
+    [
+     "mastus dirphicus",
+     "meconella californica",
+     "415.json.gz",
+     5000
+    ],
+    [
+     "meconella denticulata",
+     "megascapheus umbrinus zacatecae",
+     "416.json.gz",
+     5000
+    ],
+    [
+     "megascelinae",
+     "megaselia sp. bioug21534-f08",
+     "417.json.gz",
+     5000
+    ],
+    [
+     "megaselia sp. bioug21534-f10",
+     "megaselia sp. bioug24342-e04",
+     "418.json.gz",
+     5000
+    ],
+    [
+     "megaselia sp. bioug24342-e07",
+     "megaselia sp. bioug31103-a03",
+     "419.json.gz",
+     5000
+    ],
+    [
+     "megaselia sp. bioug31103-a08",
+     "melampyrum polonicum",
+     "420.json.gz",
+     5000
+    ],
+    [
+     "melampyrum pratense",
+     "meliboeus caucasicus",
+     "421.json.gz",
+     5000
+    ],
+    [
+     "meliboeus fulgidicollis",
+     "memecylon futilifolium",
+     "422.json.gz",
+     5000
+    ],
+    [
+     "memecylon galeatum",
+     "mesamia sp. bioug20720-f02",
+     "423.json.gz",
+     5000
+    ],
+    [
+     "mesamia sp. bioug20898-a10",
+     "mesorhizobium sp. bsa1.6",
+     "424.json.gz",
+     5000
+    ],
+    [
+     "mesorhizobium sp. bsa2.8",
+     "metacnephia",
+     "425.json.gz",
+     5000
+    ],
+    [
+     "metacnephia amphora",
+     "methanogenic archaeon enrichment culture clone napk-80_100-enr37",
+     "426.json.gz",
+     5000
+    ],
+    [
+     "methanogenic archaeon f1/b-1",
+     "methylobacterium sp. xtb-8015",
+     "427.json.gz",
+     5000
+    ],
+    [
+     "methylobacterium sp. xws-36",
+     "miagrammopes sp. usnm ent 01117492",
+     "428.json.gz",
+     5000
+    ],
+    [
+     "miami",
+     "microbacterium phage appa",
+     "429.json.gz",
+     5000
+    ],
+    [
+     "microbacterium phage aranulaluti",
+     "microbacterium sp. ri1ps_4765",
+     "430.json.gz",
+     5000
+    ],
+    [
+     "microbacterium sp. ri1ps_4767",
+     "micrococcus sp. dwm111",
+     "431.json.gz",
+     5000
+    ],
+    [
+     "micrococcus sp. dwm127",
+     "microcystis sp. k74",
+     "432.json.gz",
+     5000
+    ],
+    [
+     "microcystis sp. k75-l",
+     "micromeria debilis",
+     "433.json.gz",
+     5000
+    ],
+    [
+     "micromeria densiflora",
+     "microplitis sp. bioug20000-c09",
+     "434.json.gz",
+     5000
+    ],
+    [
+     "microplitis sp. bioug20000-c10",
+     "microvelia genitalis",
+     "435.json.gz",
+     5000
+    ],
+    [
+     "microvelia genitalis iriomotensis",
+     "mimosa laurina",
+     "436.json.gz",
+     5000
+    ],
+    [
+     "mimosa lawranceana",
+     "misumenops pallidus",
+     "437.json.gz",
+     5000
+    ],
+    [
+     "misumenops perkinsi",
+     "mollusca sp. ksa_1996",
+     "438.json.gz",
+     5000
+    ],
+    [
+     "mollusca sp. mm00100",
+     "monomorium donisthorpei",
+     "439.json.gz",
+     5000
+    ],
+    [
+     "monomorium drapenum",
+     "morchella sp. mk_35",
+     "440.json.gz",
+     5000
+    ],
+    [
+     "morchella sp. mk_36",
+     "moumouvirus australiensis transpoviron",
+     "441.json.gz",
+     5000
+    ],
+    [
+     "moumouvirus battle49",
+     "mumps virus genotype d1",
+     "442.json.gz",
+     5000
+    ],
+    [
+     "mumps virus genotype f",
+     "mussaenda horenensis",
+     "443.json.gz",
+     5000
+    ],
+    [
+     "mussaenda hossei",
+     "mychonastes sp. mbtd-cmfri-s130",
+     "444.json.gz",
+     5000
+    ],
+    [
+     "mychonastes sp. nas",
+     "mycobacterium sp. 22js020586",
+     "445.json.gz",
+     5000
+    ],
+    [
+     "mycobacterium sp. 22js090841",
+     "mycobacterium tuberculosis m13d7pre",
+     "446.json.gz",
+     5000
+    ],
+    [
+     "mycobacterium tuberculosis m1400",
+     "mycosphaerella",
+     "447.json.gz",
+     5000
+    ],
+    [
+     "mycosphaerella acaciigena",
+     "myosoton aquaticum",
+     "448.json.gz",
+     5000
+    ],
+    [
+     "myosoton aquaticum amalgavirus 1",
+     "myrmeleontinae sp. bold:aah2229",
+     "449.json.gz",
+     5000
+    ],
+    [
+     "myrmeleontinae sp. bold:aah2232",
+     "myxacorys sp. lege 18521",
+     "450.json.gz",
+     5000
+    ],
+    [
+     "myxacorys sp. lege 18658",
+     "nannizziopsis sp. uu-05",
+     "451.json.gz",
+     5000
+    ],
+    [
+     "nannizziopsis sp. uu-07",
+     "natatolana sp. kk6006",
+     "452.json.gz",
+     5000
+    ],
+    [
+     "natator",
+     "necterosoma sp. v27r s2 brc60",
+     "453.json.gz",
+     5000
+    ],
+    [
+     "necterosoma sp. v28r s2 brc60",
+     "nematopalaemon",
+     "454.json.gz",
+     5000
+    ],
+    [
+     "nematopalaemon schmitti",
+     "neoconocephalus punctipes",
+     "455.json.gz",
+     5000
+    ],
+    [
+     "neoconocephalus purpurascens",
+     "neomycosphaerella pseudopentameridis",
+     "456.json.gz",
+     5000
+    ],
+    [
+     "neomyennis",
+     "neotamias minimus operarius",
+     "457.json.gz",
+     5000
+    ],
+    [
+     "neotamias obscurus",
+     "neritilia rubida",
+     "458.json.gz",
+     5000
+    ],
+    [
+     "neritilia sp.",
+     "nibbleridea",
+     "459.json.gz",
+     5000
+    ],
+    [
+     "nibbleridia",
+     "nitella axillaris",
+     "460.json.gz",
+     5000
+    ],
+    [
+     "nitella axilliformis",
+     "nocardioides rubriscoriae",
+     "461.json.gz",
+     5000
+    ],
+    [
+     "nocardioides rubroscoriae",
+     "nodosilinea sp. ci-ta1-da17",
+     "462.json.gz",
+     5000
+    ],
+    [
+     "nodosilinea sp. ci-ta1-da33",
+     "norovirus clam/gi/shijimi21/jpn",
+     "463.json.gz",
+     5000
+    ],
+    [
+     "norovirus clam/gi/shijimi22/jpn",
+     "norovirus hu/gii.12/9176/maizuru/2009/jpn",
+     "464.json.gz",
+     5000
+    ],
+    [
+     "norovirus hu/gii.12/9226/maizuru/2009/jpn",
+     "norovirus hu/gii.4/seoul/0040/2007/kor",
+     "465.json.gz",
+     5000
+    ],
+    [
+     "norovirus hu/gii.4/seoul/0045/2007/kor",
+     "norovirus hu/gii/se-10-12-131/seoul/kor/2010",
+     "466.json.gz",
+     5000
+    ],
+    [
+     "norovirus hu/gii/se-10-12-133/seoul/kor/2010",
+     "northern",
+     "467.json.gz",
+     5000
+    ],
+    [
+     "northern",
+     "nostoc sp. p10164",
+     "468.json.gz",
+     5000
+    ],
+    [
+     "nostoc sp. p10166",
+     "nothoscordum gracile",
+     "469.json.gz",
+     5000
+    ],
+    [
+     "nothoscordum gracile var. macrostemon",
+     "ntml genetic toolbox plasmid pfp650-f",
+     "470.json.gz",
+     5000
+    ],
+    [
+     "ntml genetic toolbox plasmid pfp650-r",
+     "obila janzen01",
+     "471.json.gz",
+     5000
+    ],
+    [
+     "obila nr. umbrinata bold:aai3506",
+     "ochrolechia gowardii",
+     "472.json.gz",
+     5000
+    ],
+    [
+     "ochrolechia incarnata",
+     "odonata sp. zrcbdp0025089",
+     "473.json.gz",
+     5000
+    ],
+    [
+     "odonata sp. zrcbdp0025090",
+     "oenosanda noctuiformis",
+     "474.json.gz",
+     5000
+    ],
+    [
+     "oenosandia spuria",
+     "oligochaeta tomentosa",
+     "475.json.gz",
+     5000
+    ],
+    [
+     "oligochaete sp. irt-2002",
+     "oncidium pumilum",
+     "476.json.gz",
+     5000
+    ],
+    [
+     "oncidium punctulatum",
+     "opegrapha viridis",
+     "477.json.gz",
+     5000
+    ],
+    [
+     "opegrapha viridistellata",
+     "ophiotholia sp. nhm_104",
+     "478.json.gz",
+     5000
+    ],
+    [
+     "ophiotholia sp. nhm_119",
+     "oppiidae sp. bold:add2163",
+     "479.json.gz",
+     5000
+    ],
+    [
+     "oppiidae sp. bold:add2422",
+     "oreodaphne crassiramea",
+     "480.json.gz",
+     5000
+    ],
+    [
+     "oreodaphne cymosa",
+     "ormia sp. ascrt373-10",
+     "481.json.gz",
+     5000
+    ],
+    [
+     "ormia sp. ascrt374-10",
+     "orthocentrus sp. dcbumo380117",
+     "482.json.gz",
+     5000
+    ],
+    [
+     "orthocentrus sp. dcbumo380118",
+     "orthocladiinae sp. bioug21580-h05",
+     "483.json.gz",
+     5000
+    ],
+    [
+     "orthocladiinae sp. bioug21591-e09",
+     "orthocladiinae sp. bioug30413-h03",
+     "484.json.gz",
+     5000
+    ],
+    [
+     "orthocladiinae sp. bioug30413-h04",
+     "orthotylus albocostatus",
+     "485.json.gz",
+     5000
+    ],
+    [
+     "orthotylus alni",
+     "osmylus langii",
+     "486.json.gz",
+     5000
+    ],
+    [
+     "osmylus lucalatus",
+     "ovabunda obscuronata",
+     "487.json.gz",
+     5000
+    ],
+    [
+     "ovabunda sp.",
+     "oxystophyllum ambotiense",
+     "488.json.gz",
+     5000
+    ],
+    [
+     "oxystophyllum araneum",
+     "pachypus sp. zfmk col da2571",
+     "489.json.gz",
+     5000
+    ],
+    [
+     "pachypus sp. zfmk col da2572",
+     "paenibacillus sp. dl1",
+     "490.json.gz",
+     5000
+    ],
+    [
+     "paenibacillus sp. dlb17",
+     "pagurus lophochela",
+     "491.json.gz",
+     5000
+    ],
+    [
+     "pagurus loxochelis",
+     "pamplonoidea yalea",
+     "492.json.gz",
+     5000
+    ],
+    [
+     "pampoconis",
+     "pantisarthrus sp. jft03",
+     "493.json.gz",
+     5000
+    ],
+    [
+     "pantisarthrus sp. jft04",
+     "papilio lorquinianus ssp. cbgpflc_00060",
+     "494.json.gz",
+     5000
+    ],
+    [
+     "papilio lorquinianus ssp. cbgpflc_00061",
+     "parachondria dilatata",
+     "495.json.gz",
+     5000
+    ],
+    [
+     "parachondria fascia",
+     "parahaemoproteus sp. h-t088",
+     "496.json.gz",
+     5000
+    ],
+    [
+     "parahaemoproteus sp. h-t089",
+     "paramyia nigritarsi",
+     "497.json.gz",
+     5000
+    ],
+    [
+     "paramyia nitens",
+     "parasergestes",
+     "498.json.gz",
+     5000
+    ],
+    [
+     "parasergestes armatus",
+     "parathelypteris beddomei var. eugracilis",
+     "499.json.gz",
+     5000
+    ],
+    [
+     "parathelypteris borealis",
+     "parmelia amphixanthoides",
+     "500.json.gz",
+     5000
+    ],
+    [
+     "parmelia amplexa",
+     "parvovirus marine4212",
+     "501.json.gz",
+     5000
+    ],
+    [
+     "parvovirus marine4986",
+     "paullinia xestophylla",
+     "502.json.gz",
+     5000
+    ],
+    [
+     "paullinia yoco",
+     "pedicularis sp. gillespie 6105",
+     "503.json.gz",
+     5000
+    ],
+    [
+     "pedicularis sp. gillespie 6218",
+     "pelidna pacifica",
+     "504.json.gz",
+     5000
+    ],
+    [
+     "pelidnoptera",
+     "penicillium primulinum",
+     "505.json.gz",
+     5000
+    ],
+    [
+     "penicillium proteolyticum",
+     "pennisetum advena",
+     "506.json.gz",
+     5000
+    ],
+    [
+     "pennisetum alopecuroides",
+     "peptococcus sp. feline oral taxon 012",
+     "507.json.gz",
+     5000
+    ],
+    [
+     "peptococcus sp. oral clone 25-78",
+     "periconia sp. t81936-1",
+     "508.json.gz",
+     5000
+    ],
+    [
+     "periconia sp. t83727-10",
+     "peronospora sp. hv852",
+     "509.json.gz",
+     5000
+    ],
+    [
+     "peronospora sp. hv938",
+     "petrolisthes platymerus",
+     "510.json.gz",
+     5000
+    ],
+    [
+     "petrolisthes politus",
+     "phaeobotryosphaeria sp. agrar177",
+     "511.json.gz",
+     5000
+    ],
+    [
+     "phaeobotryosphaeria sp. agrar253",
+     "phanaeus sp. cwc-2007",
+     "512.json.gz",
+     5000
+    ],
+    [
+     "phanaeus spitzi",
+     "pheidole sp. jtl-110",
+     "513.json.gz",
+     5000
+    ],
+    [
+     "pheidole sp. jtl134",
+     "philobota melanoglypta",
+     "514.json.gz",
+     5000
+    ],
+    [
+     "philobota melanoploca",
+     "phlegmariurus capillaris",
+     "515.json.gz",
+     5000
+    ],
+    [
+     "phlegmariurus carinatus",
+     "phoma sp. po39",
+     "516.json.gz",
+     5000
+    ],
+    [
+     "phoma sp. po44",
+     "phoridae sp. bold:aau5635",
+     "517.json.gz",
+     5000
+    ],
+    [
+     "phoridae sp. bold:aau5637",
+     "phradis sp. oz324",
+     "518.json.gz",
+     5000
+    ],
+    [
+     "phradis sp. oz339",
+     "phyllagathis longifolius",
+     "519.json.gz",
+     5000
+    ],
+    [
+     "phyllagathis longipes",
+     "phyllophyton complanatum",
+     "520.json.gz",
+     5000
+    ],
+    [
+     "phyllopidea",
+     "phytobia sp. bioug21530-c01",
+     "521.json.gz",
+     5000
+    ],
+    [
+     "phytobia sp. bioug21530-d03",
+     "piciformes sp. bold:aad1299",
+     "522.json.gz",
+     5000
+    ],
+    [
+     "piciformes sp. bold:aad4057",
+     "pilosibacter sp. yyha0881",
+     "523.json.gz",
+     5000
+    ],
+    [
+     "pilosicerus",
+     "piona sp. bold:aah9470",
+     "524.json.gz",
+     5000
+    ],
+    [
+     "piona sp. bold:aal3982",
+     "piriqueta tamberlikii",
+     "525.json.gz",
+     5000
+    ],
+    [
+     "piriqueta taubatensis",
+     "plagiolepis manczshurica",
+     "526.json.gz",
+     5000
+    ],
+    [
+     "plagiolepis maura",
+     "planorbula",
+     "527.json.gz",
+     5000
+    ],
+    [
+     "planorbula aff. armigera mag-2016",
+     "plastingia tavoyana",
+     "528.json.gz",
+     5000
+    ],
+    [
+     "plastingia thora",
+     "platygastridae sp. bioug22676-g09",
+     "529.json.gz",
+     5000
+    ],
+    [
+     "platygastridae sp. bioug22694-e11",
+     "platypalpus sp. bioug31851-f09",
+     "530.json.gz",
+     5000
+    ],
+    [
+     "platypalpus sp. bioug31852-c11",
+     "plectus sp. bi-lsu-246",
+     "531.json.gz",
+     5000
+    ],
+    [
+     "plectus sp. bi-lsu-253",
+     "pleuronectiformes sp. bold:aad6392",
+     "532.json.gz",
+     5000
+    ],
+    [
+     "pleuronectiformes sp. bold:aad6441",
+     "pluteus sp. 'aff. umbrosus-02'",
+     "533.json.gz",
+     5000
+    ],
+    [
+     "pluteus sp. 'aff. vanuatuensis'",
+     "podosphaera filipendulensis",
+     "534.json.gz",
+     5000
+    ],
+    [
+     "podosphaera fragariae",
+     "polevansia rigida",
+     "535.json.gz",
+     5000
+    ],
+    [
+     "polhemovelia",
+     "polygala regnellii",
+     "536.json.gz",
+     5000
+    ],
+    [
+     "polygala rehmannii",
+     "polypedilum sp. bioug20808-g06",
+     "537.json.gz",
+     5000
+    ],
+    [
+     "polypedilum sp. bioug20808-g09",
+     "polyrhachis ochracea",
+     "538.json.gz",
+     5000
+    ],
+    [
+     "polyrhachis oedacantha",
+     "pontederia heterosperma",
+     "539.json.gz",
+     5000
+    ],
+    [
+     "pontederia korsakowii",
+     "porphyra sp. strain rib167",
+     "540.json.gz",
+     5000
+    ],
+    [
+     "porphyra sp. strain ros125",
+     "potentilla basaltica",
+     "541.json.gz",
+     5000
+    ],
+    [
+     "potentilla beringensis",
+     "presbys peruanus",
+     "542.json.gz",
+     5000
+    ],
+    [
+     "presbytis",
+     "prismognathus delislei",
+     "543.json.gz",
+     5000
+    ],
+    [
+     "prismognathus formosanus",
+     "prochlorococcus sp. ag-673-k21",
+     "544.json.gz",
+     5000
+    ],
+    [
+     "prochlorococcus sp. ag-673-k22",
+     "proneomenia tricarinata",
+     "545.json.gz",
+     5000
+    ],
+    [
+     "proneomenia vagans",
+     "proteobacteria bacterium proteo_21",
+     "546.json.gz",
+     5000
+    ],
+    [
+     "proteobacteria bacterium proteo_22",
+     "providencia sp. prov006",
+     "547.json.gz",
+     5000
+    ],
+    [
+     "providencia sp. prov007",
+     "psephenus herricki",
+     "548.json.gz",
+     5000
+    ],
+    [
+     "psephenus minckleyi",
+     "pseudoalteromonas sp. 2ta6",
+     "549.json.gz",
+     5000
+    ],
+    [
+     "pseudoalteromonas sp. 2ta7",
+     "pseudocalliurichthys delicatulus",
+     "550.json.gz",
+     5000
+    ],
+    [
+     "pseudocalliurichthys pleurostictus",
+     "pseudogobio labeoides",
+     "551.json.gz",
+     5000
+    ],
+    [
+     "pseudogobio obtusirostris",
+     "pseudomonas fluorescens str. brip34879",
+     "552.json.gz",
+     5000
+    ],
+    [
+     "pseudomonas fluorescens str. hk44",
+     "pseudomonas sp. 21120",
+     "553.json.gz",
+     5000
+    ],
+    [
+     "pseudomonas sp. 211b",
+     "pseudomonas sp. c22",
+     "554.json.gz",
+     5000
+    ],
+    [
+     "pseudomonas sp. c22b",
+     "pseudomonas sp. grbc_93d31",
+     "555.json.gz",
+     5000
+    ],
+    [
+     "pseudomonas sp. grbc_97d31",
+     "pseudomonas sp. leaf434",
+     "556.json.gz",
+     5000
+    ],
+    [
+     "pseudomonas sp. leaf48",
+     "pseudomonas sp. p7(2006)",
+     "557.json.gz",
+     5000
+    ],
+    [
+     "pseudomonas sp. p7(2008)",
+     "pseudomonas sp. so81",
+     "558.json.gz",
+     5000
+    ],
+    [
+     "pseudomonas sp. so82",
+     "pseudomonas sp. yp17",
+     "559.json.gz",
+     5000
+    ],
+    [
+     "pseudomonas sp. yp18",
+     "pseudoplagioporus lethrini",
+     "560.json.gz",
+     5000
+    ],
+    [
+     "pseudoplagioporus mediocris",
+     "pseudovibrio sp. mola 511",
+     "561.json.gz",
+     5000
+    ],
+    [
+     "pseudovibrio sp. mola 539",
+     "psyche norvegica",
+     "562.json.gz",
+     5000
+    ],
+    [
+     "psyche nudella",
+     "psychotria sp. cx35",
+     "563.json.gz",
+     5000
+    ],
+    [
+     "psychotria sp. cx36",
+     "pterocaulon serrulatum var. velutinum",
+     "564.json.gz",
+     5000
+    ],
+    [
+     "pterocaulon sphacelatum",
+     "pterosagittidae",
+     "565.json.gz",
+     5000
+    ],
+    [
+     "pterosarcophaga",
+     "puccinia cladii",
+     "566.json.gz",
+     5000
+    ],
+    [
+     "puccinia clavata",
+     "pursegloveia kazuyae",
+     "567.json.gz",
+     5000
+    ],
+    [
+     "pursegloveia minima",
+     "pyrenomonadaceae sp. rcc1509",
+     "568.json.gz",
+     5000
+    ],
+    [
+     "pyrenomonadaceae sp. rcc1510",
+     "qianjiang marna-like virus 190",
+     "569.json.gz",
+     5000
+    ],
+    [
+     "qianjiang marna-like virus 191",
+     "racemobambos prainii",
+     "570.json.gz",
+     5000
+    ],
+    [
+     "racemobambos raynalii",
+     "ralstonia solanacearum cmr15",
+     "571.json.gz",
+     5000
+    ],
+    [
+     "ralstonia solanacearum dsm 9544",
+     "ranunculus auricomus subsp. obtruncatus",
+     "572.json.gz",
+     5000
+    ],
+    [
+     "ranunculus auricomus subsp. obtusidens",
+     "rattania intermedia",
+     "573.json.gz",
+     5000
+    ],
+    [
+     "rattania setulifera",
+     "reishia sp. dt_b1",
+     "574.json.gz",
+     5000
+    ],
+    [
+     "reishia sp. dt_d1",
+     "rhacocleis annulata",
+     "575.json.gz",
+     5000
+    ],
+    [
+     "rhacocleis bidens",
+     "rhaponticoides tamanianae",
+     "576.json.gz",
+     5000
+    ],
+    [
+     "rhaponticoides wagenitziana",
+     "rhithropanopeus",
+     "577.json.gz",
+     5000
+    ],
+    [
+     "rhithropanopeus harrisii",
+     "rhizobium sp. r-24260",
+     "578.json.gz",
+     5000
+    ],
+    [
+     "rhizobium sp. r-24333",
+     "rhodacaridae sp. bioug17973-e01",
+     "579.json.gz",
+     5000
+    ],
+    [
+     "rhodacaridae sp. bioug17973-e09",
+     "rhodococcus sp. n12",
+     "580.json.gz",
+     5000
+    ],
+    [
+     "rhodococcus sp. n1319",
+     "rhodospirillum centenum strain sw",
+     "581.json.gz",
+     5000
+    ],
+    [
+     "rhodospirillum centenum sw",
+     "rhynchosia kunmingensis",
+     "582.json.gz",
+     5000
+    ],
+    [
+     "rhynchosia lateritia",
+     "rickettsia sp. h27",
+     "583.json.gz",
+     5000
+    ],
+    [
+     "rickettsia sp. h3",
+     "river",
+     "584.json.gz",
+     5000
+    ],
+    [
+     "river",
+     "rondeletia grandisepala",
+     "585.json.gz",
+     5000
+    ],
+    [
+     "rondeletia guerrerensis",
+     "rotavirus a hu/da38/mar/2008/g1",
+     "586.json.gz",
+     5000
+    ],
+    [
+     "rotavirus a hu/da428/india/g12",
+     "ruddy",
+     "587.json.gz",
+     5000
+    ],
+    [
+     "ruddy",
+     "rupela biolep03",
+     "588.json.gz",
+     5000
+    ],
+    [
+     "rupela sp. albinelladhj01",
+     "rytidosperma richardsonii",
+     "589.json.gz",
+     5000
+    ],
+    [
+     "rytidosperma robertsoniae",
+     "sacura natalensis",
+     "590.json.gz",
+     5000
+    ],
+    [
+     "sacura parva",
+     "salinispora arenicola cnh877",
+     "591.json.gz",
+     5000
+    ],
+    [
+     "salinispora arenicola cnh905",
+     "salmonella enterica subsp. enterica serovar enteritidis str. sa01ab11007601",
+     "592.json.gz",
+     5000
+    ],
+    [
+     "salmonella enterica subsp. enterica serovar enteritidis str. sa01ab11007701",
+     "salmonella phage setp14",
+     "593.json.gz",
+     5000
+    ],
+    [
+     "salmonella phage setp15",
+     "salmonella sp. sal04198",
+     "594.json.gz",
+     5000
+    ],
+    [
+     "salmonella sp. sal04199",
+     "sandarakinorhabdus sp. th59",
+     "595.json.gz",
+     5000
+    ],
+    [
+     "sandarakinorhabdus sp. th60",
+     "saprinus furvus",
+     "596.json.gz",
+     5000
+    ],
+    [
+     "saprinus georgicus",
+     "sarcoptiformes sp. bold:acj7892",
+     "597.json.gz",
+     5000
+    ],
+    [
+     "sarcoptiformes sp. bold:acj8788",
+     "saussurea schlagintweitii",
+     "598.json.gz",
+     5000
+    ],
+    [
+     "saussurea schultzii",
+     "scarabaeus claviger",
+     "599.json.gz",
+     5000
+    ],
+    [
+     "scarabaeus coniugatus",
+     "scelioninae sp. bioug31044-a10",
+     "600.json.gz",
+     5000
+    ],
+    [
+     "scelioninae sp. bioug31044-b09",
+     "schismatogobius roxasi",
+     "601.json.gz",
+     5000
+    ],
+    [
+     "schismatogobius saurii",
+     "schwarzia emmae",
+     "602.json.gz",
+     5000
+    ],
+    [
+     "schwarzia sp. n. 1 sb-2020",
+     "sciaridae sp. bioug21853-d04",
+     "603.json.gz",
+     5000
+    ],
+    [
+     "sciaridae sp. bioug21854-f09",
+     "sciaridae sp. bold:acb9379",
+     "604.json.gz",
+     5000
+    ],
+    [
+     "sciaridae sp. bold:acb9413",
+     "sclerasterias satsumana",
+     "605.json.gz",
+     5000
+    ],
+    [
+     "sclerasterias sp. sercinvert1859",
+     "scorpaena sp. bold:aae9847",
+     "606.json.gz",
+     5000
+    ],
+    [
+     "scorpaena sp. bold:aae9848",
+     "scymnus sp. scym188",
+     "607.json.gz",
+     5000
+    ],
+    [
+     "scymnus sp. scym189",
+     "sedum sp. 2 vn-2014",
+     "608.json.gz",
+     5000
+    ],
+    [
+     "sedum sp. 3 vn-2014",
+     "senecio littoreus",
+     "609.json.gz",
+     5000
+    ],
+    [
+     "senecio litvinovii",
+     "serinus citrinelloides",
+     "610.json.gz",
+     5000
+    ],
+    [
+     "serinus citrinipectus",
+     "sesiidae sp. ta8",
+     "611.json.gz",
+     5000
+    ],
+    [
+     "sesiidbiolep01",
+     "shewanella sp. sr44-3",
+     "612.json.gz",
+     5000
+    ],
+    [
+     "shewanella sp. sr44-4",
+     "sibirarctia buraetica",
+     "613.json.gz",
+     5000
+    ],
+    [
+     "sibirarctia kindermanni",
+     "siliculidae",
+     "614.json.gz",
+     5000
+    ],
+    [
+     "silinae",
+     "simulium sp. cfwie553-10",
+     "615.json.gz",
+     5000
+    ],
+    [
+     "simulium sp. cfwie554-10",
+     "siphocampylus williamsii",
+     "616.json.gz",
+     5000
+    ],
+    [
+     "siphocampylus yerbalensis",
+     "skate",
+     "617.json.gz",
+     5000
+    ],
+    [
+     "skate",
+     "sminthurinus sp. bioug28500-g10",
+     "618.json.gz",
+     5000
+    ],
+    [
+     "sminthurinus sp. bioug28500-g11",
+     "sodaliotoma",
+     "619.json.gz",
+     5000
+    ],
+    [
+     "sodaliphilus",
+     "solenopsis sp. 8106_072",
+     "620.json.gz",
+     5000
+    ],
+    [
+     "solenopsis sp. 8106_089",
+     "sordariomycetes sp. mut 5282",
+     "621.json.gz",
+     5000
+    ],
+    [
+     "sordariomycetes sp. mut 5319",
+     "spatuloricaria aff. puganensis mhng 2710.050",
+     "622.json.gz",
+     5000
+    ],
+    [
+     "spatuloricaria aff. puganensis rc-2011",
+     "sphaerodoridium sp. mc-2015",
+     "623.json.gz",
+     5000
+    ],
+    [
+     "sphaerodoropsis",
+     "sphingobacterium yamdrokense",
+     "624.json.gz",
+     5000
+    ],
+    [
+     "sphingobacterium yanglingense",
+     "sphingomonas sp. ri1pw_5683",
+     "625.json.gz",
+     5000
+    ],
+    [
+     "sphingomonas sp. ri1pw_5698",
+     "spider sobemo-like virus 325",
+     "626.json.gz",
+     5000
+    ],
+    [
+     "spider sobemo-like virus 326",
+     "spiraxis eximia",
+     "627.json.gz",
+     5000
+    ],
+    [
+     "spiraxis layardi",
+     "sporobolus acuminatus",
+     "628.json.gz",
+     5000
+    ],
+    [
+     "sporobolus adustus",
+     "ssrna phage esthiorhiza.3_10",
+     "629.json.gz",
+     5000
+    ],
+    [
+     "ssrna phage esthiorhiza.3_11",
+     "staphylininae sp. bold:aag4321",
+     "630.json.gz",
+     5000
+    ],
+    [
+     "staphylininae sp. bold:acg6163",
+     "staphylococcus aureus vet1855r",
+     "631.json.gz",
+     5000
+    ],
+    [
+     "staphylococcus aureus vet1856r",
+     "staphylococcus sp. mo65211ppy16020",
+     "632.json.gz",
+     5000
+    ],
+    [
+     "staphylococcus sp. mola 25",
+     "stegophiura",
+     "633.json.gz",
+     5000
+    ],
+    [
+     "stegophiura carinata",
+     "stenandrium villarroelii",
+     "634.json.gz",
+     5000
+    ],
+    [
+     "stenandrium villosum",
+     "stenotrophomonas sp. 13",
+     "635.json.gz",
+     5000
+    ],
+    [
+     "stenotrophomonas sp. 13(2008)",
+     "sterculia schliebenii",
+     "636.json.gz",
+     5000
+    ],
+    [
+     "sterculia schumanniana",
+     "stigmatomma sp. cn02",
+     "637.json.gz",
+     5000
+    ],
+    [
+     "stigmatomma sp. ga01",
+     "streblus celebensis",
+     "638.json.gz",
+     5000
+    ],
+    [
+     "streblus dimepate",
+     "streptococcus satellite phage javan421",
+     "639.json.gz",
+     5000
+    ],
+    [
+     "streptococcus satellite phage javan428",
+     "streptomyces polygonati",
+     "640.json.gz",
+     5000
+    ],
+    [
+     "streptomyces polymachus",
+     "streptomyces sp. ab281d",
+     "641.json.gz",
+     5000
+    ],
+    [
+     "streptomyces sp. ab288d",
+     "streptomyces sp. enrichment culture clone y3109",
+     "642.json.gz",
+     5000
+    ],
+    [
+     "streptomyces sp. enrichment culture clone zm90",
+     "streptomyces sp. ma05-2-1",
+     "643.json.gz",
+     5000
+    ],
+    [
+     "streptomyces sp. ma08-1",
+     "streptomyces sp. npdc034036",
+     "644.json.gz",
+     5000
+    ],
+    [
+     "streptomyces sp. npdc034037",
+     "streptomyces sp. rfp6",
+     "645.json.gz",
+     5000
+    ],
+    [
+     "streptomyces sp. rfp7",
+     "streptomyces sp. yim c513",
+     "646.json.gz",
+     5000
+    ],
+    [
+     "streptomyces sp. yim c520",
+     "strophurus strophurus",
+     "647.json.gz",
+     5000
+    ],
+    [
+     "strophurus taeniatus",
+     "styrax glaber",
+     "648.json.gz",
+     5000
+    ],
+    [
+     "styrax glabratus",
+     "sulfurimonas sp. rifoxyd12_full_33_39",
+     "649.json.gz",
+     5000
+    ],
+    [
+     "sulfurimonas sp. rifoxyd12_full_36_11",
+     "sycophila sp. n. usnm ent 01322053",
+     "650.json.gz",
+     5000
+    ],
+    [
+     "sycophila sp. sp_5",
+     "symbrenthia intricata",
+     "651.json.gz",
+     5000
+    ],
+    [
+     "symbrenthia leoparda",
+     "synechococcales cyanobacterium ote_70_metabat_200",
+     "652.json.gz",
+     5000
+    ],
+    [
+     "synechococcales cyanobacterium ote_70b_metabat_2_sub",
+     "synodus sp. bold:aac0097",
+     "653.json.gz",
+     5000
+    ],
+    [
+     "synodus sp. bold:aac3714",
+     "syzygium politum",
+     "654.json.gz",
+     5000
+    ],
+    [
+     "syzygium polyanthum",
+     "taharana fasciana",
+     "655.json.gz",
+     5000
+    ],
+    [
+     "taharana furca",
+     "tanypodinae sp. bioug21175-e09",
+     "656.json.gz",
+     5000
+    ],
+    [
+     "tanypodinae sp. bioug21176-b08",
+     "taraxacum gallicum",
+     "657.json.gz",
+     5000
+    ],
+    [
+     "taraxacum gamisansii",
+     "teara notabilis",
+     "658.json.gz",
+     5000
+    ],
+    [
+     "teara periblepta",
+     "telenomus sp. bioug23804-g01",
+     "659.json.gz",
+     5000
+    ],
+    [
+     "telenomus sp. bioug23804-g06",
+     "tenebrio molitor associated narnavirus 1",
+     "660.json.gz",
+     5000
+    ],
+    [
+     "tenebrio molitor densovirus",
+     "teretrius",
+     "661.json.gz",
+     5000
+    ],
+    [
+     "teretrius cylindricus",
+     "tetragnatha ceylonica",
+     "662.json.gz",
+     5000
+    ],
+    [
+     "tetragnatha cf. moua sc_02763",
+     "tetrastichinae sp. bioug21453-h07",
+     "663.json.gz",
+     5000
+    ],
+    [
+     "tetrastichinae sp. bioug21454-d11",
+     "thalpomys cerradensis",
+     "664.json.gz",
+     5000
+    ],
+    [
+     "thalpomys lasiotis",
+     "thelephoroid mycorrhizal sp. bbrf1",
+     "665.json.gz",
+     5000
+    ],
+    [
+     "thelephoroid mycorrhizal sp. bbrf2",
+     "thermoplasmatales archaeon uba611",
+     "666.json.gz",
+     5000
+    ],
+    [
+     "thermoplasmatales archaeon uba612",
+     "thlaspi densiflorum",
+     "667.json.gz",
+     5000
+    ],
+    [
+     "thlaspi drummondii",
+     "thrips sp. bioug27032-e12",
+     "668.json.gz",
+     5000
+    ],
+    [
+     "thrips sp. bioug27032-f01",
+     "tick",
+     "669.json.gz",
+     5000
+    ],
+    [
+     "tick",
+     "tipula (lunatipula) dorsimacula",
+     "670.json.gz",
+     5000
+    ],
+    [
+     "tipula (lunatipula) duplex",
+     "tomato hoja de perejil phytoplasma",
+     "671.json.gz",
+     5000
+    ],
+    [
+     "tomato hornworm",
+     "torpedoberry",
+     "672.json.gz",
+     5000
+    ],
+    [
+     "torpedospora",
+     "trachelipus sp. 08bbcru-147",
+     "673.json.gz",
+     5000
+    ],
+    [
+     "trachelipus sp. 1 ist-2025a",
+     "trebouxia sp. c20_9573",
+     "674.json.gz",
+     5000
+    ],
+    [
+     "trebouxia sp. c20_9601",
+     "trhypochthoniidae sp. bioug32592-a03",
+     "675.json.gz",
+     5000
+    ],
+    [
+     "trhypochthoniidae sp. bold:acf9074",
+     "trichoderma sp. 12 bro-2013",
+     "676.json.gz",
+     5000
+    ],
+    [
+     "trichoderma sp. 12 rg-2015",
+     "trichogrammatidae sp. bioug31102-c05",
+     "677.json.gz",
+     5000
+    ],
+    [
+     "trichogrammatidae sp. bioug31115-h08",
+     "trichoptera sp. bold:aae7036",
+     "678.json.gz",
+     5000
+    ],
+    [
+     "trichoptera sp. bold:aae7123",
+     "tridacna mbalavuana",
+     "679.json.gz",
+     5000
+    ],
+    [
+     "tridacna noae",
+     "trimenia weinmanniifolia",
+     "680.json.gz",
+     5000
+    ],
+    [
+     "trimenia weinmanniifolia subsp. bougainvilleensis",
+     "trisetum juergensii",
+     "681.json.gz",
+     5000
+    ],
+    [
+     "trisetum koelerioides",
+     "trombidiformes sp. bold:aal6007",
+     "682.json.gz",
+     5000
+    ],
+    [
+     "trombidiformes sp. bold:aal6129",
+     "trypanosyllis (trypanobia) sp. mta-2015",
+     "683.json.gz",
+     5000
+    ],
+    [
+     "trypanosyllis adamanteus",
+     "tupavirus laniger",
+     "684.json.gz",
+     5000
+    ],
+    [
+     "tupavirus pearsonii",
+     "tylopilus sp. 1c3",
+     "685.json.gz",
+     5000
+    ],
+    [
+     "tylopilus sp. 1c5",
+     "uloma",
+     "686.json.gz",
+     5000
+    ],
+    [
+     "uloma (uloma) excisa excisa",
+     "unclassified alseuosmia",
+     "687.json.gz",
+     5000
+    ],
+    [
+     "unclassified alsobacter",
+     "unclassified battersia",
+     "688.json.gz",
+     5000
+    ],
+    [
+     "unclassified battus",
+     "unclassified caudospora (in: ascomycete fungi)",
+     "689.json.gz",
+     5000
+    ],
+    [
+     "unclassified caudotestis",
+     "unclassified cyclaxyra",
+     "690.json.gz",
+     5000
+    ],
+    [
+     "unclassified cyclea",
+     "unclassified epispadias",
+     "691.json.gz",
+     5000
+    ],
+    [
+     "unclassified epispathidium",
+     "unclassified hagnosa",
+     "692.json.gz",
+     5000
+    ],
+    [
+     "unclassified hahdsevirus",
+     "unclassified kilauella",
+     "693.json.gz",
+     5000
+    ],
+    [
+     "unclassified kiliophora",
+     "unclassified meeboldia",
+     "694.json.gz",
+     5000
+    ],
+    [
+     "unclassified meehania",
+     "unclassified nesolynx",
+     "695.json.gz",
+     5000
+    ],
+    [
+     "unclassified nesometra",
+     "unclassified pbi1virus",
+     "696.json.gz",
+     5000
+    ],
+    [
+     "unclassified pbunalikevirus",
+     "unclassified psammogeton",
+     "697.json.gz",
+     5000
+    ],
+    [
+     "unclassified psammogobius",
+     "unclassified sclerotimonavirus",
+     "698.json.gz",
+     5000
+    ],
+    [
+     "unclassified sclerotinia",
+     "unclassified tenuivirus",
+     "699.json.gz",
+     5000
+    ],
+    [
+     "unclassified tenumembrana",
+     "unclassified xenanastatus",
+     "700.json.gz",
+     5000
+    ],
+    [
+     "unclassified xenapatidea",
+     "uncultured bacterium bd_contig00209",
+     "701.json.gz",
+     5000
+    ],
+    [
+     "uncultured bacterium bd_contig00210",
+     "uncultured bacterium ctg7180000000926",
+     "702.json.gz",
+     5000
+    ],
+    [
+     "uncultured bacterium ctg7180000000927",
+     "uncultured clavulinopsis",
+     "703.json.gz",
+     5000
+    ],
+    [
+     "uncultured cleistothelebolus",
+     "uncultured halothermothrix sp.",
+     "704.json.gz",
+     5000
+    ],
+    [
+     "uncultured halothiobacillaceae bacterium",
+     "uncultured nitrosomonas sm-26",
+     "705.json.gz",
+     5000
+    ],
+    [
+     "uncultured nitrosomonas sm-50",
+     "uncultured tetracoccosporium",
+     "706.json.gz",
+     5000
+    ],
+    [
+     "uncultured tetracoccus sp.",
+     "unionicola sp. bioug28612-f08",
+     "707.json.gz",
+     5000
+    ],
+    [
+     "unionicola sp. bioug28612-f09",
+     "urostigma bracteatum",
+     "708.json.gz",
+     5000
+    ],
+    [
+     "urostigma calyptroceras",
+     "valenzuela sp. bioug20497-g07",
+     "709.json.gz",
+     5000
+    ],
+    [
+     "valenzuela sp. bioug20497-g09",
+     "variovorax sp. j22g40",
+     "710.json.gz",
+     5000
+    ],
+    [
+     "variovorax sp. j22g73",
+     "velundella trypanoides",
+     "711.json.gz",
+     5000
+    ],
+    [
+     "veluspa cribrosa",
+     "veronicella sp. n. 002 nb-2025",
+     "712.json.gz",
+     5000
+    ],
+    [
+     "veronicella sp. n. 003 nb-2025",
+     "vibrio parahaemolyticus s065",
+     "713.json.gz",
+     5000
+    ],
+    [
+     "vibrio parahaemolyticus s066",
+     "vibrio sp. 7bf1s25",
+     "714.json.gz",
+     5000
+    ],
+    [
+     "vibrio sp. 7bf1s26",
+     "vibrio sp. i8l5_085",
+     "715.json.gz",
+     5000
+    ],
+    [
+     "vibrio sp. i8ma1_072",
+     "vibrio sp. sc54",
+     "716.json.gz",
+     5000
+    ],
+    [
+     "vibrio sp. sc63",
+     "vincetoxicum volubile",
+     "717.json.gz",
+     5000
+    ],
+    [
+     "vincetoxicum wangii",
+     "vochysia obscura var. obidensis",
+     "718.json.gz",
+     5000
+    ],
+    [
+     "vochysia oppugnata",
+     "warneckea erubescens",
+     "719.json.gz",
+     5000
+    ],
+    [
+     "warneckea fascicularis",
+     "western skink",
+     "720.json.gz",
+     5000
+    ],
+    [
+     "western small-footed bat",
+     "wingfin snaggletooth",
+     "721.json.gz",
+     5000
+    ],
+    [
+     "wingia",
+     "wolbachia pipientis wvita",
+     "722.json.gz",
+     5000
+    ],
+    [
+     "wolbachia secondary endosymbiont of archarius roelofsi",
+     "xanthomonas axonopodis pv. manihotis strain afnc1360",
+     "723.json.gz",
+     5000
+    ],
+    [
+     "xanthomonas axonopodis pv. manihotis strain at6b",
+     "xenophyllum weddellii",
+     "724.json.gz",
+     5000
+    ],
+    [
+     "xenophyophora",
+     "xylaria sp. d8c3a",
+     "725.json.gz",
+     5000
+    ],
+    [
+     "xylaria sp. d8c5a",
+     "xystodesmidae sp. bioug22850-a07",
+     "726.json.gz",
+     5000
+    ],
+    [
+     "xystodesmidae sp. bioug24354-e05",
+     "yphthimoides",
+     "727.json.gz",
+     5000
+    ],
+    [
+     "yphthimoides affinis",
+     "zea mays var. saccharata",
+     "728.json.gz",
+     5000
+    ],
+    [
+     "zea mays var. saccharata (sturtev.) l.h.bailey, 1902",
+     "zodion fulvifrons",
+     "729.json.gz",
+     5000
+    ],
+    [
+     "zodion intermedium",
+     "zyzzyzus warreni",
+     "730.json.gz",
+     4520
+    ]
+   ],
+   "input_sha256": {
+    "taxonomy_nodes.parquet": "e3109b2b5767820650529d1b68533c6c113393d42570b45bcd5d9fc0e739d3cf",
+    "taxonomy_other_names.parquet": "24739030b873a55a25809a863f277a0ace5966e98c77616aa2b6e05e1b2d7cf6",
+    "taxonomy_merged.parquet": "9aff0970cb340acd31d0d859359fa021f0f79fb501c92a123338352b97f9129e"
+   }
+  },
+  "note": "Taxon details are selected by taxid in the URL hash."
+ }
+}
