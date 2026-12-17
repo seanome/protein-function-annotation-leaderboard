@@ -43,9 +43,11 @@ rescore: truth
 # The known cases: the pairs, their sequences and decoys. Needs the network the first time;
 # afterwards data/known_cases/sequences.json and alphafold.json answer for it.
 known-cases:
-	$(PY) scripts/known_cases.py --alphabets-commit $(ALPHABETS_COMMIT) --out data/known_cases
+	$(PY) scripts/known_cases.py --out data/known_cases
 	$(PY) scripts/known_cases_truth.py
 .PHONY: tables organism-lookups site check serve
+
+.PHONY: tables site check serve rows release quotes-online
 
 tables:
 	$(PY) scripts/copy_tables.py --repo $(SOURCE_REPO) --commit $(SOURCE_COMMIT) --pileup-commit $(PILEUP_COMMIT) --nosearch-commit $(NOSEARCH_COMMIT) --nosearch-path $(NOSEARCH_PATH) --besthit-commit $(BESTHIT_COMMIT) --weak-hits-commit $(WEAK_HITS_COMMIT) --query-strata-commit 275e195e --alphabets-commit $(ALPHABETS_COMMIT) --out data
@@ -88,6 +90,23 @@ check:
 	$(PY) tests/check_organism.py --site docs --data data --raw $(ORGANISM_RAW) --live
 	node tests/check_organism_fallback.cjs docs
 	$(PY) tests/check_prose_all.py --site docs
+	$(PY) tests/check_release.py
+
+# The release table in the shape of schema/results_row.json, checked against it.
+rows:
+	$(PY) scripts/release_rows.py --data data --out build/release/results.parquet
+	$(PY) scripts/validate_rows.py build/release/results.parquet
+
+# Freeze one version: Zenodo record with a DOI, mirrored to a Hugging Face dataset.
+#   make release VERSION=v1 DRY_RUN=1                       # build and print; send nothing
+#   ZENODO_TOKEN=... HF_TOKEN=... make release VERSION=v1   # needs huggingface_hub==1.33.0
+release:
+	@test -n "$(VERSION)" || (echo "VERSION is needed, e.g. make release VERSION=v1 DRY_RUN=1"; exit 1)
+	$(PY) scripts/release.py --version $(VERSION) $(if $(DRY_RUN),--dry-run)
+
+# Fetch every author's page again and check each quote is still there (needs the network).
+quotes-online:
+	$(PY) scripts/fetch_quote.py --check-all
 
 serve:
 	$(PY) -m http.server -d docs 8765

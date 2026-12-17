@@ -8,3 +8,5 @@ protein-pages/test_inputs/interpro_cache.jsonl
 
 scored/
 incoming/
+
+build/
