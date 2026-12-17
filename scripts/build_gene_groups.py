@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Recompute gene-group scores from frozen, complete December pilot calls."""
+import argparse
 import hashlib
 import json
 import math
@@ -35,6 +36,9 @@ def score(calls, truth, target_map, full_truth):
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--check', action='store_true', help='Compare rebuilt values with frozen results without rewriting Parquet encoding')
+    args = parser.parse_args()
     data = ROOT / 'data'
     folder = data / 'gene_groups'
     truth = pl.read_parquet(folder / 'pilot_truth.parquet')
@@ -89,7 +93,14 @@ def main():
                 records.append({**template, 'stratum_axis': 'gene_group', 'stratum_bin': group,
                                 'metric': metric, 'value': result[metric], 'n_instances': subset.height,
                                 'source_path': 'data/gene_groups/' + path.relative_to(folder).as_posix()})
-    pl.DataFrame(records, schema=old.schema).write_parquet(folder / 'results.parquet')
+    rebuilt = pl.DataFrame(records, schema=old.schema)
+    if args.check:
+        from polars.testing import assert_frame_equal
+        # Parquet encoding differs across platforms; compare schema, order and values.
+        assert_frame_equal(rebuilt, pl.read_parquet(folder / 'results.parquet'),
+                           rel_tol=0, abs_tol=1e-12)
+    else:
+        rebuilt.write_parquet(folder / 'results.parquet')
     sources = {}
     for group in GROUPS:
         source = json.loads((folder / f'{group}.json').read_text())
@@ -105,7 +116,9 @@ def main():
                'scope': 'Pfam; December 2026 kmerseek pilot; mouse and zebrafish; raw and deduplicated calls',
                'membership_note': 'Reviewed UniProt keyword assignments, applied after the searches. Groups may overlap. Absence of a keyword does not establish absence of a function.'}
     (folder / 'summary.json').write_text(json.dumps(summary, indent=2) + '\n')
-    print(json.dumps(groups)); print(f'Reproduced {len(checks) * len(METRICS)} full-cohort values; wrote {len(records)} group values.')
+    action = 'checked' if args.check else 'wrote'
+    print(json.dumps(groups))
+    print(f'Reproduced {len(checks) * len(METRICS)} full-cohort values; {action} {len(records)} group values.')
 
 
 if __name__ == '__main__':

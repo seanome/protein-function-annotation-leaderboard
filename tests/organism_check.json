@@ -1,7 +1,7 @@
 [
  {
   "species": 29159,
-  "check": "nearest reviewed relative",
+  "check": "selected reviewed reference",
   "page": 1736779,
   "source": 1736779,
   "ok": true
@@ -212,7 +212,7 @@
  },
  {
   "species": 46731,
-  "check": "nearest reviewed relative",
+  "check": "selected reviewed reference",
   "page": 45351,
   "source": 45351,
   "ok": true
@@ -423,7 +423,7 @@
  },
  {
   "species": 2850,
-  "check": "nearest reviewed relative",
+  "check": "selected reviewed reference",
   "page": 1514140,
   "source": 1514140,
   "ok": true
@@ -634,7 +634,7 @@
  },
  {
   "species": 5141,
-  "check": "nearest reviewed relative",
+  "check": "selected reviewed reference",
   "page": 38033,
   "source": 38033,
   "ok": true
@@ -845,7 +845,7 @@
  },
  {
   "species": 59729,
-  "check": "nearest reviewed relative",
+  "check": "selected reviewed reference",
   "page": 9031,
   "source": 9031,
   "ok": true
@@ -1056,7 +1056,7 @@
  },
  {
   "species": 81824,
-  "check": "nearest reviewed relative",
+  "check": "selected reviewed reference",
   "page": 9606,
   "source": 9606,
   "ok": true
@@ -1126,148 +1126,14 @@
  },
  {
   "species": 81824,
-  "check": "the three tools, in order",
-  "page": [
-   "hhblits",
-   "hmmer3_phmmer",
-   "mmseqs2_seqseq"
-  ],
-  "source": [
-   "hhblits",
-   "hmmer3_phmmer",
-   "mmseqs2_seqseq"
-  ],
-  "ok": true
- },
- {
-  "species": 81824,
-  "check": "hhblits setting is its best at yeast",
-  "page": "single_seq",
-  "source": "single_seq",
-  "ok": true
- },
- {
-  "species": 81824,
-  "check": "hhblits fmax at yeast, pLDDT 50-70",
-  "page": 0.2312738532077704,
-  "source": 0.2312738532077704,
-  "ok": true
- },
- {
-  "species": 81824,
-  "check": "hhblits fmax_recall at yeast, pLDDT 50-70",
-  "page": 0.2601457788927002,
-  "source": 0.2601457788927002,
-  "ok": true
- },
- {
-  "species": 81824,
-  "check": "hhblits fmax_precision at yeast, pLDDT 50-70",
-  "page": 0.2081703498689686,
-  "source": 0.2081703498689686,
-  "ok": true
- },
- {
-  "species": 81824,
-  "check": "hhblits median_iou_tp at yeast, pLDDT 50-70",
-  "page": 0.7433628318584071,
-  "source": 0.7433628318584071,
-  "ok": true
- },
- {
-  "species": 81824,
-  "check": "hhblits n at yeast, pLDDT 50-70",
-  "page": 748,
-  "source": 748,
-  "ok": true
- },
- {
-  "species": 81824,
-  "check": "hmmer3_phmmer setting is its best at yeast",
-  "page": "default",
-  "source": "default",
-  "ok": true
- },
- {
-  "species": 81824,
-  "check": "hmmer3_phmmer fmax at yeast, pLDDT 50-70",
-  "page": 0.22009885229994466,
-  "source": 0.22009885229994466,
-  "ok": true
- },
- {
-  "species": 81824,
-  "check": "hmmer3_phmmer fmax_recall at yeast, pLDDT 50-70",
-  "page": 0.20199404761904763,
-  "source": 0.20199404761904763,
-  "ok": true
- },
- {
-  "species": 81824,
-  "check": "hmmer3_phmmer fmax_precision at yeast, pLDDT 50-70",
-  "page": 0.24176867195720636,
-  "source": 0.24176867195720636,
-  "ok": true
- },
- {
-  "species": 81824,
-  "check": "hmmer3_phmmer median_iou_tp at yeast, pLDDT 50-70",
-  "page": 0.7075046904315196,
-  "source": 0.7075046904315196,
-  "ok": true
- },
- {
-  "species": 81824,
-  "check": "hmmer3_phmmer n at yeast, pLDDT 50-70",
-  "page": 748,
-  "source": 748,
-  "ok": true
- },
- {
-  "species": 81824,
-  "check": "mmseqs2_seqseq setting is its best at yeast",
-  "page": "s7",
-  "source": "s7",
-  "ok": true
- },
- {
-  "species": 81824,
-  "check": "mmseqs2_seqseq fmax at yeast, pLDDT 50-70",
-  "page": 0.21002988287438407,
-  "source": 0.21002988287438407,
-  "ok": true
- },
- {
-  "species": 81824,
-  "check": "mmseqs2_seqseq fmax_recall at yeast, pLDDT 50-70",
-  "page": 0.17582341269841273,
-  "source": 0.17582341269841273,
-  "ok": true
- },
- {
-  "species": 81824,
-  "check": "mmseqs2_seqseq fmax_precision at yeast, pLDDT 50-70",
-  "page": 0.26076096629307105,
-  "source": 0.26076096629307105,
-  "ok": true
- },
- {
-  "species": 81824,
-  "check": "mmseqs2_seqseq median_iou_tp at yeast, pLDDT 50-70",
-  "page": 0.7733333333333333,
-  "source": 0.7733333333333333,
-  "ok": true
- },
- {
-  "species": 81824,
-  "check": "mmseqs2_seqseq n at yeast, pLDDT 50-70",
-  "page": 748,
-  "source": 748,
+  "check": "verdict present",
+  "page": null,
+  "source": null,
   "ok": true
  },
  {
   "species": 946362,
-  "check": "nearest reviewed relative",
+  "check": "selected reviewed reference",
   "page": 9606,
   "source": 9606,
   "ok": true
@@ -1337,148 +1203,14 @@
  },
  {
   "species": 946362,
-  "check": "the three tools, in order",
-  "page": [
-   "hhblits",
-   "hmmer3_phmmer",
-   "mmseqs2_seqseq"
-  ],
-  "source": [
-   "hhblits",
-   "hmmer3_phmmer",
-   "mmseqs2_seqseq"
-  ],
-  "ok": true
- },
- {
-  "species": 946362,
-  "check": "hhblits setting is its best at yeast",
-  "page": "single_seq",
-  "source": "single_seq",
-  "ok": true
- },
- {
-  "species": 946362,
-  "check": "hhblits fmax at yeast, pLDDT 50-70",
-  "page": 0.2312738532077704,
-  "source": 0.2312738532077704,
-  "ok": true
- },
- {
-  "species": 946362,
-  "check": "hhblits fmax_recall at yeast, pLDDT 50-70",
-  "page": 0.2601457788927002,
-  "source": 0.2601457788927002,
-  "ok": true
- },
- {
-  "species": 946362,
-  "check": "hhblits fmax_precision at yeast, pLDDT 50-70",
-  "page": 0.2081703498689686,
-  "source": 0.2081703498689686,
-  "ok": true
- },
- {
-  "species": 946362,
-  "check": "hhblits median_iou_tp at yeast, pLDDT 50-70",
-  "page": 0.7433628318584071,
-  "source": 0.7433628318584071,
-  "ok": true
- },
- {
-  "species": 946362,
-  "check": "hhblits n at yeast, pLDDT 50-70",
-  "page": 748,
-  "source": 748,
-  "ok": true
- },
- {
-  "species": 946362,
-  "check": "hmmer3_phmmer setting is its best at yeast",
-  "page": "default",
-  "source": "default",
-  "ok": true
- },
- {
-  "species": 946362,
-  "check": "hmmer3_phmmer fmax at yeast, pLDDT 50-70",
-  "page": 0.22009885229994466,
-  "source": 0.22009885229994466,
-  "ok": true
- },
- {
-  "species": 946362,
-  "check": "hmmer3_phmmer fmax_recall at yeast, pLDDT 50-70",
-  "page": 0.20199404761904763,
-  "source": 0.20199404761904763,
-  "ok": true
- },
- {
-  "species": 946362,
-  "check": "hmmer3_phmmer fmax_precision at yeast, pLDDT 50-70",
-  "page": 0.24176867195720636,
-  "source": 0.24176867195720636,
-  "ok": true
- },
- {
-  "species": 946362,
-  "check": "hmmer3_phmmer median_iou_tp at yeast, pLDDT 50-70",
-  "page": 0.7075046904315196,
-  "source": 0.7075046904315196,
-  "ok": true
- },
- {
-  "species": 946362,
-  "check": "hmmer3_phmmer n at yeast, pLDDT 50-70",
-  "page": 748,
-  "source": 748,
-  "ok": true
- },
- {
-  "species": 946362,
-  "check": "mmseqs2_seqseq setting is its best at yeast",
-  "page": "s7",
-  "source": "s7",
-  "ok": true
- },
- {
-  "species": 946362,
-  "check": "mmseqs2_seqseq fmax at yeast, pLDDT 50-70",
-  "page": 0.21002988287438407,
-  "source": 0.21002988287438407,
-  "ok": true
- },
- {
-  "species": 946362,
-  "check": "mmseqs2_seqseq fmax_recall at yeast, pLDDT 50-70",
-  "page": 0.17582341269841273,
-  "source": 0.17582341269841273,
-  "ok": true
- },
- {
-  "species": 946362,
-  "check": "mmseqs2_seqseq fmax_precision at yeast, pLDDT 50-70",
-  "page": 0.26076096629307105,
-  "source": 0.26076096629307105,
-  "ok": true
- },
- {
-  "species": 946362,
-  "check": "mmseqs2_seqseq median_iou_tp at yeast, pLDDT 50-70",
-  "page": 0.7733333333333333,
-  "source": 0.7733333333333333,
-  "ok": true
- },
- {
-  "species": 946362,
-  "check": "mmseqs2_seqseq n at yeast, pLDDT 50-70",
-  "page": 748,
-  "source": 748,
+  "check": "verdict present",
+  "page": null,
+  "source": null,
   "ok": true
  },
  {
   "species": 1628268,
-  "check": "nearest reviewed relative",
+  "check": "selected reviewed reference",
   "page": 5833,
   "source": 5833,
   "ok": true
@@ -1548,143 +1280,9 @@
  },
  {
   "species": 1628268,
-  "check": "the three tools, in order",
-  "page": [
-   "hhblits",
-   "hmmer3_phmmer",
-   "mmseqs2_seqseq"
-  ],
-  "source": [
-   "hhblits",
-   "hmmer3_phmmer",
-   "mmseqs2_seqseq"
-  ],
-  "ok": true
- },
- {
-  "species": 1628268,
-  "check": "hhblits setting is its best at yeast",
-  "page": "single_seq",
-  "source": "single_seq",
-  "ok": true
- },
- {
-  "species": 1628268,
-  "check": "hhblits fmax at yeast, pLDDT 50-70",
-  "page": 0.2312738532077704,
-  "source": 0.2312738532077704,
-  "ok": true
- },
- {
-  "species": 1628268,
-  "check": "hhblits fmax_recall at yeast, pLDDT 50-70",
-  "page": 0.2601457788927002,
-  "source": 0.2601457788927002,
-  "ok": true
- },
- {
-  "species": 1628268,
-  "check": "hhblits fmax_precision at yeast, pLDDT 50-70",
-  "page": 0.2081703498689686,
-  "source": 0.2081703498689686,
-  "ok": true
- },
- {
-  "species": 1628268,
-  "check": "hhblits median_iou_tp at yeast, pLDDT 50-70",
-  "page": 0.7433628318584071,
-  "source": 0.7433628318584071,
-  "ok": true
- },
- {
-  "species": 1628268,
-  "check": "hhblits n at yeast, pLDDT 50-70",
-  "page": 748,
-  "source": 748,
-  "ok": true
- },
- {
-  "species": 1628268,
-  "check": "hmmer3_phmmer setting is its best at yeast",
-  "page": "default",
-  "source": "default",
-  "ok": true
- },
- {
-  "species": 1628268,
-  "check": "hmmer3_phmmer fmax at yeast, pLDDT 50-70",
-  "page": 0.22009885229994466,
-  "source": 0.22009885229994466,
-  "ok": true
- },
- {
-  "species": 1628268,
-  "check": "hmmer3_phmmer fmax_recall at yeast, pLDDT 50-70",
-  "page": 0.20199404761904763,
-  "source": 0.20199404761904763,
-  "ok": true
- },
- {
-  "species": 1628268,
-  "check": "hmmer3_phmmer fmax_precision at yeast, pLDDT 50-70",
-  "page": 0.24176867195720636,
-  "source": 0.24176867195720636,
-  "ok": true
- },
- {
-  "species": 1628268,
-  "check": "hmmer3_phmmer median_iou_tp at yeast, pLDDT 50-70",
-  "page": 0.7075046904315196,
-  "source": 0.7075046904315196,
-  "ok": true
- },
- {
-  "species": 1628268,
-  "check": "hmmer3_phmmer n at yeast, pLDDT 50-70",
-  "page": 748,
-  "source": 748,
-  "ok": true
- },
- {
-  "species": 1628268,
-  "check": "mmseqs2_seqseq setting is its best at yeast",
-  "page": "s7",
-  "source": "s7",
-  "ok": true
- },
- {
-  "species": 1628268,
-  "check": "mmseqs2_seqseq fmax at yeast, pLDDT 50-70",
-  "page": 0.21002988287438407,
-  "source": 0.21002988287438407,
-  "ok": true
- },
- {
-  "species": 1628268,
-  "check": "mmseqs2_seqseq fmax_recall at yeast, pLDDT 50-70",
-  "page": 0.17582341269841273,
-  "source": 0.17582341269841273,
-  "ok": true
- },
- {
-  "species": 1628268,
-  "check": "mmseqs2_seqseq fmax_precision at yeast, pLDDT 50-70",
-  "page": 0.26076096629307105,
-  "source": 0.26076096629307105,
-  "ok": true
- },
- {
-  "species": 1628268,
-  "check": "mmseqs2_seqseq median_iou_tp at yeast, pLDDT 50-70",
-  "page": 0.7733333333333333,
-  "source": 0.7733333333333333,
-  "ok": true
- },
- {
-  "species": 1628268,
-  "check": "mmseqs2_seqseq n at yeast, pLDDT 50-70",
-  "page": 748,
-  "source": 748,
+  "check": "verdict present",
+  "page": null,
+  "source": null,
   "ok": true
  },
  {

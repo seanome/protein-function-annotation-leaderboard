@@ -76,11 +76,15 @@
   },
   {
    "tag": "p",
-   "text": "The closest species with at least 100 curator-checked (Swiss-Prot) proteins is barley (Hordeum vulgare); the two lineages split 10 million years ago (Mya). In human proteins searched against a species that far away (chimpanzee, 6 Mya), the three tools with the best Fmax (the balance of finding domains and being right) were kmerseek 0.3.1; HH-suite (hhsearch); MMseqs2, three rounds, and kmerseek 0.3.1 found 37% of the known Pfam domains. In the measured organism closest to this one, human (Homo sapiens), 15% of proteins had no hit from any sequence tool, so expect a share like that to stay without a label."
+   "text": "The selected reference with at least 100 curator-checked (Swiss-Prot) proteins is barley (Hordeum vulgare); TimeTree estimates the split of this species pair at 10 million years ago (Mya). In the human-protein benchmark selected by the nearest measured split age (chimpanzee, 6 Mya), the three tools with the best Fmax (the balance of finding domains and being right) were kmerseek 0.3.1; HH-suite (hhsearch); MMseqs2, three rounds, and kmerseek 0.3.1 found 37% of the known Pfam domains. For comparison, 15% of proteins in human (Homo sapiens) had no sequence-tool hit in the benchmark. This is not a prediction for bread wheat (Triticum aestivum)."
+  },
+  {
+   "tag": "p",
+   "text": "Reference selection: start with the smallest ancestral group in NCBI Taxonomy containing another species with at least 100 reviewed proteins; choose the species with the most reviewed entries in that group (ties: lowest taxon ID). This selects an annotation reference, not a uniquely closest evolutionary relative. Taxonomy may leave relationships unresolved."
   },
   {
    "tag": "pre",
-   "text": "# bread wheat (Triticum aestivum) # UniProt reference proteome UP000019116, 130,674 proteins curl -L -o proteome.fasta.gz 'https://rest.uniprot.org/uniprotkb/stream?query=proteome%3AUP000019116&format=fasta&compressed=true' # All reviewed Swiss-Prot proteins, the source of the labels (they include those of the nearest reviewed relative, Hordeum vulgare). # Swiss-Prot has about 575,000 proteins; the board measured cost against one relative's proteome of about 20,000, so expect longer runs. curl -L -o swissprot.fasta.gz 'https://ftp.uniprot.org/pub/databases/uniprot/current_release/knowledgebase/complete/uniprot_sprot.fasta.gz' # nf-core/proteinannotator 1.1.0: Pfam, FunFam and InterProScan on your proteome. # Version 1.1.0 has no option to run kmerseek 0.3.1; HH-suite (hhsearch); MMseqs2, three rounds; their commands follow. printf 'id,fasta\\ntriticum_aestivum,proteome.fasta.gz\\n' > samplesheet.csv nextflow run nf-core/proteinannotator -r 1.1.0 -profile docker --input samplesheet.csv --outdir results # -E 10.0 keeps every hit, as on the board. The board's numbers count calls above the score cut-off # that gives each tool its best Fmax; filter the output before you take labels from it. # kmerseek 0.3.1: its database needs build steps this page does not write out. # The command the board ran is on its tool card: tools/kmerseek.html # HH-suite (hhsearch): its database needs build steps this page does not write out. # The command the board ran is on its tool card: tools/hhblits.html # MMseqs2, sensitivity 7, three rounds (quay.io/biocontainers/mmseqs2:18.8cc5c--hd6d6fdc_0 (sha256:3503bfe576d560e550df2872af86a1ad1bcc1c06cfb7caadd3e7a95649f5f0ef)) mmseqs createdb proteome.fasta.gz q_db mmseqs createdb swissprot.fasta.gz t_db mmseqs search q_db t_db result_s7_n3 tmp_s7_n3 --threads 16 -s 7 --num-iterations 3 --max-seqs 1000 -e 10.0 mmseqs convertalis q_db t_db result_s7_n3 mmseqs2_s7_3rounds.m8"
+   "text": "# bread wheat (Triticum aestivum) # UniProt reference proteome UP000019116, 130,674 proteins curl -L -o proteome.fasta.gz 'https://rest.uniprot.org/uniprotkb/stream?query=proteome%3AUP000019116&format=fasta&compressed=true' # All reviewed Swiss-Prot proteins, the source of the labels (they include those of the selected reviewed reference, Hordeum vulgare). # Swiss-Prot has about 575,000 proteins; the board measured cost against one relative's proteome of about 20,000, so expect longer runs. curl -L -o swissprot.fasta.gz 'https://ftp.uniprot.org/pub/databases/uniprot/current_release/knowledgebase/complete/uniprot_sprot.fasta.gz' # nf-core/proteinannotator 1.1.0: Pfam, FunFam and InterProScan on your proteome. # Version 1.1.0 has no option to run kmerseek 0.3.1; HH-suite (hhsearch); MMseqs2, three rounds; their commands follow. printf 'id,fasta\\ntriticum_aestivum,proteome.fasta.gz\\n' > samplesheet.csv nextflow run nf-core/proteinannotator -r 1.1.0 -profile docker --input samplesheet.csv --outdir results # -E 10.0 keeps every hit, as on the board. The board's numbers count calls above the score cut-off # that gives each tool its best Fmax; filter the output before you take labels from it. # kmerseek 0.3.1: its database needs build steps this page does not write out. # The command the board ran is on its tool card: tools/kmerseek.html # HH-suite (hhsearch): its database needs build steps this page does not write out. # The command the board ran is on its tool card: tools/hhblits.html # MMseqs2, sensitivity 7, three rounds (quay.io/biocontainers/mmseqs2:18.8cc5c--hd6d6fdc_0 (sha256:3503bfe576d560e550df2872af86a1ad1bcc1c06cfb7caadd3e7a95649f5f0ef)) mmseqs createdb proteome.fasta.gz q_db mmseqs createdb swissprot.fasta.gz t_db mmseqs search q_db t_db result_s7_n3 tmp_s7_n3 --threads 16 -s 7 --num-iterations 3 --max-seqs 1000 -e 10.0 mmseqs convertalis q_db t_db result_s7_n3 mmseqs2_s7_3rounds.m8"
   },
   {
    "tag": "h2",
@@ -88,11 +92,11 @@
   },
   {
    "tag": "h2",
-   "text": "Three tools, in the order to run them"
+   "text": "Tool ranking from the selected benchmark"
   },
   {
    "tag": "p",
-   "text": "How this was measured: 998 human proteins were searched against the proteome of chimpanzee (Pan troglodytes), whose lineage split from human 6 Mya. Of the 14 relatives measured that have a TimeTree age, its split age is the closest to this species' 10 Mya. Split age is a stand-in for how much proteins have changed; lineages change at different speeds. Counted: 1,399 Pfam domains in human proteins whose mean AlphaFold confidence (pLDDT, 0–100; AlphaFold DB calls 70 to 90 confident and above 90 very high) is 70-90. Tools are ranked by Fmax, the best balance of finding domains (recall) and being right (precision), 1 being perfect; the three differ by 0.122 in Fmax, a gap this one set of proteins cannot settle, so if cost matters pick the cheapest of them."
+   "text": "How this was measured: 998 human proteins were searched against the proteome of chimpanzee (Pan troglodytes), whose lineage split from human 6 Mya. Of the 14 relatives measured that have a TimeTree age, its split age is nearest to the 10 Mya estimate for this species and its selected reference. This is a benchmark comparison, not a measured result for this species. Split age is a stand-in for how much proteins have changed; lineages change at different speeds. Counted: 1,399 Pfam domains in human proteins whose mean AlphaFold confidence (pLDDT, 0–100; AlphaFold DB calls 70 to 90 confident and above 90 very high) is 70-90. Tools are ranked by Fmax, the best balance of finding domains (recall) and being right (precision), 1 being perfect; the three differ by 0.122 in Fmax, a gap this one set of proteins cannot settle, so if cost matters pick the cheapest of them."
   },
   {
    "tag": "h3",
@@ -100,7 +104,7 @@
   },
   {
    "tag": "p",
-   "text": "Finds 37% of Pfam domains at this distance, and 55% of the domains it reports (its calls) are right; starts a found domain a median 23 residues from where the domain starts (measured at zebrafish, 435 Mya); finds 1% of short Swiss-Prot features 2–15 residues long, such as motifs and binding sites (5% of those calls right)."
+   "text": "In this human-protein benchmark, finds 37% of Pfam domains, and 55% of the domains it reports (its calls) are right; starts a found domain a median 23 residues from where the domain starts (measured at zebrafish, 435 Mya); finds 1% of short Swiss-Prot features 2–15 residues long, such as motifs and binding sites (5% of those calls right)."
   },
   {
    "tag": "p",
@@ -116,7 +120,7 @@
   },
   {
    "tag": "pre",
-   "text": "# bread wheat (Triticum aestivum) # UniProt reference proteome UP000019116, 130,674 proteins curl -L -o proteome.fasta.gz 'https://rest.uniprot.org/uniprotkb/stream?query=proteome%3AUP000019116&format=fasta&compressed=true' # All reviewed Swiss-Prot proteins, the source of the labels (they include those of the nearest reviewed relative, Hordeum vulgare). # Swiss-Prot has about 575,000 proteins; the board measured cost against one relative's proteome of about 20,000, so expect longer runs. curl -L -o swissprot.fasta.gz 'https://ftp.uniprot.org/pub/databases/uniprot/current_release/knowledgebase/complete/uniprot_sprot.fasta.gz' # nf-core/proteinannotator 1.1.0: Pfam, FunFam and InterProScan on your proteome. # Version 1.1.0 has no option to run kmerseek 0.3.1; its command follows. printf 'id,fasta\\ntriticum_aestivum,proteome.fasta.gz\\n' > samplesheet.csv nextflow run nf-core/proteinannotator -r 1.1.0 -profile docker --input samplesheet.csv --outdir results # -E 10.0 keeps every hit, as on the board. The board's numbers count calls above the score cut-off # that gives each tool its best Fmax; filter the output before you take labels from it. # kmerseek 0.3.1: its database needs build steps this page does not write out. # The command the board ran is on its tool card: tools/kmerseek.html"
+   "text": "# bread wheat (Triticum aestivum) # UniProt reference proteome UP000019116, 130,674 proteins curl -L -o proteome.fasta.gz 'https://rest.uniprot.org/uniprotkb/stream?query=proteome%3AUP000019116&format=fasta&compressed=true' # All reviewed Swiss-Prot proteins, the source of the labels (they include those of the selected reviewed reference, Hordeum vulgare). # Swiss-Prot has about 575,000 proteins; the board measured cost against one relative's proteome of about 20,000, so expect longer runs. curl -L -o swissprot.fasta.gz 'https://ftp.uniprot.org/pub/databases/uniprot/current_release/knowledgebase/complete/uniprot_sprot.fasta.gz' # nf-core/proteinannotator 1.1.0: Pfam, FunFam and InterProScan on your proteome. # Version 1.1.0 has no option to run kmerseek 0.3.1; its command follows. printf 'id,fasta\\ntriticum_aestivum,proteome.fasta.gz\\n' > samplesheet.csv nextflow run nf-core/proteinannotator -r 1.1.0 -profile docker --input samplesheet.csv --outdir results # -E 10.0 keeps every hit, as on the board. The board's numbers count calls above the score cut-off # that gives each tool its best Fmax; filter the output before you take labels from it. # kmerseek 0.3.1: its database needs build steps this page does not write out. # The command the board ran is on its tool card: tools/kmerseek.html"
   },
   {
    "tag": "li",
@@ -128,7 +132,7 @@
   },
   {
    "tag": "p",
-   "text": "Finds 42% of Pfam domains at this distance, and 27% of the domains it reports (its calls) are right; starts a found domain a median 26 residues from where the domain starts (measured at zebrafish, 435 Mya); finds 6% of short Swiss-Prot features 2–15 residues long, such as motifs and binding sites (1% of those calls right)."
+   "text": "In this human-protein benchmark, finds 42% of Pfam domains, and 27% of the domains it reports (its calls) are right; starts a found domain a median 26 residues from where the domain starts (measured at zebrafish, 435 Mya); finds 6% of short Swiss-Prot features 2–15 residues long, such as motifs and binding sites (1% of those calls right)."
   },
   {
    "tag": "p",
@@ -144,7 +148,7 @@
   },
   {
    "tag": "pre",
-   "text": "# bread wheat (Triticum aestivum) # UniProt reference proteome UP000019116, 130,674 proteins curl -L -o proteome.fasta.gz 'https://rest.uniprot.org/uniprotkb/stream?query=proteome%3AUP000019116&format=fasta&compressed=true' # All reviewed Swiss-Prot proteins, the source of the labels (they include those of the nearest reviewed relative, Hordeum vulgare). # Swiss-Prot has about 575,000 proteins; the board measured cost against one relative's proteome of about 20,000, so expect longer runs. curl -L -o swissprot.fasta.gz 'https://ftp.uniprot.org/pub/databases/uniprot/current_release/knowledgebase/complete/uniprot_sprot.fasta.gz' # nf-core/proteinannotator 1.1.0: Pfam, FunFam and InterProScan on your proteome. # Version 1.1.0 has no option to run HH-suite (hhsearch); its command follows. printf 'id,fasta\\ntriticum_aestivum,proteome.fasta.gz\\n' > samplesheet.csv nextflow run nf-core/proteinannotator -r 1.1.0 -profile docker --input samplesheet.csv --outdir results # -E 10.0 keeps every hit, as on the board. The board's numbers count calls above the score cut-off # that gives each tool its best Fmax; filter the output before you take labels from it. # HH-suite (hhsearch): its database needs build steps this page does not write out. # The command the board ran is on its tool card: tools/hhblits.html"
+   "text": "# bread wheat (Triticum aestivum) # UniProt reference proteome UP000019116, 130,674 proteins curl -L -o proteome.fasta.gz 'https://rest.uniprot.org/uniprotkb/stream?query=proteome%3AUP000019116&format=fasta&compressed=true' # All reviewed Swiss-Prot proteins, the source of the labels (they include those of the selected reviewed reference, Hordeum vulgare). # Swiss-Prot has about 575,000 proteins; the board measured cost against one relative's proteome of about 20,000, so expect longer runs. curl -L -o swissprot.fasta.gz 'https://ftp.uniprot.org/pub/databases/uniprot/current_release/knowledgebase/complete/uniprot_sprot.fasta.gz' # nf-core/proteinannotator 1.1.0: Pfam, FunFam and InterProScan on your proteome. # Version 1.1.0 has no option to run HH-suite (hhsearch); its command follows. printf 'id,fasta\\ntriticum_aestivum,proteome.fasta.gz\\n' > samplesheet.csv nextflow run nf-core/proteinannotator -r 1.1.0 -profile docker --input samplesheet.csv --outdir results # -E 10.0 keeps every hit, as on the board. The board's numbers count calls above the score cut-off # that gives each tool its best Fmax; filter the output before you take labels from it. # HH-suite (hhsearch): its database needs build steps this page does not write out. # The command the board ran is on its tool card: tools/hhblits.html"
   },
   {
    "tag": "li",
@@ -156,7 +160,7 @@
   },
   {
    "tag": "p",
-   "text": "Finds 41% of Pfam domains at this distance, and 27% of the domains it reports (its calls) are right; starts a found domain a median 18 residues from where the domain starts (measured at zebrafish, 435 Mya); finds 0% of short Swiss-Prot features 2–15 residues long, such as motifs and binding sites (0% of those calls right)."
+   "text": "In this human-protein benchmark, finds 41% of Pfam domains, and 27% of the domains it reports (its calls) are right; starts a found domain a median 18 residues from where the domain starts (measured at zebrafish, 435 Mya); finds 0% of short Swiss-Prot features 2–15 residues long, such as motifs and binding sites (0% of those calls right)."
   },
   {
    "tag": "p",
@@ -172,7 +176,7 @@
   },
   {
    "tag": "pre",
-   "text": "# bread wheat (Triticum aestivum) # UniProt reference proteome UP000019116, 130,674 proteins curl -L -o proteome.fasta.gz 'https://rest.uniprot.org/uniprotkb/stream?query=proteome%3AUP000019116&format=fasta&compressed=true' # All reviewed Swiss-Prot proteins, the source of the labels (they include those of the nearest reviewed relative, Hordeum vulgare). # Swiss-Prot has about 575,000 proteins; the board measured cost against one relative's proteome of about 20,000, so expect longer runs. curl -L -o swissprot.fasta.gz 'https://ftp.uniprot.org/pub/databases/uniprot/current_release/knowledgebase/complete/uniprot_sprot.fasta.gz' # nf-core/proteinannotator 1.1.0: Pfam, FunFam and InterProScan on your proteome. # Version 1.1.0 has no option to run MMseqs2, three rounds; its command follows. printf 'id,fasta\\ntriticum_aestivum,proteome.fasta.gz\\n' > samplesheet.csv nextflow run nf-core/proteinannotator -r 1.1.0 -profile docker --input samplesheet.csv --outdir results # -E 10.0 keeps every hit, as on the board. The board's numbers count calls above the score cut-off # that gives each tool its best Fmax; filter the output before you take labels from it. # MMseqs2, sensitivity 7, three rounds (quay.io/biocontainers/mmseqs2:18.8cc5c--hd6d6fdc_0 (sha256:3503bfe576d560e550df2872af86a1ad1bcc1c06cfb7caadd3e7a95649f5f0ef)) mmseqs createdb proteome.fasta.gz q_db mmseqs createdb swissprot.fasta.gz t_db mmseqs search q_db t_db result_s7_n3 tmp_s7_n3 --threads 16 -s 7 --num-iterations 3 --max-seqs 1000 -e 10.0 mmseqs convertalis q_db t_db result_s7_n3 mmseqs2_s7_3rounds.m8"
+   "text": "# bread wheat (Triticum aestivum) # UniProt reference proteome UP000019116, 130,674 proteins curl -L -o proteome.fasta.gz 'https://rest.uniprot.org/uniprotkb/stream?query=proteome%3AUP000019116&format=fasta&compressed=true' # All reviewed Swiss-Prot proteins, the source of the labels (they include those of the selected reviewed reference, Hordeum vulgare). # Swiss-Prot has about 575,000 proteins; the board measured cost against one relative's proteome of about 20,000, so expect longer runs. curl -L -o swissprot.fasta.gz 'https://ftp.uniprot.org/pub/databases/uniprot/current_release/knowledgebase/complete/uniprot_sprot.fasta.gz' # nf-core/proteinannotator 1.1.0: Pfam, FunFam and InterProScan on your proteome. # Version 1.1.0 has no option to run MMseqs2, three rounds; its command follows. printf 'id,fasta\\ntriticum_aestivum,proteome.fasta.gz\\n' > samplesheet.csv nextflow run nf-core/proteinannotator -r 1.1.0 -profile docker --input samplesheet.csv --outdir results # -E 10.0 keeps every hit, as on the board. The board's numbers count calls above the score cut-off # that gives each tool its best Fmax; filter the output before you take labels from it. # MMseqs2, sensitivity 7, three rounds (quay.io/biocontainers/mmseqs2:18.8cc5c--hd6d6fdc_0 (sha256:3503bfe576d560e550df2872af86a1ad1bcc1c06cfb7caadd3e7a95649f5f0ef)) mmseqs createdb proteome.fasta.gz q_db mmseqs createdb swissprot.fasta.gz t_db mmseqs search q_db t_db result_s7_n3 tmp_s7_n3 --threads 16 -s 7 --num-iterations 3 --max-seqs 1000 -e 10.0 mmseqs convertalis q_db t_db result_s7_n3 mmseqs2_s7_3rounds.m8"
   },
   {
    "tag": "li",
@@ -184,11 +188,11 @@
   },
   {
    "tag": "h2",
-   "text": "What no tool on this board will find for you"
+   "text": "Proteins with no sequence-tool hit in measured organisms"
   },
   {
    "tag": "p",
-   "text": "15.1% of 20,600 proteins of human (Homo sapiens) had no hit from any sequence tool, even at a loose E-value below 1 (the E-value is the number of hits that size expected by chance). They were searched against Swiss-Prot with the organism's own group removed; we call these proteins dark. Of the five organisms measured, this one is closest to this species: their lineages meet at Eukaryota."
+   "text": "15.1% of 20,600 proteins of human (Homo sapiens) had no hit from any sequence tool, even at a loose E-value below 1 (the E-value is the number of hits that size expected by chance). They were searched against Swiss-Prot with the organism's own group removed; we call these proteins dark. This example shares the NCBI group Eukaryota with this species. It does not establish a uniquely closest organism or predict this species’ unannotated fraction."
   },
   {
    "tag": "th",
@@ -421,22 +425,6 @@
   {
    "tag": "td",
    "text": "https://rest.uniprot.org/uniprotkb/stream?query=reviewed:true&fields=organism_id&format=tsv&compressed=true"
-  },
-  {
-   "tag": "td",
-   "text": "timetree_mrca"
-  },
-  {
-   "tag": "td",
-   "text": "TimeTree 5, database version 20260820"
-  },
-  {
-   "tag": "td",
-   "text": "2026-10-16"
-  },
-  {
-   "tag": "td",
-   "text": "https://timetree.org/api/mrca/id/<NCBI taxon id>"
   },
   {
    "tag": "td",
@@ -2136,7 +2124,7 @@
     ],
     "rests_on": "human proteins (Pfam 38.2 domains) searched against chimpanzee (Pan troglodytes), 6 Mya"
    },
-   "command": "# bread wheat (Triticum aestivum)\n# UniProt reference proteome UP000019116, 130,674 proteins\ncurl -L -o proteome.fasta.gz 'https://rest.uniprot.org/uniprotkb/stream?query=proteome%3AUP000019116&format=fasta&compressed=true'\n# All reviewed Swiss-Prot proteins, the source of the labels (they include those of the nearest reviewed relative, Hordeum vulgare).\n# Swiss-Prot has about 575,000 proteins; the board measured cost against one relative's proteome of about 20,000, so expect longer runs.\ncurl -L -o swissprot.fasta.gz 'https://ftp.uniprot.org/pub/databases/uniprot/current_release/knowledgebase/complete/uniprot_sprot.fasta.gz'\n# nf-core/proteinannotator 1.1.0: Pfam, FunFam and InterProScan on your proteome.\n# Version 1.1.0 has no option to run kmerseek 0.3.1; HH-suite (hhsearch); MMseqs2, three rounds; their commands follow.\nprintf 'id,fasta\\ntriticum_aestivum,proteome.fasta.gz\\n' > samplesheet.csv\nnextflow run nf-core/proteinannotator -r 1.1.0 -profile docker --input samplesheet.csv --outdir results\n\n# -E 10.0 keeps every hit, as on the board. The board's numbers count calls above the score cut-off\n# that gives each tool its best Fmax; filter the output before you take labels from it.\n\n# kmerseek 0.3.1: its database needs build steps this page does not write out.\n# The command the board ran is on its tool card: tools/kmerseek.html\n\n# HH-suite (hhsearch): its database needs build steps this page does not write out.\n# The command the board ran is on its tool card: tools/hhblits.html\n\n# MMseqs2, sensitivity 7, three rounds (quay.io/biocontainers/mmseqs2:18.8cc5c--hd6d6fdc_0 (sha256:3503bfe576d560e550df2872af86a1ad1bcc1c06cfb7caadd3e7a95649f5f0ef))\nmmseqs createdb proteome.fasta.gz q_db\nmmseqs createdb swissprot.fasta.gz t_db\nmmseqs search q_db t_db result_s7_n3 tmp_s7_n3 --threads 16 -s 7 --num-iterations 3 --max-seqs 1000 -e 10.0\nmmseqs convertalis q_db t_db result_s7_n3 mmseqs2_s7_3rounds.m8"
+   "command": "# bread wheat (Triticum aestivum)\n# UniProt reference proteome UP000019116, 130,674 proteins\ncurl -L -o proteome.fasta.gz 'https://rest.uniprot.org/uniprotkb/stream?query=proteome%3AUP000019116&format=fasta&compressed=true'\n# All reviewed Swiss-Prot proteins, the source of the labels (they include those of the selected reviewed reference, Hordeum vulgare).\n# Swiss-Prot has about 575,000 proteins; the board measured cost against one relative's proteome of about 20,000, so expect longer runs.\ncurl -L -o swissprot.fasta.gz 'https://ftp.uniprot.org/pub/databases/uniprot/current_release/knowledgebase/complete/uniprot_sprot.fasta.gz'\n# nf-core/proteinannotator 1.1.0: Pfam, FunFam and InterProScan on your proteome.\n# Version 1.1.0 has no option to run kmerseek 0.3.1; HH-suite (hhsearch); MMseqs2, three rounds; their commands follow.\nprintf 'id,fasta\\ntriticum_aestivum,proteome.fasta.gz\\n' > samplesheet.csv\nnextflow run nf-core/proteinannotator -r 1.1.0 -profile docker --input samplesheet.csv --outdir results\n\n# -E 10.0 keeps every hit, as on the board. The board's numbers count calls above the score cut-off\n# that gives each tool its best Fmax; filter the output before you take labels from it.\n\n# kmerseek 0.3.1: its database needs build steps this page does not write out.\n# The command the board ran is on its tool card: tools/kmerseek.html\n\n# HH-suite (hhsearch): its database needs build steps this page does not write out.\n# The command the board ran is on its tool card: tools/hhblits.html\n\n# MMseqs2, sensitivity 7, three rounds (quay.io/biocontainers/mmseqs2:18.8cc5c--hd6d6fdc_0 (sha256:3503bfe576d560e550df2872af86a1ad1bcc1c06cfb7caadd3e7a95649f5f0ef))\nmmseqs createdb proteome.fasta.gz q_db\nmmseqs createdb swissprot.fasta.gz t_db\nmmseqs search q_db t_db result_s7_n3 tmp_s7_n3 --threads 16 -s 7 --num-iterations 3 --max-seqs 1000 -e 10.0\nmmseqs convertalis q_db t_db result_s7_n3 mmseqs2_s7_3rounds.m8"
   }
  }
 }
