@@ -58,7 +58,10 @@ forms, known cases, and the live organism page. Generated pages were rebuilt fro
 - Browser smoke check: phmmer search costs $0.018587953685148075 for 1,000 proteins,
   $0.9293976842574038 for 50,000, and $1.8587953685148075 for 100,000. No page errors.
 - Prose checks passed across all generated HTML pages.
-- Exhaustive leaderboard browser check: pending at this checkpoint.
+- Exhaustive leaderboard browser check passed: 5,856 filter combinations, 96 every-setting
+  views, 18,048 plot renders, 218,002 numeric comparisons, and 1,650 calculator values.
+- GitHub checks passed on the final source-code commit `996620bb`; this final commit
+  only records the completed validation.
 - External live organism lookups did not finish within the test's 180-second timeout.
   This is not counted as a pass; pre-built pages and offline fallback checks passed.
 
