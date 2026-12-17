@@ -18,6 +18,9 @@ NOSEARCH_PATH ?= results/leaderboard
 BESTHIT_COMMIT ?= f0802ebe
 # results/leaderboard/weak_hits/ (dark-set weak-hit accuracy), 2024-kmerseek-analysis PR 163
 WEAK_HITS_COMMIT ?= cc33016e
+# The alphabet page's tables: results/leaderboard/alphabets/, written by
+# `make leaderboard-alphabets` (branch olgabot/leaderboard-alphabets until it merges).
+ALPHABETS_COMMIT ?= 98e9bccb
 PY ?= .venv/bin/python
 # Raw downloads of the organism lookups (NCBI taxdump, UniProt, GoaT, TimeTree, AlphaFold DB);
 # about 120 MB, kept outside the repository.
@@ -40,12 +43,12 @@ rescore: truth
 # The known cases: the pairs, their sequences and decoys. Needs the network the first time;
 # afterwards data/known_cases/sequences.json and alphafold.json answer for it.
 known-cases:
-	$(PY) scripts/known_cases.py --out data/known_cases
+	$(PY) scripts/known_cases.py --alphabets-commit $(ALPHABETS_COMMIT) --out data/known_cases
 	$(PY) scripts/known_cases_truth.py
 .PHONY: tables organism-lookups site check serve
 
 tables:
-	$(PY) scripts/copy_tables.py --repo $(SOURCE_REPO) --commit $(SOURCE_COMMIT) --pileup-commit $(PILEUP_COMMIT) --nosearch-commit $(NOSEARCH_COMMIT) --nosearch-path $(NOSEARCH_PATH) --besthit-commit $(BESTHIT_COMMIT) --weak-hits-commit $(WEAK_HITS_COMMIT) --query-strata-commit 275e195e --out data
+	$(PY) scripts/copy_tables.py --repo $(SOURCE_REPO) --commit $(SOURCE_COMMIT) --pileup-commit $(PILEUP_COMMIT) --nosearch-commit $(NOSEARCH_COMMIT) --nosearch-path $(NOSEARCH_PATH) --besthit-commit $(BESTHIT_COMMIT) --weak-hits-commit $(WEAK_HITS_COMMIT) --query-strata-commit 275e195e --alphabets-commit $(ALPHABETS_COMMIT) --out data
 
 # Lookups only, no tool runs. The alphafold step makes about 23 calls per pre-built species
 # (about an hour for 1,952 species); re-running a step resumes where it stopped.
@@ -59,6 +62,9 @@ organism-lookups:
 	$(PY) -I scripts/organism/fetch.py --raw $(ORGANISM_RAW) --step pairs
 	$(PY) -I scripts/organism/fetch.py --raw $(ORGANISM_RAW) --step alphafold
 	$(PY) -I scripts/organism/lookups.py --raw $(ORGANISM_RAW) tables
+
+alphabet-tables:
+	$(PY) scripts/copy_tables.py --repo $(SOURCE_REPO) --commit $(SOURCE_COMMIT) --alphabets-commit $(ALPHABETS_COMMIT) --alphabets-only --out data
 
 site:
 	$(PY) scripts/build_site.py --data data --out docs
