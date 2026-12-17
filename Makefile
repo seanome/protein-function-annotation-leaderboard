@@ -55,6 +55,7 @@ check:
 	$(PY) tests/check_contribute.py
 	$(PY) tests/check_known_cases.py
 	$(PY) tests/check_known_cases_page.py --site docs
+	$(PY) tests/check_scope40.py --site docs --data data
 	$(PY) tests/check_prose_all.py --site docs
 
 serve:
