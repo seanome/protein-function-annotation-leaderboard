@@ -77,6 +77,42 @@ def main():
                     page.goto(base+path)
                     if path.startswith('taxonomy'): page.wait_for_selector('#taxonomy-browser section li')
                     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), (path,width)
+            # Hold an uncached next-page bucket to exercise real user double-clicks.
+            lys = json.loads(gzip.decompress((DATA/'nodes/0.json.gz').read_bytes()))['68']
+            first_buckets = {t // 10000 for t in lys[3][:50]}
+            held_bucket = next(t // 10000 for t in lys[3][50:56] if t // 10000 not in first_buckets)
+            pattern = f'**/taxonomy/nodes/{held_bucket}.json.gz'
+            page.set_viewport_size({'width':1440,'height':1050})
+            page.goto(base+'taxonomy.html#taxid=68')
+            page.reload()
+            page.wait_for_selector('#taxonomy-browser section button')
+            pending = []
+            page.route(pattern, lambda route: pending.append(route))
+            page.get_by_role('button', name='Next', exact=True).dblclick(delay=80)
+            page.wait_for_timeout(150)
+            assert pending, 'next-page request was not held'
+            for request in pending: request.continue_()
+            page.unroute(pattern)
+            page.wait_for_function("document.querySelector('#taxonomy-browser section p').textContent.startsWith('Showing 51')")
+            assert page.get_by_role('button', name='Next', exact=True).is_disabled()
+            assert page.get_by_role('button', name='Previous', exact=True).is_enabled()
+            # A failing request for the old taxon must not replace a new, loaded taxon.
+            page.reload()
+            page.wait_for_selector('#taxonomy-browser section button')
+            pending = []
+            page.route(pattern, lambda route: pending.append(route))
+            page.get_by_role('button', name='Next', exact=True).click()
+            page.wait_for_timeout(150)
+            assert pending
+            page.locator('nav[aria-label="Taxonomy ancestors"] a').first.click()
+            page.wait_for_function("document.querySelector('#taxonomy-browser h1')?.textContent === 'root'")
+            page.wait_for_selector('#taxonomy-browser section li')
+            for request in pending: request.abort()
+            page.unroute(pattern)
+            page.wait_for_timeout(250)
+            assert page.locator('#taxonomy-browser h1').inner_text() == 'root'
+            assert page.locator('#taxonomy-browser section li').count() > 0
+            print('Rapid pagination and stale-request failure regressions passed', flush=True)
             assert not errors, errors
             browser.close()
     finally: server.shutdown()

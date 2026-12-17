@@ -97,17 +97,28 @@
       const section = el("section", "", host); let page = 0, request = 0;
       async function children() {
         const ticket = ++request, start = page * 50;
-        const ids = n.children.slice(start, start + 50), members = [];
-        for (let i = 0; i < ids.length; i += 6) members.push(...await Promise.all(ids.slice(i, i + 6).map(id => node(id))));
-        if (current !== generation || ticket !== request) return;
-        section.replaceChildren();
-        if (!members.length) { el("p", "No child taxa in this snapshot.", section); return; }
-        el("p", `Showing ${start + 1}–${start + members.length} of ${n.children.length.toLocaleString("en-US")}`, section);
-        const ul = el("ul", "", section);
-        for (const c of members) { const li = el("li", "", ul); link(c, li); li.append(` — ${c.rank}`); }
-        for (const [label, delta, disabled] of [["Previous", -1, page === 0], ["Next", 1, start + 50 >= n.children.length]]) {
-          const button = el("button", label, section); button.type = "button"; button.disabled = disabled;
-          button.onclick = () => { page += delta; children().catch(error); };
+        try {
+          const ids = n.children.slice(start, start + 50), members = [];
+          for (let i = 0; i < ids.length; i += 6) members.push(...await Promise.all(ids.slice(i, i + 6).map(id => node(id))));
+          if (current !== generation || ticket !== request) return;
+          section.replaceChildren();
+          if (!members.length) { el("p", "No child taxa in this snapshot.", section); return; }
+          el("p", `Showing ${start + 1}–${start + members.length} of ${n.children.length.toLocaleString("en-US")}`, section);
+          const ul = el("ul", "", section);
+          for (const c of members) { const li = el("li", "", ul); link(c, li); li.append(` — ${c.rank}`); }
+          for (const [label, delta, disabled] of [["Previous", -1, page === 0], ["Next", 1, start + 50 >= n.children.length]]) {
+            const button = el("button", label, section); button.type = "button"; button.disabled = disabled;
+            button.onclick = () => {
+              const lastPage = Math.max(0, Math.ceil(n.children.length / 50) - 1);
+              const next = Math.min(lastPage, Math.max(0, page + delta));
+              if (next === page) return;
+              page = next;
+              section.querySelectorAll("button").forEach(b => { b.disabled = true; });
+              children();
+            };
+          }
+        } catch (e) {
+          if (current === generation && ticket === request) error(e);
         }
       }
       await children();
