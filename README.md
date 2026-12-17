@@ -129,3 +129,14 @@ outside GitHub that keeps one number per (organism, tool set) and nothing about 
 Setting `endpoint` to that service's address turns the counter on; `counts.js` then sends one
 request per click, with no cookies, no referrer and no identifier, and reads the totals back
 from `<endpoint>/counts`.
+
+## Known failure modes
+
+`failure_modes/<tool>.yaml` lists the ways a tool (or an input, such as the Pfam truth set)
+is known to fail: the finding, its number, the run and commit that showed it, the PR that
+reports it, what to do, and whether it is fixed (schema: `failure_modes/schema.json`). Every
+entry quotes its source. `python scripts/failure_modes.py --check` fetches each PR body, PR
+comment or file from GitHub and fails if a quote is not in it character for character, or a
+number in a finding is not in a quote. `tests/check_failure_modes.py --live` also checks that a
+wrong number fails. The `failure-modes` GitHub Action runs both on every push and weekly. The
+entries show on each tool card and on `failure-modes.html`.
