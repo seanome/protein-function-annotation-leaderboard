@@ -61,6 +61,14 @@ def build(data: Path, out: Path, bs) -> int:
         seen[r["slug"]] = r["taxid"]
     (web / "prebuilt.json").write_text(json.dumps({str(r["taxid"]): r["slug"] for r in recs}, separators=(",", ":")))
 
+    # List every available descendant page on each taxon, including higher clades.
+    annotation_pages = {"species": {}, "groups": {}}
+    for r in sorted(recs, key=lambda r: (r["name"], r["taxid"])):
+        annotation_pages["species"][str(r["taxid"])] = {"name": r["name"], "slug": r["slug"]}
+        for ancestor in r["lineage"]:
+            annotation_pages["groups"].setdefault(str(ancestor["taxid"]), []).append(r["taxid"])
+    (web / "annotation-pages.json").write_text(json.dumps(annotation_pages, separators=(",", ":")))
+
     with tempfile.TemporaryDirectory() as td:
         sp, lp, ap = Path(td) / "s.json", Path(td) / "l.jsonl", Path(td) / "a.jsonl"
         sp.write_text(json.dumps(S, allow_nan=False))

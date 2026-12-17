@@ -76,7 +76,7 @@
   },
   {
    "tag": "p",
-   "text": "1,952 species: every species on the Earth BioGenome Project target list that has a UniProt reference proteome, and the five reference cases. Any other species is built in the browser from the box on the first page."
+   "text": "1,955 species: every species on the Earth BioGenome Project target list that has a UniProt reference proteome, and the five reference cases. Any other species is built in the browser from the box on the first page."
   },
   {
    "tag": "p",
@@ -4596,6 +4596,10 @@
   },
   {
    "tag": "li",
+   "text": "Monosiga brevicollis"
+  },
+  {
+   "tag": "li",
    "text": "Monterrey platyfish (Xiphophorus couchianus)"
   },
   {
@@ -6344,6 +6348,10 @@
   },
   {
    "tag": "li",
+   "text": "Salpingoeca rosetta"
+  },
+  {
+   "tag": "li",
    "text": "salted starburst lichen (Imshaugia aleurites)"
   },
   {
@@ -6965,6 +6973,10 @@
   {
    "tag": "li",
    "text": "Symbiodinium natans"
+  },
+  {
+   "tag": "li",
+   "text": "Symbiodinium necroappetens"
   },
   {
    "tag": "li",
@@ -13148,6 +13160,11 @@
     "json": "amphiprion_ocellaris.html.json"
    },
    {
+    "name": "Monosiga brevicollis",
+    "page": "monosiga_brevicollis.html",
+    "json": "monosiga_brevicollis.html.json"
+   },
+   {
     "name": "australian brush-turkey (Alectura lathami)",
     "page": "alectura_lathami.html",
     "json": "alectura_lathami.html.json"
@@ -16753,6 +16770,11 @@
     "json": "diplocarpon_rosae.html.json"
    },
    {
+    "name": "Salpingoeca rosetta",
+    "page": "salpingoeca_rosetta.html",
+    "json": "salpingoeca_rosetta.html.json"
+   },
+   {
     "name": "Ramazzottius varieornatus",
     "page": "ramazzottius_varieornatus.html",
     "json": "ramazzottius_varieornatus.html.json"
@@ -17231,6 +17253,11 @@
     "name": "Caenorhabditis nigoni",
     "page": "caenorhabditis_nigoni.html",
     "json": "caenorhabditis_nigoni.html.json"
+   },
+   {
+    "name": "Symbiodinium necroappetens",
+    "page": "symbiodinium_necroappetens.html",
+    "json": "symbiodinium_necroappetens.html.json"
    },
    {
     "name": "Metarhizium rileyi",

@@ -1053,5 +1053,596 @@
   "page": 1399,
   "source": 1399,
   "ok": true
+ },
+ {
+  "species": 81824,
+  "check": "nearest reviewed relative",
+  "page": 9606,
+  "source": 9606,
+  "ok": true
+ },
+ {
+  "species": 81824,
+  "check": "its reviewed entries",
+  "page": 20432,
+  "source": 20432,
+  "ok": true
+ },
+ {
+  "species": 81824,
+  "check": "shared ancestor",
+  "page": 33154,
+  "source": 33154,
+  "ok": true
+ },
+ {
+  "species": 81824,
+  "check": "reviewed entries in the order",
+  "page": 35,
+  "source": 35,
+  "ok": true
+ },
+ {
+  "species": 81824,
+  "check": "reviewed entries in the class",
+  "page": 35,
+  "source": 35,
+  "ok": true
+ },
+ {
+  "species": 81824,
+  "check": "reviewed entries of the species",
+  "page": 35,
+  "source": 35,
+  "ok": true
+ },
+ {
+  "species": 81824,
+  "check": "AlphaFold counts present",
+  "page": null,
+  "source": null,
+  "ok": true
+ },
+ {
+  "species": 81824,
+  "check": "on the Earth BioGenome list",
+  "page": false,
+  "source": false,
+  "ok": true
+ },
+ {
+  "species": 81824,
+  "check": "the three tools, in order",
+  "page": [
+   "hhblits",
+   "hmmer3_phmmer",
+   "mmseqs2_iterative"
+  ],
+  "source": [
+   "hhblits",
+   "hmmer3_phmmer",
+   "mmseqs2_iterative"
+  ],
+  "ok": true
+ },
+ {
+  "species": 81824,
+  "check": "hhblits setting is its best at yeast",
+  "page": "single_seq",
+  "source": "single_seq",
+  "ok": true
+ },
+ {
+  "species": 81824,
+  "check": "hhblits fmax at yeast, pLDDT all",
+  "page": 0.2696538610876024,
+  "source": 0.2696538610876024,
+  "ok": true
+ },
+ {
+  "species": 81824,
+  "check": "hhblits fmax_recall at yeast, pLDDT all",
+  "page": 0.2610538450682554,
+  "source": 0.2610538450682554,
+  "ok": true
+ },
+ {
+  "species": 81824,
+  "check": "hhblits fmax_precision at yeast, pLDDT all",
+  "page": 0.2788398082121472,
+  "source": 0.2788398082121472,
+  "ok": true
+ },
+ {
+  "species": 81824,
+  "check": "hhblits median_iou_tp at yeast, pLDDT all",
+  "page": 0.753770367563471,
+  "source": 0.753770367563471,
+  "ok": true
+ },
+ {
+  "species": 81824,
+  "check": "hhblits n at yeast, pLDDT all",
+  "page": 2435,
+  "source": 2435,
+  "ok": true
+ },
+ {
+  "species": 81824,
+  "check": "hmmer3_phmmer setting is its best at yeast",
+  "page": "default",
+  "source": "default",
+  "ok": true
+ },
+ {
+  "species": 81824,
+  "check": "hmmer3_phmmer fmax at yeast, pLDDT all",
+  "page": 0.2675662106448453,
+  "source": 0.2675662106448453,
+  "ok": true
+ },
+ {
+  "species": 81824,
+  "check": "hmmer3_phmmer fmax_recall at yeast, pLDDT all",
+  "page": 0.22295473299540264,
+  "source": 0.22295473299540264,
+  "ok": true
+ },
+ {
+  "species": 81824,
+  "check": "hmmer3_phmmer fmax_precision at yeast, pLDDT all",
+  "page": 0.3344962664115941,
+  "source": 0.3344962664115941,
+  "ok": true
+ },
+ {
+  "species": 81824,
+  "check": "hmmer3_phmmer median_iou_tp at yeast, pLDDT all",
+  "page": 0.7165354330708661,
+  "source": 0.7165354330708661,
+  "ok": true
+ },
+ {
+  "species": 81824,
+  "check": "hmmer3_phmmer n at yeast, pLDDT all",
+  "page": 2435,
+  "source": 2435,
+  "ok": true
+ },
+ {
+  "species": 81824,
+  "check": "mmseqs2_iterative setting is its best at yeast",
+  "page": "s7",
+  "source": "s7",
+  "ok": true
+ },
+ {
+  "species": 81824,
+  "check": "mmseqs2_iterative fmax at yeast, pLDDT all",
+  "page": 0.25988935842918226,
+  "source": 0.25988935842918226,
+  "ok": true
+ },
+ {
+  "species": 81824,
+  "check": "mmseqs2_iterative fmax_recall at yeast, pLDDT all",
+  "page": 0.2181910750879571,
+  "source": 0.2181910750879571,
+  "ok": true
+ },
+ {
+  "species": 81824,
+  "check": "mmseqs2_iterative fmax_precision at yeast, pLDDT all",
+  "page": 0.3212909601484204,
+  "source": 0.3212909601484204,
+  "ok": true
+ },
+ {
+  "species": 81824,
+  "check": "mmseqs2_iterative median_iou_tp at yeast, pLDDT all",
+  "page": 0.7435897435897436,
+  "source": 0.7435897435897436,
+  "ok": true
+ },
+ {
+  "species": 81824,
+  "check": "mmseqs2_iterative n at yeast, pLDDT all",
+  "page": 2435,
+  "source": 2435,
+  "ok": true
+ },
+ {
+  "species": 946362,
+  "check": "nearest reviewed relative",
+  "page": 9606,
+  "source": 9606,
+  "ok": true
+ },
+ {
+  "species": 946362,
+  "check": "its reviewed entries",
+  "page": 20432,
+  "source": 20432,
+  "ok": true
+ },
+ {
+  "species": 946362,
+  "check": "shared ancestor",
+  "page": 33154,
+  "source": 33154,
+  "ok": true
+ },
+ {
+  "species": 946362,
+  "check": "reviewed entries in the order",
+  "page": 35,
+  "source": 35,
+  "ok": true
+ },
+ {
+  "species": 946362,
+  "check": "reviewed entries in the class",
+  "page": 35,
+  "source": 35,
+  "ok": true
+ },
+ {
+  "species": 946362,
+  "check": "reviewed entries of the species",
+  "page": 0,
+  "source": 0,
+  "ok": true
+ },
+ {
+  "species": 946362,
+  "check": "AlphaFold counts present",
+  "page": null,
+  "source": null,
+  "ok": true
+ },
+ {
+  "species": 946362,
+  "check": "on the Earth BioGenome list",
+  "page": false,
+  "source": false,
+  "ok": true
+ },
+ {
+  "species": 946362,
+  "check": "the three tools, in order",
+  "page": [
+   "hhblits",
+   "hmmer3_phmmer",
+   "mmseqs2_iterative"
+  ],
+  "source": [
+   "hhblits",
+   "hmmer3_phmmer",
+   "mmseqs2_iterative"
+  ],
+  "ok": true
+ },
+ {
+  "species": 946362,
+  "check": "hhblits setting is its best at yeast",
+  "page": "single_seq",
+  "source": "single_seq",
+  "ok": true
+ },
+ {
+  "species": 946362,
+  "check": "hhblits fmax at yeast, pLDDT all",
+  "page": 0.2696538610876024,
+  "source": 0.2696538610876024,
+  "ok": true
+ },
+ {
+  "species": 946362,
+  "check": "hhblits fmax_recall at yeast, pLDDT all",
+  "page": 0.2610538450682554,
+  "source": 0.2610538450682554,
+  "ok": true
+ },
+ {
+  "species": 946362,
+  "check": "hhblits fmax_precision at yeast, pLDDT all",
+  "page": 0.2788398082121472,
+  "source": 0.2788398082121472,
+  "ok": true
+ },
+ {
+  "species": 946362,
+  "check": "hhblits median_iou_tp at yeast, pLDDT all",
+  "page": 0.753770367563471,
+  "source": 0.753770367563471,
+  "ok": true
+ },
+ {
+  "species": 946362,
+  "check": "hhblits n at yeast, pLDDT all",
+  "page": 2435,
+  "source": 2435,
+  "ok": true
+ },
+ {
+  "species": 946362,
+  "check": "hmmer3_phmmer setting is its best at yeast",
+  "page": "default",
+  "source": "default",
+  "ok": true
+ },
+ {
+  "species": 946362,
+  "check": "hmmer3_phmmer fmax at yeast, pLDDT all",
+  "page": 0.2675662106448453,
+  "source": 0.2675662106448453,
+  "ok": true
+ },
+ {
+  "species": 946362,
+  "check": "hmmer3_phmmer fmax_recall at yeast, pLDDT all",
+  "page": 0.22295473299540264,
+  "source": 0.22295473299540264,
+  "ok": true
+ },
+ {
+  "species": 946362,
+  "check": "hmmer3_phmmer fmax_precision at yeast, pLDDT all",
+  "page": 0.3344962664115941,
+  "source": 0.3344962664115941,
+  "ok": true
+ },
+ {
+  "species": 946362,
+  "check": "hmmer3_phmmer median_iou_tp at yeast, pLDDT all",
+  "page": 0.7165354330708661,
+  "source": 0.7165354330708661,
+  "ok": true
+ },
+ {
+  "species": 946362,
+  "check": "hmmer3_phmmer n at yeast, pLDDT all",
+  "page": 2435,
+  "source": 2435,
+  "ok": true
+ },
+ {
+  "species": 946362,
+  "check": "mmseqs2_iterative setting is its best at yeast",
+  "page": "s7",
+  "source": "s7",
+  "ok": true
+ },
+ {
+  "species": 946362,
+  "check": "mmseqs2_iterative fmax at yeast, pLDDT all",
+  "page": 0.25988935842918226,
+  "source": 0.25988935842918226,
+  "ok": true
+ },
+ {
+  "species": 946362,
+  "check": "mmseqs2_iterative fmax_recall at yeast, pLDDT all",
+  "page": 0.2181910750879571,
+  "source": 0.2181910750879571,
+  "ok": true
+ },
+ {
+  "species": 946362,
+  "check": "mmseqs2_iterative fmax_precision at yeast, pLDDT all",
+  "page": 0.3212909601484204,
+  "source": 0.3212909601484204,
+  "ok": true
+ },
+ {
+  "species": 946362,
+  "check": "mmseqs2_iterative median_iou_tp at yeast, pLDDT all",
+  "page": 0.7435897435897436,
+  "source": 0.7435897435897436,
+  "ok": true
+ },
+ {
+  "species": 946362,
+  "check": "mmseqs2_iterative n at yeast, pLDDT all",
+  "page": 2435,
+  "source": 2435,
+  "ok": true
+ },
+ {
+  "species": 1628268,
+  "check": "nearest reviewed relative",
+  "page": 5833,
+  "source": 5833,
+  "ok": true
+ },
+ {
+  "species": 1628268,
+  "check": "its reviewed entries",
+  "page": 509,
+  "source": 509,
+  "ok": true
+ },
+ {
+  "species": 1628268,
+  "check": "shared ancestor",
+  "page": 33630,
+  "source": 33630,
+  "ok": true
+ },
+ {
+  "species": 1628268,
+  "check": "reviewed entries in the order",
+  "page": 4,
+  "source": 4,
+  "ok": true
+ },
+ {
+  "species": 1628268,
+  "check": "reviewed entries in the class",
+  "page": 46,
+  "source": 46,
+  "ok": true
+ },
+ {
+  "species": 1628268,
+  "check": "reviewed entries of the species",
+  "page": 0,
+  "source": 0,
+  "ok": true
+ },
+ {
+  "species": 1628268,
+  "check": "AlphaFold counts present",
+  "page": null,
+  "source": null,
+  "ok": true
+ },
+ {
+  "species": 1628268,
+  "check": "on the Earth BioGenome list",
+  "page": false,
+  "source": false,
+  "ok": true
+ },
+ {
+  "species": 1628268,
+  "check": "the three tools, in order",
+  "page": [
+   "hhblits",
+   "hmmer3_phmmer",
+   "mmseqs2_iterative"
+  ],
+  "source": [
+   "hhblits",
+   "hmmer3_phmmer",
+   "mmseqs2_iterative"
+  ],
+  "ok": true
+ },
+ {
+  "species": 1628268,
+  "check": "hhblits setting is its best at yeast",
+  "page": "single_seq",
+  "source": "single_seq",
+  "ok": true
+ },
+ {
+  "species": 1628268,
+  "check": "hhblits fmax at yeast, pLDDT all",
+  "page": 0.2696538610876024,
+  "source": 0.2696538610876024,
+  "ok": true
+ },
+ {
+  "species": 1628268,
+  "check": "hhblits fmax_recall at yeast, pLDDT all",
+  "page": 0.2610538450682554,
+  "source": 0.2610538450682554,
+  "ok": true
+ },
+ {
+  "species": 1628268,
+  "check": "hhblits fmax_precision at yeast, pLDDT all",
+  "page": 0.2788398082121472,
+  "source": 0.2788398082121472,
+  "ok": true
+ },
+ {
+  "species": 1628268,
+  "check": "hhblits median_iou_tp at yeast, pLDDT all",
+  "page": 0.753770367563471,
+  "source": 0.753770367563471,
+  "ok": true
+ },
+ {
+  "species": 1628268,
+  "check": "hhblits n at yeast, pLDDT all",
+  "page": 2435,
+  "source": 2435,
+  "ok": true
+ },
+ {
+  "species": 1628268,
+  "check": "hmmer3_phmmer setting is its best at yeast",
+  "page": "default",
+  "source": "default",
+  "ok": true
+ },
+ {
+  "species": 1628268,
+  "check": "hmmer3_phmmer fmax at yeast, pLDDT all",
+  "page": 0.2675662106448453,
+  "source": 0.2675662106448453,
+  "ok": true
+ },
+ {
+  "species": 1628268,
+  "check": "hmmer3_phmmer fmax_recall at yeast, pLDDT all",
+  "page": 0.22295473299540264,
+  "source": 0.22295473299540264,
+  "ok": true
+ },
+ {
+  "species": 1628268,
+  "check": "hmmer3_phmmer fmax_precision at yeast, pLDDT all",
+  "page": 0.3344962664115941,
+  "source": 0.3344962664115941,
+  "ok": true
+ },
+ {
+  "species": 1628268,
+  "check": "hmmer3_phmmer median_iou_tp at yeast, pLDDT all",
+  "page": 0.7165354330708661,
+  "source": 0.7165354330708661,
+  "ok": true
+ },
+ {
+  "species": 1628268,
+  "check": "hmmer3_phmmer n at yeast, pLDDT all",
+  "page": 2435,
+  "source": 2435,
+  "ok": true
+ },
+ {
+  "species": 1628268,
+  "check": "mmseqs2_iterative setting is its best at yeast",
+  "page": "s7",
+  "source": "s7",
+  "ok": true
+ },
+ {
+  "species": 1628268,
+  "check": "mmseqs2_iterative fmax at yeast, pLDDT all",
+  "page": 0.25988935842918226,
+  "source": 0.25988935842918226,
+  "ok": true
+ },
+ {
+  "species": 1628268,
+  "check": "mmseqs2_iterative fmax_recall at yeast, pLDDT all",
+  "page": 0.2181910750879571,
+  "source": 0.2181910750879571,
+  "ok": true
+ },
+ {
+  "species": 1628268,
+  "check": "mmseqs2_iterative fmax_precision at yeast, pLDDT all",
+  "page": 0.3212909601484204,
+  "source": 0.3212909601484204,
+  "ok": true
+ },
+ {
+  "species": 1628268,
+  "check": "mmseqs2_iterative median_iou_tp at yeast, pLDDT all",
+  "page": 0.7435897435897436,
+  "source": 0.7435897435897436,
+  "ok": true
+ },
+ {
+  "species": 1628268,
+  "check": "mmseqs2_iterative n at yeast, pLDDT all",
+  "page": 2435,
+  "source": 2435,
+  "ok": true
  }
 ]

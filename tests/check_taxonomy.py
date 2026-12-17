@@ -68,6 +68,17 @@ def main():
                 assert 'Could not load' not in page.locator('#taxonomy-browser').inner_text()
                 if tid in [2864,28009]: assert page.locator('#taxonomy-browser section li').count() > 0
                 if tid == 2951: assert page.locator('a[href="organism/symbiodinium_microadriaticum.html"]').count() == 1
+            for tid, count in [(2864, 9), (28009, 2)]:
+                page.goto(base + f'taxonomy.html#taxid={tid}')
+                page.wait_for_selector('#taxonomy-browser details a')
+                links = page.locator('#taxonomy-browser details a')
+                assert links.count() == count, (tid, links.count())
+                urls = links.evaluate_all('(links) => links.map(a => a.href)')
+                for url in urls:
+                    page.goto(url)
+                    assert page.locator('#cards').count() == 1, url
+                    assert page.locator('#verdict').count() == 1, url
+                    assert 'Could not load' not in page.locator('body').inner_text()
             page.goto(base+'taxonomy.html#taxid=28009')
             page.wait_for_selector('#taxonomy-browser section li')
             page.screenshot(path=str(ROOT/'screenshots/choanoflagellates-taxonomy.png'))

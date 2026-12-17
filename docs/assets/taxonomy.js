@@ -93,6 +93,20 @@
         const p = el("p", "No pre-built annotation page. ", host), a = el("a", "Look up annotation data", p);
         a.href = `${base}organism/live.html#taxid=${n.id}`;
       } else el("p", "Choose a species to see its annotation data. Taxonomy coverage does not mean a tool has been tested on that taxon.", host);
+      const annotations = await read(`${base}data/organism/annotation-pages.json`);
+      if (current !== generation) return;
+      const available = annotations.groups[n.id] || [];
+      if (available.length && !prebuilt[n.id]) {
+        const details = el("details", "", host);
+        details.open = available.length <= 20;
+        el("summary", `Annotation pages in this group (${available.length.toLocaleString("en-US")})`, details);
+        const list = el("ul", "", details);
+        for (const taxid of available) {
+          const species = annotations.species[taxid];
+          const item = el("li", "", list), a = el("a", species.name, item);
+          a.href = `${base}organism/${species.slug}.html`;
+        }
+      }
       el("h2", `Direct members (${n.children.length.toLocaleString("en-US")})`, host);
       const section = el("section", "", host); let page = 0, request = 0;
       async function children() {
