@@ -164,3 +164,20 @@ checks it with `scripts/validate_rows.py`; CI does the same. `make release VERSI
 builds a release and prints every upload; `ZENODO_TOKEN=... HF_TOKEN=... make release VERSION=v1`
 publishes the Zenodo record (DOI) and mirrors it to the Hugging Face dataset
 `seanome/protein-function-annotation-leaderboard`, then writes `releases/v1.json` to commit.
+
+## Gene groups
+
+The leaderboard filters immune genes and toxins using reviewed UniProt keywords.
+`data/gene_groups/` freezes the annotation responses, membership, complete December pilot
+calls, matching truth, and input hashes. The current human query set has 89 immune
+proteins with 217 Pfam domains and no toxin-labelled proteins.
+
+Run `make gene-groups` before `make site` to recompute the group rows.
+The script first reproduces all 80 displayed pilot metrics from the complete call tables.
+It then scores each group with the same scorer, retaining false positives and no-hit proteins.
+Group results are a separate supplement; historical aggregate rows stay unchanged.
+
+Scores currently cover Pfam, mouse and zebrafish, four December pilot settings, and raw
+or merged calls. Other combinations are unmeasured. Toxins have no score because this
+query set contains none. `gene-groups.html` records membership rules and the input audit.
+Run `python tests/test_gene_groups.py` to check empty groups, no hits, false positives and hashes.

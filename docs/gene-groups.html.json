@@ -1,0 +1,1895 @@
+{
+ "page": "gene-groups.html",
+ "title": "Gene groups",
+ "source": {
+  "repo": "seanome/2024-kmerseek-analysis",
+  "commit": "7eca428b763ccb5b4209d5b76ca2f7db1e0f6ab0",
+  "commit_date": "2026-10-20T13:23:48Z",
+  "path": "results/leaderboard",
+  "copied_at": "2026-10-20T14:15:57Z",
+  "sha256": {
+   "results.parquet": "03cb81a169384868f2d51dd7f55839f47c771e515d0a4a83f81334c3ad6bdc74",
+   "compute.parquet": "163c5b93ac32be77d95998462cf31f3fd7d25329bb1f93c194d2508fa34e4a2c",
+   "coverage.md": "cc1b2273680bd4c39806525bcade5c816506ce70ca1b0a7b5dbad137836d77e2",
+   "provenance.json": "c6061c1f1cc51ce18225a4c9bf9588c9b98f68f8a210e00302d84d7cf5292491",
+   "inventory.md": "24402a32a0b75a1103fa3f9275e9191d2dfaa198075d93f12a0a11b94aea5e1c",
+   "pileup/regions.parquet": "e97701d2fcb601babe25c7d5c6c82760ea19e460e9bc1d555fe5f8f69cb4d6d8",
+   "pileup/calls.parquet": "41bc1f6db7bf54f00370b11db2ffed61031d90a42895aa1697be26fc449ea958",
+   "pileup/provenance.json": "5ed6e70dd9e82b5200f089b9da3afc62d0a10cc6a51da86715f5f26d3aac9b9e",
+   "no_search_baselines.parquet": "977198351dda8a58becfc86819d6c6eba8cc3fb72522f5f7b4193675a8db3f2b",
+   "no_search_compute.parquet": "0b8ecdb9d27a499e5c6fa9f025cf63d347f637c4d7c03483b2b4e563f2bb5b81",
+   "best_hit/rows.parquet": "22492bed2e0b82895e18651a9d3148089f0dba5bf89fd2cc98e8ef6bd6458894",
+   "best_hit/compute.parquet": "af3dd9994ae2b7ab063ffd0faed3bc8dce3c00f5664fba1bff6b897f1b29caf7",
+   "best_hit/call_rules.parquet": "c4ec3c68d8924c8bf67848ba212f84496729a4b3ae871b0899a0636a9a53f25c",
+   "best_hit/cards/diamond_besthit.sensitive.json": "913553aad4f7a1c7f4af63b17fc66a902d2f37c46b6475209ef0c98475be696a",
+   "best_hit/cards/diamond_besthit.ultra-sensitive.json": "ba5121d09f559360f17c2518ccfe5f441507a3ffc66aa74b76087671ea3dea43",
+   "best_hit/cards/mmseqs2_besthit.s7.5.json": "a8437d4451f07dae114eb47eb96160fb0901344c09ac4ad69d331371a5718db6",
+   "best_hit/fmax_best_hit_vs_qfo_relatives_midi_plus.png": "7e52633f4c40cf7d65fd59f126fa03ac6946fc863ec4f2af23fe2fdd0d9588d9",
+   "best_hit/median_iou_best_hit_vs_qfo_relatives_midi_plus.png": "1ff5271264ae492e34f6fbe1e4222fbce67f75093b9b879267d8082020101948",
+   "query_strata/query_strata.tsv": "90cac50229e65df8bda83a26dd256e28e6461b4aa9655391cfaf7ab3d1954024",
+   "query_strata/query_nearest_hits.tsv": "d4ceb1e7a762820fea492cc3a01c810293cf910d2e9a9c51d131a111e3a3862b",
+   "query_strata/busco_summary.json": "16475186c75d9e4bab2dfe060d77f39127a93be7f3590fb16adc2474b07f9736",
+   "query_strata/commands.sh": "62a48445c2a07a927e44c2704c85f505c4d337aa608fb17aa8b6cebab42e55a4",
+   "query_strata/RULES.md": "da15ff78a41ca8a43a64a5cf0cf738569776f274b938be776218923490a44bae",
+   "query_strata/provenance.json": "136f4e6d55028117591cd069e83b63ae543687f0f758630f846e3d703aa4cb0b",
+   "weak_hits/weak_hits.parquet": "cec1343e6d18f9dc35eb732e606828462899193ccf10249e2fd15a38b8c7a548",
+   "weak_hits/provenance.json": "2a6293b56b27819a7e934bd62d35b17f9efe97bfe9f073f361996db2fdd6c699"
+  },
+  "pileup_commit": "39d81ec90815cacbf3744199d1fa8e99ab28c6f4",
+  "supplements": [
+   {
+    "tool": "kmerseek_06_pilot",
+    "repo": "seanome/2024-kmerseek-analysis",
+    "commit": "b3a0b83d26734de22830f30b5429e3488a9af910",
+    "run_date": "2026-12-15",
+    "controller": "55953111",
+    "scope": "Pfam only; 998 human queries; mouse and zebrafish; four extended settings",
+    "cost_convention": "Reserved core-hours averaged over the two searched targets, as on the published site. Database build recorded separately.",
+    "input_sha256": {
+     "metrics.parquet": "12fdccc0155621164a2264d8569d1e0d2396607755ba06ae552763891caf2caa",
+     "trace.tsv": "4de746daabf4c87fc85b0892e30b33ca88731cc18fea09cdd36cfd05bd620b40"
+    }
+   }
+  ],
+  "nosearch_commit": "5b644dc8195cba4535d06d59c6b15748a30874b0",
+  "nosearch_path": "results/leaderboard",
+  "besthit_commit": "f0802ebe12a15d752580798f37a32c0033d6a81a",
+  "query_strata_commit": "275e195e230a2a808881d320b036365af41beee9",
+  "weak_hits_commit": "cc33016e578f4cf2440f249b10992670347978cb",
+  "alphabets_commit": "98e9bccb9a4e2c7fda2583065730e3a51291ee22",
+  "alphabets_commit_date": "2026-10-16T17:14:15Z",
+  "alphabets_sha256": {
+   "alphabets/classes.parquet": "ba64bbfba0c5804f0e6181dfc95a93444e3e6dd8ef1cf6a6f40deef041a3285a",
+   "alphabets/evidence.parquet": "947b79a951cde9015f7e1de8eab40964e82990d8de34617eb604f2ec8714c49e",
+   "alphabets/kappa.parquet": "fc07558b430578a41afc7bb03c632a7f777ba6ff4383f7de326f9aeec5ba83b7",
+   "alphabets/usable_k.parquet": "7c5a1b4e7d20c0194ac4c0113ecbef888ee77117cee44b07a5573e0ec10f1659",
+   "alphabets/k_reach.parquet": "1f96063abf11db04948837c2e5783d733659b7e1629077a492ba5a9d6f2ed4c2",
+   "alphabets/provenance.json": "e8adcff2584cc73a425b303e22eb89606d921da2f3abda70de83ea4a9061b929",
+   "alphabets/hp_borderline_residues.csv": "a9ee91d6c88db8e4343bd337de297626106720c4c7bf9a36d1194099ffdf0a38"
+  },
+  "alphabets_copied_at": "2026-10-16T17:21:13Z"
+ },
+ "text": [
+  {
+   "tag": "h1",
+   "text": "Immune genes and toxins"
+  },
+  {
+   "tag": "p",
+   "text": "Compare domain-finding scores within a gene group. Membership comes from reference annotations, independently of the search tool."
+  },
+  {
+   "tag": "p",
+   "text": "Data from 20 Oct 2026, commit 7eca428b (source)"
+  },
+  {
+   "tag": "p",
+   "text": "Includes kmerseek 0.6.0-rc1 pilot: Pfam, mouse and zebrafish, December 15, 2026. Core-hours are averaged over those two targets."
+  },
+  {
+   "tag": "p",
+   "text": "Counts refer to the 998 human query proteins. A protein may belong to several groups."
+  },
+  {
+   "tag": "th",
+   "text": "Group"
+  },
+  {
+   "tag": "th",
+   "text": "Queries"
+  },
+  {
+   "tag": "th",
+   "text": "Proteins with Pfam truth"
+  },
+  {
+   "tag": "th",
+   "text": "Pfam domains"
+  },
+  {
+   "tag": "td",
+   "text": "Immune genes"
+  },
+  {
+   "tag": "td",
+   "text": "89"
+  },
+  {
+   "tag": "td",
+   "text": "89"
+  },
+  {
+   "tag": "td",
+   "text": "217"
+  },
+  {
+   "tag": "td",
+   "text": "Toxins"
+  },
+  {
+   "tag": "td",
+   "text": "0"
+  },
+  {
+   "tag": "td",
+   "text": "0"
+  },
+  {
+   "tag": "td",
+   "text": "0"
+  },
+  {
+   "tag": "h2",
+   "text": "What the scores measure"
+  },
+  {
+   "tag": "p",
+   "text": "The immune view measures domain finding within immune proteins. It does not test whether a tool predicts immune function."
+  },
+  {
+   "tag": "p",
+   "text": "Measured scores cover the December kmerseek 0.6.0-rc1 pilot: four settings, mouse and zebrafish references, and raw or merged calls."
+  },
+  {
+   "tag": "p",
+   "text": "All 16 complete call tables survived. Recomputing the full query set reproduced all 80 published values before scoring the immune subset."
+  },
+  {
+   "tag": "p",
+   "text": "Every call on an eligible protein is retained, including false positives. Proteins with no hits remain in the recall denominator."
+  },
+  {
+   "tag": "p",
+   "text": "Fmax averages over proteins with Pfam truth. AUPRC uses the existing scorer's denominator: domains whose family occurs in the reference proteome."
+  },
+  {
+   "tag": "p",
+   "text": "Each group gets its own score-threshold sweep. These are descriptive benchmark scores, not performance at a threshold selected on separate training data."
+  },
+  {
+   "tag": "p",
+   "text": "Costs still describe the whole search run. They are not new measurements of searching only immune proteins."
+  },
+  {
+   "tag": "h2",
+   "text": "Why toxin scores are unavailable"
+  },
+  {
+   "tag": "p",
+   "text": "No query in this human benchmark carries the reviewed UniProt Toxin keyword. The toxin view therefore has no score; this is not zero performance."
+  },
+  {
+   "tag": "p",
+   "text": "A toxin benchmark needs toxin query proteins, their reference annotations, and complete predictions from each tool. Existing toxin searches require a separate input audit."
+  },
+  {
+   "tag": "h2",
+   "text": "Where membership comes from"
+  },
+  {
+   "tag": "p",
+   "text": "Reviewed UniProt entries in release 2026_04, retrieved 17 December 2026: Immunity (KW-0391) and Toxin (KW-0800)."
+  },
+  {
+   "tag": "p",
+   "text": "These labels were applied after the searches. This is a conservative keyword-based subset, not a complete inventory of immune genes."
+  },
+  {
+   "tag": "p",
+   "text": "A missing keyword does not establish absence of a function. No immune label is inferred from an immunoglobulin domain alone."
+  },
+  {
+   "tag": "h2",
+   "text": "Which saved results can be reused"
+  },
+  {
+   "tag": "p",
+   "text": "The December pilot's complete calls and matching truth can be rescored without searches. This change includes those inputs and their hashes."
+  },
+  {
+   "tag": "p",
+   "text": "The historical results table contains summaries, not per-protein predictions. The pileup table attaches calls to known regions and cannot establish the complete false-positive denominator."
+  },
+  {
+   "tag": "p",
+   "text": "On 17 December, the original historical calls directory contained only the hmmscan table. Other historical searches have not been rescored here."
+  },
+  {
+   "tag": "p",
+   "text": "Missing group scores do not imply a search failed or never ran. Other truth sets and species remain unmeasured for these groups."
+  },
+  {
+   "tag": "summary",
+   "text": "The 89 immune proteins and their evidence"
+  },
+  {
+   "tag": "th",
+   "text": "Accession"
+  },
+  {
+   "tag": "th",
+   "text": "Gene"
+  },
+  {
+   "tag": "th",
+   "text": "Group"
+  },
+  {
+   "tag": "th",
+   "text": "Keyword"
+  },
+  {
+   "tag": "td",
+   "text": "A6NI73"
+  },
+  {
+   "tag": "td",
+   "text": "LILRA5"
+  },
+  {
+   "tag": "td",
+   "text": "immune"
+  },
+  {
+   "tag": "td",
+   "text": "KW-0391"
+  },
+  {
+   "tag": "td",
+   "text": "O00453"
+  },
+  {
+   "tag": "td",
+   "text": "LST1"
+  },
+  {
+   "tag": "td",
+   "text": "immune"
+  },
+  {
+   "tag": "td",
+   "text": "KW-0391"
+  },
+  {
+   "tag": "td",
+   "text": "O00478"
+  },
+  {
+   "tag": "td",
+   "text": "BTN3A3"
+  },
+  {
+   "tag": "td",
+   "text": "immune"
+  },
+  {
+   "tag": "td",
+   "text": "KW-0391"
+  },
+  {
+   "tag": "td",
+   "text": "O00481"
+  },
+  {
+   "tag": "td",
+   "text": "BTN3A1"
+  },
+  {
+   "tag": "td",
+   "text": "immune"
+  },
+  {
+   "tag": "td",
+   "text": "KW-0391"
+  },
+  {
+   "tag": "td",
+   "text": "O00584"
+  },
+  {
+   "tag": "td",
+   "text": "RNASET2"
+  },
+  {
+   "tag": "td",
+   "text": "immune"
+  },
+  {
+   "tag": "td",
+   "text": "KW-0391"
+  },
+  {
+   "tag": "td",
+   "text": "O00635"
+  },
+  {
+   "tag": "td",
+   "text": "TRIM38"
+  },
+  {
+   "tag": "td",
+   "text": "immune"
+  },
+  {
+   "tag": "td",
+   "text": "KW-0391"
+  },
+  {
+   "tag": "td",
+   "text": "O14931"
+  },
+  {
+   "tag": "td",
+   "text": "NCR3"
+  },
+  {
+   "tag": "td",
+   "text": "immune"
+  },
+  {
+   "tag": "td",
+   "text": "KW-0391"
+  },
+  {
+   "tag": "td",
+   "text": "O60231"
+  },
+  {
+   "tag": "td",
+   "text": "DHX16"
+  },
+  {
+   "tag": "td",
+   "text": "immune"
+  },
+  {
+   "tag": "td",
+   "text": "KW-0391"
+  },
+  {
+   "tag": "td",
+   "text": "O75019"
+  },
+  {
+   "tag": "td",
+   "text": "LILRA1"
+  },
+  {
+   "tag": "td",
+   "text": "immune"
+  },
+  {
+   "tag": "td",
+   "text": "KW-0391"
+  },
+  {
+   "tag": "td",
+   "text": "O75022"
+  },
+  {
+   "tag": "td",
+   "text": "LILRB3"
+  },
+  {
+   "tag": "td",
+   "text": "immune"
+  },
+  {
+   "tag": "td",
+   "text": "KW-0391"
+  },
+  {
+   "tag": "td",
+   "text": "O75023"
+  },
+  {
+   "tag": "td",
+   "text": "LILRB5"
+  },
+  {
+   "tag": "td",
+   "text": "immune"
+  },
+  {
+   "tag": "td",
+   "text": "KW-0391"
+  },
+  {
+   "tag": "td",
+   "text": "O75509"
+  },
+  {
+   "tag": "td",
+   "text": "TNFRSF21"
+  },
+  {
+   "tag": "td",
+   "text": "immune"
+  },
+  {
+   "tag": "td",
+   "text": "KW-0391"
+  },
+  {
+   "tag": "td",
+   "text": "O75558"
+  },
+  {
+   "tag": "td",
+   "text": "STX11"
+  },
+  {
+   "tag": "td",
+   "text": "immune"
+  },
+  {
+   "tag": "td",
+   "text": "KW-0391"
+  },
+  {
+   "tag": "td",
+   "text": "O75626"
+  },
+  {
+   "tag": "td",
+   "text": "PRDM1"
+  },
+  {
+   "tag": "td",
+   "text": "immune"
+  },
+  {
+   "tag": "td",
+   "text": "KW-0391"
+  },
+  {
+   "tag": "td",
+   "text": "O95711"
+  },
+  {
+   "tag": "td",
+   "text": "LY86"
+  },
+  {
+   "tag": "td",
+   "text": "immune"
+  },
+  {
+   "tag": "td",
+   "text": "KW-0391"
+  },
+  {
+   "tag": "td",
+   "text": "P00751"
+  },
+  {
+   "tag": "td",
+   "text": "CFB"
+  },
+  {
+   "tag": "td",
+   "text": "immune"
+  },
+  {
+   "tag": "td",
+   "text": "KW-0391"
+  },
+  {
+   "tag": "td",
+   "text": "P01889"
+  },
+  {
+   "tag": "td",
+   "text": "HLA-B"
+  },
+  {
+   "tag": "td",
+   "text": "immune"
+  },
+  {
+   "tag": "td",
+   "text": "KW-0391"
+  },
+  {
+   "tag": "td",
+   "text": "P01893"
+  },
+  {
+   "tag": "td",
+   "text": "HLA-H"
+  },
+  {
+   "tag": "td",
+   "text": "immune"
+  },
+  {
+   "tag": "td",
+   "text": "KW-0391"
+  },
+  {
+   "tag": "td",
+   "text": "P01903"
+  },
+  {
+   "tag": "td",
+   "text": "HLA-DRA"
+  },
+  {
+   "tag": "td",
+   "text": "immune"
+  },
+  {
+   "tag": "td",
+   "text": "KW-0391"
+  },
+  {
+   "tag": "td",
+   "text": "P01906"
+  },
+  {
+   "tag": "td",
+   "text": "HLA-DQA2"
+  },
+  {
+   "tag": "td",
+   "text": "immune"
+  },
+  {
+   "tag": "td",
+   "text": "KW-0391"
+  },
+  {
+   "tag": "td",
+   "text": "P01909"
+  },
+  {
+   "tag": "td",
+   "text": "HLA-DQA1"
+  },
+  {
+   "tag": "td",
+   "text": "immune"
+  },
+  {
+   "tag": "td",
+   "text": "KW-0391"
+  },
+  {
+   "tag": "td",
+   "text": "P01911"
+  },
+  {
+   "tag": "td",
+   "text": "HLA-DRB1"
+  },
+  {
+   "tag": "td",
+   "text": "immune"
+  },
+  {
+   "tag": "td",
+   "text": "KW-0391"
+  },
+  {
+   "tag": "td",
+   "text": "P01920"
+  },
+  {
+   "tag": "td",
+   "text": "HLA-DQB1"
+  },
+  {
+   "tag": "td",
+   "text": "immune"
+  },
+  {
+   "tag": "td",
+   "text": "KW-0391"
+  },
+  {
+   "tag": "td",
+   "text": "P04439"
+  },
+  {
+   "tag": "td",
+   "text": "HLA-A"
+  },
+  {
+   "tag": "td",
+   "text": "immune"
+  },
+  {
+   "tag": "td",
+   "text": "KW-0391"
+  },
+  {
+   "tag": "td",
+   "text": "P04440"
+  },
+  {
+   "tag": "td",
+   "text": "HLA-DPB1"
+  },
+  {
+   "tag": "td",
+   "text": "immune"
+  },
+  {
+   "tag": "td",
+   "text": "KW-0391"
+  },
+  {
+   "tag": "td",
+   "text": "P05089"
+  },
+  {
+   "tag": "td",
+   "text": "ARG1"
+  },
+  {
+   "tag": "td",
+   "text": "immune"
+  },
+  {
+   "tag": "td",
+   "text": "KW-0391"
+  },
+  {
+   "tag": "td",
+   "text": "P05538"
+  },
+  {
+   "tag": "td",
+   "text": "HLA-DQB2"
+  },
+  {
+   "tag": "td",
+   "text": "immune"
+  },
+  {
+   "tag": "td",
+   "text": "KW-0391"
+  },
+  {
+   "tag": "td",
+   "text": "P06126"
+  },
+  {
+   "tag": "td",
+   "text": "CD1A"
+  },
+  {
+   "tag": "td",
+   "text": "immune"
+  },
+  {
+   "tag": "td",
+   "text": "KW-0391"
+  },
+  {
+   "tag": "td",
+   "text": "P06241"
+  },
+  {
+   "tag": "td",
+   "text": "FYN"
+  },
+  {
+   "tag": "td",
+   "text": "immune"
+  },
+  {
+   "tag": "td",
+   "text": "KW-0391"
+  },
+  {
+   "tag": "td",
+   "text": "P06340"
+  },
+  {
+   "tag": "td",
+   "text": "HLA-DOA"
+  },
+  {
+   "tag": "td",
+   "text": "immune"
+  },
+  {
+   "tag": "td",
+   "text": "KW-0391"
+  },
+  {
+   "tag": "td",
+   "text": "P06681"
+  },
+  {
+   "tag": "td",
+   "text": "C2"
+  },
+  {
+   "tag": "td",
+   "text": "immune"
+  },
+  {
+   "tag": "td",
+   "text": "KW-0391"
+  },
+  {
+   "tag": "td",
+   "text": "P0C0L4"
+  },
+  {
+   "tag": "td",
+   "text": "C4A"
+  },
+  {
+   "tag": "td",
+   "text": "immune"
+  },
+  {
+   "tag": "td",
+   "text": "KW-0391"
+  },
+  {
+   "tag": "td",
+   "text": "P0C0L5"
+  },
+  {
+   "tag": "td",
+   "text": "C4B"
+  },
+  {
+   "tag": "td",
+   "text": "immune"
+  },
+  {
+   "tag": "td",
+   "text": "KW-0391"
+  },
+  {
+   "tag": "td",
+   "text": "P10321"
+  },
+  {
+   "tag": "td",
+   "text": "HLA-C"
+  },
+  {
+   "tag": "td",
+   "text": "immune"
+  },
+  {
+   "tag": "td",
+   "text": "KW-0391"
+  },
+  {
+   "tag": "td",
+   "text": "P13747"
+  },
+  {
+   "tag": "td",
+   "text": "HLA-E"
+  },
+  {
+   "tag": "td",
+   "text": "immune"
+  },
+  {
+   "tag": "td",
+   "text": "KW-0391"
+  },
+  {
+   "tag": "td",
+   "text": "P13762"
+  },
+  {
+   "tag": "td",
+   "text": "HLA-DRB4"
+  },
+  {
+   "tag": "td",
+   "text": "immune"
+  },
+  {
+   "tag": "td",
+   "text": "KW-0391"
+  },
+  {
+   "tag": "td",
+   "text": "P13765"
+  },
+  {
+   "tag": "td",
+   "text": "HLA-DOB"
+  },
+  {
+   "tag": "td",
+   "text": "immune"
+  },
+  {
+   "tag": "td",
+   "text": "KW-0391"
+  },
+  {
+   "tag": "td",
+   "text": "P15812"
+  },
+  {
+   "tag": "td",
+   "text": "CD1E"
+  },
+  {
+   "tag": "td",
+   "text": "immune"
+  },
+  {
+   "tag": "td",
+   "text": "KW-0391"
+  },
+  {
+   "tag": "td",
+   "text": "P15813"
+  },
+  {
+   "tag": "td",
+   "text": "CD1D"
+  },
+  {
+   "tag": "td",
+   "text": "immune"
+  },
+  {
+   "tag": "td",
+   "text": "KW-0391"
+  },
+  {
+   "tag": "td",
+   "text": "P17302"
+  },
+  {
+   "tag": "td",
+   "text": "GJA1"
+  },
+  {
+   "tag": "td",
+   "text": "immune"
+  },
+  {
+   "tag": "td",
+   "text": "KW-0391"
+  },
+  {
+   "tag": "td",
+   "text": "P17693"
+  },
+  {
+   "tag": "td",
+   "text": "HLA-G"
+  },
+  {
+   "tag": "td",
+   "text": "immune"
+  },
+  {
+   "tag": "td",
+   "text": "KW-0391"
+  },
+  {
+   "tag": "td",
+   "text": "P19484"
+  },
+  {
+   "tag": "td",
+   "text": "TFEB"
+  },
+  {
+   "tag": "td",
+   "text": "immune"
+  },
+  {
+   "tag": "td",
+   "text": "KW-0391"
+  },
+  {
+   "tag": "td",
+   "text": "P20036"
+  },
+  {
+   "tag": "td",
+   "text": "HLA-DPA1"
+  },
+  {
+   "tag": "td",
+   "text": "immune"
+  },
+  {
+   "tag": "td",
+   "text": "KW-0391"
+  },
+  {
+   "tag": "td",
+   "text": "P28062"
+  },
+  {
+   "tag": "td",
+   "text": "PSMB8"
+  },
+  {
+   "tag": "td",
+   "text": "immune"
+  },
+  {
+   "tag": "td",
+   "text": "KW-0391"
+  },
+  {
+   "tag": "td",
+   "text": "P28065"
+  },
+  {
+   "tag": "td",
+   "text": "PSMB9"
+  },
+  {
+   "tag": "td",
+   "text": "immune"
+  },
+  {
+   "tag": "td",
+   "text": "KW-0391"
+  },
+  {
+   "tag": "td",
+   "text": "P28067"
+  },
+  {
+   "tag": "td",
+   "text": "HLA-DMA"
+  },
+  {
+   "tag": "td",
+   "text": "immune"
+  },
+  {
+   "tag": "td",
+   "text": "KW-0391"
+  },
+  {
+   "tag": "td",
+   "text": "P28068"
+  },
+  {
+   "tag": "td",
+   "text": "HLA-DMB"
+  },
+  {
+   "tag": "td",
+   "text": "immune"
+  },
+  {
+   "tag": "td",
+   "text": "KW-0391"
+  },
+  {
+   "tag": "td",
+   "text": "P29016"
+  },
+  {
+   "tag": "td",
+   "text": "CD1B"
+  },
+  {
+   "tag": "td",
+   "text": "immune"
+  },
+  {
+   "tag": "td",
+   "text": "KW-0391"
+  },
+  {
+   "tag": "td",
+   "text": "P29017"
+  },
+  {
+   "tag": "td",
+   "text": "CD1C"
+  },
+  {
+   "tag": "td",
+   "text": "immune"
+  },
+  {
+   "tag": "td",
+   "text": "KW-0391"
+  },
+  {
+   "tag": "td",
+   "text": "P30511"
+  },
+  {
+   "tag": "td",
+   "text": "HLA-F"
+  },
+  {
+   "tag": "td",
+   "text": "immune"
+  },
+  {
+   "tag": "td",
+   "text": "KW-0391"
+  },
+  {
+   "tag": "td",
+   "text": "P46379"
+  },
+  {
+   "tag": "td",
+   "text": "BAG6"
+  },
+  {
+   "tag": "td",
+   "text": "immune"
+  },
+  {
+   "tag": "td",
+   "text": "KW-0391"
+  },
+  {
+   "tag": "td",
+   "text": "P59901"
+  },
+  {
+   "tag": "td",
+   "text": "LILRA4"
+  },
+  {
+   "tag": "td",
+   "text": "immune"
+  },
+  {
+   "tag": "td",
+   "text": "KW-0391"
+  },
+  {
+   "tag": "td",
+   "text": "P61769"
+  },
+  {
+   "tag": "td",
+   "text": "B2M"
+  },
+  {
+   "tag": "td",
+   "text": "immune"
+  },
+  {
+   "tag": "td",
+   "text": "KW-0391"
+  },
+  {
+   "tag": "td",
+   "text": "P78410"
+  },
+  {
+   "tag": "td",
+   "text": "BTN3A2"
+  },
+  {
+   "tag": "td",
+   "text": "immune"
+  },
+  {
+   "tag": "td",
+   "text": "KW-0391"
+  },
+  {
+   "tag": "td",
+   "text": "P79483"
+  },
+  {
+   "tag": "td",
+   "text": "HLA-DRB3"
+  },
+  {
+   "tag": "td",
+   "text": "immune"
+  },
+  {
+   "tag": "td",
+   "text": "KW-0391"
+  },
+  {
+   "tag": "td",
+   "text": "Q03518"
+  },
+  {
+   "tag": "td",
+   "text": "TAP1"
+  },
+  {
+   "tag": "td",
+   "text": "immune"
+  },
+  {
+   "tag": "td",
+   "text": "KW-0391"
+  },
+  {
+   "tag": "td",
+   "text": "Q03519"
+  },
+  {
+   "tag": "td",
+   "text": "TAP2"
+  },
+  {
+   "tag": "td",
+   "text": "immune"
+  },
+  {
+   "tag": "td",
+   "text": "KW-0391"
+  },
+  {
+   "tag": "td",
+   "text": "Q12899"
+  },
+  {
+   "tag": "td",
+   "text": "TRIM26"
+  },
+  {
+   "tag": "td",
+   "text": "immune"
+  },
+  {
+   "tag": "td",
+   "text": "KW-0391"
+  },
+  {
+   "tag": "td",
+   "text": "Q16552"
+  },
+  {
+   "tag": "td",
+   "text": "IL17A"
+  },
+  {
+   "tag": "td",
+   "text": "immune"
+  },
+  {
+   "tag": "td",
+   "text": "KW-0391"
+  },
+  {
+   "tag": "td",
+   "text": "Q29980"
+  },
+  {
+   "tag": "td",
+   "text": "MICB"
+  },
+  {
+   "tag": "td",
+   "text": "immune"
+  },
+  {
+   "tag": "td",
+   "text": "KW-0391"
+  },
+  {
+   "tag": "td",
+   "text": "Q29983"
+  },
+  {
+   "tag": "td",
+   "text": "MICA"
+  },
+  {
+   "tag": "td",
+   "text": "immune"
+  },
+  {
+   "tag": "td",
+   "text": "KW-0391"
+  },
+  {
+   "tag": "td",
+   "text": "Q30154"
+  },
+  {
+   "tag": "td",
+   "text": "HLA-DRB5"
+  },
+  {
+   "tag": "td",
+   "text": "immune"
+  },
+  {
+   "tag": "td",
+   "text": "KW-0391"
+  },
+  {
+   "tag": "td",
+   "text": "Q53H80"
+  },
+  {
+   "tag": "td",
+   "text": "AKIRIN2"
+  },
+  {
+   "tag": "td",
+   "text": "immune"
+  },
+  {
+   "tag": "td",
+   "text": "KW-0391"
+  },
+  {
+   "tag": "td",
+   "text": "Q5T3U5"
+  },
+  {
+   "tag": "td",
+   "text": "ABCC10"
+  },
+  {
+   "tag": "td",
+   "text": "immune"
+  },
+  {
+   "tag": "td",
+   "text": "KW-0391"
+  },
+  {
+   "tag": "td",
+   "text": "Q5VY80"
+  },
+  {
+   "tag": "td",
+   "text": "RAET1L"
+  },
+  {
+   "tag": "td",
+   "text": "immune"
+  },
+  {
+   "tag": "td",
+   "text": "KW-0391"
+  },
+  {
+   "tag": "td",
+   "text": "Q6H3X3"
+  },
+  {
+   "tag": "td",
+   "text": "RAET1G"
+  },
+  {
+   "tag": "td",
+   "text": "immune"
+  },
+  {
+   "tag": "td",
+   "text": "KW-0391"
+  },
+  {
+   "tag": "td",
+   "text": "Q6PI73"
+  },
+  {
+   "tag": "td",
+   "text": "LILRA6"
+  },
+  {
+   "tag": "td",
+   "text": "immune"
+  },
+  {
+   "tag": "td",
+   "text": "KW-0391"
+  },
+  {
+   "tag": "td",
+   "text": "Q6UXN2"
+  },
+  {
+   "tag": "td",
+   "text": "TREML4"
+  },
+  {
+   "tag": "td",
+   "text": "immune"
+  },
+  {
+   "tag": "td",
+   "text": "KW-0391"
+  },
+  {
+   "tag": "td",
+   "text": "Q8N149"
+  },
+  {
+   "tag": "td",
+   "text": "LILRA2"
+  },
+  {
+   "tag": "td",
+   "text": "immune"
+  },
+  {
+   "tag": "td",
+   "text": "KW-0391"
+  },
+  {
+   "tag": "td",
+   "text": "Q8N1K5"
+  },
+  {
+   "tag": "td",
+   "text": "THEMIS"
+  },
+  {
+   "tag": "td",
+   "text": "immune"
+  },
+  {
+   "tag": "td",
+   "text": "KW-0391"
+  },
+  {
+   "tag": "td",
+   "text": "Q8N423"
+  },
+  {
+   "tag": "td",
+   "text": "LILRB2"
+  },
+  {
+   "tag": "td",
+   "text": "immune"
+  },
+  {
+   "tag": "td",
+   "text": "KW-0391"
+  },
+  {
+   "tag": "td",
+   "text": "Q8N6C8"
+  },
+  {
+   "tag": "td",
+   "text": "LILRA3"
+  },
+  {
+   "tag": "td",
+   "text": "immune"
+  },
+  {
+   "tag": "td",
+   "text": "KW-0391"
+  },
+  {
+   "tag": "td",
+   "text": "Q8N884"
+  },
+  {
+   "tag": "td",
+   "text": "CGAS"
+  },
+  {
+   "tag": "td",
+   "text": "immune"
+  },
+  {
+   "tag": "td",
+   "text": "KW-0391"
+  },
+  {
+   "tag": "td",
+   "text": "Q8NHJ6"
+  },
+  {
+   "tag": "td",
+   "text": "LILRB4"
+  },
+  {
+   "tag": "td",
+   "text": "immune"
+  },
+  {
+   "tag": "td",
+   "text": "KW-0391"
+  },
+  {
+   "tag": "td",
+   "text": "Q8NHL6"
+  },
+  {
+   "tag": "td",
+   "text": "LILRB1"
+  },
+  {
+   "tag": "td",
+   "text": "immune"
+  },
+  {
+   "tag": "td",
+   "text": "KW-0391"
+  },
+  {
+   "tag": "td",
+   "text": "Q8TD07"
+  },
+  {
+   "tag": "td",
+   "text": "RAET1E"
+  },
+  {
+   "tag": "td",
+   "text": "immune"
+  },
+  {
+   "tag": "td",
+   "text": "KW-0391"
+  },
+  {
+   "tag": "td",
+   "text": "Q95460"
+  },
+  {
+   "tag": "td",
+   "text": "MR1"
+  },
+  {
+   "tag": "td",
+   "text": "immune"
+  },
+  {
+   "tag": "td",
+   "text": "KW-0391"
+  },
+  {
+   "tag": "td",
+   "text": "Q96PD4"
+  },
+  {
+   "tag": "td",
+   "text": "IL17F"
+  },
+  {
+   "tag": "td",
+   "text": "immune"
+  },
+  {
+   "tag": "td",
+   "text": "KW-0391"
+  },
+  {
+   "tag": "td",
+   "text": "Q96S55"
+  },
+  {
+   "tag": "td",
+   "text": "WRNIP1"
+  },
+  {
+   "tag": "td",
+   "text": "immune"
+  },
+  {
+   "tag": "td",
+   "text": "KW-0391"
+  },
+  {
+   "tag": "td",
+   "text": "Q99683"
+  },
+  {
+   "tag": "td",
+   "text": "MAP3K5"
+  },
+  {
+   "tag": "td",
+   "text": "immune"
+  },
+  {
+   "tag": "td",
+   "text": "KW-0391"
+  },
+  {
+   "tag": "td",
+   "text": "Q9BT09"
+  },
+  {
+   "tag": "td",
+   "text": "CNPY3"
+  },
+  {
+   "tag": "td",
+   "text": "immune"
+  },
+  {
+   "tag": "td",
+   "text": "KW-0391"
+  },
+  {
+   "tag": "td",
+   "text": "Q9BZM4"
+  },
+  {
+   "tag": "td",
+   "text": "ULBP3"
+  },
+  {
+   "tag": "td",
+   "text": "immune"
+  },
+  {
+   "tag": "td",
+   "text": "KW-0391"
+  },
+  {
+   "tag": "td",
+   "text": "Q9BZM5"
+  },
+  {
+   "tag": "td",
+   "text": "ULBP2"
+  },
+  {
+   "tag": "td",
+   "text": "immune"
+  },
+  {
+   "tag": "td",
+   "text": "KW-0391"
+  },
+  {
+   "tag": "td",
+   "text": "Q9BZM6"
+  },
+  {
+   "tag": "td",
+   "text": "ULBP1"
+  },
+  {
+   "tag": "td",
+   "text": "immune"
+  },
+  {
+   "tag": "td",
+   "text": "KW-0391"
+  },
+  {
+   "tag": "td",
+   "text": "Q9BZY9"
+  },
+  {
+   "tag": "td",
+   "text": "TRIM31"
+  },
+  {
+   "tag": "td",
+   "text": "immune"
+  },
+  {
+   "tag": "td",
+   "text": "KW-0391"
+  },
+  {
+   "tag": "td",
+   "text": "Q9H1Y0"
+  },
+  {
+   "tag": "td",
+   "text": "ATG5"
+  },
+  {
+   "tag": "td",
+   "text": "immune"
+  },
+  {
+   "tag": "td",
+   "text": "KW-0391"
+  },
+  {
+   "tag": "td",
+   "text": "Q9H6K1"
+  },
+  {
+   "tag": "td",
+   "text": "ILRUN"
+  },
+  {
+   "tag": "td",
+   "text": "immune"
+  },
+  {
+   "tag": "td",
+   "text": "KW-0391"
+  },
+  {
+   "tag": "td",
+   "text": "Q9NP99"
+  },
+  {
+   "tag": "td",
+   "text": "TREM1"
+  },
+  {
+   "tag": "td",
+   "text": "immune"
+  },
+  {
+   "tag": "td",
+   "text": "KW-0391"
+  },
+  {
+   "tag": "td",
+   "text": "Q9NRW4"
+  },
+  {
+   "tag": "td",
+   "text": "DUSP22"
+  },
+  {
+   "tag": "td",
+   "text": "immune"
+  },
+  {
+   "tag": "td",
+   "text": "KW-0391"
+  }
+ ],
+ "data": {
+  "query_set": "human_midi_plus",
+  "n_queries": 998,
+  "groups": {
+   "immune": {
+    "label": "Immune genes",
+    "keyword": "KW-0391",
+    "n_queries": 89,
+    "n_eligible": 89,
+    "n_instances": 217
+   },
+   "toxin": {
+    "label": "Toxins",
+    "keyword": "KW-0800",
+    "n_queries": 0,
+    "n_eligible": 0,
+    "n_instances": 0
+   }
+  },
+  "sources": {
+   "immune": {
+    "url": "https://rest.uniprot.org/uniprotkb/stream?query=organism_id%3A9606+AND+reviewed%3Atrue+AND+keyword%3AKW-0391&format=tsv&fields=accession%2Cgene_primary%2Ckeywordid",
+    "release": "2026_04",
+    "retrieved": "Thu, 17 Dec 2026 14:55:38 GMT",
+    "sha256": "b45c38bd0d7106a13ae162f8aa02cb2f393307bdd977d4b72aaaa7e37103c2b6"
+   },
+   "toxin": {
+    "url": "https://rest.uniprot.org/uniprotkb/stream?query=organism_id%3A9606+AND+reviewed%3Atrue+AND+keyword%3AKW-0800&format=tsv&fields=accession%2Cgene_primary%2Ckeywordid",
+    "release": "2026_04",
+    "retrieved": "Thu, 17 Dec 2026 14:55:39 GMT",
+    "sha256": "0fe090d12d8b7cba9c5e173cc7dbd1c7c5d263649d83abc017a9dc8795a62965"
+   }
+  },
+  "checks": [
+   {
+    "calls": "pfam.kmerseek.protein20_k5_lcFalse.mouse.dedup.calls.parquet",
+    "metrics_reproduced": [
+     "fmax",
+     "fmax_precision",
+     "fmax_recall",
+     "auprc",
+     "median_iou_tp"
+    ]
+   },
+   {
+    "calls": "pfam.kmerseek.dayhoff6_k9_lcFalse.mouse.dedup.calls.parquet",
+    "metrics_reproduced": [
+     "fmax",
+     "fmax_precision",
+     "fmax_recall",
+     "auprc",
+     "median_iou_tp"
+    ]
+   },
+   {
+    "calls": "pfam.kmerseek.hp_thomas_dill2_k30_lcFalse.mouse.dedup.calls.parquet",
+    "metrics_reproduced": [
+     "fmax",
+     "fmax_precision",
+     "fmax_recall",
+     "auprc",
+     "median_iou_tp"
+    ]
+   },
+   {
+    "calls": "pfam.kmerseek.protein20_k5_lcFalse.mouse.calls.parquet",
+    "metrics_reproduced": [
+     "fmax",
+     "fmax_precision",
+     "fmax_recall",
+     "auprc",
+     "median_iou_tp"
+    ]
+   },
+   {
+    "calls": "pfam.kmerseek.hp_thomas_dill2_k30_lcFalse.mouse.calls.parquet",
+    "metrics_reproduced": [
+     "fmax",
+     "fmax_precision",
+     "fmax_recall",
+     "auprc",
+     "median_iou_tp"
+    ]
+   },
+   {
+    "calls": "pfam.kmerseek.dayhoff6_k9_lcFalse.mouse.calls.parquet",
+    "metrics_reproduced": [
+     "fmax",
+     "fmax_precision",
+     "fmax_recall",
+     "auprc",
+     "median_iou_tp"
+    ]
+   },
+   {
+    "calls": "pfam.kmerseek.dayhoff6_k9_lcFalse.zebrafish.dedup.calls.parquet",
+    "metrics_reproduced": [
+     "fmax",
+     "fmax_precision",
+     "fmax_recall",
+     "auprc",
+     "median_iou_tp"
+    ]
+   },
+   {
+    "calls": "pfam.kmerseek.protein20_k5_lcFalse.zebrafish.dedup.calls.parquet",
+    "metrics_reproduced": [
+     "fmax",
+     "fmax_precision",
+     "fmax_recall",
+     "auprc",
+     "median_iou_tp"
+    ]
+   },
+   {
+    "calls": "pfam.kmerseek.dayhoff6_k9_lcFalse.zebrafish.calls.parquet",
+    "metrics_reproduced": [
+     "fmax",
+     "fmax_precision",
+     "fmax_recall",
+     "auprc",
+     "median_iou_tp"
+    ]
+   },
+   {
+    "calls": "pfam.kmerseek.protein20_k5_lcFalse.zebrafish.calls.parquet",
+    "metrics_reproduced": [
+     "fmax",
+     "fmax_precision",
+     "fmax_recall",
+     "auprc",
+     "median_iou_tp"
+    ]
+   },
+   {
+    "calls": "pfam.kmerseek.hp_thomas_dill2_k30_lcFalse.zebrafish.dedup.calls.parquet",
+    "metrics_reproduced": [
+     "fmax",
+     "fmax_precision",
+     "fmax_recall",
+     "auprc",
+     "median_iou_tp"
+    ]
+   },
+   {
+    "calls": "pfam.kmerseek.hp_thomas_dill2_k30_lcFalse.zebrafish.calls.parquet",
+    "metrics_reproduced": [
+     "fmax",
+     "fmax_precision",
+     "fmax_recall",
+     "auprc",
+     "median_iou_tp"
+    ]
+   },
+   {
+    "calls": "pfam.kmerseek.hp_thomas_dill2_k19_lcFalse.mouse.dedup.calls.parquet",
+    "metrics_reproduced": [
+     "fmax",
+     "fmax_precision",
+     "fmax_recall",
+     "auprc",
+     "median_iou_tp"
+    ]
+   },
+   {
+    "calls": "pfam.kmerseek.hp_thomas_dill2_k19_lcFalse.mouse.calls.parquet",
+    "metrics_reproduced": [
+     "fmax",
+     "fmax_precision",
+     "fmax_recall",
+     "auprc",
+     "median_iou_tp"
+    ]
+   },
+   {
+    "calls": "pfam.kmerseek.hp_thomas_dill2_k19_lcFalse.zebrafish.dedup.calls.parquet",
+    "metrics_reproduced": [
+     "fmax",
+     "fmax_precision",
+     "fmax_recall",
+     "auprc",
+     "median_iou_tp"
+    ]
+   },
+   {
+    "calls": "pfam.kmerseek.hp_thomas_dill2_k19_lcFalse.zebrafish.calls.parquet",
+    "metrics_reproduced": [
+     "fmax",
+     "fmax_precision",
+     "fmax_recall",
+     "auprc",
+     "median_iou_tp"
+    ]
+   }
+  ],
+  "input_sha256": {
+   "data/gene_groups/calls/pfam.kmerseek.dayhoff6_k9_lcFalse.mouse.calls.parquet": "ab9a9a43947733f3dc8fe379bc7362112dc39891a9b4ddd7c3c5b61f53fe6379",
+   "data/gene_groups/calls/pfam.kmerseek.dayhoff6_k9_lcFalse.mouse.dedup.calls.parquet": "5268839776e68b2c4ed5f96a031f1f0b3ac702fc9e6624e12fb57cbd77f117f1",
+   "data/gene_groups/calls/pfam.kmerseek.dayhoff6_k9_lcFalse.zebrafish.calls.parquet": "4571054cc60dfc82eb857401d4a14ed8ee7b391b4aa26b3f22decb5c2d9d6f2a",
+   "data/gene_groups/calls/pfam.kmerseek.dayhoff6_k9_lcFalse.zebrafish.dedup.calls.parquet": "16024ad61088d8b0c813878c32df5f8c2edaa03a5ed34e71c9391b90bdb07d92",
+   "data/gene_groups/calls/pfam.kmerseek.hp_thomas_dill2_k19_lcFalse.mouse.calls.parquet": "d8c9f17dceb21c5456567708317dd00534fbecb6c6fffefa38128ad4ee1f25c0",
+   "data/gene_groups/calls/pfam.kmerseek.hp_thomas_dill2_k19_lcFalse.mouse.dedup.calls.parquet": "0c0b3d3a98ee54548c69848e039e58e634d39716a3450b1c4dd14258683c8c66",
+   "data/gene_groups/calls/pfam.kmerseek.hp_thomas_dill2_k19_lcFalse.zebrafish.calls.parquet": "8907c1ca2bc4df3966dd825ed2b2de707f67df13a2fc1d40988d0bea52abdccf",
+   "data/gene_groups/calls/pfam.kmerseek.hp_thomas_dill2_k19_lcFalse.zebrafish.dedup.calls.parquet": "cd799932138b35b80ca460d1679e5cb5d0962422bf403f1f3f6de5398a48744c",
+   "data/gene_groups/calls/pfam.kmerseek.hp_thomas_dill2_k30_lcFalse.mouse.calls.parquet": "94d53c4bbe201ead5f8266004c2af58f2427c561b22ad0538bdd98c41dee3749",
+   "data/gene_groups/calls/pfam.kmerseek.hp_thomas_dill2_k30_lcFalse.mouse.dedup.calls.parquet": "9165b0b32e0f2b5a8da6611929e58e934c5b0946519a61f6b87b2a0c8e851d24",
+   "data/gene_groups/calls/pfam.kmerseek.hp_thomas_dill2_k30_lcFalse.zebrafish.calls.parquet": "14693e26ac44e8883f73326924336e1e382d39784924409c4af3d04ce40e1c69",
+   "data/gene_groups/calls/pfam.kmerseek.hp_thomas_dill2_k30_lcFalse.zebrafish.dedup.calls.parquet": "4c31215a66ec09f400f37a2e784cfa35ad6dd0ee022228f2bc9300adde3d2ec2",
+   "data/gene_groups/calls/pfam.kmerseek.protein20_k5_lcFalse.mouse.calls.parquet": "e6e992ffad169a5b8b91a8332878cc9753b55b386183d63001d013bda2f8b89f",
+   "data/gene_groups/calls/pfam.kmerseek.protein20_k5_lcFalse.mouse.dedup.calls.parquet": "9745ae0164aabfb061fd31a1c15389dab008148a4074c35b998d67b2ae332635",
+   "data/gene_groups/calls/pfam.kmerseek.protein20_k5_lcFalse.zebrafish.calls.parquet": "6a26273b6bf725ad0b0febff302511104b99c0c9ccf2301d1c093631e8d6aee2",
+   "data/gene_groups/calls/pfam.kmerseek.protein20_k5_lcFalse.zebrafish.dedup.calls.parquet": "688c2edf6d38ddb50d770e77817468631c90647e9001617e5d64e3be9ede3bf5",
+   "data/gene_groups/immune.tsv": "b45c38bd0d7106a13ae162f8aa02cb2f393307bdd977d4b72aaaa7e37103c2b6",
+   "data/gene_groups/pilot_truth.parquet": "5f9b2a24018ad0d44da37def62770697a5362387cf8eee59e246b571be205531",
+   "data/gene_groups/toxin.tsv": "0fe090d12d8b7cba9c5e173cc7dbd1c7c5d263649d83abc017a9dc8795a62965",
+   "data/midi06-pilot/metrics.parquet": "12fdccc0155621164a2264d8569d1e0d2396607755ba06ae552763891caf2caa",
+   "data/query_sets/human_midi_plus/covariates.parquet": "0426136476103ee0e818c81fe4a18f99899044262870717dac8738ffb3cd8ef0",
+   "data/query_sets/human_midi_plus/truth/pfam/maps/mouse.parquet": "9a258627024d4e161051562a3ccaca28af3e665e745d67fbbc99b6bb6711fab1",
+   "data/query_sets/human_midi_plus/truth/pfam/maps/zebrafish.parquet": "e01876098b39c54b1050b24142980e6c569808a670b97b334720297849539810"
+  },
+  "scorer_sha256": {
+   "scorer/cafa_metrics.py": "e8f97c34326549acdf150fd018688e54d4076db73609f22e4e19f63c9d847525",
+   "scorer/evaluate_domain_calls.py": "9e630486853c46d26867e7e3fd8103d70914af484354b3eb002205f20271a801"
+  },
+  "remote_inputs": "/scratch/users/olgabot/2024-kmerseek-analysis/nextflow-runs/qfo-pfam-region-benchmark/data/midi-plus/results-0.6-extend-pilot",
+  "run_code_commit": "b3a0b83d26734de22830f30b5429e3488a9af910",
+  "scope": "Pfam; December 2026 kmerseek pilot; mouse and zebrafish; raw and deduplicated calls",
+  "membership_note": "Reviewed UniProt keyword assignments, applied after the searches. Groups may overlap. Absence of a keyword does not establish absence of a function."
+ }
+}

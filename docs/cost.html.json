@@ -96,7 +96,7 @@
   },
   {
    "tag": "p",
-   "text": "The benchmark split the proteins along one of the last four rows at a time, so picking a value in one of them sets the other three back to \"any\"."
+   "text": "Protein subsets are scored one at a time. Selecting one clears the other subset filters."
   },
   {
    "tag": "figcaption",
@@ -22239,6 +22239,32 @@
      "na"
     ]
    },
+   "pfam|dedup|mouse|gene_group|immune": {
+    "kmerseek_06_pilot|dayhoff6_k9_lcFalse": [
+     0.7799193757482676,
+     0.6469031733769062,
+     1.0,
+     217
+    ],
+    "kmerseek_06_pilot|hp_thomas_dill2_k19_lcFalse": [
+     0.1386844522312946,
+     0.07640133877177474,
+     1.0,
+     217
+    ],
+    "kmerseek_06_pilot|hp_thomas_dill2_k30_lcFalse": [
+     0.7540351606941729,
+     0.6465777229929749,
+     1.0,
+     217
+    ],
+    "kmerseek_06_pilot|protein20_k5_lcFalse": [
+     0.7600851194637589,
+     0.6872137284499867,
+     1.0,
+     217
+    ]
+   },
    "pfam|dedup|mouse|identity|20-30%": {
     "foldseek|3di_aa": [
      0.4030382886374206,
@@ -37761,6 +37787,32 @@
      null,
      963,
      "na"
+    ]
+   },
+   "pfam|dedup|zebrafish|gene_group|immune": {
+    "kmerseek_06_pilot|dayhoff6_k9_lcFalse": [
+     0.3606318501784095,
+     0.2128029699231249,
+     0.9961089494163424,
+     217
+    ],
+    "kmerseek_06_pilot|hp_thomas_dill2_k19_lcFalse": [
+     0.08709320947093671,
+     0.015980746554708547,
+     0.906533892382949,
+     217
+    ],
+    "kmerseek_06_pilot|hp_thomas_dill2_k30_lcFalse": [
+     0.28853467686202816,
+     0.15027409731726593,
+     1.0,
+     217
+    ],
+    "kmerseek_06_pilot|protein20_k5_lcFalse": [
+     0.3119900047391323,
+     0.18063668336280264,
+     0.9961089494163424,
+     217
     ]
    },
    "pfam|dedup|zebrafish|identity|0-20%": {
@@ -61561,6 +61613,32 @@
      "na"
     ]
    },
+   "pfam|raw|mouse|gene_group|immune": {
+    "kmerseek_06_pilot|dayhoff6_k9_lcFalse": [
+     0.674431718753149,
+     0.5041838955519065,
+     1.0,
+     217
+    ],
+    "kmerseek_06_pilot|hp_thomas_dill2_k19_lcFalse": [
+     0.1311073539011179,
+     0.06973229137624866,
+     1.0,
+     217
+    ],
+    "kmerseek_06_pilot|hp_thomas_dill2_k30_lcFalse": [
+     0.7120092968457897,
+     0.6262498187808373,
+     1.0,
+     217
+    ],
+    "kmerseek_06_pilot|protein20_k5_lcFalse": [
+     0.6804738321650494,
+     0.6394712725676864,
+     1.0,
+     217
+    ]
+   },
    "pfam|raw|mouse|identity|20-30%": {
     "foldseek|3di_aa": [
      0.19230442538010697,
@@ -77083,6 +77161,32 @@
      null,
      963,
      "na"
+    ]
+   },
+   "pfam|raw|zebrafish|gene_group|immune": {
+    "kmerseek_06_pilot|dayhoff6_k9_lcFalse": [
+     0.3451256755551651,
+     0.18233183568328779,
+     0.9961089494163424,
+     217
+    ],
+    "kmerseek_06_pilot|hp_thomas_dill2_k19_lcFalse": [
+     0.08078287184297565,
+     0.014923111506946578,
+     0.906533892382949,
+     217
+    ],
+    "kmerseek_06_pilot|hp_thomas_dill2_k30_lcFalse": [
+     0.28220282427057475,
+     0.14327949337028792,
+     1.0,
+     217
+    ],
+    "kmerseek_06_pilot|protein20_k5_lcFalse": [
+     0.3061472317899146,
+     0.17499816765718182,
+     0.9961089494163424,
+     217
     ]
    },
    "pfam|raw|zebrafish|identity|0-20%": {

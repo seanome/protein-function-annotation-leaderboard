@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build the static site in docs/ from the tables in data/.
 
-Every number on every page comes from data/results.parquet or data/compute.parquet. A
+Scores and costs come from the frozen tables in data/, including gene-group supplements. A
 filter combination with no row has no entry in the JSON the pages read, and the pages show
 "—" with "not run" for it. Nothing is averaged, filled or estimated here except
 cost_usd_est, whose formula and prices are printed beside it.
@@ -430,6 +430,10 @@ def chiprows(species_mya: dict) -> list[dict]:
              else c(s, SPECIES[s], None if s == "all" else
                     "TimeTree 5 gives no divergence time for human and a bacterium")
              for s in members]} for g, members in SPECIES_GROUPS]},
+        {"id": "gene_group", "kind": "stratum", "axis": "gene_group", "label": "Gene group",
+         "help": "reviewed UniProt keywords; a protein may belong to several groups. "
+                 "Selecting a group clears the other protein subsets",
+         "groups": [{"chips": [c("all", "all proteins"), c("immune", "Immune genes"), c("toxin", "Toxins")]}]},
         {"id": "identity", "kind": "stratum", "axis": "identity",
          "label": "Nearest reviewed relative: % identity",
          "help": "% identity of each human domain to the closest domain of the same family "
@@ -636,6 +640,9 @@ def load(data: Path):
     """Read the long tables (one row per experiment, tool, setting, target, truth, stratum and
     metric) and shape the leaderboard's experiment into the columns the pages use."""
     long = pl.read_parquet(data / "results.parquet")
+    group_results = data / "gene_groups/results.parquet"
+    if group_results.exists():
+        long = pl.concat([long, pl.read_parquet(group_results)])
     exp = long.filter(pl.col("experiment") == EXPERIMENT)
     res = (
         exp.filter(pl.col("metric").is_in(["fmax", "fmax_precision", "fmax_recall", "auprc", "median_iou_tp"]))
@@ -1174,14 +1181,17 @@ def page_leaderboard(meta_json: str, src: dict, n_queries: int, tools_used: set[
 <p class="lede">Which tool puts the known domains and features of human proteins in the right
 place, and what does it cost?</p>
 {tested}
+<p>Explore a gene group: <a href="#truth=pfam&amp;species=zebrafish&amp;axis=gene_group&amp;stratum=immune">Immune genes</a> ·
+<a href="#truth=pfam&amp;species=zebrafish&amp;axis=gene_group&amp;stratum=toxin">Toxins</a>.
+<a href="gene-groups.html">Membership, evidence and available scores</a>.</p>
 <p class="verdict" id="verdict" aria-live="polite"></p>
+<p id="gene-group-note" class="axisnote" aria-live="polite"></p>
 <details class="choices" id="choices">
 <summary><span class="choices-label">Change what is ranked</span>
 <span class="choices-now" id="filtersummary"></span></summary>
 <form class="filters" id="filters-form" onsubmit="return false" aria-label="Filters">
 <div id="filters"></div>
-<p class="axisnote">The benchmark split the proteins along one of the last four rows at a time,
-so picking a value in one of them sets the other three back to "any".</p>
+<p class="axisnote">Protein subsets are scored one at a time. Selecting one clears the other subset filters.</p>
 </form>
 <div class="prices" aria-label="Prices used for the cost column">
 <span class="pricehead">Prices for the estimated cost {term_btn("cost", "prices")}</span>
@@ -1289,13 +1299,13 @@ Linux, from AWS's <a href="{PRICE_FILE}">public price file</a> published 2026-10
 GPU: $1.006 per GPU-hour (a g5.xlarge with one NVIDIA A10G). Both can be changed.</p>
 </section>
 <div class="axispick" id="axispick" aria-label="Columns on the axes"></div>
+<p id="gene-group-note" class="axisnote" aria-live="polite"></p>
 <details class="choices" id="choices">
 <summary><span class="choices-label">Change what is plotted</span>
 <span class="choices-now" id="filtersummary"></span></summary>
 <form class="filters" id="filters-form" onsubmit="return false" aria-label="Filters">
 <div id="filters"></div>
-<p class="axisnote">The benchmark split the proteins along one of the last four rows at a time,
-so picking a value in one of them sets the other three back to "any".</p>
+<p class="axisnote">Protein subsets are scored one at a time. Selecting one clears the other subset filters.</p>
 </form>
 </details>
 <figure>
@@ -3576,6 +3586,8 @@ def main() -> None:
                        for f in ([res] if base is None else [res, base.filter(pl.col("applicable"))])
                        for r in f.select("tool", "setting", "species").unique().iter_rows(named=True)})
     meta = {
+        "geneGroups": json.loads((a.data / "gene_groups/summary.json").read_text())
+                      if (a.data / "gene_groups/summary.json").exists() else None,
         "defaults": DEFAULTS,
         "chiprows": mark_empty(chiprows(species_mya), res),
         "rows": rows,
@@ -3780,6 +3792,10 @@ def main() -> None:
         (out / "data" / "why_map.json").write_text(json.dumps(why_map, separators=(",", ":")))
     else:
         (out / "data" / "why_map.json").unlink(missing_ok=True)
+
+    import gene_groups_page
+    gene_groups_page.build(a.data, out, layout, src)
+    page_json(out, "gene-groups.html", src, json.loads((a.data / "gene_groups/summary.json").read_text()))
 
     # Every page also as JSON at its path plus .json.
     page_json(out, "leaderboard.html", src, {"note": "The table is drawn from these rows: results keyed "

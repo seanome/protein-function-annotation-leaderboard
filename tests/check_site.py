@@ -430,6 +430,8 @@ def main() -> int:
 
     # Expected values, from the long tables directly (not through build_site.py).
     long = pl.read_parquet(a.data / "results.parquet").filter(pl.col("experiment") == "qfo_region_midi_plus")
+    if (a.data / "gene_groups/results.parquet").exists():
+        long = pl.concat([long, pl.read_parquet(a.data / "gene_groups/results.parquet")])
     truth = {"Pfam-A domain instances": "pfam", "Pfam-N domain instances": "pfamn", "Swiss-Prot features": "swissprot"}
     expect = {}
     for r in long.filter(pl.col("metric").is_in(["fmax", "auprc", "median_iou_tp"])).iter_rows(named=True):
@@ -593,7 +595,8 @@ def main() -> int:
                     stats["not_applicable_cells"] = stats.get("not_applicable_cells", 0) + 1
                     continue
                 if want is None:
-                    bad = [c for c, v in cells.items() if c != "tool" and (v["missing"] != "results" or v["text"] != "× not run")]
+                    expected_missing = "not scored" if s["axis"] == "gene_group" else "× not run"
+                    bad = [c for c, v in cells.items() if c != "tool" and (v["missing"] != "results" or v["text"] != expected_missing)]
                     if bad:
                         failures.append(f"{tag}: no parquet row but cells {bad} are not '× not run': {cells}")
                     if row["few"]:

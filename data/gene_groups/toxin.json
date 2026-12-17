@@ -1,0 +1,21 @@
+{
+  "url": "https://rest.uniprot.org/uniprotkb/stream?query=organism_id%3A9606+AND+reviewed%3Atrue+AND+keyword%3AKW-0800&format=tsv&fields=accession%2Cgene_primary%2Ckeywordid",
+  "headers": {
+    "Vary": "Accept, Accept-Encoding, X-UniProt-Release, X-API-Deployment-Date, User-Agent",
+    "Cache-Control": "public, max-age=43200",
+    "Content-Type": "text/plain;format=tsv",
+    "Access-Control-Allow-Credentials": "true",
+    "Access-Control-Expose-Headers": "Link, X-Total-Results, X-UniProt-Release, X-UniProt-Release-Date, X-API-Deployment-Date",
+    "X-API-Deployment-Date": "15-December-2026",
+    "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+    "Date": "Thu, 17 Dec 2026 14:55:39 GMT",
+    "Access-Control-Max-Age": "1728000",
+    "X-UniProt-Release": "2026_04",
+    "Access-Control-Allow-Origin": "*",
+    "Connection": "close",
+    "Access-Control-Allow-Methods": "GET, PUT, POST, DELETE, PATCH, OPTIONS",
+    "Access-Control-Allow-Headers": "DNT,Keep-Alive,User-Agent,X-Requested-With,If-Modified-Since,Cache-Control,Content-Type,Range,Authorization",
+    "Content-Length": "38",
+    "X-UniProt-Release-Date": "04-November-2026"
+  }
+}

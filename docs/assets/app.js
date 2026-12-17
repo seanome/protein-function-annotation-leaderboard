@@ -140,7 +140,7 @@
             pressed = state[row.id] === c.value;
           }
           grp.appendChild(
-            chip(c.empty ? c.label + " (not run)" : c.label, pressed, () => {
+            chip(c.empty ? c.label + (row.id === "gene_group" ? " (not scored)" : " (not run)") : c.label, pressed, () => {
               if (row.kind === "stratum") {
                 // The run cut the queries along one stratum axis at a time, so picking a
                 // value here clears every other stratum row.
@@ -151,7 +151,7 @@
                 state[row.id] = c.value;
                 // A stratum the new truth set does not have (a Swiss-Prot feature type under
                 // Pfam) would leave every row "not run"; go back to all proteins instead.
-                if (row.id === "truth" && !stratumExists(state.truth, state.axis, state.stratum)) {
+                if (row.id === "truth" && state.axis !== "gene_group" && !stratumExists(state.truth, state.axis, state.stratum)) {
                   state.axis = "all"; state.stratum = "all";
                 }
               }
@@ -326,13 +326,13 @@
     // Under 30 true instances one or two calls swing Fmax from 0 to 1: grey numbers.
     if (v.r && v.n != null && v.n < 30) { tr.classList.add("few"); tr.title = "fewer than 30 true instances"; }
     tr.appendChild(toolCell(v, lead ? nOthers : 0, open));
-    const why = v.r ? null : "not run";
+    const why = v.r ? null : (state.axis === "gene_group" ? "not scored" : "not run");
     const cwhy = v.r && !v.c ? (M.searched.includes(v.row.tool + "|" + v.row.setting + "|" + state.species) ? "not measured" : "not run") : why;
     for (const col of COLS.slice(1)) {
       if (v.na) { tr.appendChild(missingCell(col, "na", "not applicable")); continue; }
       if (col.weak) { tr.appendChild(weakCell(col, v.row.tool)); continue; }
       if (["fmax", "auprc", "iou", "n"].includes(col.id)) {
-        if (!v.r) { tr.appendChild(missingCell(col, "results", "not run")); continue; }
+        if (!v.r) { tr.appendChild(missingCell(col, "results", why)); continue; }
         if (col.id === "iou" && v.iou == null) {
           const td = document.createElement("td");
           td.className = "none " + (col.cls || "");
@@ -468,6 +468,9 @@
     if (floor && floor.fmax >= best.fmax) {
       box.dataset.floor = floor.row.tool + "|" + floor.row.setting;
       t += ` ${name(floor)}, which searches nothing, scores ${fmt3(floor.fmax)}: no search tool beats it here.`;
+    }
+    if (state.axis === "gene_group" && new Set(vals.filter(v => v.fmax != null).map(v => v.row.tool)).size === 1) {
+      t = `Only one tool has group scores. Best of its settings: ${name(best)}, Fmax ${fmt3(best.fmax)}.`;
     }
     box.innerHTML = t;
   }
@@ -903,6 +906,20 @@
     writeHash();
     if (rebuildFilters) renderFilters();
     describe();
+    const note = document.getElementById("gene-group-note");
+    if (note) {
+      note.textContent = "";
+      const groups = M.geneGroups;
+      if (state.axis === "gene_group" && groups) {
+        const g = groups.groups[state.stratum];
+        note.textContent = `${g.label}: ${g.n_queries} of ${groups.n_queries} queries; ` +
+          `${g.n_eligible} proteins with Pfam truth; ${g.n_instances} Pfam instances. ` +
+          (g.n_queries === 0 ? "No labelled proteins in this human query set; scores are unavailable, not zero. " :
+           "Scores are available for the December kmerseek pilot against mouse and zebrafish, Pfam only. ") +
+          "Other missing group scores mean not rescored, not a failed search. Costs remain whole-run estimates. " +
+          "Weak-hit columns retain their separate dark-set results. Membership uses reviewed UniProt keywords (2026_04).";
+      }
+    }
     if (page === "leaderboard") renderTable();
     if (page === "cost") renderPlot();
   }

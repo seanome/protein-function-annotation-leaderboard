@@ -78,10 +78,16 @@ alphabet-tables:
 taxonomy-index:
 	$(PY) scripts/organism/taxonomy.py --raw $(ORGANISM_RAW)
 
+gene-groups:
+	$(PY) scripts/build_gene_groups.py
+	$(PY) tests/test_gene_groups.py
+
 site:
 	$(PY) scripts/build_site.py --data data --out docs
 
 check:
+	$(PY) tests/test_gene_groups.py
+	$(PY) tests/check_gene_groups_ui.py
 	$(PY) scripts/claims.py --data data --check
 	$(PY) tests/check_claims.py
 	$(PY) scripts/failure_modes.py --check
