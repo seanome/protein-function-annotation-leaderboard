@@ -22,7 +22,8 @@ PRICES_NOTE = ("c7i.large $0.08925 per hour for 2 vCPU and g5.xlarge $1.006 per 
 
 def head(depth):
     up = "../" * depth
-    return (f'<script defer src="{up}assets/organism.js"></script>\n'
+    return (f'<script defer src="{up}assets/taxonomy.js"></script>\n'
+            f'<script defer src="{up}assets/organism.js"></script>\n'
             f'<script defer src="{up}assets/organism-page.js"></script>')
 
 
@@ -50,6 +51,8 @@ def build(data: Path, out: Path, bs) -> int:
     for f in (od / "web/names").glob("*.json"):
         shutil.copyfile(f, web / "names" / f.name)
 
+    shutil.copytree(od / "web/taxonomy", web / "taxonomy")
+
     recs = [json.loads(x) for x in (od / "lookups.jsonl").read_text().splitlines() if x.strip()]
     seen = {}
     for r in recs:
@@ -73,7 +76,7 @@ def build(data: Path, out: Path, bs) -> int:
     for rec, r in zip(recs, rendered):
         A, html_body = r["answer"], r["html"]
         name = f'{rec["common_name"]} ({rec["name"]})' if rec["common_name"] else rec["name"]
-        body = (f'<nav class="crumb" aria-label="Breadcrumb"><a href="../index.html">Your organism</a> › {bs.esc(name)}</nav>\n'
+        body = (f'<nav class="crumb" aria-label="Breadcrumb"><a href="../organism.html">Taxonomy</a> › {bs.esc(name)}</nav>\n'
                 + html_body + sources_html(S, src))
         rel = f'organism/{rec["slug"]}.html'
         (out / rel).write_text(bs.layout(f"{name}: which tools to run", "organism", body, src, depth=1,
@@ -82,8 +85,17 @@ def build(data: Path, out: Path, bs) -> int:
         bs.page_json(out, rel, src, {"lookups": rec, "answer": A})
         index_rows.append((name, rec["slug"], A))
 
-    (out / "index.html").write_text(page_search(bs, src))
-    bs.page_json(out, "index.html", src, {"prebuilt_species": len(recs),
+    taxonomy = json.loads((web / "taxonomy/manifest.json").read_text())
+    body = ('<p><a href="organism.html">Search the taxonomy</a></p>'
+            '<div id="taxonomy-browser" aria-live="polite"></div>'
+            f'<p>{taxonomy["taxa"]:,} taxa in {bs.esc(taxonomy["source"]["release"])}. '
+            'Annotation data covers a smaller set of species.</p>')
+    (out / "taxonomy.html").write_text(bs.layout("Browse taxonomy", "organism", body, src,
+        head='<script defer src="assets/taxonomy.js"></script>'))
+    bs.page_json(out, "taxonomy.html", src, {"taxonomy": taxonomy,
+        "note": "Taxon details are selected by taxid in the URL hash."})
+    (out / "organism.html").write_text(page_search(bs, src))
+    bs.page_json(out, "organism.html", src, {"prebuilt_species": len(recs),
                                           "pages": "organism/index.html.json lists them"})
     (pages / "live.html").write_text(page_live(bs, src))
     bs.page_json(out, "organism/live.html", src, {
@@ -117,25 +129,27 @@ def strata_ex(S):
 def page_search(bs, src):
     body = """
 <section class="hero" aria-labelledby="iwork">
-<h1 id="iwork"><label for="species">I work on</label></h1>
+<h1 id="iwork"><label for="species">Find a taxon</label></h1>
 <div class="combo">
-<input id="species" type="text" autocomplete="off" spellcheck="false" placeholder="a species or a common name, for example Pacific oyster"
+<input id="species" type="text" autocomplete="off" spellcheck="false" placeholder="A species, group, common name, or NCBI taxon ID"
   role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="suggest">
 <ul id="suggest" role="listbox" hidden></ul>
 <p id="suggest-status" class="small muted" aria-live="polite"></p>
 </div>
 </section>
 <section class="below">
-<p class="lede">Type the species you study. Its page gives three sentences and a command: which
-annotation tools to run on its proteins, in what order, and how much of its proteome no tool here
-will label.</p>
+<p class="lede">Search every taxon in the pinned NCBI Taxonomy snapshot, from broad groups to species and strains.
+Browse parents and children, then open annotation data for a species where available.</p>
+<p>Browse <a href="taxonomy.html#taxid=1">all taxa</a>,
+<a href="taxonomy.html#taxid=2864">dinoflagellates</a>, or
+<a href="taxonomy.html#taxid=28009">choanoflagellates</a>.</p>
 <p>Reference cases: <a href="organism/homo_sapiens.html">human</a>, <a href="organism/mus_musculus.html">mouse</a>,
 <a href="organism/saccharomyces_cerevisiae.html">baker's yeast</a>, <a href="organism/escherichia_coli.html">E. coli</a>,
 <a href="organism/arabidopsis_thaliana.html">thale cress (Arabidopsis)</a>. <a href="organism/index.html">All pre-built pages</a>.
 The <a href="leaderboard.html">leaderboard</a> has every tool and setting.</p>
 </section>
 """
-    return bs.layout("Which annotation tools to run on your organism", "organism", body, src, depth=0,
+    return bs.layout("Search NCBI Taxonomy", "organism", body, src, depth=0,
                      head=head(0),
                      description="Type a species and get the annotation tools to run on its proteins, "
                                  "read from measured results.").replace(
@@ -143,7 +157,7 @@ The <a href="leaderboard.html">leaderboard</a> has every tool and setting.</p>
 
 
 def page_live(bs, src):
-    body = """<nav class="crumb" aria-label="Breadcrumb"><a href="../index.html">Your organism</a> › built in this browser</nav>
+    body = """<nav class="crumb" aria-label="Breadcrumb"><a href="../organism.html">Taxonomy</a> › built in this browser</nav>
 <p id="progress" class="small muted" aria-live="polite">Looking up…</p>
 <div id="answer"></div>
 <p class="small"><a id="json-link" hidden>This answer as JSON</a></p>
@@ -156,10 +170,10 @@ def page_live(bs, src):
 
 def page_list(bs, src, rows):
     items = "".join(f'<li><a href="{s}.html">{bs.esc(n)}</a></li>' for n, s, _ in sorted(rows, key=lambda x: x[0].lower()))
-    body = f"""<nav class="crumb" aria-label="Breadcrumb"><a href="../index.html">Your organism</a> › all pre-built pages</nav>
+    body = f"""<nav class="crumb" aria-label="Breadcrumb"><a href="../organism.html">Taxonomy</a> › all pre-built pages</nav>
 <h1>All pre-built organism pages</h1>
 <p class="lede">{len(rows):,} species: every species on the Earth BioGenome Project target list that has a UniProt
 reference proteome, and the five reference cases. Any other species is built in the browser from the box on
-<a href="../index.html">the first page</a>.</p>
+<a href="../organism.html">the first page</a>.</p>
 <ul class="splist">{items}</ul>"""
     return bs.layout("All pre-built organism pages", "organism", body, src, depth=1)

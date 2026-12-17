@@ -471,7 +471,7 @@ def mark_empty(rows: list[dict], res: pl.DataFrame) -> list[dict]:
 
 
 # The site's pages in reading order. The last two sit under "More" in the header.
-NAV = [("index.html", "Your organism", "organism"), ("leaderboard.html", "Leaderboard", "leaderboard"), ("tools/index.html", "Tool cards", "tools"),
+NAV = [("index.html", "Leaderboard", "leaderboard"), ("organism.html", "Taxonomy", "organism"), ("tools/index.html", "Tool cards", "tools"),
        ("cost.html", "Compare two columns", "cost"), ("explainers.html", "How the scores work", "explainers"),
        ("pileup.html", "Region pile-up", "pileup"), ("methods.html", "Methods", "methods"), ("why.html", "Why this project", "why")]
 NAV_MORE = [("failure-modes.html", "Known failure modes", "failure-modes"), ("alphabets.html", "Reduced alphabets", "alphabets"), ("scope40.html", "SCOPe40 ranking", "scope40"), ("known-cases.html", "Known cases", "known-cases"),
@@ -1173,6 +1173,7 @@ def page_leaderboard(meta_json: str, src: dict, n_queries: int, tools_used: set[
 <h1>{SITE}</h1>
 <p class="lede">Which tool puts the known domains and features of human proteins in the right
 place, and what does it cost?</p>
+{tested}
 <p class="verdict" id="verdict" aria-live="polite"></p>
 <details class="choices" id="choices">
 <summary><span class="choices-label">Change what is ranked</span>
@@ -1235,7 +1236,6 @@ opposite orders, because AUPRC pools every call of every protein while Fmax aver
 protein. A domain reported many times counts against both. Dedup merges those copies; for phmmer against zebrafish (Pfam) it moves Fmax from
 {dd['raw_fmax']:.3f} to {dd['dedup_fmax']:.3f} and AUPRC from {dd['raw_auprc']:.3f} to
 {dd['dedup_auprc']:.3f}. Definitions: <a href="methods.html#dedup">Methods</a>.</p></details>
-{tested}
 {figs}
 <script type="application/json" id="lb-data">{meta_json}</script>
 <script src="assets/app.js"></script>
@@ -3629,6 +3629,7 @@ def main() -> None:
     (out / "leaderboard.html").write_text(page_leaderboard(payload, src, n_q, tools_used | base_used, dd, tested,
                                                      leaderboard_figures(res, pf.get("upset", "")),
                                                      best_hit.section(bh, src)))
+    (out / "index.html").write_text((out / "leaderboard.html").read_text())
     if pf:
         (out / "data" / "upset.json").write_text(json.dumps(pf["upset_json"], separators=(",", ":")))
         (out / "proteins.html").write_text(page_proteins(src, pf["map"]))
@@ -3782,6 +3783,10 @@ def main() -> None:
 
     # Every page also as JSON at its path plus .json.
     page_json(out, "leaderboard.html", src, {"note": "The table is drawn from these rows: results keyed "
+              "truth|calls|species|stratum_axis|stratum, then tool|setting -> [fmax, auprc, median_iou_tp, "
+              "n_truth_instances, n_tp_calls]; compute keyed tool|setting|species.", **full,
+              "prices": {"r_cpu": R_CPU, "r_gpu": R_GPU, "source": PRICE_PAGE, "price_file": PRICE_FILE}})
+    page_json(out, "index.html", src, {"note": "The table is drawn from these rows: results keyed "
               "truth|calls|species|stratum_axis|stratum, then tool|setting -> [fmax, auprc, median_iou_tp, "
               "n_truth_instances, n_tp_calls]; compute keyed tool|setting|species.", **full,
               "prices": {"r_cpu": R_CPU, "r_gpu": R_GPU, "source": PRICE_PAGE, "price_file": PRICE_FILE}})

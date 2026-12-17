@@ -12,19 +12,20 @@
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <script defer src="../assets/terms.js"></script>
 <script defer src="../assets/nav.js"></script>
+<script defer src="../assets/taxonomy.js"></script>
 <script defer src="../assets/organism.js"></script>
 <script defer src="../assets/organism-page.js"></script>
 </head>
 <body data-page="organism">
 <header class="site"><div class="wrap">
 <a class="brand" href="../index.html">Protein annotation leaderboard</a>
-<nav class="site" aria-label="Pages"><a href="../index.html" aria-current="page">Your organism</a><a href="../leaderboard.html" data-keep-filters>Leaderboard</a><a href="../tools/index.html">Tool cards</a><a href="../cost.html" data-keep-filters>Compare two columns</a><a href="../explainers.html">How the scores work</a><a href="../pileup.html">Region pile-up</a><a href="../methods.html">Methods</a><a href="../why.html">Why this project</a><details class="navmore"><summary>More</summary>
+<nav class="site" aria-label="Pages"><a href="../index.html" data-keep-filters>Leaderboard</a><a href="../organism.html" aria-current="page">Taxonomy</a><a href="../tools/index.html">Tool cards</a><a href="../cost.html" data-keep-filters>Compare two columns</a><a href="../explainers.html">How the scores work</a><a href="../pileup.html">Region pile-up</a><a href="../methods.html">Methods</a><a href="../why.html">Why this project</a><details class="navmore"><summary>More</summary>
 <div class="navpop"><a href="../failure-modes.html">Known failure modes</a><a href="../alphabets.html">Reduced alphabets</a><a href="../scope40.html">SCOPe40 ranking</a><a href="../known-cases.html">Known cases</a><a href="../proteins.html">Protein map</a><a href="../claims.html">Claims</a><a href="../coverage.html">Coverage</a><a href="../contribute/index.html">Contribute</a></div></details></nav>
-<details class="navmenu"><summary aria-label="Pages: Your organism">Your organism</summary>
-<div class="navpop"><a href="../index.html" aria-current="page">Your organism</a><a href="../leaderboard.html" data-keep-filters>Leaderboard</a><a href="../tools/index.html">Tool cards</a><a href="../cost.html" data-keep-filters>Compare two columns</a><a href="../explainers.html">How the scores work</a><a href="../pileup.html">Region pile-up</a><a href="../methods.html">Methods</a><a href="../why.html">Why this project</a><a href="../failure-modes.html">Known failure modes</a><a href="../alphabets.html">Reduced alphabets</a><a href="../scope40.html">SCOPe40 ranking</a><a href="../known-cases.html">Known cases</a><a href="../proteins.html">Protein map</a><a href="../claims.html">Claims</a><a href="../coverage.html">Coverage</a><a href="../contribute/index.html">Contribute</a></div></details>
+<details class="navmenu"><summary aria-label="Pages: Taxonomy">Taxonomy</summary>
+<div class="navpop"><a href="../index.html" data-keep-filters>Leaderboard</a><a href="../organism.html" aria-current="page">Taxonomy</a><a href="../tools/index.html">Tool cards</a><a href="../cost.html" data-keep-filters>Compare two columns</a><a href="../explainers.html">How the scores work</a><a href="../pileup.html">Region pile-up</a><a href="../methods.html">Methods</a><a href="../why.html">Why this project</a><a href="../failure-modes.html">Known failure modes</a><a href="../alphabets.html">Reduced alphabets</a><a href="../scope40.html">SCOPe40 ranking</a><a href="../known-cases.html">Known cases</a><a href="../proteins.html">Protein map</a><a href="../claims.html">Claims</a><a href="../coverage.html">Coverage</a><a href="../contribute/index.html">Contribute</a></div></details>
 </div></header>
 <main class="wrap" data-page="organism">
-<nav class="crumb" aria-label="Breadcrumb"><a href="../index.html">Your organism</a> › potato (Solanum tuberosum)</nav>
+<nav class="crumb" aria-label="Breadcrumb"><a href="../organism.html">Taxonomy</a> › potato (Solanum tuberosum)</nav>
 <h1>potato (Solanum tuberosum)</h1>
 <p class="lede three">The closest species with at least 100 curator-checked (Swiss-Prot) proteins is tomato (Solanum lycopersicum); the two lineages split 6 million years ago (Mya). In human proteins searched against a species that far away (chimpanzee, 6 Mya), the three tools with the best Fmax (the balance of finding domains and being right) were kmerseek 0.3.1; HH-suite (hhsearch); MMseqs2, three rounds, and kmerseek 0.3.1 found 37% of the known Pfam domains. In the measured organism closest to this one, human (Homo sapiens), 15% of proteins had no hit from any sequence tool, so expect a share like that to stay without a label.</p>
 <div class="cmdrow"><button type="button" class="copy" data-copy="cmd-all">Copy command</button> <span class="small muted">downloads this species' proteins and Swiss-Prot, runs nf-core/proteinannotator 1.1.0, then the three tools; needs a Unix computer with curl, Nextflow and Docker</span></div>

@@ -87,6 +87,106 @@
    "text": "Includes kmerseek 0.6.0-rc1 pilot: Pfam, mouse and zebrafish, December 15, 2026. Core-hours are averaged over those two targets."
   },
   {
+   "tag": "figcaption",
+   "text": "Figure 1. What was tested, in five steps."
+  },
+  {
+   "tag": "summary",
+   "text": "998 human proteins, 10 tools, 15 relatives"
+  },
+  {
+   "tag": "p",
+   "text": "a protein a known domain or feature (an annotation) a call: where a tool says that annotation is colour: what a tool compares, named in step 2"
+  },
+  {
+   "tag": "p",
+   "text": "1 998 human proteins"
+  },
+  {
+   "tag": "p",
+   "text": "The queries. 964 are encoded on chromosome 6; the other 34 are immune proteins."
+  },
+  {
+   "tag": "p",
+   "text": "2 searched by 10 tools at 27 settings"
+  },
+  {
+   "tag": "li",
+   "text": "phmmer, MMseqs2:aligns amino-acid letters"
+  },
+  {
+   "tag": "li",
+   "text": "jackhmmer, MMseqs2, three rounds, HH-suite (hhsearch):searches with a profile: the amino acids seen at each position"
+  },
+  {
+   "tag": "li",
+   "text": "Foldseek, ProstT5 + Foldseek:aligns 3-D shape letters (3Di) together with amino acids"
+  },
+  {
+   "tag": "li",
+   "text": "kmerseek 0.3.1 (15 settings), kmerseek 0.6.0-rc1 (pilot) (4 settings):counts shared k-mers, in the 20 amino acids or a reduced alphabet"
+  },
+  {
+   "tag": "li",
+   "text": "hmmscan with Pfam:scans curated Pfam family models"
+  },
+  {
+   "tag": "p",
+   "text": "3 against 15 relatives, one at a time"
+  },
+  {
+   "tag": "li",
+   "text": "6 mammals"
+  },
+  {
+   "tag": "li",
+   "text": "3 other vertebrates"
+  },
+  {
+   "tag": "li",
+   "text": "3 invertebrates"
+  },
+  {
+   "tag": "li",
+   "text": "baker's yeast"
+  },
+  {
+   "tag": "li",
+   "text": "thale cress (Arabidopsis)"
+  },
+  {
+   "tag": "li",
+   "text": "E. coli"
+  },
+  {
+   "tag": "p",
+   "text": "Each search is against the proteome of one relative. The relatives' lines split from ours 6 million years ago (Mya) for chimpanzee, up to 1,516 Mya for thale cress (Arabidopsis). Foldseek was run against 10 of the 15. kmerseek 0.6.0-rc1 (pilot) was run against 2 of the 15. hmmscan with Pfam searches no relative; it scans Pfam's family models."
+  },
+  {
+   "tag": "p",
+   "text": "4 the relative's annotation is copied"
+  },
+  {
+   "tag": "p",
+   "text": "When a tool matches a stretch of a human protein to at least half of an annotation on the relative's protein, that stretch becomes a call with the annotation's name."
+  },
+  {
+   "tag": "p",
+   "text": "5 calls are graded, searches are timed"
+  },
+  {
+   "tag": "p",
+   "text": "A call is correct when the human protein has that annotation and the two overlap: residues they share ÷ residues either covers, at least 0.5. A call on a single-residue site is correct when it covers the residue."
+  },
+  {
+   "tag": "li",
+   "text": "Graded against 3 sets of known annotations (truth sets): Pfam, Pfam-N, Swiss-Prot features. hmmscan with Pfam is graded against Pfam only. kmerseek 0.6.0-rc1 (pilot) is graded against Pfam only. Scores: Fmax, AUPRC, median IoU."
+  },
+  {
+   "tag": "li",
+   "text": "Cost of each search: CPU-hours and peak memory. ProstT5 + Foldseek also uses GPU-hours, to predict 3Di letters before its search."
+  },
+  {
    "tag": "summary",
    "text": "Change what is ranked"
   },
@@ -345,106 +445,6 @@
   {
    "tag": "p",
    "text": "Fmax is the score at the single best cutoff on the tool's own score, protein by protein: use it when you will keep every call above one cutoff. AUPRC sums precision over every cutoff, counting each call: use it when you will rank calls and read down the list. The two can rank tools in opposite orders, because AUPRC pools every call of every protein while Fmax averages protein by protein. A domain reported many times counts against both. Dedup merges those copies; for phmmer against zebrafish (Pfam) it moves Fmax from 0.333 to 0.457 and AUPRC from 0.029 to 0.111. Definitions: Methods."
-  },
-  {
-   "tag": "figcaption",
-   "text": "Figure 1. What was tested, in five steps."
-  },
-  {
-   "tag": "summary",
-   "text": "998 human proteins, 10 tools, 15 relatives"
-  },
-  {
-   "tag": "p",
-   "text": "a protein a known domain or feature (an annotation) a call: where a tool says that annotation is colour: what a tool compares, named in step 2"
-  },
-  {
-   "tag": "p",
-   "text": "1 998 human proteins"
-  },
-  {
-   "tag": "p",
-   "text": "The queries. 964 are encoded on chromosome 6; the other 34 are immune proteins."
-  },
-  {
-   "tag": "p",
-   "text": "2 searched by 10 tools at 27 settings"
-  },
-  {
-   "tag": "li",
-   "text": "phmmer, MMseqs2:aligns amino-acid letters"
-  },
-  {
-   "tag": "li",
-   "text": "jackhmmer, MMseqs2, three rounds, HH-suite (hhsearch):searches with a profile: the amino acids seen at each position"
-  },
-  {
-   "tag": "li",
-   "text": "Foldseek, ProstT5 + Foldseek:aligns 3-D shape letters (3Di) together with amino acids"
-  },
-  {
-   "tag": "li",
-   "text": "kmerseek 0.3.1 (15 settings), kmerseek 0.6.0-rc1 (pilot) (4 settings):counts shared k-mers, in the 20 amino acids or a reduced alphabet"
-  },
-  {
-   "tag": "li",
-   "text": "hmmscan with Pfam:scans curated Pfam family models"
-  },
-  {
-   "tag": "p",
-   "text": "3 against 15 relatives, one at a time"
-  },
-  {
-   "tag": "li",
-   "text": "6 mammals"
-  },
-  {
-   "tag": "li",
-   "text": "3 other vertebrates"
-  },
-  {
-   "tag": "li",
-   "text": "3 invertebrates"
-  },
-  {
-   "tag": "li",
-   "text": "baker's yeast"
-  },
-  {
-   "tag": "li",
-   "text": "thale cress (Arabidopsis)"
-  },
-  {
-   "tag": "li",
-   "text": "E. coli"
-  },
-  {
-   "tag": "p",
-   "text": "Each search is against the proteome of one relative. The relatives' lines split from ours 6 million years ago (Mya) for chimpanzee, up to 1,516 Mya for thale cress (Arabidopsis). Foldseek was run against 10 of the 15. kmerseek 0.6.0-rc1 (pilot) was run against 2 of the 15. hmmscan with Pfam searches no relative; it scans Pfam's family models."
-  },
-  {
-   "tag": "p",
-   "text": "4 the relative's annotation is copied"
-  },
-  {
-   "tag": "p",
-   "text": "When a tool matches a stretch of a human protein to at least half of an annotation on the relative's protein, that stretch becomes a call with the annotation's name."
-  },
-  {
-   "tag": "p",
-   "text": "5 calls are graded, searches are timed"
-  },
-  {
-   "tag": "p",
-   "text": "A call is correct when the human protein has that annotation and the two overlap: residues they share ÷ residues either covers, at least 0.5. A call on a single-residue site is correct when it covers the residue."
-  },
-  {
-   "tag": "li",
-   "text": "Graded against 3 sets of known annotations (truth sets): Pfam, Pfam-N, Swiss-Prot features. hmmscan with Pfam is graded against Pfam only. kmerseek 0.6.0-rc1 (pilot) is graded against Pfam only. Scores: Fmax, AUPRC, median IoU."
-  },
-  {
-   "tag": "li",
-   "text": "Cost of each search: CPU-hours and peak memory. ProstT5 + Foldseek also uses GPU-hours, to predict 3Di letters before its search."
   },
   {
    "tag": "h2",
