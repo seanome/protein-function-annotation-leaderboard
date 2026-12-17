@@ -10,8 +10,8 @@
   "sha256": {
    "results.parquet": "03cb81a169384868f2d51dd7f55839f47c771e515d0a4a83f81334c3ad6bdc74",
    "compute.parquet": "163c5b93ac32be77d95998462cf31f3fd7d25329bb1f93c194d2508fa34e4a2c",
-   "coverage.md": "c10b26730d8dc44b16120bd2f6ee87eb8ed0db3efa40398b339ddac0b0cb7781",
-   "provenance.json": "f3c1a6a041dfce45921570131a10f999f3de49f7aaf384af32226589531be780",
+   "coverage.md": "cc1b2273680bd4c39806525bcade5c816506ce70ca1b0a7b5dbad137836d77e2",
+   "provenance.json": "c6061c1f1cc51ce18225a4c9bf9588c9b98f68f8a210e00302d84d7cf5292491",
    "inventory.md": "24402a32a0b75a1103fa3f9275e9191d2dfaa198075d93f12a0a11b94aea5e1c",
    "pileup/regions.parquet": "e97701d2fcb601babe25c7d5c6c82760ea19e460e9bc1d555fe5f8f69cb4d6d8",
    "pileup/calls.parquet": "41bc1f6db7bf54f00370b11db2ffed61031d90a42895aa1697be26fc449ea958",
@@ -25,7 +25,13 @@
    "best_hit/cards/diamond_besthit.ultra-sensitive.json": "ba5121d09f559360f17c2518ccfe5f441507a3ffc66aa74b76087671ea3dea43",
    "best_hit/cards/mmseqs2_besthit.s7.5.json": "a8437d4451f07dae114eb47eb96160fb0901344c09ac4ad69d331371a5718db6",
    "best_hit/fmax_best_hit_vs_qfo_relatives_midi_plus.png": "7e52633f4c40cf7d65fd59f126fa03ac6946fc863ec4f2af23fe2fdd0d9588d9",
-   "best_hit/median_iou_best_hit_vs_qfo_relatives_midi_plus.png": "1ff5271264ae492e34f6fbe1e4222fbce67f75093b9b879267d8082020101948"
+   "best_hit/median_iou_best_hit_vs_qfo_relatives_midi_plus.png": "1ff5271264ae492e34f6fbe1e4222fbce67f75093b9b879267d8082020101948",
+   "query_strata/query_strata.tsv": "90cac50229e65df8bda83a26dd256e28e6461b4aa9655391cfaf7ab3d1954024",
+   "query_strata/query_nearest_hits.tsv": "d4ceb1e7a762820fea492cc3a01c810293cf910d2e9a9c51d131a111e3a3862b",
+   "query_strata/busco_summary.json": "16475186c75d9e4bab2dfe060d77f39127a93be7f3590fb16adc2474b07f9736",
+   "query_strata/commands.sh": "62a48445c2a07a927e44c2704c85f505c4d337aa608fb17aa8b6cebab42e55a4",
+   "query_strata/RULES.md": "da15ff78a41ca8a43a64a5cf0cf738569776f274b938be776218923490a44bae",
+   "query_strata/provenance.json": "136f4e6d55028117591cd069e83b63ae543687f0f758630f846e3d703aa4cb0b"
   },
   "pileup_commit": "39d81ec90815cacbf3744199d1fa8e99ab28c6f4",
   "supplements": [
@@ -45,7 +51,8 @@
   ],
   "nosearch_commit": "5b644dc8195cba4535d06d59c6b15748a30874b0",
   "nosearch_path": "results/leaderboard",
-  "besthit_commit": "f0802ebe12a15d752580798f37a32c0033d6a81a"
+  "besthit_commit": "f0802ebe12a15d752580798f37a32c0033d6a81a",
+  "query_strata_commit": "275e195e230a2a808881d320b036365af41beee9"
  },
  "text": [
   {
@@ -93,6 +100,38 @@
    "text": "region length"
   },
   {
+   "tag": "th",
+   "text": "nearest_identity"
+  },
+  {
+   "tag": "th",
+   "text": "membrane"
+  },
+  {
+   "tag": "th",
+   "text": "low_complexity"
+  },
+  {
+   "tag": "th",
+   "text": "protein_length"
+  },
+  {
+   "tag": "th",
+   "text": "region_length"
+  },
+  {
+   "tag": "th",
+   "text": "family_superkingdoms"
+  },
+  {
+   "tag": "th",
+   "text": "family_phyla"
+  },
+  {
+   "tag": "th",
+   "text": "busco"
+  },
+  {
    "tag": "td",
    "text": "phmmer"
   },
@@ -115,6 +154,38 @@
   {
    "tag": "td",
    "text": "1,133,694"
+  },
+  {
+   "tag": "td",
+   "text": "×"
+  },
+  {
+   "tag": "td",
+   "text": "×"
+  },
+  {
+   "tag": "td",
+   "text": "×"
+  },
+  {
+   "tag": "td",
+   "text": "×"
+  },
+  {
+   "tag": "td",
+   "text": "×"
+  },
+  {
+   "tag": "td",
+   "text": "×"
+  },
+  {
+   "tag": "td",
+   "text": "×"
+  },
+  {
+   "tag": "td",
+   "text": "×"
   },
   {
    "tag": "td",
@@ -142,6 +213,38 @@
   },
   {
    "tag": "td",
+   "text": "×"
+  },
+  {
+   "tag": "td",
+   "text": "×"
+  },
+  {
+   "tag": "td",
+   "text": "×"
+  },
+  {
+   "tag": "td",
+   "text": "×"
+  },
+  {
+   "tag": "td",
+   "text": "×"
+  },
+  {
+   "tag": "td",
+   "text": "×"
+  },
+  {
+   "tag": "td",
+   "text": "×"
+  },
+  {
+   "tag": "td",
+   "text": "×"
+  },
+  {
+   "tag": "td",
    "text": "jackhmmer"
   },
   {
@@ -163,6 +266,38 @@
   {
    "tag": "td",
    "text": "1,133,694"
+  },
+  {
+   "tag": "td",
+   "text": "×"
+  },
+  {
+   "tag": "td",
+   "text": "×"
+  },
+  {
+   "tag": "td",
+   "text": "×"
+  },
+  {
+   "tag": "td",
+   "text": "×"
+  },
+  {
+   "tag": "td",
+   "text": "×"
+  },
+  {
+   "tag": "td",
+   "text": "×"
+  },
+  {
+   "tag": "td",
+   "text": "×"
+  },
+  {
+   "tag": "td",
+   "text": "×"
   },
   {
    "tag": "td",
@@ -190,6 +325,38 @@
   },
   {
    "tag": "td",
+   "text": "×"
+  },
+  {
+   "tag": "td",
+   "text": "×"
+  },
+  {
+   "tag": "td",
+   "text": "×"
+  },
+  {
+   "tag": "td",
+   "text": "×"
+  },
+  {
+   "tag": "td",
+   "text": "×"
+  },
+  {
+   "tag": "td",
+   "text": "×"
+  },
+  {
+   "tag": "td",
+   "text": "×"
+  },
+  {
+   "tag": "td",
+   "text": "×"
+  },
+  {
+   "tag": "td",
    "text": "HH-suite (hhsearch)"
   },
   {
@@ -211,6 +378,38 @@
   {
    "tag": "td",
    "text": "1,133,694"
+  },
+  {
+   "tag": "td",
+   "text": "×"
+  },
+  {
+   "tag": "td",
+   "text": "×"
+  },
+  {
+   "tag": "td",
+   "text": "×"
+  },
+  {
+   "tag": "td",
+   "text": "×"
+  },
+  {
+   "tag": "td",
+   "text": "×"
+  },
+  {
+   "tag": "td",
+   "text": "×"
+  },
+  {
+   "tag": "td",
+   "text": "×"
+  },
+  {
+   "tag": "td",
+   "text": "×"
   },
   {
    "tag": "td",
@@ -238,6 +437,38 @@
   },
   {
    "tag": "td",
+   "text": "×"
+  },
+  {
+   "tag": "td",
+   "text": "×"
+  },
+  {
+   "tag": "td",
+   "text": "×"
+  },
+  {
+   "tag": "td",
+   "text": "×"
+  },
+  {
+   "tag": "td",
+   "text": "×"
+  },
+  {
+   "tag": "td",
+   "text": "×"
+  },
+  {
+   "tag": "td",
+   "text": "×"
+  },
+  {
+   "tag": "td",
+   "text": "×"
+  },
+  {
+   "tag": "td",
    "text": "ProstT5 + Foldseek"
   },
   {
@@ -259,6 +490,38 @@
   {
    "tag": "td",
    "text": "1,133,694"
+  },
+  {
+   "tag": "td",
+   "text": "×"
+  },
+  {
+   "tag": "td",
+   "text": "×"
+  },
+  {
+   "tag": "td",
+   "text": "×"
+  },
+  {
+   "tag": "td",
+   "text": "×"
+  },
+  {
+   "tag": "td",
+   "text": "×"
+  },
+  {
+   "tag": "td",
+   "text": "×"
+  },
+  {
+   "tag": "td",
+   "text": "×"
+  },
+  {
+   "tag": "td",
+   "text": "×"
   },
   {
    "tag": "td",
@@ -286,6 +549,38 @@
   },
   {
    "tag": "td",
+   "text": "×"
+  },
+  {
+   "tag": "td",
+   "text": "×"
+  },
+  {
+   "tag": "td",
+   "text": "×"
+  },
+  {
+   "tag": "td",
+   "text": "×"
+  },
+  {
+   "tag": "td",
+   "text": "×"
+  },
+  {
+   "tag": "td",
+   "text": "×"
+  },
+  {
+   "tag": "td",
+   "text": "×"
+  },
+  {
+   "tag": "td",
+   "text": "×"
+  },
+  {
+   "tag": "td",
    "text": "hmmscan with Pfam"
   },
   {
@@ -307,6 +602,38 @@
   {
    "tag": "td",
    "text": "8,793"
+  },
+  {
+   "tag": "td",
+   "text": "×"
+  },
+  {
+   "tag": "td",
+   "text": "×"
+  },
+  {
+   "tag": "td",
+   "text": "×"
+  },
+  {
+   "tag": "td",
+   "text": "×"
+  },
+  {
+   "tag": "td",
+   "text": "×"
+  },
+  {
+   "tag": "td",
+   "text": "×"
+  },
+  {
+   "tag": "td",
+   "text": "×"
+  },
+  {
+   "tag": "td",
+   "text": "×"
   },
   {
    "tag": "td",
@@ -334,11 +661,75 @@
   },
   {
    "tag": "td",
+   "text": "×"
+  },
+  {
+   "tag": "td",
+   "text": "×"
+  },
+  {
+   "tag": "td",
+   "text": "×"
+  },
+  {
+   "tag": "td",
+   "text": "×"
+  },
+  {
+   "tag": "td",
+   "text": "×"
+  },
+  {
+   "tag": "td",
+   "text": "×"
+  },
+  {
+   "tag": "td",
+   "text": "×"
+  },
+  {
+   "tag": "td",
+   "text": "×"
+  },
+  {
+   "tag": "td",
    "text": "MMseqs2, search mode not recorded (no card)"
   },
   {
    "tag": "td",
    "text": "171,383"
+  },
+  {
+   "tag": "td",
+   "text": "×"
+  },
+  {
+   "tag": "td",
+   "text": "×"
+  },
+  {
+   "tag": "td",
+   "text": "×"
+  },
+  {
+   "tag": "td",
+   "text": "×"
+  },
+  {
+   "tag": "td",
+   "text": "×"
+  },
+  {
+   "tag": "td",
+   "text": "×"
+  },
+  {
+   "tag": "td",
+   "text": "×"
+  },
+  {
+   "tag": "td",
+   "text": "×"
   },
   {
    "tag": "td",
@@ -379,6 +770,38 @@
   {
    "tag": "td",
    "text": "590,559"
+  },
+  {
+   "tag": "td",
+   "text": "×"
+  },
+  {
+   "tag": "td",
+   "text": "×"
+  },
+  {
+   "tag": "td",
+   "text": "×"
+  },
+  {
+   "tag": "td",
+   "text": "×"
+  },
+  {
+   "tag": "td",
+   "text": "×"
+  },
+  {
+   "tag": "td",
+   "text": "×"
+  },
+  {
+   "tag": "td",
+   "text": "×"
+  },
+  {
+   "tag": "td",
+   "text": "×"
   },
   {
    "tag": "figcaption",
@@ -1062,7 +1485,7 @@
   },
   {
    "tag": "p",
-   "text": "111 squares are filled, 81 are not run and 12 do not apply. Where each experiment's output came from, and which outputs were left out and why: inventory.md (copied with the tables)."
+   "text": "111 squares are filled, 177 are not run and 12 do not apply. Where each experiment's output came from, and which outputs were left out and why: inventory.md (copied with the tables)."
   },
   {
    "tag": "h2",
@@ -1123,7 +1546,15 @@
    "identity",
    "plddt",
    "feature_type",
-   "feature_length_bin"
+   "feature_length_bin",
+   "nearest_identity",
+   "membrane",
+   "low_complexity",
+   "protein_length",
+   "region_length",
+   "family_superkingdoms",
+   "family_phyla",
+   "busco"
   ],
   "rows": [
    {
@@ -1133,7 +1564,15 @@
      "target species": false,
      "identity": false,
      "plddt": false,
-     "feature_type": false
+     "feature_type": false,
+     "feature_length_bin": false,
+     "nearest_identity": false,
+     "membrane": false,
+     "low_complexity": false,
+     "protein_length": false,
+     "region_length": false,
+     "family_superkingdoms": false,
+     "family_phyla": false
     }
    },
    {
@@ -1143,7 +1582,15 @@
      "target species": false,
      "identity": false,
      "plddt": false,
-     "feature_type": false
+     "feature_type": false,
+     "feature_length_bin": false,
+     "nearest_identity": false,
+     "membrane": false,
+     "low_complexity": false,
+     "protein_length": false,
+     "region_length": false,
+     "family_superkingdoms": false,
+     "family_phyla": false
     }
    },
    {
@@ -1153,7 +1600,15 @@
      "target species": false,
      "identity": false,
      "plddt": false,
-     "feature_type": false
+     "feature_type": false,
+     "feature_length_bin": false,
+     "nearest_identity": false,
+     "membrane": false,
+     "low_complexity": false,
+     "protein_length": false,
+     "region_length": false,
+     "family_superkingdoms": false,
+     "family_phyla": false
     }
    },
    {
@@ -1163,7 +1618,15 @@
      "target species": false,
      "identity": false,
      "plddt": false,
-     "feature_type": false
+     "feature_type": false,
+     "feature_length_bin": false,
+     "nearest_identity": false,
+     "membrane": false,
+     "low_complexity": false,
+     "protein_length": false,
+     "region_length": false,
+     "family_superkingdoms": false,
+     "family_phyla": false
     }
    },
    {
@@ -1173,7 +1636,15 @@
      "target species": false,
      "identity": false,
      "plddt": false,
-     "feature_type": false
+     "feature_type": false,
+     "feature_length_bin": false,
+     "nearest_identity": false,
+     "membrane": false,
+     "low_complexity": false,
+     "protein_length": false,
+     "region_length": false,
+     "family_superkingdoms": false,
+     "family_phyla": false
     }
    },
    {
@@ -1183,7 +1654,15 @@
      "target species": false,
      "identity": false,
      "plddt": false,
-     "feature_type": false
+     "feature_type": false,
+     "feature_length_bin": false,
+     "nearest_identity": false,
+     "membrane": false,
+     "low_complexity": false,
+     "protein_length": false,
+     "region_length": false,
+     "family_superkingdoms": false,
+     "family_phyla": false
     }
    },
    {
@@ -1193,7 +1672,15 @@
      "target species": false,
      "identity": false,
      "plddt": false,
-     "feature_type": false
+     "feature_type": false,
+     "feature_length_bin": false,
+     "nearest_identity": false,
+     "membrane": false,
+     "low_complexity": false,
+     "protein_length": false,
+     "region_length": false,
+     "family_superkingdoms": false,
+     "family_phyla": false
     }
    },
    {
@@ -1203,7 +1690,15 @@
      "target species": false,
      "identity": false,
      "plddt": false,
-     "feature_type": false
+     "feature_type": false,
+     "feature_length_bin": false,
+     "nearest_identity": false,
+     "membrane": false,
+     "low_complexity": false,
+     "protein_length": false,
+     "region_length": false,
+     "family_superkingdoms": false,
+     "family_phyla": false
     }
    },
    {
@@ -1213,7 +1708,15 @@
      "target species": false,
      "identity": false,
      "plddt": false,
-     "feature_type": false
+     "feature_type": false,
+     "feature_length_bin": false,
+     "nearest_identity": false,
+     "membrane": false,
+     "low_complexity": false,
+     "protein_length": false,
+     "region_length": false,
+     "family_superkingdoms": false,
+     "family_phyla": false
     }
    },
    {
@@ -1223,7 +1726,15 @@
      "target species": false,
      "identity": false,
      "plddt": false,
-     "feature_type": false
+     "feature_type": false,
+     "feature_length_bin": false,
+     "nearest_identity": false,
+     "membrane": false,
+     "low_complexity": false,
+     "protein_length": false,
+     "region_length": false,
+     "family_superkingdoms": false,
+     "family_phyla": false
     }
    },
    {
@@ -1233,7 +1744,15 @@
      "target species": false,
      "identity": false,
      "plddt": false,
-     "feature_type": false
+     "feature_type": false,
+     "feature_length_bin": false,
+     "nearest_identity": false,
+     "membrane": false,
+     "low_complexity": false,
+     "protein_length": false,
+     "region_length": false,
+     "family_superkingdoms": false,
+     "family_phyla": false
     }
    },
    {
@@ -1243,7 +1762,15 @@
      "target species": false,
      "identity": false,
      "plddt": false,
-     "feature_type": false
+     "feature_type": false,
+     "feature_length_bin": false,
+     "nearest_identity": false,
+     "membrane": false,
+     "low_complexity": false,
+     "protein_length": false,
+     "region_length": false,
+     "family_superkingdoms": false,
+     "family_phyla": false
     }
    }
   ]

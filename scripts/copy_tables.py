@@ -40,6 +40,12 @@ def best_hit_dest(path: str) -> str:
     parts = path.split("/")
     return "/".join(parts[-2:]) if parts[-2] == "cards" else parts[-1]
 
+# Query-side strata of the leaderboard's queries (seanome/2024-kmerseek-analysis
+# results/leaderboard/query_strata/), copied when the commit has them.
+QUERY_STRATA = ["query_strata/query_strata.tsv", "query_strata/query_nearest_hits.tsv",
+                "query_strata/busco_summary.json", "query_strata/commands.sh",
+                "query_strata/RULES.md", "query_strata/provenance.json"]
+
 
 def gh(*args: str, raw: bool = False) -> bytes:
     cmd = ["gh", "api"]
@@ -74,6 +80,9 @@ def main() -> None:
                     help="commit holding the best-hit transfer tables")
     ap.add_argument("--besthit-pins", type=Path, default=Path("data/best_hit_pins.json"),
                     help="sha256 each best-hit file must have")
+
+    ap.add_argument("--query-strata-commit", default=None,
+                    help="commit holding results/leaderboard/query_strata/, when it is not --commit")
     a = ap.parse_args()
 
     commit = json.loads(gh(f"repos/{a.repo}/commits/{a.commit}"))
@@ -149,6 +158,25 @@ def main() -> None:
         import shutil
         shutil.rmtree(a.out / "best_hit", ignore_errors=True)
 
+    qs_sha = (json.loads(gh(f"repos/{a.repo}/commits/{a.query_strata_commit}"))["sha"]
+              if a.query_strata_commit else sha)
+    for name in QUERY_STRATA:
+        try:
+            body = gh(f"repos/{a.repo}/contents/results/leaderboard/{name}?ref={qs_sha}", raw=True)
+        except subprocess.CalledProcessError:
+            (a.out / name).unlink(missing_ok=True)
+            continue
+        (a.out / name).parent.mkdir(parents=True, exist_ok=True)
+        (a.out / name).write_bytes(body)
+        checksums[name] = hashlib.sha256(body).hexdigest()
+    got_qs = [n for n in QUERY_STRATA if n in checksums]
+    if got_qs and len(got_qs) != len(QUERY_STRATA):
+        raise SystemExit(f"{qs_sha[:8]} has only some of the query-strata files ({got_qs})")
+    if "query_strata/provenance.json" in checksums:
+        want = json.loads((a.out / "query_strata/provenance.json").read_text())["outputs"]
+        check_listed({k: v for k, v in want.items() if "query_strata/" + k in QUERY_STRATA},
+                     checksums, "query_strata/provenance.json", prefix="query_strata/")
+
     # The source's own provenance.json lists the checksum of each table it wrote.
     expected = json.loads((a.out / "provenance.json").read_text())["outputs"]
     check_listed(expected, checksums, "provenance.json")
@@ -164,6 +192,8 @@ def main() -> None:
         "nosearch_commit": nosearch_sha,
         "nosearch_path": a.nosearch_path if nosearch_sha else None,
         "besthit_commit": besthit_sha,
+
+        "query_strata_commit": qs_sha if got_qs else None,
     }
     (a.out / "SOURCE.json").write_text(json.dumps(source, indent=1) + "\n")
     print(f"copied {len(FILES)} files from {a.repo}@{sha[:8]}")
