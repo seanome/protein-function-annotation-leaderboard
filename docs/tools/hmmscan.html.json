@@ -3,29 +3,152 @@
  "title": "hmmscan with Pfam card",
  "source": {
   "repo": "seanome/2024-kmerseek-analysis",
-  "commit": "548ec5b89dccedd329849d7a1b4ada2ae89478ee",
-  "commit_date": "2026-10-15T12:40:15Z",
+  "commit": "7eca428b763ccb5b4209d5b76ca2f7db1e0f6ab0",
+  "commit_date": "2026-10-20T13:23:48Z",
   "path": "results/leaderboard",
-  "copied_at": "2026-10-15T12:40:50Z",
+  "copied_at": "2026-10-20T14:15:57Z",
   "sha256": {
-   "results.parquet": "e7856899290c7efdb75b18764ed826388166169d7eecfbd9a9cf312c10c5623c",
-   "compute.parquet": "9121fe7c65a62dcb05bd175e3a426767dee7576229e35912038298a7b92ef870",
-   "coverage.md": "a1092eca82d46a8c506ed4f1c549f23280188b2858b7965fc6b859627f9260f8",
-   "provenance.json": "91ed1ec5e537cca199453ce6b28a328b62a9ad87a317a2f575dcabc003b2b28d"
-  }
+   "results.parquet": "03cb81a169384868f2d51dd7f55839f47c771e515d0a4a83f81334c3ad6bdc74",
+   "compute.parquet": "163c5b93ac32be77d95998462cf31f3fd7d25329bb1f93c194d2508fa34e4a2c",
+   "coverage.md": "cc1b2273680bd4c39806525bcade5c816506ce70ca1b0a7b5dbad137836d77e2",
+   "provenance.json": "c6061c1f1cc51ce18225a4c9bf9588c9b98f68f8a210e00302d84d7cf5292491",
+   "inventory.md": "24402a32a0b75a1103fa3f9275e9191d2dfaa198075d93f12a0a11b94aea5e1c",
+   "pileup/regions.parquet": "e97701d2fcb601babe25c7d5c6c82760ea19e460e9bc1d555fe5f8f69cb4d6d8",
+   "pileup/calls.parquet": "41bc1f6db7bf54f00370b11db2ffed61031d90a42895aa1697be26fc449ea958",
+   "pileup/provenance.json": "5ed6e70dd9e82b5200f089b9da3afc62d0a10cc6a51da86715f5f26d3aac9b9e",
+   "no_search_baselines.parquet": "977198351dda8a58becfc86819d6c6eba8cc3fb72522f5f7b4193675a8db3f2b",
+   "no_search_compute.parquet": "0b8ecdb9d27a499e5c6fa9f025cf63d347f637c4d7c03483b2b4e563f2bb5b81",
+   "best_hit/rows.parquet": "22492bed2e0b82895e18651a9d3148089f0dba5bf89fd2cc98e8ef6bd6458894",
+   "best_hit/compute.parquet": "af3dd9994ae2b7ab063ffd0faed3bc8dce3c00f5664fba1bff6b897f1b29caf7",
+   "best_hit/call_rules.parquet": "c4ec3c68d8924c8bf67848ba212f84496729a4b3ae871b0899a0636a9a53f25c",
+   "best_hit/cards/diamond_besthit.sensitive.json": "913553aad4f7a1c7f4af63b17fc66a902d2f37c46b6475209ef0c98475be696a",
+   "best_hit/cards/diamond_besthit.ultra-sensitive.json": "ba5121d09f559360f17c2518ccfe5f441507a3ffc66aa74b76087671ea3dea43",
+   "best_hit/cards/mmseqs2_besthit.s7.5.json": "a8437d4451f07dae114eb47eb96160fb0901344c09ac4ad69d331371a5718db6",
+   "best_hit/fmax_best_hit_vs_qfo_relatives_midi_plus.png": "7e52633f4c40cf7d65fd59f126fa03ac6946fc863ec4f2af23fe2fdd0d9588d9",
+   "best_hit/median_iou_best_hit_vs_qfo_relatives_midi_plus.png": "1ff5271264ae492e34f6fbe1e4222fbce67f75093b9b879267d8082020101948",
+   "query_strata/query_strata.tsv": "90cac50229e65df8bda83a26dd256e28e6461b4aa9655391cfaf7ab3d1954024",
+   "query_strata/query_nearest_hits.tsv": "d4ceb1e7a762820fea492cc3a01c810293cf910d2e9a9c51d131a111e3a3862b",
+   "query_strata/busco_summary.json": "16475186c75d9e4bab2dfe060d77f39127a93be7f3590fb16adc2474b07f9736",
+   "query_strata/commands.sh": "62a48445c2a07a927e44c2704c85f505c4d337aa608fb17aa8b6cebab42e55a4",
+   "query_strata/RULES.md": "da15ff78a41ca8a43a64a5cf0cf738569776f274b938be776218923490a44bae",
+   "query_strata/provenance.json": "136f4e6d55028117591cd069e83b63ae543687f0f758630f846e3d703aa4cb0b",
+   "weak_hits/weak_hits.parquet": "cec1343e6d18f9dc35eb732e606828462899193ccf10249e2fd15a38b8c7a548",
+   "weak_hits/provenance.json": "2a6293b56b27819a7e934bd62d35b17f9efe97bfe9f073f361996db2fdd6c699"
+  },
+  "pileup_commit": "39d81ec90815cacbf3744199d1fa8e99ab28c6f4",
+  "supplements": [
+   {
+    "tool": "kmerseek_06_pilot",
+    "repo": "seanome/2024-kmerseek-analysis",
+    "commit": "b3a0b83d26734de22830f30b5429e3488a9af910",
+    "run_date": "2026-12-15",
+    "controller": "55953111",
+    "scope": "Pfam only; 998 human queries; mouse and zebrafish; four extended settings",
+    "cost_convention": "Reserved core-hours averaged over the two searched targets, as on the published site. Database build recorded separately.",
+    "input_sha256": {
+     "metrics.parquet": "12fdccc0155621164a2264d8569d1e0d2396607755ba06ae552763891caf2caa",
+     "trace.tsv": "4de746daabf4c87fc85b0892e30b33ca88731cc18fea09cdd36cfd05bd620b40"
+    }
+   }
+  ],
+  "nosearch_commit": "5b644dc8195cba4535d06d59c6b15748a30874b0",
+  "nosearch_path": "results/leaderboard",
+  "besthit_commit": "f0802ebe12a15d752580798f37a32c0033d6a81a",
+  "query_strata_commit": "275e195e230a2a808881d320b036365af41beee9",
+  "weak_hits_commit": "cc33016e578f4cf2440f249b10992670347978cb",
+  "alphabets_commit": "98e9bccb9a4e2c7fda2583065730e3a51291ee22",
+  "alphabets_commit_date": "2026-10-16T17:14:15Z",
+  "alphabets_sha256": {
+   "alphabets/classes.parquet": "ba64bbfba0c5804f0e6181dfc95a93444e3e6dd8ef1cf6a6f40deef041a3285a",
+   "alphabets/evidence.parquet": "947b79a951cde9015f7e1de8eab40964e82990d8de34617eb604f2ec8714c49e",
+   "alphabets/kappa.parquet": "fc07558b430578a41afc7bb03c632a7f777ba6ff4383f7de326f9aeec5ba83b7",
+   "alphabets/usable_k.parquet": "7c5a1b4e7d20c0194ac4c0113ecbef888ee77117cee44b07a5573e0ec10f1659",
+   "alphabets/k_reach.parquet": "1f96063abf11db04948837c2e5783d733659b7e1629077a492ba5a9d6f2ed4c2",
+   "alphabets/provenance.json": "e8adcff2584cc73a425b303e22eb89606d921da2f3abda70de83ea4a9061b929",
+   "alphabets/hp_borderline_residues.csv": "a9ee91d6c88db8e4343bd337de297626106720c4c7bf9a36d1194099ffdf0a38"
+  },
+  "alphabets_copied_at": "2026-10-16T17:21:13Z"
  },
  "text": [
-  {
-   "tag": "p",
-   "text": "Numbers from seanome/2024-kmerseek-analysis at commit 548ec5b8 (results/leaderboard), copied 2026-10-15."
-  },
   {
    "tag": "h1",
    "text": "hmmscan with Pfam"
   },
   {
    "tag": "p",
-   "text": "Tool id hmmscan. Numbers from seanome/2024-kmerseek-analysis commit 548ec5b8."
+   "text": "Each query protein against the curated profile models of every Pfam family, without searching any relative."
+  },
+  {
+   "tag": "h2",
+   "text": "Will it work for you?"
+  },
+  {
+   "tag": "li",
+   "text": "Is every family you expect to find already in Pfam? If no, this tool cannot find it: it only reports families that have a Pfam model."
+  },
+  {
+   "tag": "li",
+   "text": "Are the features you care about longer than 60 residues? If yes, Fmax here is 61–120 aa 0.785 (n = 963), 121–250 aa 0.802 (n = 504), 251 aa or more 0.871 (n = 277). If no, 16–30 aa 0.580 (n = 271), 31–60 aa 0.573 (n = 420). (Pfam truth set, raw calls, no relative searched, setting Pfam models.)"
+  },
+  {
+   "tag": "li",
+   "text": "Can you spend about 0.389 core-hours per 1,000 proteins? That is the measured cost of scanning them against Pfam's models."
+  },
+  {
+   "tag": "h2",
+   "text": "Best Fmax and cost"
+  },
+  {
+   "tag": "p",
+   "text": "Under the Pfam truth set, raw calls, no relative (hmmscan searches the Pfam models), its best setting is Pfam models (direct): Fmax 0.886 over 2,435 true instances. Searching costs about $0.0173 per 1,000 queries (0.389 core-hours), for scanning Pfam's models."
+  },
+  {
+   "tag": "h2",
+   "text": "Where it is strong and weak"
+  },
+  {
+   "tag": "p",
+   "text": "Each line compares this setting with the best setting of any other tool on the same subset of the proteins, so the other tool's setting can change from line to line. Only subsets with at least 30 true instances are compared."
+  },
+  {
+   "tag": "p",
+   "text": "No other tool was scored on the same subsets, so no comparison: not run."
+  },
+  {
+   "tag": "p",
+   "text": "Swiss-Prot feature types: not run."
+  },
+  {
+   "tag": "h2",
+   "text": "Can its weak hits be trusted?"
+  },
+  {
+   "tag": "p",
+   "text": "Not run on the dark set. The weak-hit test so far covers phmmer, jackhmmer, MMseqs2 (3 rounds) and kmerseek (how it was measured)."
+  },
+  {
+   "tag": "figcaption",
+   "text": "Figure 2. Where hmmscan with Pfam is ahead and behind: its Fmax on each subset of the proteins, against the best other tool on that subset (Pfam truth set, raw calls, no relative; its best setting, Pfam models)."
+  },
+  {
+   "tag": "figcaption",
+   "text": "Figure 14. Precision and recall of hmmscan with Pfam (Pfam models) at its Fmax cutoff, one point per subset of the proteins. The tables keep precision and recall at that one cutoff only, so the curve through the other cutoffs cannot be drawn. Pfam truth set, raw calls, no relative; subsets with at least 30 true domains. Up and to the right is better."
+  },
+  {
+   "tag": "p",
+   "text": "On all proteins hmmscan with Pfam reaches precision 0.825 and recall 0.956 at its Fmax cutoff (Fmax 0.886, n = 2,435). Its best subset is regions 251 aa or more long (Fmax 0.871, n = 277), its worst regions 31–60 aa long (0.573, n = 420)."
+  },
+  {
+   "tag": "h2",
+   "text": "Known failure modes"
+  },
+  {
+   "tag": "p",
+   "text": "each row: how it fails, the number from the run that showed it, and the PR that reports it. Each quote is checked against its source on every push."
+  },
+  {
+   "tag": "p",
+   "text": "None recorded yet."
   },
   {
    "tag": "h2",
@@ -45,7 +168,7 @@
   },
   {
    "tag": "li",
-   "text": "AlphaFold model: no"
+   "text": "3D structure prediction: no"
   },
   {
    "tag": "li",
@@ -69,23 +192,7 @@
   },
   {
    "tag": "h2",
-   "text": "Strong and weak strata"
-  },
-  {
-   "tag": "p",
-   "text": "Under the Pfam truth set, raw calls, no relative (hmmscan searches the Pfam models), its best setting is direct: Fmax 0.886 over 2,435 true instances. Below, each stratum compares this setting with the best setting of any other tool in that same stratum, so the other tool's setting can change from line to line. Only strata with at least 30 true instances are compared."
-  },
-  {
-   "tag": "p",
-   "text": "No other tool was scored in the same strata, so no comparison: not run."
-  },
-  {
-   "tag": "p",
-   "text": "Swiss-Prot feature types: not run."
-  },
-  {
-   "tag": "h2",
-   "text": "Known failure modes"
+   "text": "Caveats of how this run was set up"
   },
   {
    "tag": "li",
@@ -101,11 +208,27 @@
   },
   {
    "tag": "p",
-   "text": "Setting direct, scanning Pfam's models: 0.198 CPU-hours, measured on Sherlock. Peak memory 0.5 GB. That is about $0.00883 at $0.044625 per CPU-hour. This search completed 2 times; the runs took 0.198 to 0.313 CPU-hours per 1,000 queries, and the newest is shown."
+   "text": "Setting direct, scanning Pfam's models: 0.389 core-hours reserved per 1,000 queries (4 cores for the task's wall time), measured on Sherlock. Peak memory 0.5 GB. That is about $0.0173 at $0.044625 per CPU-hour. Building its databases for setting direct: not measured (no task record holds a database build for this tool and setting)."
   },
   {
    "tag": "p",
-   "text": "CPU-hours count the search only, not building the relative's database."
+   "text": "The per-query cost counts the search only. The run recorded cost per tool and setting, summed over all relatives, so the cost for one relative is the mean."
+  },
+  {
+   "tag": "h2",
+   "text": "Hardware"
+  },
+  {
+   "tag": "p",
+   "text": "Hardware of the search (setting direct, every task): Sherlock partition hns, from the trace. Host name: not recorded in the trace, so the node is the one SLURM's job record (sacct) gives. 1 task on 1 node. CPU: AMD 9754 (1 task). GPU: none allocated."
+  },
+  {
+   "tag": "p",
+   "text": "Hardware of the database build: not recorded, since the run's task records hold no such task."
+  },
+  {
+   "tag": "p",
+   "text": "Sources, read 2026-10-16: the partition is the queue column of the run's Nextflow traces. The traces have no hostname column, so the node is the one SLURM's job record (sacct) gives for the trace's job id. CPU and GPU are that node's features in SLURM (scontrol show node: CPU_MNF, CPU_SKU, GPU_SKU), named as on Sherlock's node features page. Partition hns is owned by a research group, and Sherlock's tech specs page lists no CPU models for such partitions. Script: scripts/read_hardware.py."
   },
   {
    "tag": "h2",
@@ -125,7 +248,7 @@
   },
   {
    "tag": "li",
-   "text": "direct: scans Pfam's models; no relative searched"
+   "text": "Pfam models (direct): scans Pfam's models; no relative searched"
   },
   {
    "tag": "h2",
@@ -148,20 +271,8 @@
    "text": "Query: the same 998 human proteins."
   },
   {
-   "tag": "h2",
-   "text": "Will it work for you?"
-  },
-  {
-   "tag": "li",
-   "text": "Is every family you expect to find already in Pfam? If no, this tool cannot find it: it only reports families that have a Pfam model."
-  },
-  {
-   "tag": "li",
-   "text": "Are the features you care about longer than 60 residues? If yes, Fmax here is 61–120 aa 0.785 (n = 963), 121–250 aa 0.802 (n = 504), 251 aa or more 0.871 (n = 277). If no, 16–30 aa 0.580 (n = 271), 31–60 aa 0.573 (n = 420). (Pfam truth set, raw calls, no relative searched, setting direct.)"
-  },
-  {
-   "tag": "li",
-   "text": "Can you spend about 0.198 CPU-hours per 1,000 proteins? That is the measured cost of scanning them against Pfam's models."
+   "tag": "p",
+   "text": "Tool id hmmscan. Numbers from seanome/2024-kmerseek-analysis commit 7eca428b."
   },
   {
    "tag": "p",
@@ -175,16 +286,17 @@
   "compares": "Each query protein against the curated profile models of every Pfam family, without searching any relative.",
   "needs": {
    "sequence only": true,
-   "AlphaFold model": false,
+   "3D structure prediction": false,
    "GPU": false
   },
   "reference": "Pfam-A 38.2 family models (30,134 models).",
   "score": "Domain bit score: higher ranks first. E-value cutoffs 10 (sequence and domain).",
-  "failure_modes": [
+  "caveats": [
    "Pfam domains are defined by these same models, so scoring hmmscan against the Pfam truth set grades the models against their own output. Read its Pfam row as the best a search could do, not as a competitor.",
    "It was scored against the Pfam truth set only. Swiss-Prot features and Pfam-N: not run."
   ],
   "version": "HMMER 3.4",
+  "known_failure_modes": [],
   "licence": "BSD 3-clause (HMMER); CC0 1.0 (Pfam-A models, per the Pfam 38.2 release notes)",
   "commercial_use": "Yes.",
   "licence_url": "https://github.com/EddyRivasLab/hmmer/blob/master/LICENSE",
@@ -192,21 +304,64 @@
   "command": "hmmscan \\\n    --domtblout /dev/stdout \\\n    -o /dev/null \\\n    --noali \\\n    -E 10.0 --domE 10.0 \\\n    --cpu 4 \\\n    Pfam-A.hmm UP000005640_9606.fasta",
   "numbers_from": {
    "repo": "seanome/2024-kmerseek-analysis",
-   "commit": "548ec5b89dccedd329849d7a1b4ada2ae89478ee",
+   "commit": "7eca428b763ccb5b4209d5b76ca2f7db1e0f6ab0",
    "filters": "pfam, raw, all"
   },
   "best_setting": "direct",
   "strong": [],
   "weak": [],
   "cost_per_1000_queries": {
-   "cpu_h_measured": 0.19777443776441772,
+   "core_h_reserved_per_relative": 0.38855488755288353,
+   "n_relatives": 1,
+   "database_build_core_h": null,
+   "database_build_gpu_h": null,
    "peak_rss_gb": 0.46298828125,
-   "hardware": "Stanford Sherlock, SLURM partition hns; searches on CPU only"
+   "hardware": "Stanford Sherlock, SLURM partition hns"
+  },
+  "hardware": {
+   "search": {
+    "recorded": true,
+    "n_tasks": 1,
+    "partitions": [
+     {
+      "value": "hns",
+      "n_tasks": 1
+     }
+    ],
+    "hostname_in_trace": false,
+    "n_nodes": 1,
+    "n_tasks_without_node": 0,
+    "cpu_models": [
+     {
+      "value": "AMD 9754",
+      "n_tasks": 1
+     }
+    ],
+    "gpu_models": [],
+    "n_tasks_with_gpu": 0
+   },
+   "database_build": {
+    "recorded": false
+   },
+   "source": {
+    "read_on": "2026-10-16",
+    "experiment": "qfo_region_midi_plus",
+    "traces": "/scratch/users/olgabot/2024-kmerseek-analysis/nextflow-runs/qfo-pfam-region-benchmark/{run-midi-plus,run-midi-plus-all-qfo}/*trace*.txt",
+    "trace_files_with_hostname_column": [],
+    "n_trace_files": 11,
+    "node_from": "sacct -u olgabot -X -n -P -S 2026-08-31 -E 2026-09-14 --format=JobID,NodeList,Partition,AllocTRES, matched on the trace's native_id",
+    "hardware_from": "scontrol -o show node <node>: AvailableFeatures CPU_MNF, CPU_SKU, GPU_SKU",
+    "feature_names_documented_at": "https://www.sherlock.stanford.edu/docs/advanced-topics/node-features/",
+    "partition_specs": "https://www.sherlock.stanford.edu/docs/tech/",
+    "n_tasks": 6260,
+    "n_tasks_with_node": 6260,
+    "n_nodes": 131
+   }
   },
   "questions": [
    "Is every family you expect to find already in Pfam? If no, this tool cannot find it: it only reports families that have a Pfam model.",
-   "Are the features you care about longer than 60 residues? If yes, Fmax here is 61–120 aa 0.785 (n = 963), 121–250 aa 0.802 (n = 504), 251 aa or more 0.871 (n = 277). If no, 16–30 aa 0.580 (n = 271), 31–60 aa 0.573 (n = 420). (Pfam truth set, raw calls, no relative searched, setting `direct`.)",
-   "Can you spend about 0.198 CPU-hours per 1,000 proteins? That is the measured cost of scanning them against Pfam's models."
+   "Are the features you care about longer than 60 residues? If yes, Fmax here is 61–120 aa 0.785 (n = 963), 121–250 aa 0.802 (n = 504), 251 aa or more 0.871 (n = 277). If no, 16–30 aa 0.580 (n = 271), 31–60 aa 0.573 (n = 420). (Pfam truth set, raw calls, no relative searched, setting Pfam models.)",
+   "Can you spend about 0.389 core-hours per 1,000 proteins? That is the measured cost of scanning them against Pfam's models."
   ],
   "markdown": "hmmscan.md"
  }

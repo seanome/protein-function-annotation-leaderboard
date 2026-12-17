@@ -5,16 +5,17 @@
  "compares": "Each query protein against the curated profile models of every Pfam family, without searching any relative.",
  "needs": {
   "sequence only": true,
-  "AlphaFold model": false,
+  "3D structure prediction": false,
   "GPU": false
  },
  "reference": "Pfam-A 38.2 family models (30,134 models).",
  "score": "Domain bit score: higher ranks first. E-value cutoffs 10 (sequence and domain).",
- "failure_modes": [
+ "caveats": [
   "Pfam domains are defined by these same models, so scoring hmmscan against the Pfam truth set grades the models against their own output. Read its Pfam row as the best a search could do, not as a competitor.",
   "It was scored against the Pfam truth set only. Swiss-Prot features and Pfam-N: not run."
  ],
  "version": "HMMER 3.4",
+ "known_failure_modes": [],
  "licence": "BSD 3-clause (HMMER); CC0 1.0 (Pfam-A models, per the Pfam 38.2 release notes)",
  "commercial_use": "Yes.",
  "licence_url": "https://github.com/EddyRivasLab/hmmer/blob/master/LICENSE",
@@ -22,21 +23,64 @@
  "command": "hmmscan \\\n    --domtblout /dev/stdout \\\n    -o /dev/null \\\n    --noali \\\n    -E 10.0 --domE 10.0 \\\n    --cpu 4 \\\n    Pfam-A.hmm UP000005640_9606.fasta",
  "numbers_from": {
   "repo": "seanome/2024-kmerseek-analysis",
-  "commit": "548ec5b89dccedd329849d7a1b4ada2ae89478ee",
+  "commit": "7eca428b763ccb5b4209d5b76ca2f7db1e0f6ab0",
   "filters": "pfam, raw, all"
  },
  "best_setting": "direct",
  "strong": [],
  "weak": [],
  "cost_per_1000_queries": {
-  "cpu_h_measured": 0.19777443776441772,
+  "core_h_reserved_per_relative": 0.38855488755288353,
+  "n_relatives": 1,
+  "database_build_core_h": null,
+  "database_build_gpu_h": null,
   "peak_rss_gb": 0.46298828125,
-  "hardware": "Stanford Sherlock, SLURM partition hns; searches on CPU only"
+  "hardware": "Stanford Sherlock, SLURM partition hns"
+ },
+ "hardware": {
+  "search": {
+   "recorded": true,
+   "n_tasks": 1,
+   "partitions": [
+    {
+     "value": "hns",
+     "n_tasks": 1
+    }
+   ],
+   "hostname_in_trace": false,
+   "n_nodes": 1,
+   "n_tasks_without_node": 0,
+   "cpu_models": [
+    {
+     "value": "AMD 9754",
+     "n_tasks": 1
+    }
+   ],
+   "gpu_models": [],
+   "n_tasks_with_gpu": 0
+  },
+  "database_build": {
+   "recorded": false
+  },
+  "source": {
+   "read_on": "2026-10-16",
+   "experiment": "qfo_region_midi_plus",
+   "traces": "/scratch/users/olgabot/2024-kmerseek-analysis/nextflow-runs/qfo-pfam-region-benchmark/{run-midi-plus,run-midi-plus-all-qfo}/*trace*.txt",
+   "trace_files_with_hostname_column": [],
+   "n_trace_files": 11,
+   "node_from": "sacct -u olgabot -X -n -P -S 2026-08-31 -E 2026-09-14 --format=JobID,NodeList,Partition,AllocTRES, matched on the trace's native_id",
+   "hardware_from": "scontrol -o show node <node>: AvailableFeatures CPU_MNF, CPU_SKU, GPU_SKU",
+   "feature_names_documented_at": "https://www.sherlock.stanford.edu/docs/advanced-topics/node-features/",
+   "partition_specs": "https://www.sherlock.stanford.edu/docs/tech/",
+   "n_tasks": 6260,
+   "n_tasks_with_node": 6260,
+   "n_nodes": 131
+  }
  },
  "questions": [
   "Is every family you expect to find already in Pfam? If no, this tool cannot find it: it only reports families that have a Pfam model.",
-  "Are the features you care about longer than 60 residues? If yes, Fmax here is 61\u2013120 aa 0.785 (n = 963), 121\u2013250 aa 0.802 (n = 504), 251 aa or more 0.871 (n = 277). If no, 16\u201330 aa 0.580 (n = 271), 31\u201360 aa 0.573 (n = 420). (Pfam truth set, raw calls, no relative searched, setting `direct`.)",
-  "Can you spend about 0.198 CPU-hours per 1,000 proteins? That is the measured cost of scanning them against Pfam's models."
+  "Are the features you care about longer than 60 residues? If yes, Fmax here is 61\u2013120 aa 0.785 (n = 963), 121\u2013250 aa 0.802 (n = 504), 251 aa or more 0.871 (n = 277). If no, 16\u201330 aa 0.580 (n = 271), 31\u201360 aa 0.573 (n = 420). (Pfam truth set, raw calls, no relative searched, setting Pfam models.)",
+  "Can you spend about 0.389 core-hours per 1,000 proteins? That is the measured cost of scanning them against Pfam's models."
  ],
  "markdown": "hmmscan.md"
 }

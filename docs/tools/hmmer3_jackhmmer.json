@@ -5,15 +5,111 @@
  "compares": "A profile of a protein family: it searches with one protein, builds a profile from the hits, and searches again with that profile, three rounds in all.",
  "needs": {
   "sequence only": true,
-  "AlphaFold model": false,
+  "3D structure prediction": false,
   "GPU": false
  },
  "reference": "The relative's proteome (Quest for Orthologs reference proteomes, release 2020_04), as a FASTA file.",
  "score": "Domain bit score: higher ranks first. The E-value cutoff was 10.",
- "failure_modes": [
+ "caveats": [
   "Each round can pull in proteins from a different family, which then pull in more. How often that happened here: not measured."
  ],
  "version": "HMMER 3.4",
+ "known_failure_modes": [
+  {
+   "tool": "hmmer3_phmmer",
+   "tool_name": "phmmer",
+   "file": "failure_modes/hmmer3_phmmer.yaml",
+   "id": "evalue-two-significant-figures",
+   "shown_on_cards": [
+    "hmmer3_phmmer",
+    "hmmer3_jackhmmer"
+   ],
+   "finding": "HMMER rounds E-values to two significant figures. Counting E \u2264 cutoff on those rounded values, instead of E < cutoff, made the dark-set counts 2 to 222 lower. The dark set is the proteins that phmmer, jackhmmer and MMseqs2 all fail to place.",
+   "number": "2 to 222",
+   "number_note": null,
+   "evidence": [
+    {
+     "source": "seanome/2024-kmerseek-analysis PR 57, comment 6151921382",
+     "url": "https://github.com/seanome/2024-kmerseek-analysis/pull/57#issuecomment-6151921382",
+     "quote": "The pipeline's own dark set uses E \u2264 cutoff, and HMMER rounds E-values to two significant figures. Under that rule the dark counts are 2 to 222 lower; Botryllus at E \u2264 10 is 2_039."
+    },
+    {
+     "source": "seanome/2024-kmerseek-analysis nextflow-runs/invertebrate-dark-set/main.nf at ec91da53",
+     "url": "https://github.com/seanome/2024-kmerseek-analysis/blob/ec91da53b26d88474679989205045de45e38a162/nextflow-runs/invertebrate-dark-set/main.nf",
+     "quote": "The dark set is every protein in the query proteome that phmmer, jackhmmer and mmseqs2"
+    }
+   ],
+   "run": "notebook 289, dark set and kmerseek reach at E < 1 vs E < 10",
+   "commit": {
+    "repo": "seanome/2024-kmerseek-analysis",
+    "sha": "029c47a",
+    "url": "https://github.com/seanome/2024-kmerseek-analysis/commit/029c47a"
+   },
+   "pr": [
+    {
+     "repo": "seanome/2024-kmerseek-analysis",
+     "number": 57,
+     "url": "https://github.com/seanome/2024-kmerseek-analysis/pull/57"
+    }
+   ],
+   "what_to_do": "Say whether each cutoff is strict (E < 1) or not (E \u2264 1), and use the same rule in every count that is compared.",
+   "date": "2026-10-13",
+   "status": "open",
+   "fixed": false
+  },
+  {
+   "tool": "hmmer3_phmmer",
+   "tool_name": "phmmer",
+   "file": "failure_modes/hmmer3_phmmer.yaml",
+   "id": "calls-run-past-domain-edges",
+   "shown_on_cards": [
+    "hmmer3_phmmer",
+    "hmmer3_jackhmmer",
+    "mmseqs2_seqseq",
+    "mmseqs2_iterative",
+    "hhblits",
+    "foldseek",
+    "prostt5"
+   ],
+   "finding": "Aligner calls run past the domain, because a call spans the whole aligned stretch. Over correct calls, they start a median 5 to 21 residues early. Over all calls, 45% to 60% start more than 100 residues early.",
+   "number": "median 5 to 21 residues early; 45% to 60% more than 100 residues early",
+   "number_note": null,
+   "evidence": [
+    {
+     "source": "seanome/2024-kmerseek-analysis PR 146",
+     "url": "https://github.com/seanome/2024-kmerseek-analysis/pull/146",
+     "quote": "Over correct calls, the median of call start minus true start is 0 for hmmscan, whose models define the Pfam truth, so the 1-based reading of truth and aligners holds. Aligners start a median 5 to 21 residues early, because a call spans the whole aligned stretch."
+    },
+    {
+     "source": "PR 3, comment 6193138553",
+     "url": "https://github.com/seanome/protein-function-annotation-leaderboard/pull/3#issuecomment-6193138553",
+     "quote": "45% to 60% of aligner calls start more than 100 residues early, not \"most\""
+    }
+   ],
+   "run": "`make leaderboard-pileup` and the region pile-up page (Figure 4)",
+   "commit": {
+    "repo": "seanome/2024-kmerseek-analysis",
+    "sha": "39d81ec9",
+    "url": "https://github.com/seanome/2024-kmerseek-analysis/commit/39d81ec9"
+   },
+   "pr": [
+    {
+     "repo": "seanome/2024-kmerseek-analysis",
+     "number": 146,
+     "url": "https://github.com/seanome/2024-kmerseek-analysis/pull/146"
+    },
+    {
+     "repo": "seanome/protein-function-annotation-leaderboard",
+     "number": 3,
+     "url": "https://github.com/seanome/protein-function-annotation-leaderboard/pull/3"
+    }
+   ],
+   "what_to_do": "Read a call's ends as the alignment's ends, not the domain's. To score where a domain sits, place the target's domain through the alignment.",
+   "date": "2026-10-15",
+   "status": "open",
+   "fixed": false
+  }
+ ],
  "licence": "BSD 3-clause (HMMER)",
  "commercial_use": "Yes.",
  "licence_url": "https://github.com/EddyRivasLab/hmmer/blob/master/LICENSE",
@@ -21,21 +117,11 @@
  "command": "jackhmmer \\\n    -N 3 \\\n    --domtblout /dev/stdout \\\n    --tblout /dev/null \\\n    -o /dev/stderr \\\n    --noali \\\n    -E 10.0 \\\n    --cpu 8 \\\n    UP000005640_9606.fasta UP000000437_7955.fasta",
  "numbers_from": {
   "repo": "seanome/2024-kmerseek-analysis",
-  "commit": "548ec5b89dccedd329849d7a1b4ada2ae89478ee",
+  "commit": "7eca428b763ccb5b4209d5b76ca2f7db1e0f6ab0",
   "filters": "pfam, raw, zebrafish"
  },
  "best_setting": "n3",
  "strong": [
-  {
-   "axis": "feature_length_bin",
-   "stratum": "121-250",
-   "fmax": 0.3329766444504547,
-   "n": 504,
-   "other_tool": "hmmer3_phmmer",
-   "other_setting": "default",
-   "other_fmax": 0.329341857962297,
-   "margin": 0.0036347864881577374
-  },
   {
    "axis": "identity",
    "stratum": "no_homolog",
@@ -45,6 +131,16 @@
    "other_setting": "single_seq",
    "other_fmax": 0.03236195478661682,
    "margin": -0.009771424288674953
+  },
+  {
+   "axis": "identity",
+   "stratum": "20-30%",
+   "fmax": 0.3271960498274791,
+   "n": 93,
+   "other_tool": "hmmer3_phmmer",
+   "other_setting": "default",
+   "other_fmax": 0.35875364786222397,
+   "margin": -0.031557598034744894
   }
  ],
  "weak": [
@@ -53,31 +149,90 @@
    "stratum": "16-30",
    "fmax": 0.02851890266845075,
    "n": 271,
-   "other_tool": "kmerseek",
-   "other_setting": "wwmj5_k11_lcFalse",
-   "other_fmax": 0.3297506857792661,
-   "margin": -0.30123178311081533
+   "other_tool": "kmerseek_06_pilot",
+   "other_setting": "protein20_k5_lcFalse",
+   "other_fmax": 0.4788612354844116,
+   "margin": -0.45034233281596087
   },
   {
-   "axis": "feature_length_bin",
-   "stratum": "31-60",
-   "fmax": 0.0659647996799396,
-   "n": 420,
-   "other_tool": "kmerseek",
-   "other_setting": "gbmr4_k21_lcFalse",
-   "other_fmax": 0.23209537155652643,
-   "margin": -0.16613057187658684
+   "axis": "identity",
+   "stratum": "60-100%",
+   "fmax": 0.26443680270250125,
+   "n": 1289,
+   "other_tool": "kmerseek_06_pilot",
+   "other_setting": "protein20_k5_lcFalse",
+   "other_fmax": 0.7145749465844093,
+   "margin": -0.4501381438819081
   }
  ],
  "cost_per_1000_queries": {
-  "cpu_h_measured": 1.8338543754175018,
+  "core_h_reserved_per_relative": 2.4450382245973428,
+  "n_relatives": 15,
+  "database_build_core_h": null,
+  "database_build_gpu_h": null,
   "peak_rss_gb": 5.2,
-  "hardware": "Stanford Sherlock, SLURM partition hns; searches on CPU only"
+  "hardware": "Stanford Sherlock, SLURM partition hns"
+ },
+ "hardware": {
+  "search": {
+   "recorded": true,
+   "n_tasks": 15,
+   "partitions": [
+    {
+     "value": "hns",
+     "n_tasks": 15
+    }
+   ],
+   "hostname_in_trace": false,
+   "n_nodes": 14,
+   "n_tasks_without_node": 0,
+   "cpu_models": [
+    {
+     "value": "AMD 8224P",
+     "n_tasks": 8
+    },
+    {
+     "value": null,
+     "n_tasks": 3
+    },
+    {
+     "value": "AMD 7742",
+     "n_tasks": 2
+    },
+    {
+     "value": "AMD 7543",
+     "n_tasks": 1
+    },
+    {
+     "value": "AMD 9754",
+     "n_tasks": 1
+    }
+   ],
+   "gpu_models": [],
+   "n_tasks_with_gpu": 0
+  },
+  "database_build": {
+   "recorded": false
+  },
+  "source": {
+   "read_on": "2026-10-16",
+   "experiment": "qfo_region_midi_plus",
+   "traces": "/scratch/users/olgabot/2024-kmerseek-analysis/nextflow-runs/qfo-pfam-region-benchmark/{run-midi-plus,run-midi-plus-all-qfo}/*trace*.txt",
+   "trace_files_with_hostname_column": [],
+   "n_trace_files": 11,
+   "node_from": "sacct -u olgabot -X -n -P -S 2026-08-31 -E 2026-09-14 --format=JobID,NodeList,Partition,AllocTRES, matched on the trace's native_id",
+   "hardware_from": "scontrol -o show node <node>: AvailableFeatures CPU_MNF, CPU_SKU, GPU_SKU",
+   "feature_names_documented_at": "https://www.sherlock.stanford.edu/docs/advanced-topics/node-features/",
+   "partition_specs": "https://www.sherlock.stanford.edu/docs/tech/",
+   "n_tasks": 6260,
+   "n_tasks_with_node": 6260,
+   "n_nodes": 131
+  }
  },
  "questions": [
-  "Is the closest same-family domain in the relative you will search at least 40% identical, for most of your proteins? If yes, Fmax here is 40\u201360% 0.217 (n = 563), 60\u2013100% 0.264 (n = 1,289). If no, 20\u201330% 0.327 (n = 93), 30\u201340% 0.175 (n = 165). (Pfam truth set, raw calls, zebrafish (430 Mya) as the relative searched, setting `n3`; strata with at least 30 true instances.)",
-  "Are the features you care about longer than 60 residues? If yes, Fmax here is 61\u2013120 aa 0.210 (n = 963), 121\u2013250 aa 0.333 (n = 504), 251 aa or more 0.427 (n = 277). If no, 16\u201330 aa 0.029 (n = 271), 31\u201360 aa 0.066 (n = 420). (Pfam truth set, raw calls, zebrafish (430 Mya) as the relative searched, setting `n3`.)",
-  "Can you spend about 1.83 CPU-hours per 1,000 proteins for each relative you search? That is the measured cost against zebrafish; the range over relatives is under \"Cost per 1,000 queries\" above."
+  "Is the closest same-family domain in the relative you will search at least 40% identical, for most of your proteins? If yes, Fmax here is 40\u201360% 0.217 (n = 563), 60\u2013100% 0.264 (n = 1,289). If no, 20\u201330% 0.327 (n = 93), 30\u201340% 0.175 (n = 165). (Pfam truth set, raw calls, zebrafish (435 Mya) as the relative searched, setting 3 rounds; subsets with at least 30 true instances.)",
+  "Are the features you care about longer than 60 residues? If yes, Fmax here is 61\u2013120 aa 0.210 (n = 963), 121\u2013250 aa 0.333 (n = 504), 251 aa or more 0.427 (n = 277). If no, 16\u201330 aa 0.029 (n = 271), 31\u201360 aa 0.066 (n = 420). (Pfam truth set, raw calls, zebrafish (435 Mya) as the relative searched, setting 3 rounds.)",
+  "Can you spend about 2.45 core-hours per 1,000 proteins for each relative you search? That is the measured mean per relative; see \"Cost per 1,000 queries\" below."
  ],
  "markdown": "hmmer3_jackhmmer.md"
 }

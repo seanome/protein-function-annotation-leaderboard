@@ -5,16 +5,70 @@
  "compares": "Shape letters (3Di) predicted from the amino-acid sequence by the ProstT5 protein language model, then searched with Foldseek, so no AlphaFold model is needed.",
  "needs": {
   "sequence only": true,
-  "AlphaFold model": false,
+  "3D structure prediction": false,
   "GPU": true
  },
  "reference": "3Di letters predicted by ProstT5 for the relative's proteome (Quest for Orthologs reference proteomes, release 2020_04), as a Foldseek database.",
  "score": "Bit score: higher ranks first. The E-value cutoff was 10.",
- "failure_modes": [
+ "caveats": [
   "Proteins longer than 6,000 residues are skipped before the 3Di letters are predicted, and are listed in a skipped-proteins file.",
-  "Predicting the 3Di letters ran on one GPU (foldseek createdb --gpu 1). For the 998 queries that step is counted in the GPU column and the cost; for each relative's proteome it is a one-off database build and is not counted."
+  "Predicting the 3Di letters ran on one GPU (foldseek createdb --gpu 1). For the 998 queries and the relatives, those tasks are recorded as database builds. They are excluded from the search cost shown here; a new proteome also needs query-side GPU time to predict its 3Di letters."
  ],
  "version": "Foldseek 10.941cd33 with ProstT5 weights",
+ "known_failure_modes": [
+  {
+   "tool": "hmmer3_phmmer",
+   "tool_name": "phmmer",
+   "file": "failure_modes/hmmer3_phmmer.yaml",
+   "id": "calls-run-past-domain-edges",
+   "shown_on_cards": [
+    "hmmer3_phmmer",
+    "hmmer3_jackhmmer",
+    "mmseqs2_seqseq",
+    "mmseqs2_iterative",
+    "hhblits",
+    "foldseek",
+    "prostt5"
+   ],
+   "finding": "Aligner calls run past the domain, because a call spans the whole aligned stretch. Over correct calls, they start a median 5 to 21 residues early. Over all calls, 45% to 60% start more than 100 residues early.",
+   "number": "median 5 to 21 residues early; 45% to 60% more than 100 residues early",
+   "number_note": null,
+   "evidence": [
+    {
+     "source": "seanome/2024-kmerseek-analysis PR 146",
+     "url": "https://github.com/seanome/2024-kmerseek-analysis/pull/146",
+     "quote": "Over correct calls, the median of call start minus true start is 0 for hmmscan, whose models define the Pfam truth, so the 1-based reading of truth and aligners holds. Aligners start a median 5 to 21 residues early, because a call spans the whole aligned stretch."
+    },
+    {
+     "source": "PR 3, comment 6193138553",
+     "url": "https://github.com/seanome/protein-function-annotation-leaderboard/pull/3#issuecomment-6193138553",
+     "quote": "45% to 60% of aligner calls start more than 100 residues early, not \"most\""
+    }
+   ],
+   "run": "`make leaderboard-pileup` and the region pile-up page (Figure 4)",
+   "commit": {
+    "repo": "seanome/2024-kmerseek-analysis",
+    "sha": "39d81ec9",
+    "url": "https://github.com/seanome/2024-kmerseek-analysis/commit/39d81ec9"
+   },
+   "pr": [
+    {
+     "repo": "seanome/2024-kmerseek-analysis",
+     "number": 146,
+     "url": "https://github.com/seanome/2024-kmerseek-analysis/pull/146"
+    },
+    {
+     "repo": "seanome/protein-function-annotation-leaderboard",
+     "number": 3,
+     "url": "https://github.com/seanome/protein-function-annotation-leaderboard/pull/3"
+    }
+   ],
+   "what_to_do": "Read a call's ends as the alignment's ends, not the domain's. To score where a domain sits, place the target's domain through the alignment.",
+   "date": "2026-10-15",
+   "status": "open",
+   "fixed": false
+  }
+ ],
  "licence": "GPL-3.0 (Foldseek); MIT (ProstT5 model weights)",
  "commercial_use": "Yes. Foldseek's GPL-3.0 applies to changed versions you distribute.",
  "licence_url": "https://huggingface.co/Rostlab/ProstT5",
@@ -22,7 +76,7 @@
  "command": "foldseek createdb filtered.fasta zebrafish_prostt5/db \\\n    --prostt5-model weights --gpu 1 --threads 8\n\nfoldseek search \\\n    human-38fdd87d_prostt5/db zebrafish_prostt5/db result tmp \\\n    --threads 16 \\\n    -e 10.0 \\\n    --max-seqs 1000",
  "numbers_from": {
   "repo": "seanome/2024-kmerseek-analysis",
-  "commit": "548ec5b89dccedd329849d7a1b4ada2ae89478ee",
+  "commit": "7eca428b763ccb5b4209d5b76ca2f7db1e0f6ab0",
   "filters": "pfam, raw, zebrafish"
  },
  "best_setting": "3di_from_seq",
@@ -50,35 +104,125 @@
  ],
  "weak": [
   {
+   "axis": "identity",
+   "stratum": "60-100%",
+   "fmax": 0.20940337315782173,
+   "n": 1289,
+   "other_tool": "kmerseek_06_pilot",
+   "other_setting": "protein20_k5_lcFalse",
+   "other_fmax": 0.7145749465844093,
+   "margin": -0.5051715734265876
+  },
+  {
    "axis": "feature_length_bin",
    "stratum": "16-30",
    "fmax": 0.0001885191818267509,
    "n": 271,
-   "other_tool": "kmerseek",
-   "other_setting": "wwmj5_k11_lcFalse",
-   "other_fmax": 0.3297506857792661,
-   "margin": -0.3295621665974393
-  },
-  {
-   "axis": "feature_length_bin",
-   "stratum": "31-60",
-   "fmax": 0.03167736406589417,
-   "n": 420,
-   "other_tool": "kmerseek",
-   "other_setting": "gbmr4_k21_lcFalse",
-   "other_fmax": 0.23209537155652643,
-   "margin": -0.20041800749063227
+   "other_tool": "kmerseek_06_pilot",
+   "other_setting": "protein20_k5_lcFalse",
+   "other_fmax": 0.4788612354844116,
+   "margin": -0.47867271630258484
   }
  ],
  "cost_per_1000_queries": {
-  "cpu_h_measured": 0.08607492763304385,
+  "core_h_reserved_per_relative": 0.10895865805685447,
+  "n_relatives": 15,
+  "database_build_core_h": 5.3133333333333335,
+  "database_build_gpu_h": 0.6641666666666667,
   "peak_rss_gb": 1.5,
-  "hardware": "Stanford Sherlock, SLURM partition hns; searches on CPU only"
+  "hardware": "Stanford Sherlock, SLURM partition hns"
+ },
+ "hardware": {
+  "search": {
+   "recorded": true,
+   "n_tasks": 15,
+   "partitions": [
+    {
+     "value": "hns",
+     "n_tasks": 15
+    }
+   ],
+   "hostname_in_trace": false,
+   "n_nodes": 9,
+   "n_tasks_without_node": 0,
+   "cpu_models": [
+    {
+     "value": "AMD 7543",
+     "n_tasks": 4
+    },
+    {
+     "value": null,
+     "n_tasks": 4
+    },
+    {
+     "value": "AMD 9754",
+     "n_tasks": 3
+    },
+    {
+     "value": "AMD 7742",
+     "n_tasks": 2
+    },
+    {
+     "value": "AMD 7763",
+     "n_tasks": 2
+    }
+   ],
+   "gpu_models": [],
+   "n_tasks_with_gpu": 0
+  },
+  "database_build": {
+   "recorded": true,
+   "n_tasks": 3,
+   "partitions": [
+    {
+     "value": "hns",
+     "n_tasks": 3
+    }
+   ],
+   "hostname_in_trace": false,
+   "n_nodes": 2,
+   "n_tasks_without_node": 0,
+   "cpu_models": [
+    {
+     "value": "INTEL 8462Y+",
+     "n_tasks": 2
+    },
+    {
+     "value": "INTEL 6426Y",
+     "n_tasks": 1
+    }
+   ],
+   "gpu_models": [
+    {
+     "value": "H100_SXM5",
+     "n_tasks": 2
+    },
+    {
+     "value": "L40S",
+     "n_tasks": 1
+    }
+   ],
+   "n_tasks_with_gpu": 3
+  },
+  "source": {
+   "read_on": "2026-10-16",
+   "experiment": "qfo_region_midi_plus",
+   "traces": "/scratch/users/olgabot/2024-kmerseek-analysis/nextflow-runs/qfo-pfam-region-benchmark/{run-midi-plus,run-midi-plus-all-qfo}/*trace*.txt",
+   "trace_files_with_hostname_column": [],
+   "n_trace_files": 11,
+   "node_from": "sacct -u olgabot -X -n -P -S 2026-08-31 -E 2026-09-14 --format=JobID,NodeList,Partition,AllocTRES, matched on the trace's native_id",
+   "hardware_from": "scontrol -o show node <node>: AvailableFeatures CPU_MNF, CPU_SKU, GPU_SKU",
+   "feature_names_documented_at": "https://www.sherlock.stanford.edu/docs/advanced-topics/node-features/",
+   "partition_specs": "https://www.sherlock.stanford.edu/docs/tech/",
+   "n_tasks": 6260,
+   "n_tasks_with_node": 6260,
+   "n_nodes": 131
+  }
  },
  "questions": [
-  "Is the closest same-family domain in the relative you will search at least 40% identical, for most of your proteins? If yes, Fmax here is 40\u201360% 0.139 (n = 563), 60\u2013100% 0.209 (n = 1,289). If no, 20\u201330% 0.247 (n = 93), 30\u201340% 0.144 (n = 165). (Pfam truth set, raw calls, zebrafish (430 Mya) as the relative searched, setting `3di_from_seq`; strata with at least 30 true instances.)",
+  "Is the closest same-family domain in the relative you will search at least 40% identical, for most of your proteins? If yes, Fmax here is 40\u201360% 0.139 (n = 563), 60\u2013100% 0.209 (n = 1,289). If no, 20\u201330% 0.247 (n = 93), 30\u201340% 0.144 (n = 165). (Pfam truth set, raw calls, zebrafish (435 Mya) as the relative searched, setting shape letters from sequence; subsets with at least 30 true instances.)",
   "Do you have a GPU to predict the 3Di letters for your proteins? The run used one GPU for that step; its cost is not counted here.",
-  "Can you spend about 0.0861 CPU-hours and 0.0192 GPU-hours per 1,000 proteins for each relative you search? That is the measured cost against zebrafish; the range over relatives is under \"Cost per 1,000 queries\" above."
+  "Can you spend about 0.109 core-hours per 1,000 proteins for each relative you search? That is the measured mean per relative; see \"Cost per 1,000 queries\" below."
  ],
  "markdown": "prostt5.md"
 }

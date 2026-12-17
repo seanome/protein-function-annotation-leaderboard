@@ -1,0 +1,163 @@
+{
+ "tool": "kmerseek_06_pilot",
+ "name": "kmerseek 0.6.0-rc1 (pilot)",
+ "kind": "counts shared k-mers, in the 20 amino acids or a reduced alphabet",
+ "compares": "Exact k-mer seeds in the original or reduced amino-acid alphabet, extended across mismatches. This pilot tested four settings against mouse and zebrafish, for Pfam annotations only.",
+ "needs": {
+  "sequence only": true,
+  "3D structure prediction": false,
+  "GPU": false
+ },
+ "reference": "An index of the relative's proteome (Quest for Orthologs reference proteomes, release 2020_04), built once per alphabet and k-mer length.",
+ "score": "Ranks region_enrichment; corrected region-tail-probability filtering. Transfers use projected intervals, with at least 0.5 overlap. These scores do not test E-value calibration.",
+ "caveats": [
+  "A feature shorter than k residues contains no complete k-mer, so it cannot be found. Figure 2 above shows how Fmax changes with region length.",
+  "The task script records a kmerseek search that exits with an error as a search with no hits, so a crash would look like a miss. How often that happened in this run: not measured.",
+  "Setting hp_thomas_dill2 k33 was scored, but no trace row holds its search task, so its cost is not measured, and the scoring task for it was not found either."
+ ],
+ "version": "kmerseek 0.6.0-rc1, Python-containing image; pilot",
+ "known_failure_modes": [],
+ "licence": "MIT",
+ "commercial_use": "Yes.",
+ "licence_url": "https://github.com/seanome/kmerseek",
+ "container": "docker.io/olgabot/kmerseek:0.6.0-rc1-py",
+ "command": "See analysis PR 239 and data/midi06-pilot/trace.tsv for the validated run.",
+ "numbers_from": {
+  "repo": "seanome/2024-kmerseek-analysis",
+  "commit": "7eca428b763ccb5b4209d5b76ca2f7db1e0f6ab0",
+  "filters": "pfam, raw, zebrafish"
+ },
+ "best_setting": "dayhoff6_k9_lcFalse",
+ "strong": [
+  {
+   "axis": "identity",
+   "stratum": "60-100%",
+   "fmax": 0.6919717843197002,
+   "n": 1289,
+   "other_tool": "hmmer3_phmmer",
+   "other_setting": "default",
+   "other_fmax": 0.30823219962880877,
+   "margin": 0.3837395846908914
+  },
+  {
+   "axis": "feature_length_bin",
+   "stratum": "61-120",
+   "fmax": 0.47005492131161636,
+   "n": 963,
+   "other_tool": "hmmer3_phmmer",
+   "other_setting": "default",
+   "other_fmax": 0.24956859870883794,
+   "margin": 0.22048632260277842
+  }
+ ],
+ "weak": [
+  {
+   "axis": "identity",
+   "stratum": "20-30%",
+   "fmax": 0.0,
+   "n": 93,
+   "other_tool": "hmmer3_phmmer",
+   "other_setting": "default",
+   "other_fmax": 0.35875364786222397,
+   "margin": -0.35875364786222397
+  },
+  {
+   "axis": "identity",
+   "stratum": "30-40%",
+   "fmax": 0.03537677705645492,
+   "n": 165,
+   "other_tool": "mmseqs2_iterative",
+   "other_setting": "s7",
+   "other_fmax": 0.20886402027992682,
+   "margin": -0.1734872432234719
+  }
+ ],
+ "cost_per_1000_queries": {
+  "core_h_reserved_per_relative": 0.4581384992206635,
+  "n_relatives": 2,
+  "database_build_core_h": 0.7655555555555555,
+  "database_build_gpu_h": 0.0,
+  "peak_rss_gb": 16.4,
+  "hardware": "Stanford Sherlock, SLURM partition hns"
+ },
+ "hardware": {
+  "search": {
+   "recorded": true,
+   "n_tasks": 15,
+   "partitions": [
+    {
+     "value": "hns",
+     "n_tasks": 15
+    }
+   ],
+   "hostname_in_trace": false,
+   "n_nodes": 14,
+   "n_tasks_without_node": 0,
+   "cpu_models": [
+    {
+     "value": "AMD 8224P",
+     "n_tasks": 8
+    },
+    {
+     "value": "AMD 7742",
+     "n_tasks": 3
+    },
+    {
+     "value": null,
+     "n_tasks": 2
+    },
+    {
+     "value": "AMD 7543",
+     "n_tasks": 1
+    },
+    {
+     "value": "AMD 9754",
+     "n_tasks": 1
+    }
+   ],
+   "gpu_models": [],
+   "n_tasks_with_gpu": 0
+  },
+  "database_build": {
+   "recorded": true,
+   "n_tasks": 6,
+   "partitions": [
+    {
+     "value": "hns",
+     "n_tasks": 6
+    }
+   ],
+   "hostname_in_trace": false,
+   "n_nodes": 5,
+   "n_tasks_without_node": 0,
+   "cpu_models": [
+    {
+     "value": "AMD 8224P",
+     "n_tasks": 6
+    }
+   ],
+   "gpu_models": [],
+   "n_tasks_with_gpu": 0
+  },
+  "source": {
+   "read_on": "2026-10-16",
+   "experiment": "qfo_region_midi_plus",
+   "traces": "/scratch/users/olgabot/2024-kmerseek-analysis/nextflow-runs/qfo-pfam-region-benchmark/{run-midi-plus,run-midi-plus-all-qfo}/*trace*.txt",
+   "trace_files_with_hostname_column": [],
+   "n_trace_files": 11,
+   "node_from": "sacct -u olgabot -X -n -P -S 2026-08-31 -E 2026-09-14 --format=JobID,NodeList,Partition,AllocTRES, matched on the trace's native_id",
+   "hardware_from": "scontrol -o show node <node>: AvailableFeatures CPU_MNF, CPU_SKU, GPU_SKU",
+   "feature_names_documented_at": "https://www.sherlock.stanford.edu/docs/advanced-topics/node-features/",
+   "partition_specs": "https://www.sherlock.stanford.edu/docs/tech/",
+   "n_tasks": 6260,
+   "n_tasks_with_node": 6260,
+   "n_nodes": 131
+  }
+ },
+ "questions": [
+  "Is the closest same-family domain in the relative you will search at least 40% identical, for most of your proteins? If yes, Fmax here is 40\u201360% 0.272 (n = 563), 60\u2013100% 0.692 (n = 1,289). If no, 20\u201330% 0.000 (n = 93), 30\u201340% 0.035 (n = 165). (Pfam truth set, raw calls, zebrafish (435 Mya) as the relative searched, setting dayhoff6, k = 9; subsets with at least 30 true instances.)",
+  "Are the features you care about longer than 60 residues? If yes, Fmax here is 61\u2013120 aa 0.470 (n = 963), 121\u2013250 aa 0.444 (n = 504), 251 aa or more 0.414 (n = 277). If no, 16\u201330 aa 0.444 (n = 271), 31\u201360 aa 0.378 (n = 420). (Pfam truth set, raw calls, zebrafish (435 Mya) as the relative searched, setting dayhoff6, k = 9.)",
+  "Can you spend about 0.458 core-hours per 1,000 proteins for each relative you search? That is the measured mean per relative; see \"Cost per 1,000 queries\" below."
+ ],
+ "markdown": "kmerseek_06_pilot.md"
+}

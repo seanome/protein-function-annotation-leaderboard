@@ -1,0 +1,701 @@
+{
+ "page": "claims.html",
+ "title": "Claims",
+ "source": {
+  "repo": "seanome/2024-kmerseek-analysis",
+  "commit": "7eca428b763ccb5b4209d5b76ca2f7db1e0f6ab0",
+  "commit_date": "2026-10-20T13:23:48Z",
+  "path": "results/leaderboard",
+  "copied_at": "2026-10-20T14:15:57Z",
+  "sha256": {
+   "results.parquet": "03cb81a169384868f2d51dd7f55839f47c771e515d0a4a83f81334c3ad6bdc74",
+   "compute.parquet": "163c5b93ac32be77d95998462cf31f3fd7d25329bb1f93c194d2508fa34e4a2c",
+   "coverage.md": "cc1b2273680bd4c39806525bcade5c816506ce70ca1b0a7b5dbad137836d77e2",
+   "provenance.json": "c6061c1f1cc51ce18225a4c9bf9588c9b98f68f8a210e00302d84d7cf5292491",
+   "inventory.md": "24402a32a0b75a1103fa3f9275e9191d2dfaa198075d93f12a0a11b94aea5e1c",
+   "pileup/regions.parquet": "e97701d2fcb601babe25c7d5c6c82760ea19e460e9bc1d555fe5f8f69cb4d6d8",
+   "pileup/calls.parquet": "41bc1f6db7bf54f00370b11db2ffed61031d90a42895aa1697be26fc449ea958",
+   "pileup/provenance.json": "5ed6e70dd9e82b5200f089b9da3afc62d0a10cc6a51da86715f5f26d3aac9b9e",
+   "no_search_baselines.parquet": "977198351dda8a58becfc86819d6c6eba8cc3fb72522f5f7b4193675a8db3f2b",
+   "no_search_compute.parquet": "0b8ecdb9d27a499e5c6fa9f025cf63d347f637c4d7c03483b2b4e563f2bb5b81",
+   "best_hit/rows.parquet": "22492bed2e0b82895e18651a9d3148089f0dba5bf89fd2cc98e8ef6bd6458894",
+   "best_hit/compute.parquet": "af3dd9994ae2b7ab063ffd0faed3bc8dce3c00f5664fba1bff6b897f1b29caf7",
+   "best_hit/call_rules.parquet": "c4ec3c68d8924c8bf67848ba212f84496729a4b3ae871b0899a0636a9a53f25c",
+   "best_hit/cards/diamond_besthit.sensitive.json": "913553aad4f7a1c7f4af63b17fc66a902d2f37c46b6475209ef0c98475be696a",
+   "best_hit/cards/diamond_besthit.ultra-sensitive.json": "ba5121d09f559360f17c2518ccfe5f441507a3ffc66aa74b76087671ea3dea43",
+   "best_hit/cards/mmseqs2_besthit.s7.5.json": "a8437d4451f07dae114eb47eb96160fb0901344c09ac4ad69d331371a5718db6",
+   "best_hit/fmax_best_hit_vs_qfo_relatives_midi_plus.png": "7e52633f4c40cf7d65fd59f126fa03ac6946fc863ec4f2af23fe2fdd0d9588d9",
+   "best_hit/median_iou_best_hit_vs_qfo_relatives_midi_plus.png": "1ff5271264ae492e34f6fbe1e4222fbce67f75093b9b879267d8082020101948",
+   "query_strata/query_strata.tsv": "90cac50229e65df8bda83a26dd256e28e6461b4aa9655391cfaf7ab3d1954024",
+   "query_strata/query_nearest_hits.tsv": "d4ceb1e7a762820fea492cc3a01c810293cf910d2e9a9c51d131a111e3a3862b",
+   "query_strata/busco_summary.json": "16475186c75d9e4bab2dfe060d77f39127a93be7f3590fb16adc2474b07f9736",
+   "query_strata/commands.sh": "62a48445c2a07a927e44c2704c85f505c4d337aa608fb17aa8b6cebab42e55a4",
+   "query_strata/RULES.md": "da15ff78a41ca8a43a64a5cf0cf738569776f274b938be776218923490a44bae",
+   "query_strata/provenance.json": "136f4e6d55028117591cd069e83b63ae543687f0f758630f846e3d703aa4cb0b",
+   "weak_hits/weak_hits.parquet": "cec1343e6d18f9dc35eb732e606828462899193ccf10249e2fd15a38b8c7a548",
+   "weak_hits/provenance.json": "2a6293b56b27819a7e934bd62d35b17f9efe97bfe9f073f361996db2fdd6c699"
+  },
+  "pileup_commit": "39d81ec90815cacbf3744199d1fa8e99ab28c6f4",
+  "supplements": [
+   {
+    "tool": "kmerseek_06_pilot",
+    "repo": "seanome/2024-kmerseek-analysis",
+    "commit": "b3a0b83d26734de22830f30b5429e3488a9af910",
+    "run_date": "2026-12-15",
+    "controller": "55953111",
+    "scope": "Pfam only; 998 human queries; mouse and zebrafish; four extended settings",
+    "cost_convention": "Reserved core-hours averaged over the two searched targets, as on the published site. Database build recorded separately.",
+    "input_sha256": {
+     "metrics.parquet": "12fdccc0155621164a2264d8569d1e0d2396607755ba06ae552763891caf2caa",
+     "trace.tsv": "4de746daabf4c87fc85b0892e30b33ca88731cc18fea09cdd36cfd05bd620b40"
+    }
+   }
+  ],
+  "nosearch_commit": "5b644dc8195cba4535d06d59c6b15748a30874b0",
+  "nosearch_path": "results/leaderboard",
+  "besthit_commit": "f0802ebe12a15d752580798f37a32c0033d6a81a",
+  "query_strata_commit": "275e195e230a2a808881d320b036365af41beee9",
+  "weak_hits_commit": "cc33016e578f4cf2440f249b10992670347978cb",
+  "alphabets_commit": "98e9bccb9a4e2c7fda2583065730e3a51291ee22",
+  "alphabets_commit_date": "2026-10-16T17:14:15Z",
+  "alphabets_sha256": {
+   "alphabets/classes.parquet": "ba64bbfba0c5804f0e6181dfc95a93444e3e6dd8ef1cf6a6f40deef041a3285a",
+   "alphabets/evidence.parquet": "947b79a951cde9015f7e1de8eab40964e82990d8de34617eb604f2ec8714c49e",
+   "alphabets/kappa.parquet": "fc07558b430578a41afc7bb03c632a7f777ba6ff4383f7de326f9aeec5ba83b7",
+   "alphabets/usable_k.parquet": "7c5a1b4e7d20c0194ac4c0113ecbef888ee77117cee44b07a5573e0ec10f1659",
+   "alphabets/k_reach.parquet": "1f96063abf11db04948837c2e5783d733659b7e1629077a492ba5a9d6f2ed4c2",
+   "alphabets/provenance.json": "e8adcff2584cc73a425b303e22eb89606d921da2f3abda70de83ea4a9061b929",
+   "alphabets/hp_borderline_residues.csv": "a9ee91d6c88db8e4343bd337de297626106720c4c7bf9a36d1194099ffdf0a38"
+  },
+  "alphabets_copied_at": "2026-10-16T17:21:13Z"
+ },
+ "text": [
+  {
+   "tag": "h1",
+   "text": "Claims"
+  },
+  {
+   "tag": "p",
+   "text": "What each tool's authors claim, the result that would disprove each claim, and where it stands. 5 tools have claims here. The claims for DIAMOND, Foldseek, phmmer (HMMER 3), MMseqs2 quote the authors' own paper, README or website, with the link; kmerseek's are ours."
+  },
+  {
+   "tag": "p",
+   "text": "Data from 20 Oct 2026, commit 7eca428b (source)"
+  },
+  {
+   "tag": "p",
+   "text": "Includes kmerseek 0.6.0-rc1 pilot: Pfam, mouse and zebrafish, December 15, 2026. Core-hours are averaged over those two targets."
+  },
+  {
+   "tag": "p",
+   "text": "The build recomputes every verdict from the tables or checks it against the recorded notebook output, so nothing on a card is typed in by hand."
+  },
+  {
+   "tag": "h2",
+   "text": "DIAMOND"
+  },
+  {
+   "tag": "p",
+   "text": "each row: the claim, the result that would disprove it, the verdict with its number, the evidence"
+  },
+  {
+   "tag": "h3",
+   "text": "○ Not yet tested (1)"
+  },
+  {
+   "tag": "summary",
+   "text": "Scope and related numbers"
+  },
+  {
+   "tag": "p",
+   "text": "The 998 human queries against the 15 relatives, both tools run by the host on Sherlock with their traces. Needs DIAMOND rows (the DIAMOND module, branch olgabot/annotator-tools) and a BLASTP module, which this site does not have yet."
+  },
+  {
+   "tag": "li",
+   "text": "○DIAMOND aligns proteins 100 to 10,000 times faster than BLASTThe authors' words: “Pairwise alignment of proteins and translated DNA at 100x-10,000x speed of BLAST.” (github.com/bbuchfink/diamond, fetched 16 Oct 2026)Disproved if: DIAMOND's CPU-hours per 1,000 queries are more than 1/100 of BLASTP's, on the same queries, relatives and machinenot yet tested · DIAMOND and BLASTP have not been run on the QfO relatives"
+  },
+  {
+   "tag": "h2",
+   "text": "Foldseek"
+  },
+  {
+   "tag": "p",
+   "text": "each row: the claim, the result that would disprove it, the verdict with its number, the evidence"
+  },
+  {
+   "tag": "h3",
+   "text": "⊘ Disproved (1)"
+  },
+  {
+   "tag": "summary",
+   "text": "Scope and related numbers"
+  },
+  {
+   "tag": "p",
+   "text": "Pfam-A domain instances, raw calls, 998 human queries, the 10 relatives with Foldseek rows (setting 3di_aa against AlphaFold structures). Tests the \"sensitive\" half only; speed is on the Cost page and is not part of this test. Pfam domains are defined from sequence, which favours sequence searches like phmmer; a structure-based truth set would be the fairer test and is not on this site yet."
+  },
+  {
+   "tag": "p",
+   "text": "Source: seanome/2024-kmerseek-analysis@7eca428b results.parquet"
+  },
+  {
+   "tag": "li",
+   "text": "⊘Foldseek is sensitiveThe authors' words: “Foldseek enables fast and sensitive comparisons of large protein structure sets” (github.com/steineggerlab/foldseek, fetched 16 Oct 2026)Disproved if: Foldseek's Fmax on Pfam domains is more than 0.05 below phmmer's, a sequence-only search, on any relative Foldseek searcheddisproved · −0.100 to +0.000 across 10 of 10; furthest: fly −0.100 · leaderboard"
+  },
+  {
+   "tag": "h2",
+   "text": "phmmer (HMMER 3)"
+  },
+  {
+   "tag": "p",
+   "text": "each row: the claim, the result that would disprove it, the verdict with its number, the evidence"
+  },
+  {
+   "tag": "h3",
+   "text": "⊘ Disproved (1)"
+  },
+  {
+   "tag": "summary",
+   "text": "Scope and related numbers"
+  },
+  {
+   "tag": "p",
+   "text": "Pfam-A domain instances whose closest same-family domain in the relative is 20 to 30% identical, raw calls, 998 human queries; MMseqs2 at sensitivity 7. A relative with fewer than 30 domains in this bin is left out and named in the verdict. The identity bins come from an MMseqs2 search (-s 7.5) between the domains, so a pair MMseqs2 cannot align is in no bin; this favours MMseqs2 in this comparison."
+  },
+  {
+   "tag": "p",
+   "text": "Source: seanome/2024-kmerseek-analysis@7eca428b results.parquet"
+  },
+  {
+   "tag": "li",
+   "text": "⊘phmmer finds distant homologs at least as well as a fast sequence searchThe authors' words: “HMMER is designed to detect remote homologs as sensitively as possible” (hmmer.org, fetched 16 Oct 2026)Disproved if: phmmer's Fmax is more than 0.05 below MMseqs2's on Pfam domains at 20 to 30% identity, on any relative with at least 30 such domainsdisproved · −0.137 to +0.057 across 10 of 15 (5 with fewer than 30 truth regions left out: btaurus, mdomestica, mouse, ptroglodytes, rnorvegicus); furthest: ecoli −0.137 · leaderboard"
+  },
+  {
+   "tag": "h2",
+   "text": "kmerseek"
+  },
+  {
+   "tag": "p",
+   "text": "each row: the claim, the result that would disprove it, the verdict with its number, the evidence"
+  },
+  {
+   "tag": "h3",
+   "text": "● Holds (1)"
+  },
+  {
+   "tag": "summary",
+   "text": "Scope and related numbers"
+  },
+  {
+   "tag": "p",
+   "text": "Swiss-Prot features, raw calls, setting hp_thomas_dill2_k24_lcFalse, 998 human queries"
+  },
+  {
+   "tag": "li",
+   "text": "on Pfam domains, the best kmerseek setting for each mammal: −0.193 to +0.130 across 6 of 6; furthest: clupus −0.193"
+  },
+  {
+   "tag": "li",
+   "text": "settings that pass on Swiss-Prot features (raw or dedup): 2 of 30 setting and dedup choices pass (15 settings): hp_thomas_dill2_k24_lcFalse raw, hp_thomas_dill2_k24_lcFalse dedup"
+  },
+  {
+   "tag": "p",
+   "text": "Source: seanome/2024-kmerseek-analysis@7eca428b results.parquet"
+  },
+  {
+   "tag": "li",
+   "text": "●Parity with phmmer inside mammalsDisproved if: Fmax more than 0.05 from phmmer's on any of the 6 mammalsholds · −0.042 to +0.013 across 6 of 6 · leaderboard"
+  },
+  {
+   "tag": "h3",
+   "text": "○ Not yet tested (3)"
+  },
+  {
+   "tag": "summary",
+   "text": "Scope and related numbers"
+  },
+  {
+   "tag": "p",
+   "text": "Pfam-N regions, raw calls, kmerseek hp_thomas_dill2 settings, all 15 relatives"
+  },
+  {
+   "tag": "li",
+   "text": "share of Pfam pairs at 20-30% identity sharing one exact hp_thomas_dill2 23-mer: 0.038"
+  },
+  {
+   "tag": "li",
+   "text": "recall at a 0.001 false-positive rate for an exact 23-mer seed, Pfam 20-30%: 0.039"
+  },
+  {
+   "tag": "li",
+   "text": "○Exact HP seeds find homologs below 40% identityDisproved if: Fmax under 0.05 in the under-40% identity bins on Pfam-N, for every hydrophobic-polar settingnot yet tested · the 0-20%, 20-30%, 30-40% bins hold at most 1 region for any setting and relative; at least 30 are needed to decide · notebook 230 to 232"
+  },
+  {
+   "tag": "summary",
+   "text": "Scope and related numbers"
+  },
+  {
+   "tag": "p",
+   "text": "the 87 short Swiss-Prot features of notebook 244 where kmerseek drew the boundary and every other tool's call ran past it"
+  },
+  {
+   "tag": "li",
+   "text": "short features passing every criterion in notebook 244: 87"
+  },
+  {
+   "tag": "li",
+   "text": "across all Swiss-Prot features, not only short ones, kmerseek settings above a Kyte-Doolittle scan: 0 of 406"
+  },
+  {
+   "tag": "li",
+   "text": "○Short features under 60 aa placed at 50 to 90% identityDisproved if: a Kyte-Doolittle hydrophobicity window, with no search, lands on as many of the 87 casesnot yet tested · the Kyte-Doolittle window was not run on the 87 cases · notebook 244"
+  },
+  {
+   "tag": "summary",
+   "text": "Scope and related numbers"
+  },
+  {
+   "tag": "p",
+   "text": "Botryllus histocompatibility factor (BHF)"
+  },
+  {
+   "tag": "li",
+   "text": "best E-value of any human protein for BHF, any kmerseek setting (notebook 241): 0.609548"
+  },
+  {
+   "tag": "li",
+   "text": "○The BHF membrane tether is a find other tools missDisproved if: a Kyte-Doolittle window on BHF calls the same regionnot yet tested · no Kyte-Doolittle window has been run on BHF · notebook 241"
+  },
+  {
+   "tag": "h3",
+   "text": "⊘ Disproved (2)"
+  },
+  {
+   "tag": "summary",
+   "text": "Scope and related numbers"
+  },
+  {
+   "tag": "p",
+   "text": "1,000 Swiss-Prot queries against Swiss-Prot on one laptop; kmerseek hp k15, scaled 10"
+  },
+  {
+   "tag": "li",
+   "text": "kmerseek search peak memory, GB: 82.68"
+  },
+  {
+   "tag": "li",
+   "text": "MMseqs2 -s 5.7 search peak memory, GB: 2.55"
+  },
+  {
+   "tag": "p",
+   "text": "Source: notebooks/239_laptop_scale_swissprot.ipynb @ ba20e8b, cell 1"
+  },
+  {
+   "tag": "li",
+   "text": "⊘Faster per query than MMseqs2Disproved if: kmerseek answers fewer queries per second than MMseqs2 on the same 1,000 Swiss-Prot queriesdisproved 13 Sep 2026 · 2.29 queries per second against MMseqs2's 78.6 · notebook 239"
+  },
+  {
+   "tag": "summary",
+   "text": "Scope and related numbers"
+  },
+  {
+   "tag": "p",
+   "text": "SCOPe40, hp_thomas_dill at k 26, family level"
+  },
+  {
+   "tag": "li",
+   "text": "per-query family sensitivity, kmerseek better than FoldSeek on 228 shared queries (Wilcoxon): p=0.1171"
+  },
+  {
+   "tag": "li",
+   "text": "best kmerseek 0.4 AUC over all 5,713 reference queries (family), any setting: 0.295 (mmseqs12.k6.c_max|region_evalue, n = 5,713 queries)"
+  },
+  {
+   "tag": "li",
+   "text": "best kmerseek 0.4 AUC over only the queries it fires on (family), any setting: 0.999 (uniprot18.k9.exact|f_weighted_target_in_query, n = 753 queries)"
+  },
+  {
+   "tag": "p",
+   "text": "Source: notebooks/076_hp_alphabet_sweep_per_class.ipynb @ 31f53c1, cell 19"
+  },
+  {
+   "tag": "li",
+   "text": "⊘Outperforms Foldseek on SCOPeDisproved if: inside FoldSeek's 5,713-query SCOPe40 benchmark, kmerseek detects no query that FoldSeek missesdisproved 30 Aug 2026 · fired on 188 of 5,713 benchmark queries (3.3%); 0 that FoldSeek missed · notebook 076"
+  },
+  {
+   "tag": "h2",
+   "text": "MMseqs2"
+  },
+  {
+   "tag": "p",
+   "text": "each row: the claim, the result that would disprove it, the verdict with its number, the evidence"
+  },
+  {
+   "tag": "h3",
+   "text": "● Holds (1)"
+  },
+  {
+   "tag": "summary",
+   "text": "Scope and related numbers"
+  },
+  {
+   "tag": "p",
+   "text": "\"its\" in the quote is BLAST. This site does not run BLAST, so phmmer, a full sequence-to-sequence search, stands in for it. Pfam-A domain instances, raw calls, 998 human queries, MMseqs2 at sensitivity 7 (setting s7). Speed is not part of this test."
+  },
+  {
+   "tag": "p",
+   "text": "Source: seanome/2024-kmerseek-analysis@7eca428b results.parquet"
+  },
+  {
+   "tag": "li",
+   "text": "●MMseqs2 is almost as sensitive as a full sequence searchThe authors' words: “At 100 times its speed it achieves almost the same sensitivity.” (github.com/soedinglab/MMseqs2, fetched 16 Oct 2026)Disproved if: MMseqs2's Fmax on Pfam domains is more than 0.05 below phmmer's on any of the 15 relativesholds · −0.037 to +0.008 across 15 of 15 · leaderboard"
+  }
+ ],
+ "data": {
+  "claims": [
+   {
+    "tool": "diamond",
+    "title": "DIAMOND",
+    "updated": "2026-10-16",
+    "file": "claims/diamond.yaml",
+    "claims": [
+     {
+      "id": "blast-speed",
+      "claim": "DIAMOND aligns proteins 100 to 10,000 times faster than BLAST",
+      "kill": "DIAMOND's CPU-hours per 1,000 queries are more than 1/100 of BLASTP's, on the same queries, relatives and machine",
+      "scope": "The 998 human queries against the 15 relatives, both tools run by the host on Sherlock with their traces. Needs DIAMOND rows (the DIAMOND module, branch olgabot/annotator-tools) and a BLASTP module, which this site does not have yet.",
+      "status": "untested",
+      "verdict": "DIAMOND and BLASTP have not been run on the QfO relatives",
+      "date": null,
+      "source": null,
+      "context": [],
+      "evidence": null,
+      "author_claim": {
+       "quote": "Pairwise alignment of proteins and translated DNA at 100x-10,000x speed of BLAST.",
+       "url": "https://github.com/bbuchfink/diamond",
+       "fetched": "2026-10-16"
+      }
+     }
+    ],
+    "counts": {
+     "alive": 0,
+     "retired": 0,
+     "untested": 1
+    },
+    "last_kill": null,
+    "source": {
+     "tables": {
+      "repo": "seanome/2024-kmerseek-analysis",
+      "commit": "7eca428b763ccb5b4209d5b76ca2f7db1e0f6ab0",
+      "commit_date": "2026-10-20T13:23:48Z"
+     },
+     "inventory": "seanome/2024-kmerseek-analysis data/experiments.json @ fe72334b (PR 97)"
+    }
+   },
+   {
+    "tool": "foldseek",
+    "title": "Foldseek",
+    "updated": "2026-10-16",
+    "file": "claims/foldseek.yaml",
+    "claims": [
+     {
+      "id": "fast-and-sensitive",
+      "claim": "Foldseek is sensitive",
+      "kill": "Foldseek's Fmax on Pfam domains is more than 0.05 below phmmer's, a sequence-only search, on any relative Foldseek searched",
+      "scope": "Pfam-A domain instances, raw calls, 998 human queries, the 10 relatives with Foldseek rows (setting 3di_aa against AlphaFold structures). Tests the \"sensitive\" half only; speed is on the Cost page and is not part of this test. Pfam domains are defined from sequence, which favours sequence searches like phmmer; a structure-based truth set would be the fairer test and is not on this site yet.",
+      "status": "retired",
+      "verdict": "−0.100 to +0.000 across 10 of 10; furthest: fly −0.100",
+      "date": null,
+      "source": "seanome/2024-kmerseek-analysis@7eca428b results.parquet",
+      "context": [],
+      "evidence": {
+       "label": "leaderboard",
+       "href": "index.html"
+      },
+      "author_claim": {
+       "quote": "Foldseek enables fast and sensitive comparisons of large protein structure sets",
+       "url": "https://github.com/steineggerlab/foldseek",
+       "fetched": "2026-10-16"
+      }
+     }
+    ],
+    "counts": {
+     "alive": 0,
+     "retired": 1,
+     "untested": 0
+    },
+    "last_kill": null,
+    "source": {
+     "tables": {
+      "repo": "seanome/2024-kmerseek-analysis",
+      "commit": "7eca428b763ccb5b4209d5b76ca2f7db1e0f6ab0",
+      "commit_date": "2026-10-20T13:23:48Z"
+     },
+     "inventory": "seanome/2024-kmerseek-analysis data/experiments.json @ fe72334b (PR 97)"
+    }
+   },
+   {
+    "tool": "hmmer3_phmmer",
+    "title": "phmmer (HMMER 3)",
+    "updated": "2026-10-16",
+    "file": "claims/hmmer3_phmmer.yaml",
+    "claims": [
+     {
+      "id": "remote-homologs",
+      "claim": "phmmer finds distant homologs at least as well as a fast sequence search",
+      "kill": "phmmer's Fmax is more than 0.05 below MMseqs2's on Pfam domains at 20 to 30% identity, on any relative with at least 30 such domains",
+      "scope": "Pfam-A domain instances whose closest same-family domain in the relative is 20 to 30% identical, raw calls, 998 human queries; MMseqs2 at sensitivity 7. A relative with fewer than 30 domains in this bin is left out and named in the verdict. The identity bins come from an MMseqs2 search (-s 7.5) between the domains, so a pair MMseqs2 cannot align is in no bin; this favours MMseqs2 in this comparison.",
+      "status": "retired",
+      "verdict": "−0.137 to +0.057 across 10 of 15 (5 with fewer than 30 truth regions left out: btaurus, mdomestica, mouse, ptroglodytes, rnorvegicus); furthest: ecoli −0.137",
+      "date": null,
+      "source": "seanome/2024-kmerseek-analysis@7eca428b results.parquet",
+      "context": [],
+      "evidence": {
+       "label": "leaderboard",
+       "href": "index.html"
+      },
+      "author_claim": {
+       "quote": "HMMER is designed to detect remote homologs as sensitively as possible",
+       "url": "https://hmmer.org/",
+       "fetched": "2026-10-16"
+      }
+     }
+    ],
+    "counts": {
+     "alive": 0,
+     "retired": 1,
+     "untested": 0
+    },
+    "last_kill": null,
+    "source": {
+     "tables": {
+      "repo": "seanome/2024-kmerseek-analysis",
+      "commit": "7eca428b763ccb5b4209d5b76ca2f7db1e0f6ab0",
+      "commit_date": "2026-10-20T13:23:48Z"
+     },
+     "inventory": "seanome/2024-kmerseek-analysis data/experiments.json @ fe72334b (PR 97)"
+    }
+   },
+   {
+    "tool": "kmerseek",
+    "title": "kmerseek",
+    "updated": "2026-10-15",
+    "file": "claims/kmerseek.yaml",
+    "claims": [
+     {
+      "id": "phmmer-parity-mammals",
+      "claim": "Parity with phmmer inside mammals",
+      "kill": "Fmax more than 0.05 from phmmer's on any of the 6 mammals",
+      "scope": "Swiss-Prot features, raw calls, setting hp_thomas_dill2_k24_lcFalse, 998 human queries",
+      "status": "alive",
+      "verdict": "−0.042 to +0.013 across 6 of 6",
+      "date": null,
+      "source": "seanome/2024-kmerseek-analysis@7eca428b results.parquet",
+      "context": [
+       {
+        "label": "on Pfam domains, the best kmerseek setting for each mammal",
+        "text": "−0.193 to +0.130 across 6 of 6; furthest: clupus −0.193",
+        "source": "seanome/2024-kmerseek-analysis@7eca428b results.parquet"
+       },
+       {
+        "label": "settings that pass on Swiss-Prot features (raw or dedup)",
+        "text": "2 of 30 setting and dedup choices pass (15 settings): hp_thomas_dill2_k24_lcFalse raw, hp_thomas_dill2_k24_lcFalse dedup",
+        "source": null
+       }
+      ],
+      "evidence": {
+       "label": "leaderboard",
+       "href": "index.html"
+      }
+     },
+     {
+      "id": "hp-seeds-below-40",
+      "claim": "Exact HP seeds find homologs below 40% identity",
+      "kill": "Fmax under 0.05 in the under-40% identity bins on Pfam-N, for every hydrophobic-polar setting",
+      "scope": "Pfam-N regions, raw calls, kmerseek hp_thomas_dill2 settings, all 15 relatives",
+      "status": "untested",
+      "verdict": "the 0-20%, 20-30%, 30-40% bins hold at most 1 region for any setting and relative; at least 30 are needed to decide",
+      "date": null,
+      "source": null,
+      "context": [
+       {
+        "label": "share of Pfam pairs at 20-30% identity sharing one exact hp_thomas_dill2 23-mer",
+        "text": "0.038",
+        "source": "notebooks/230_hp_class_conservation_in_aligned_homologs.ipynb @ ba20e8b, cell 11"
+       },
+       {
+        "label": "recall at a 0.001 false-positive rate for an exact 23-mer seed, Pfam 20-30%",
+        "text": "0.039",
+        "source": "notebooks/232_mismatch_tolerant_seed_extend.ipynb @ ba20e8b, cell 5"
+       }
+      ],
+      "evidence": {
+       "label": "nb 230 to 232",
+       "href": "https://github.com/seanome/2024-kmerseek-analysis/blob/fe72334b6c6c34ae19728ae292ad0ff1c4ae95d9/data/experiments.json"
+      }
+     },
+     {
+      "id": "faster-than-mmseqs2",
+      "claim": "Faster per query than MMseqs2",
+      "kill": "kmerseek answers fewer queries per second than MMseqs2 on the same 1,000 Swiss-Prot queries",
+      "scope": "1,000 Swiss-Prot queries against Swiss-Prot on one laptop; kmerseek hp k15, scaled 10",
+      "status": "retired",
+      "verdict": "2.29 queries per second against MMseqs2's 78.6",
+      "date": "2026-09-13",
+      "source": "notebooks/239_laptop_scale_swissprot.ipynb @ ba20e8b, cell 1",
+      "context": [
+       {
+        "label": "kmerseek search peak memory, GB",
+        "text": "82.68",
+        "source": "notebooks/239_laptop_scale_swissprot.ipynb @ ba20e8b, cell 1"
+       },
+       {
+        "label": "MMseqs2 -s 5.7 search peak memory, GB",
+        "text": "2.55",
+        "source": "notebooks/239_laptop_scale_swissprot.ipynb @ ba20e8b, cell 1"
+       }
+      ],
+      "evidence": {
+       "label": "nb 239",
+       "href": "https://github.com/seanome/2024-kmerseek-analysis/blob/ba20e8b/notebooks/239_laptop_scale_swissprot.ipynb"
+      }
+     },
+     {
+      "id": "beats-foldseek-scope",
+      "claim": "Outperforms Foldseek on SCOPe",
+      "kill": "inside FoldSeek's 5,713-query SCOPe40 benchmark, kmerseek detects no query that FoldSeek misses",
+      "scope": "SCOPe40, hp_thomas_dill at k 26, family level",
+      "status": "retired",
+      "verdict": "fired on 188 of 5,713 benchmark queries (3.3%); 0 that FoldSeek missed",
+      "date": "2026-08-30",
+      "source": "notebooks/076_hp_alphabet_sweep_per_class.ipynb @ 31f53c1, cell 19",
+      "context": [
+       {
+        "label": "per-query family sensitivity, kmerseek better than FoldSeek on 228 shared queries (Wilcoxon)",
+        "text": "p=0.1171",
+        "source": "notebooks/076_hp_alphabet_sweep_per_class.ipynb @ 31f53c1, cell 13"
+       },
+       {
+        "label": "best kmerseek 0.4 AUC over all 5,713 reference queries (family), any setting",
+        "text": "0.295 (mmseqs12.k6.c_max|region_evalue, n = 5,713 queries)",
+        "source": null
+       },
+       {
+        "label": "best kmerseek 0.4 AUC over only the queries it fires on (family), any setting",
+        "text": "0.999 (uniprot18.k9.exact|f_weighted_target_in_query, n = 753 queries)",
+        "source": null
+       }
+      ],
+      "evidence": {
+       "label": "nb 076",
+       "href": "https://github.com/seanome/2024-kmerseek-analysis/blob/31f53c1/notebooks/076_hp_alphabet_sweep_per_class.ipynb"
+      }
+     },
+     {
+      "id": "short-features-placed",
+      "claim": "Short features under 60 aa placed at 50 to 90% identity",
+      "kill": "a Kyte-Doolittle hydrophobicity window, with no search, lands on as many of the 87 cases",
+      "scope": "the 87 short Swiss-Prot features of nb 244 where kmerseek drew the boundary and every other tool's call ran past it",
+      "status": "untested",
+      "verdict": "the Kyte-Doolittle window was not run on the 87 cases",
+      "date": null,
+      "source": null,
+      "context": [
+       {
+        "label": "short features passing every criterion in nb 244",
+        "text": "87",
+        "source": "notebooks/244_hero_example_candidates.ipynb @ 972948e, cell 8"
+       },
+       {
+        "label": "across all Swiss-Prot features, not only short ones, kmerseek settings above a Kyte-Doolittle scan",
+        "text": "0 of 406",
+        "source": "notebooks/231_swissprot_composition_controls.ipynb @ ba20e8b, cell 5"
+       }
+      ],
+      "evidence": {
+       "label": "nb 244",
+       "href": "https://github.com/seanome/2024-kmerseek-analysis/blob/fe72334b6c6c34ae19728ae292ad0ff1c4ae95d9/data/experiments.json"
+      }
+     },
+     {
+      "id": "bhf-tether",
+      "claim": "The BHF membrane tether is a find other tools miss",
+      "kill": "a Kyte-Doolittle window on BHF calls the same region",
+      "scope": "Botryllus histocompatibility factor (BHF)",
+      "status": "untested",
+      "verdict": "no Kyte-Doolittle window has been run on BHF",
+      "date": null,
+      "source": null,
+      "context": [
+       {
+        "label": "best E-value of any human protein for BHF, any kmerseek setting (nb 241)",
+        "text": "0.609548",
+        "source": "notebooks/241_alphabet_ranking_BCL2-Ced9_P66-CD47_BHF.ipynb @ 979de89, cell 19"
+       }
+      ],
+      "evidence": {
+       "label": "nb 241",
+       "href": "https://github.com/seanome/2024-kmerseek-analysis/blob/fe72334b6c6c34ae19728ae292ad0ff1c4ae95d9/data/experiments.json"
+      }
+     }
+    ],
+    "counts": {
+     "alive": 1,
+     "retired": 2,
+     "untested": 3
+    },
+    "last_kill": "2026-09-13",
+    "source": {
+     "tables": {
+      "repo": "seanome/2024-kmerseek-analysis",
+      "commit": "7eca428b763ccb5b4209d5b76ca2f7db1e0f6ab0",
+      "commit_date": "2026-10-20T13:23:48Z"
+     },
+     "inventory": "seanome/2024-kmerseek-analysis data/experiments.json @ fe72334b (PR 97)"
+    }
+   },
+   {
+    "tool": "mmseqs2_seqseq",
+    "title": "MMseqs2",
+    "updated": "2026-10-16",
+    "file": "claims/mmseqs2_seqseq.yaml",
+    "claims": [
+     {
+      "id": "blast-sensitivity",
+      "claim": "MMseqs2 is almost as sensitive as a full sequence search",
+      "kill": "MMseqs2's Fmax on Pfam domains is more than 0.05 below phmmer's on any of the 15 relatives",
+      "scope": "\"its\" in the quote is BLAST. This site does not run BLAST, so phmmer, a full sequence-to-sequence search, stands in for it. Pfam-A domain instances, raw calls, 998 human queries, MMseqs2 at sensitivity 7 (setting s7). Speed is not part of this test.",
+      "status": "alive",
+      "verdict": "−0.037 to +0.008 across 15 of 15",
+      "date": null,
+      "source": "seanome/2024-kmerseek-analysis@7eca428b results.parquet",
+      "context": [],
+      "evidence": {
+       "label": "leaderboard",
+       "href": "index.html"
+      },
+      "author_claim": {
+       "quote": "At 100 times its speed it achieves almost the same sensitivity.",
+       "url": "https://github.com/soedinglab/MMseqs2",
+       "fetched": "2026-10-16"
+      }
+     }
+    ],
+    "counts": {
+     "alive": 1,
+     "retired": 0,
+     "untested": 0
+    },
+    "last_kill": null,
+    "source": {
+     "tables": {
+      "repo": "seanome/2024-kmerseek-analysis",
+      "commit": "7eca428b763ccb5b4209d5b76ca2f7db1e0f6ab0",
+      "commit_date": "2026-10-20T13:23:48Z"
+     },
+     "inventory": "seanome/2024-kmerseek-analysis data/experiments.json @ fe72334b (PR 97)"
+    }
+   }
+  ]
+ }
+}

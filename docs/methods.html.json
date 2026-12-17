@@ -3,29 +3,144 @@
  "title": "Methods",
  "source": {
   "repo": "seanome/2024-kmerseek-analysis",
-  "commit": "548ec5b89dccedd329849d7a1b4ada2ae89478ee",
-  "commit_date": "2026-10-15T12:40:15Z",
+  "commit": "7eca428b763ccb5b4209d5b76ca2f7db1e0f6ab0",
+  "commit_date": "2026-10-20T13:23:48Z",
   "path": "results/leaderboard",
-  "copied_at": "2026-10-15T12:40:50Z",
+  "copied_at": "2026-10-20T14:15:57Z",
   "sha256": {
-   "results.parquet": "e7856899290c7efdb75b18764ed826388166169d7eecfbd9a9cf312c10c5623c",
-   "compute.parquet": "9121fe7c65a62dcb05bd175e3a426767dee7576229e35912038298a7b92ef870",
-   "coverage.md": "a1092eca82d46a8c506ed4f1c549f23280188b2858b7965fc6b859627f9260f8",
-   "provenance.json": "91ed1ec5e537cca199453ce6b28a328b62a9ad87a317a2f575dcabc003b2b28d"
-  }
+   "results.parquet": "03cb81a169384868f2d51dd7f55839f47c771e515d0a4a83f81334c3ad6bdc74",
+   "compute.parquet": "163c5b93ac32be77d95998462cf31f3fd7d25329bb1f93c194d2508fa34e4a2c",
+   "coverage.md": "cc1b2273680bd4c39806525bcade5c816506ce70ca1b0a7b5dbad137836d77e2",
+   "provenance.json": "c6061c1f1cc51ce18225a4c9bf9588c9b98f68f8a210e00302d84d7cf5292491",
+   "inventory.md": "24402a32a0b75a1103fa3f9275e9191d2dfaa198075d93f12a0a11b94aea5e1c",
+   "pileup/regions.parquet": "e97701d2fcb601babe25c7d5c6c82760ea19e460e9bc1d555fe5f8f69cb4d6d8",
+   "pileup/calls.parquet": "41bc1f6db7bf54f00370b11db2ffed61031d90a42895aa1697be26fc449ea958",
+   "pileup/provenance.json": "5ed6e70dd9e82b5200f089b9da3afc62d0a10cc6a51da86715f5f26d3aac9b9e",
+   "no_search_baselines.parquet": "977198351dda8a58becfc86819d6c6eba8cc3fb72522f5f7b4193675a8db3f2b",
+   "no_search_compute.parquet": "0b8ecdb9d27a499e5c6fa9f025cf63d347f637c4d7c03483b2b4e563f2bb5b81",
+   "best_hit/rows.parquet": "22492bed2e0b82895e18651a9d3148089f0dba5bf89fd2cc98e8ef6bd6458894",
+   "best_hit/compute.parquet": "af3dd9994ae2b7ab063ffd0faed3bc8dce3c00f5664fba1bff6b897f1b29caf7",
+   "best_hit/call_rules.parquet": "c4ec3c68d8924c8bf67848ba212f84496729a4b3ae871b0899a0636a9a53f25c",
+   "best_hit/cards/diamond_besthit.sensitive.json": "913553aad4f7a1c7f4af63b17fc66a902d2f37c46b6475209ef0c98475be696a",
+   "best_hit/cards/diamond_besthit.ultra-sensitive.json": "ba5121d09f559360f17c2518ccfe5f441507a3ffc66aa74b76087671ea3dea43",
+   "best_hit/cards/mmseqs2_besthit.s7.5.json": "a8437d4451f07dae114eb47eb96160fb0901344c09ac4ad69d331371a5718db6",
+   "best_hit/fmax_best_hit_vs_qfo_relatives_midi_plus.png": "7e52633f4c40cf7d65fd59f126fa03ac6946fc863ec4f2af23fe2fdd0d9588d9",
+   "best_hit/median_iou_best_hit_vs_qfo_relatives_midi_plus.png": "1ff5271264ae492e34f6fbe1e4222fbce67f75093b9b879267d8082020101948",
+   "query_strata/query_strata.tsv": "90cac50229e65df8bda83a26dd256e28e6461b4aa9655391cfaf7ab3d1954024",
+   "query_strata/query_nearest_hits.tsv": "d4ceb1e7a762820fea492cc3a01c810293cf910d2e9a9c51d131a111e3a3862b",
+   "query_strata/busco_summary.json": "16475186c75d9e4bab2dfe060d77f39127a93be7f3590fb16adc2474b07f9736",
+   "query_strata/commands.sh": "62a48445c2a07a927e44c2704c85f505c4d337aa608fb17aa8b6cebab42e55a4",
+   "query_strata/RULES.md": "da15ff78a41ca8a43a64a5cf0cf738569776f274b938be776218923490a44bae",
+   "query_strata/provenance.json": "136f4e6d55028117591cd069e83b63ae543687f0f758630f846e3d703aa4cb0b",
+   "weak_hits/weak_hits.parquet": "cec1343e6d18f9dc35eb732e606828462899193ccf10249e2fd15a38b8c7a548",
+   "weak_hits/provenance.json": "2a6293b56b27819a7e934bd62d35b17f9efe97bfe9f073f361996db2fdd6c699"
+  },
+  "pileup_commit": "39d81ec90815cacbf3744199d1fa8e99ab28c6f4",
+  "supplements": [
+   {
+    "tool": "kmerseek_06_pilot",
+    "repo": "seanome/2024-kmerseek-analysis",
+    "commit": "b3a0b83d26734de22830f30b5429e3488a9af910",
+    "run_date": "2026-12-15",
+    "controller": "55953111",
+    "scope": "Pfam only; 998 human queries; mouse and zebrafish; four extended settings",
+    "cost_convention": "Reserved core-hours averaged over the two searched targets, as on the published site. Database build recorded separately.",
+    "input_sha256": {
+     "metrics.parquet": "12fdccc0155621164a2264d8569d1e0d2396607755ba06ae552763891caf2caa",
+     "trace.tsv": "4de746daabf4c87fc85b0892e30b33ca88731cc18fea09cdd36cfd05bd620b40"
+    }
+   }
+  ],
+  "nosearch_commit": "5b644dc8195cba4535d06d59c6b15748a30874b0",
+  "nosearch_path": "results/leaderboard",
+  "besthit_commit": "f0802ebe12a15d752580798f37a32c0033d6a81a",
+  "query_strata_commit": "275e195e230a2a808881d320b036365af41beee9",
+  "weak_hits_commit": "cc33016e578f4cf2440f249b10992670347978cb",
+  "alphabets_commit": "98e9bccb9a4e2c7fda2583065730e3a51291ee22",
+  "alphabets_commit_date": "2026-10-16T17:14:15Z",
+  "alphabets_sha256": {
+   "alphabets/classes.parquet": "ba64bbfba0c5804f0e6181dfc95a93444e3e6dd8ef1cf6a6f40deef041a3285a",
+   "alphabets/evidence.parquet": "947b79a951cde9015f7e1de8eab40964e82990d8de34617eb604f2ec8714c49e",
+   "alphabets/kappa.parquet": "fc07558b430578a41afc7bb03c632a7f777ba6ff4383f7de326f9aeec5ba83b7",
+   "alphabets/usable_k.parquet": "7c5a1b4e7d20c0194ac4c0113ecbef888ee77117cee44b07a5573e0ec10f1659",
+   "alphabets/k_reach.parquet": "1f96063abf11db04948837c2e5783d733659b7e1629077a492ba5a9d6f2ed4c2",
+   "alphabets/provenance.json": "e8adcff2584cc73a425b303e22eb89606d921da2f3abda70de83ea4a9061b929",
+   "alphabets/hp_borderline_residues.csv": "a9ee91d6c88db8e4343bd337de297626106720c4c7bf9a36d1194099ffdf0a38"
+  },
+  "alphabets_copied_at": "2026-10-16T17:21:13Z"
  },
  "text": [
-  {
-   "tag": "p",
-   "text": "Numbers from seanome/2024-kmerseek-analysis at commit 548ec5b8 (results/leaderboard), copied 2026-10-15."
-  },
   {
    "tag": "h1",
    "text": "Methods"
   },
   {
    "tag": "p",
-   "text": "Everything on this site comes from one benchmark run. It searched 998 human proteins against the proteomes of 15 relatives from the Quest for Orthologs reference proteomes, release 2020_04. Of the human proteins, 964 are encoded on chromosome 6; the other 34 are immune proteins (KIR and LILR receptors, CD1 and MR1, and β2-microglobulin). The run finished on 2026-09-13 on Stanford's Sherlock cluster. Its tables are results.parquet (30,029 rows) and compute.parquet (311 rows), built by make leaderboard-tables in seanome/2024-kmerseek-analysis at commit 548ec5b8. These 998 proteins are not a random sample of the human proteome."
+   "text": "How each score and cost on this site is computed, which proteins were searched, and how the truth sets were built."
+  },
+  {
+   "tag": "p",
+   "text": "Data from 20 Oct 2026, commit 7eca428b (source)"
+  },
+  {
+   "tag": "p",
+   "text": "Includes kmerseek 0.6.0-rc1 pilot: Pfam, mouse and zebrafish, December 15, 2026. Core-hours are averaged over those two targets."
+  },
+  {
+   "tag": "li",
+   "text": "The benchmark run"
+  },
+  {
+   "tag": "li",
+   "text": "No tool wins everywhere"
+  },
+  {
+   "tag": "li",
+   "text": "From a search hit to a call"
+  },
+  {
+   "tag": "li",
+   "text": "The scores: Fmax, AUPRC, median IoU, true instances, core-hours, estimated cost"
+  },
+  {
+   "tag": "li",
+   "text": "Truth sets"
+  },
+  {
+   "tag": "li",
+   "text": "Dedup against raw"
+  },
+  {
+   "tag": "li",
+   "text": "Subsets of the proteins"
+  },
+  {
+   "tag": "li",
+   "text": "No-search baselines"
+  },
+  {
+   "tag": "li",
+   "text": "SCOPe40: ranking a domain's relatives (not scored yet)"
+  },
+  {
+   "tag": "li",
+   "text": "Subsets you can compute for your own proteome"
+  },
+  {
+   "tag": "li",
+   "text": "Checks on this site"
+  },
+  {
+   "tag": "li",
+   "text": "Experiments in the tables"
+  },
+  {
+   "tag": "h2",
+   "text": "The benchmark run"
+  },
+  {
+   "tag": "p",
+   "text": "Everything on this site except the coverage page comes from one experiment, qfo_region_midi_plus, a single benchmark run. It searched 998 human proteins against the proteomes of 15 relatives from the Quest for Orthologs reference proteomes, release 2020_04. Most of the human proteins are encoded on chromosome 6; the rest are immune proteins (KIR and LILR receptors, CD1 and MR1, and β2-microglobulin). The copied tables do not record how many are in each group. The run finished on 2026-09-13 on Stanford's Sherlock cluster. It has 235,952 of the 4,387,901 rows of results.parquet, one per score. The leaderboard groups them into 29,563 combinations of tool, setting, relative, truth set, raw or dedup, and subset. Its cost is in compute.parquet. Both tables were built by make leaderboard-tables in seanome/2024-kmerseek-analysis at commit 7eca428b. These 998 proteins are not a random sample of the human proteome."
   },
   {
    "tag": "h2",
@@ -33,7 +148,7 @@
   },
   {
    "tag": "p",
-   "text": "No tool wins everywhere. So this board ranks tools within a stratum, a slice of the proteins by relative, identity, region length, disorder or feature type, and gives no overall score. Two earlier community benchmarks found the same. The Quest for Orthologs benchmark ran 15 orthology methods on 20 benchmarks. Among the balanced methods, \"no method consistently obtained a better balance than the other methods across all data sets\". Its authors chose not to compute a combined score, because the right trade-off depends on the application (Altenhoff et al. 2016). The Massive Text Embedding Benchmark (MTEB), for text embedding models, reported that \"no particular text embedding method dominates across all tasks\" (Muennighoff et al. 2023)."
+   "text": "No tool wins everywhere. So this board ranks tools within a subset of the proteins (by relative, identity, region length, disorder or feature type), and gives no overall score. Two earlier community benchmarks found the same. The Quest for Orthologs benchmark ran 15 orthology methods on 20 benchmarks. Among the balanced methods, \"no method consistently obtained a better balance than the other methods across all data sets\". Its authors chose not to compute a combined score, because the right trade-off depends on the application (Altenhoff et al. 2016). The Massive Text Embedding Benchmark (MTEB), for text embedding models, reported that \"no particular text embedding method dominates across all tasks\" (Muennighoff et al. 2023)."
   },
   {
    "tag": "p",
@@ -53,11 +168,191 @@
   },
   {
    "tag": "p",
-   "text": "For example, a call on residues 30–129 and a true domain on residues 10–109 share 80 residues (30–109). Together they cover 120 (10–129). So IoU = 80 / 120 = 0.67, and the call counts as correct. A call of the right family that misses the region counts as wrong."
+   "text": "For example, a call on residues 30–129 and a true domain on residues 10–109 share 80 residues (30–109). Together they cover 120 (10–129). So IoU = 80 / 120 = 0.67, and the call counts as correct. A call of the right family that misses the region counts as wrong. The IoU is drawn as bars on a protein line, with ends you can move, on How the scores work."
   },
   {
    "tag": "p",
    "text": "A true annotation is reachable when its family occurs somewhere in the relative's proteome. A family the relative lacks cannot be copied from it by any tool."
+  },
+  {
+   "tag": "h3",
+   "text": "Real examples"
+  },
+  {
+   "tag": "figcaption",
+   "text": "Figure 16. Three real regions per identity bin, with each tool's best call drawn under the protein. Identity is that of the closest same-family domain in zebrafish. The tables do not hold the aligned residues of each call, so the residues of the true region are shown instead. The 2,435 true Pfam regions on 998 human proteins of the region pile-up page, zebrafish as the relative, raw calls. A region counts as found by a tool when the tool made a correct call that overlaps it with an IoU of at least 0.5. kmerseek is shown at one setting (gbmr4, k = 21), the one on its tool card. hmmscan is left out: Pfam's regions are defined by its models."
+  },
+  {
+   "tag": "summary",
+   "text": "0–20% identity (4 regions, 2 found by a tool)"
+  },
+  {
+   "tag": "p",
+   "text": "PGBD1 (UniProt Q96JS3), Pfam PF13843, residues 418-775; best correct overlap (IoU) 0.98"
+  },
+  {
+   "tag": "p",
+   "text": "Residues of the true region: NPVELFELFFDDETFNLIVNETNNYASQKNVSLEVTVQEMRCVFGVLLLSGFMRHPRREMYWEVSDTDQNLVRDAIRRDRFELIFSNLHFADNGHLDQKDKFTKLRPLIKQMNKNFLLYAPLEEYYCFDKSMCECFDSDQFLNGKPIRIGYKIWCGTTTQGYLVWFEPYQEESTMKVDEDPDLGLGGNLVMNFADVLLERGQYPYHLCFDSFFTSVKLLSALKKKGVRATGTIRENRTEKCPLMNVEHMKKMKRGYFDFRIEENNEIILCRWYGDGIISLCSNAVGIEPVNEVSCCDADNEEIPQISQPSIVKVYDECKEGVAKMDQIISKYRVRIRSKKWYSILVSYMIDVAMNNAW"
+  },
+  {
+   "tag": "p",
+   "text": "RARS2 (UniProt Q5T160), Pfam PF05746, residues 463-578; best correct overlap (IoU) 0.95"
+  },
+  {
+   "tag": "p",
+   "text": "Residues of the true region: LQYTHARLHSLEETFGCGYLNDFNTACLQEPQSVSILQHLLRFDEVLYKSSQDFQPRHIVSYLLTLSHLAAVAHKTLQIKDSPPEVAGARLHLFKAVRSVLANGMKLLGITPVCRM"
+  },
+  {
+   "tag": "p",
+   "text": "HLA-DMB (UniProt P28068), Pfam PF00969, residues 1-106"
+  },
+  {
+   "tag": "p",
+   "text": "Residues of the true region: MITFLPLLLGLSLGCTGAGGFVAHVESTCLLDDAGTPKDFTYCISFNKDLLTCWDPEENKMAPCEFGVLNSLANVLSQHLNQKDTLMQRLRNGLQNCATHTQPFWG"
+  },
+  {
+   "tag": "summary",
+   "text": "20–30% identity (93 regions, 72 found by a tool)"
+  },
+  {
+   "tag": "p",
+   "text": "RAET1L (UniProt Q5VY80), Pfam PF00129, residues 29-205; best correct overlap (IoU) 0.99"
+  },
+  {
+   "tag": "p",
+   "text": "Residues of the true region: DPHSLCYDITVIPKFRPGPRWCAVQGQVDEKTFLHYDCGNKTVTPVSPLGKKLNVTMAWKAQNPVLREVVDILTEQLLDIQLENYTPKEPLTLQARMSCEQKAEGHSSGSWQFSIDGQTFLLFDSEKRMWTTVHPGARKMKEKWENDKDVAMSFHYISMGDCIGWLEDFLMGMDSTL"
+  },
+  {
+   "tag": "p",
+   "text": "CUL9 (UniProt Q8IWT3), Pfam PF03256, residues 1,159-1,318; best correct overlap (IoU) 0.85"
+  },
+  {
+   "tag": "p",
+   "text": "Residues of the true region: GSSVEVKEDKCWEKVEVSSNPHRASKLTDHNPKTYWESNGSTGSHYITLHMHRGVLVRQLTLLVASEDSSYMPARVVVFGGDSTSCIGTELNTVNVMPSASRVILLENLNRFWPIIQIRIKRCQQGGIDTRVRGVEVLGPKPTFWPLFREQLCRRTCLFY"
+  },
+  {
+   "tag": "p",
+   "text": "LAMA2 (UniProt P24043), Pfam PF00052, residues 583-722"
+  },
+  {
+   "tag": "p",
+   "text": "Residues of the true region: YWSAPAPYLGNKLPAVGGQLTFTISYDLEEEEEDTERVLQLMIILEGNDLSISTAQDEVYLHPSEEHTNVLLLKEESFTIHGTHFPVRRKEFMTVLANLKRVLLQITYSFGMDAIFRLSSVNLESAVSYPTDGSIAAAVE"
+  },
+  {
+   "tag": "summary",
+   "text": "30–40% identity (165 regions, 120 found by a tool)"
+  },
+  {
+   "tag": "p",
+   "text": "MYCT1 (UniProt Q8N699), Pfam PF15179, residues 49-234; best correct overlap (IoU) 1.00"
+  },
+  {
+   "tag": "p",
+   "text": "Residues of the true region: MANNTTSLGSPWPENFWEDLIMSFTVSMAIGLVLGGFIWAVFICLSRRRRASAPISQWSSSRRSRSSYTHGLNRTGFYRHSGCERRSNLSLASLTFQRQASLEQANSFPRKSSFRASTFHPFLQCPPLPVETESQLVTLPSSNISPTISTSHSLSRPDYWSSNSLRVGLSTPPPPAYESIIKAFPD"
+  },
+  {
+   "tag": "p",
+   "text": "COL12A1 (UniProt Q99715), Pfam PF01391, residues 2,745-2,802; best correct overlap (IoU) 0.80"
+  },
+  {
+   "tag": "p",
+   "text": "Residues of the true region: SVGPPGPPGPAGGPGAKGPRGERGISGAIGPPGPRGDIGPPGPQGPPGPQGPNGLSIP"
+  },
+  {
+   "tag": "p",
+   "text": "ZC3H12D (UniProt A2A288), Pfam PF18039, residues 3-44"
+  },
+  {
+   "tag": "p",
+   "text": "Residues of the true region: HPSKMEFFQKLGYDREDVLRVLGKLGEGALVNDVLQELIRTG"
+  },
+  {
+   "tag": "summary",
+   "text": "40–60% identity (563 regions, 436 found by a tool)"
+  },
+  {
+   "tag": "p",
+   "text": "SCGN (UniProt O76038), Pfam PF00036, residues 109-137; best correct overlap (IoU) 1.00"
+  },
+  {
+   "tag": "p",
+   "text": "Residues of the true region: EFMQIWRKYDADSSGFISAAELRNFLRDL"
+  },
+  {
+   "tag": "p",
+   "text": "HLA-DRB5 (UniProt Q30154), Pfam PF07654, residues 128-209; best correct overlap (IoU) 0.80"
+  },
+  {
+   "tag": "p",
+   "text": "Residues of the true region: VTVYPARTQTLQHHNLLVCSVNGFYPGSIEVRWFRNSQEEKAGVVSTGLIQNGDWTFQTLVMLETVPRSGEVYTCQVEHPSV"
+  },
+  {
+   "tag": "p",
+   "text": "DHX16 (UniProt O60231), Pfam PF04408, residues 792-820"
+  },
+  {
+   "tag": "p",
+   "text": "Residues of the true region: ALEQLYALGALNHLGELTTSGRKMAELPV"
+  },
+  {
+   "tag": "summary",
+   "text": "60–100% identity (1,289 regions, 1,079 found by a tool)"
+  },
+  {
+   "tag": "p",
+   "text": "SASH1 (UniProt O94885), Pfam PF07653, residues 558-613; best correct overlap (IoU) 1.00"
+  },
+  {
+   "tag": "p",
+   "text": "Residues of the true region: RARVHTDFTPSPYDTDSLKLKKGDIIDIISKPPMGTWMGLLNNKVGTFKFIYVDVL"
+  },
+  {
+   "tag": "p",
+   "text": "EPHA7 (UniProt Q15375), Pfam PF25599, residues 206-265; best correct overlap (IoU) 0.80"
+  },
+  {
+   "tag": "p",
+   "text": "Residues of the true region: WSIIENLAIFPDTVTGSEFSSLVEVRGTCVSSAEEEAENAPRMHCSAEGEWLVPIGKCIC"
+  },
+  {
+   "tag": "p",
+   "text": "KPNA5 (UniProt O15131), Pfam PF00514, residues 201-242"
+  },
+  {
+   "tag": "p",
+   "text": "Residues of the true region: CRDFVLNCEILPPLLELLTNSNRLTTTRNAVWALSNLCRGKN"
+  },
+  {
+   "tag": "summary",
+   "text": "no same-family domain in the relative (321 regions, 33 found by a tool)"
+  },
+  {
+   "tag": "p",
+   "text": "GGNBP1 (UniProt Q5YKI7), Pfam PF14836, residues 7-108; best correct overlap (IoU) 0.99"
+  },
+  {
+   "tag": "p",
+   "text": "Residues of the true region: SFKLCVPGIVALQSPPNKAFRSTDTVGFLESELKKLLGMQQESRLWKLGSQEGRELLTRPEITVVEGEGYEVQRRLRHLPSPISVAQCLLLEEKGEMGNWPP"
+  },
+  {
+   "tag": "p",
+   "text": "GPSM3 (UniProt Q9Y4H4), Pfam PF02188, residues 133-155; best correct overlap (IoU) 0.80"
+  },
+  {
+   "tag": "p",
+   "text": "Residues of the true region: QELLELLLRVQGGGRMEEQRSRP"
+  },
+  {
+   "tag": "p",
+   "text": "ZSCAN12 (UniProt O43309), Pfam PF00096, residues 581-603"
+  },
+  {
+   "tag": "p",
+   "text": "Residues of the true region: PQAGVNLLLSSLIPEWQSCFRRD"
+  },
+  {
+   "tag": "p",
+   "text": "Median overlap (IoU) of the best correct call, by identity bin: 0–20% identity 0.96 (2 found); 20–30% identity 0.85 (72 found); 30–40% identity 0.80 (120 found); 40–60% identity 0.80 (436 found); 60–100% identity 0.80 (1,079 found); no same-family domain in the relative 0.80 (33 found)."
   },
   {
    "tag": "h2",
@@ -73,11 +368,19 @@
   },
   {
    "tag": "p",
-   "text": "\\[\\begin{aligned} \\text{Pr}(t) &= \\frac{1}{m(t)}\\sum_{i} \\frac{\\text{correct}_i(t)}{\\text{calls}_i(t)} \\\\[8pt] \\text{Rc}(t) &= \\frac{1}{n}\\sum_{i} \\frac{\\text{found}_i(t)}{\\text{true}_i} \\\\[8pt] F_{\\max} &= \\max_t \\frac{2\\,\\text{Pr}(t)\\,\\text{Rc}(t)}{\\text{Pr}(t)+\\text{Rc}(t)} \\end{aligned}\\]"
+   "text": "\\[\\text{Pr}(t) = \\frac{1}{m(t)}\\sum_{i} \\frac{\\text{correct}_i(t)}{\\text{calls}_i(t)}\\]"
   },
   {
    "tag": "p",
-   "text": "The cutoffs tried are 101 evenly spaced quantiles of the tool's call scores. Worked example: phmmer searching zebrafish, Pfam truth set, raw calls, all proteins. At the best cutoff (bit score 34.3) precision is 0.2471 and recall is 0.5108. So F = 2 × 0.2471 × 0.5108 / (0.2471 + 0.5108) = 0.3331, the Fmax in Table 1."
+   "text": "\\[\\text{Rc}(t) = \\frac{1}{n}\\sum_{i} \\frac{\\text{found}_i(t)}{\\text{true}_i}\\]"
+  },
+  {
+   "tag": "p",
+   "text": "\\[F_{\\max} = \\max_t \\frac{2\\,\\text{Pr}(t)\\,\\text{Rc}(t)}{\\text{Pr}(t)+\\text{Rc}(t)}\\]"
+  },
+  {
+   "tag": "p",
+   "text": "The cutoffs tried are 101 evenly spaced quantiles of the tool's call scores. Worked example: phmmer searching zebrafish, Pfam truth set, raw calls, all proteins. At the best cutoff (bit score on the tool's bit score) precision is 0.2471 and recall is 0.5108. So F = 2 × 0.2471 × 0.5108 / (0.2471 + 0.5108) = 0.3331, the Fmax in Table 1."
   },
   {
    "tag": "h3",
@@ -101,7 +404,7 @@
   },
   {
    "tag": "p",
-   "text": "Median IoU is the middle IoU of all correct calls, with single-residue annotations left out (an IoU against one residue says nothing about where the ends are). Worked example, same row: 0.700, so half of phmmer's correct calls on zebrafish overlap their true domain by at least that much. A correct call on a region longer than one residue has an IoU of at least 0.5. So the run stores 0 only when there is no such call. Either there are no correct calls at all, or the correct calls are on single residues only (the 1 aa length bin and the ACT_SITE, BINDING and SITE features). The pages show those as no correct calls, not as 0."
+   "text": "Median IoU is the middle IoU of all correct calls, with single-residue annotations left out (an IoU against one residue says nothing about where the ends are). Worked example, same row: 0.700, so half of phmmer's correct calls on zebrafish overlap their true domain by at least that much. A correct call on a region longer than one residue has an IoU of at least 0.5. So the run stores 0 only when there is no such call. Either there are no correct calls at all, or the correct calls are on single residues only (the 1 aa length bin and the ACT_SITE, BINDING and SITE features). The pages show the first case as no correct calls and the second as correct calls only on single residues, never as 0. They tell the two apart by Fmax: an Fmax above 0 means at least one call was correct."
   },
   {
    "tag": "h3",
@@ -109,19 +412,19 @@
   },
   {
    "tag": "p",
-   "text": "True instances (n) is the number of annotations on the human proteins in the stratum, reachable or not. Same row: 2,435."
+   "text": "True instances (n) is the number of annotations on the human proteins in the subset, reachable or not. Same row: 2,435."
   },
   {
    "tag": "h3",
-   "text": "CPU-hours per 1,000 queries"
+   "text": "Core-hours per 1,000 queries"
   },
   {
    "tag": "p",
-   "text": "CPU-hours are taken from the run's Nextflow task records: the search task's run time multiplied by its average CPU use. 63 of 311 searches completed more than once, after a code change or a crash. The trace does not say which run wrote the scored calls, so the newest run gives the headline number and the leaderboard prints the range over all runs beside it. Only the search is counted; building the relative's database is not, because a reused database leaves no task record. Dividing by the 998 queries and multiplying by 1,000 gives the cost per 1,000 queries. Worked example: phmmer against zebrafish ran 5 min 21.0 s at 426.7% CPU. That is 321.0 s × 4.267 / 3,600 = 0.3805 CPU-hours, or 0.3805 × 1,000 / 998 = 0.3812 CPU-hours per 1,000 queries. Peak RAM is the task's largest resident memory."
+   "text": "Core-hours are taken from the run's Nextflow task records: the cores a task reserved multiplied by its wall time, so a task that sat partly idle still counts all its cores. The tables record them per tool and setting, summed over every relative searched, with building the databases as separate rows. The leaderboard divides the search's core-hours by the number of relatives searched and by the 998 queries, times 1,000: the mean cost of searching one relative. Worked example: phmmer reserved 8 cores for 2,806 s over its 15 searches. That is 8 × 2,806 / 3,600 = 6.2356 core-hours, and 6.2356 / 15 × 1,000 / 998 = 0.4165 core-hours per 1,000 queries per relative. Peak RAM is the largest resident memory of any of those tasks. The tool cards give the database builds separately."
   },
   {
    "tag": "p",
-   "text": "Numbers marked measured come from these records, on Sherlock (partition hns). No search used a GPU. ProstT5 also has to turn the query sequences into 3Di shape letters before it can search. That step ran on one GPU for 69 s for the 998 queries: 0.0192 GPU-hours per 1,000 queries, counted on every ProstT5 row. The same step for each relative's proteome is a one-off per relative and, like every database build, is not counted. Numbers marked reported would come from a tool's submitter, on hardware they name; none have been submitted yet."
+   "text": "Numbers marked measured come from these records, on Sherlock (partition hns). No search used a GPU. ProstT5 has to turn sequences into 3Di shape letters before it can search; that step ran on one GPU as part of building its databases, queries included, and is on the ProstT5 card (0.664 GPU-hours over 3 databases), not in the per-query cost. Numbers marked reported would come from a tool's submitter, on hardware they name; none have been submitted yet."
   },
   {
    "tag": "h3",
@@ -129,11 +432,15 @@
   },
   {
    "tag": "p",
+   "text": "The leaderboard estimates the cost for 50k proteins (20k protein-coding genes, 2.5 isoforms/gene). Multiply the per-1,000-query calculation below by 50. This assumes search time scales linearly with query count."
+  },
+  {
+   "tag": "p",
    "text": "\\[\\text{cost\\_usd\\_est} = \\text{CPU-hours} \\times r_\\text{cpu} + \\text{GPU-hours} \\times r_\\text{gpu}\\]"
   },
   {
    "tag": "p",
-   "text": "per 1,000 queries. The default \\(r_\\text{cpu}\\) = $0.044625 per CPU-hour is half of AWS's on-demand price for a c7i.large (2 vCPU, $0.08925 per hour). The default \\(r_\\text{gpu}\\) = $1.006 per GPU-hour is a g5.xlarge (one NVIDIA A10G). Both are for US East (N. Virginia), Linux, from the EC2 on-demand price page (price file, published 2026-10-12, read 2026-10-15). Memory is not priced. Worked example: 0.3812 × 0.044625 + 0 × 1.006 = $0.01701 for phmmer against zebrafish. Change either price on the leaderboard page."
+   "text": "per 1,000 queries. The default \\(r_\\text{cpu}\\) = $0.044625 per CPU-hour is half of AWS's on-demand price for a c7i.large (2 vCPU, $0.08925 per hour). The default \\(r_\\text{gpu}\\) = $1.006 per GPU-hour is a g5.xlarge (one NVIDIA A10G). Both are for US East (N. Virginia), Linux, from the EC2 on-demand price page (price file, published 2026-10-12, read 2026-10-15). A core-hour is priced as one CPU-hour. Memory is not priced. Worked example: 0.4165 × 0.044625 + 0 × 1.006 = $0.01859 for phmmer against zebrafish. Change either price on the leaderboard page."
   },
   {
    "tag": "h2",
@@ -169,11 +476,15 @@
   },
   {
    "tag": "p",
-   "text": "Raw keeps every call a tool makes. One human region that matches 300 mouse kinases becomes 300 kinase calls on nearly the same residues, and all but one count as wrong. Dedup merges calls of the same family on the same human protein that overlap each other with an IoU of 0.5 or more, keeping the highest-scoring one. Two copies of a domain side by side barely overlap, so both are kept. Comparing the two separates finding a domain from reporting it many times. For phmmer on zebrafish (Pfam, all proteins): Fmax 0.333 raw and 0.457 dedup."
+   "text": "Raw keeps every call a tool makes. One human region that matches 300 mouse kinases becomes 300 kinase calls on nearly the same residues, and all but one count as wrong. Dedup merges calls of the same family on the same human protein that overlap each other with an IoU of 0.5 or more, keeping the highest-scoring one. Two copies of a domain side by side barely overlap, so both are kept. Comparing the two separates finding a domain from reporting it many times. For phmmer on zebrafish (Pfam, all proteins): Fmax 0.333 raw and 0.457 dedup. The same calls drawn raw and after dedup, on a made-up protein: How the scores work."
   },
   {
    "tag": "h2",
-   "text": "Strata"
+   "text": "Subsets of the proteins"
+  },
+  {
+   "tag": "p",
+   "text": "The tables call each subset a stratum. There are four ways to cut the proteins:"
   },
   {
    "tag": "li",
@@ -181,7 +492,7 @@
   },
   {
    "tag": "li",
-   "text": "Nearest reviewed relative, Mya: the relative searched, labelled with how many million years ago its line split from ours."
+   "text": "Nearest reviewed relative, Mya: the relative searched, labelled with how many million years ago its line split from ours: the pairwise divergence time from human in TimeTree 5, rounded to the nearest million years. TimeTree gives no time for human and a bacterium, so E. coli has none."
   },
   {
    "tag": "li",
@@ -197,7 +508,963 @@
   },
   {
    "tag": "p",
-   "text": "The run computed each stratum on its own, so two strata cannot be combined; a combination with no row shows \"—\" and \"not run\"."
+   "text": "The run computed each subset on its own, so two subsets cannot be combined; a combination with no row shows × and \"not run\"."
+  },
+  {
+   "tag": "h2",
+   "text": "Subsets you can compute for your own proteome"
+  },
+  {
+   "tag": "p",
+   "text": "Eight more ways to cut the proteins need no known annotation, so you can compute them for your own proteins and read off the rows that match. The run behind the leaderboard has not yet been scored on these subsets, so their chips say “not run”. The counts below are of the queries alone. The subset tables come from 275e195e (results/leaderboard/query_strata)."
+  },
+  {
+   "tag": "li",
+   "text": "Nearest protein in the relative, % identity: the whole protein's identity to its best MMseqs2 hit in the relative's proteome. Identity to Swiss-Prot would say nothing here, because every one of the 998 human queries is itself in Swiss-Prot. So the reference is the proteome you copy annotations from. This differs from the identity subset above, which is per domain and per family."
+  },
+  {
+   "tag": "li",
+   "text": "Membrane class (DeepTMHMM), low-complexity share (SEG), protein length and BUSCO gene model: one value per protein."
+  },
+  {
+   "tag": "li",
+   "text": "Region length, and how widely the region's Pfam family occurs: in how many of the three domains of life (archaea, bacteria, eukaryotes) and in how many phyla. One value per annotated region; the family spread exists for the Pfam truth sets only."
+  },
+  {
+   "tag": "pre",
+   "text": "# Compute the leaderboard's query-side strata for your own proteome. # These are the commands scripts/query_strata/0*.sbatch ran on the 998 human queries, with # the Sherlock paths replaced by the three names below. Bins: RULES.md next to this file. QUERY=query.faa # the proteins you want to annotate TARGET=target.faa # the annotated proteome you copy annotations from (one per relative) PROTEOME=proteome.faa # your whole proteome, for BUSCO # 1. Identity to the nearest protein in the target: best hit per query by E-value, column 3. # MMseqs2 from quay.io/biocontainers/mmseqs2@sha256:3503bfe576d560e550df2872af86a1ad1bcc1c06cfb7caadd3e7a95649f5f0ef mmseqs easy-search \"$QUERY\" \"$TARGET\" hits.m8 tmp -s 7.0 -e 1e-3 --threads 8 sort -t $'\\t' -k1,1 -k11,11g -k12,12gr -k2,2 hits.m8 | awk -F'\\t' '$1 != prev {print; prev = $1}' > best_hits.m8 # 2. Membrane class: DeepTMHMM's predicted type (TM, SP+TM, BETA, SP, GLOB) per protein. # Image docker.io/deeptmhmm/deeptmhmm@sha256:e527883fd2114007c6208c3d764fece40016cc95e209eab93016644c3e7ccb16 for f in deeptmhmm_cv_0.model deeptmhmm_cv_1.model deeptmhmm_cv_2.model deeptmhmm_cv_3.model deeptmhmm_cv_4.model esm_model_alphabet.pt esm_model_args.pt esm_model_state_dict.pt; do ln -sfn \"/openprotein/$f\" \"$f\"; done apptainer exec --writable-tmpfs --bind \"$PWD\" --pwd \"$PWD\" docker://deeptmhmm/deeptmhmm@sha256:e527883fd2114007c6208c3d764fece40016cc95e209eab93016644c3e7ccb16 python3 /openprotein/predict.py --fasta \"$QUERY\" # 3. Low complexity: residues SEG masks (NCBI segmasker, SEG's defaults), divided by length. # segmasker from quay.io/biocontainers/blast@sha256:9dfc69f990c0aeb936276ee591ed32919a79f46dfa34060055e05a050a17959c (BLAST+ 2.16.0) segmasker -in \"$QUERY\" -infmt fasta -outfmt interval -out query.seg.intervals # 4. Length of each protein. (Region length is end - start + 1 of each region you score.) awk '/^>/{if(id)print id\"\\t\"n; id=substr($1,2); n=0; next}{n+=length($0)}END{print id\"\\t\"n}' \"$QUERY\" > query.length.tsv # 5. Pfam family breadth: find the Pfam families on your proteins, then look each one up in # pfam_family_breadth.tsv (superkingdoms and phyla, from Pfam 38's reference proteomes). # The leaderboard's own regions come from Pfam's region table, so this hmmscan step was # not run for it; the lookup table was made by scripts/query_strata/05_pfam_breadth.sbatch. hmmscan --cut_ga --domtblout query.domtbl Pfam-A.hmm \"$QUERY\" # 6. Gene-model completeness: BUSCO on the whole proteome; read each protein's rows of # full_table.tsv (Complete or Duplicated = complete; Fragmented only = fragmented). # BUSCO 6.1.0 from quay.io/biocontainers/busco@sha256:acf4e2f5bf6eb5c195b4165b4261e233974df5b23795319e2e4185569c9c903c busco --download primates_odb12 --download_path busco_downloads busco -i \"$PROTEOME\" -m proteins -l primates_odb12 -c 8 -o busco_out --offline --download_path busco_downloads -f"
+  },
+  {
+   "tag": "th",
+   "text": "subset"
+  },
+  {
+   "tag": "th",
+   "text": "bin"
+  },
+  {
+   "tag": "th",
+   "text": "queries"
+  },
+  {
+   "tag": "td",
+   "text": "Membrane class"
+  },
+  {
+   "tag": "td",
+   "text": "helices cross the membrane"
+  },
+  {
+   "tag": "td",
+   "text": "288"
+  },
+  {
+   "tag": "td",
+   "text": "Membrane class"
+  },
+  {
+   "tag": "td",
+   "text": "beta-barrel"
+  },
+  {
+   "tag": "td",
+   "text": "0"
+  },
+  {
+   "tag": "td",
+   "text": "Membrane class"
+  },
+  {
+   "tag": "td",
+   "text": "neither"
+  },
+  {
+   "tag": "td",
+   "text": "710"
+  },
+  {
+   "tag": "td",
+   "text": "Low-complexity share"
+  },
+  {
+   "tag": "td",
+   "text": "under 5%"
+  },
+  {
+   "tag": "td",
+   "text": "379"
+  },
+  {
+   "tag": "td",
+   "text": "Low-complexity share"
+  },
+  {
+   "tag": "td",
+   "text": "5–20%"
+  },
+  {
+   "tag": "td",
+   "text": "480"
+  },
+  {
+   "tag": "td",
+   "text": "Low-complexity share"
+  },
+  {
+   "tag": "td",
+   "text": "over 20%"
+  },
+  {
+   "tag": "td",
+   "text": "139"
+  },
+  {
+   "tag": "td",
+   "text": "Protein length"
+  },
+  {
+   "tag": "td",
+   "text": "under 100 aa"
+  },
+  {
+   "tag": "td",
+   "text": "31"
+  },
+  {
+   "tag": "td",
+   "text": "Protein length"
+  },
+  {
+   "tag": "td",
+   "text": "100–300 aa"
+  },
+  {
+   "tag": "td",
+   "text": "269"
+  },
+  {
+   "tag": "td",
+   "text": "Protein length"
+  },
+  {
+   "tag": "td",
+   "text": "300–1,000 aa"
+  },
+  {
+   "tag": "td",
+   "text": "587"
+  },
+  {
+   "tag": "td",
+   "text": "Protein length"
+  },
+  {
+   "tag": "td",
+   "text": "over 1,000 aa"
+  },
+  {
+   "tag": "td",
+   "text": "111"
+  },
+  {
+   "tag": "td",
+   "text": "BUSCO gene model"
+  },
+  {
+   "tag": "td",
+   "text": "complete"
+  },
+  {
+   "tag": "td",
+   "text": "592"
+  },
+  {
+   "tag": "td",
+   "text": "BUSCO gene model"
+  },
+  {
+   "tag": "td",
+   "text": "fragmented"
+  },
+  {
+   "tag": "td",
+   "text": "0"
+  },
+  {
+   "tag": "td",
+   "text": "BUSCO gene model"
+  },
+  {
+   "tag": "td",
+   "text": "not a BUSCO gene"
+  },
+  {
+   "tag": "td",
+   "text": "406"
+  },
+  {
+   "tag": "th",
+   "text": "relative"
+  },
+  {
+   "tag": "th",
+   "text": "no hit"
+  },
+  {
+   "tag": "th",
+   "text": "under 30%"
+  },
+  {
+   "tag": "th",
+   "text": "30–50%"
+  },
+  {
+   "tag": "th",
+   "text": "50–90%"
+  },
+  {
+   "tag": "th",
+   "text": "90% or more"
+  },
+  {
+   "tag": "td",
+   "text": "thale cress (Arabidopsis)"
+  },
+  {
+   "tag": "td",
+   "text": "513"
+  },
+  {
+   "tag": "td",
+   "text": "135"
+  },
+  {
+   "tag": "td",
+   "text": "265"
+  },
+  {
+   "tag": "td",
+   "text": "83"
+  },
+  {
+   "tag": "td",
+   "text": "2"
+  },
+  {
+   "tag": "td",
+   "text": "cow"
+  },
+  {
+   "tag": "td",
+   "text": "12"
+  },
+  {
+   "tag": "td",
+   "text": "4"
+  },
+  {
+   "tag": "td",
+   "text": "40"
+  },
+  {
+   "tag": "td",
+   "text": "543"
+  },
+  {
+   "tag": "td",
+   "text": "399"
+  },
+  {
+   "tag": "td",
+   "text": "chicken"
+  },
+  {
+   "tag": "td",
+   "text": "65"
+  },
+  {
+   "tag": "td",
+   "text": "38"
+  },
+  {
+   "tag": "td",
+   "text": "196"
+  },
+  {
+   "tag": "td",
+   "text": "590"
+  },
+  {
+   "tag": "td",
+   "text": "109"
+  },
+  {
+   "tag": "td",
+   "text": "sea squirt (Ciona)"
+  },
+  {
+   "tag": "td",
+   "text": "246"
+  },
+  {
+   "tag": "td",
+   "text": "129"
+  },
+  {
+   "tag": "td",
+   "text": "400"
+  },
+  {
+   "tag": "td",
+   "text": "217"
+  },
+  {
+   "tag": "td",
+   "text": "6"
+  },
+  {
+   "tag": "td",
+   "text": "dog"
+  },
+  {
+   "tag": "td",
+   "text": "12"
+  },
+  {
+   "tag": "td",
+   "text": "5"
+  },
+  {
+   "tag": "td",
+   "text": "60"
+  },
+  {
+   "tag": "td",
+   "text": "502"
+  },
+  {
+   "tag": "td",
+   "text": "419"
+  },
+  {
+   "tag": "td",
+   "text": "E. coli"
+  },
+  {
+   "tag": "td",
+   "text": "882"
+  },
+  {
+   "tag": "td",
+   "text": "59"
+  },
+  {
+   "tag": "td",
+   "text": "49"
+  },
+  {
+   "tag": "td",
+   "text": "8"
+  },
+  {
+   "tag": "td",
+   "text": "0"
+  },
+  {
+   "tag": "td",
+   "text": "fruit fly"
+  },
+  {
+   "tag": "td",
+   "text": "265"
+  },
+  {
+   "tag": "td",
+   "text": "158"
+  },
+  {
+   "tag": "td",
+   "text": "386"
+  },
+  {
+   "tag": "td",
+   "text": "178"
+  },
+  {
+   "tag": "td",
+   "text": "11"
+  },
+  {
+   "tag": "td",
+   "text": "opossum"
+  },
+  {
+   "tag": "td",
+   "text": "24"
+  },
+  {
+   "tag": "td",
+   "text": "8"
+  },
+  {
+   "tag": "td",
+   "text": "99"
+  },
+  {
+   "tag": "td",
+   "text": "690"
+  },
+  {
+   "tag": "td",
+   "text": "177"
+  },
+  {
+   "tag": "td",
+   "text": "mouse"
+  },
+  {
+   "tag": "td",
+   "text": "7"
+  },
+  {
+   "tag": "td",
+   "text": "7"
+  },
+  {
+   "tag": "td",
+   "text": "59"
+  },
+  {
+   "tag": "td",
+   "text": "582"
+  },
+  {
+   "tag": "td",
+   "text": "343"
+  },
+  {
+   "tag": "td",
+   "text": "chimpanzee"
+  },
+  {
+   "tag": "td",
+   "text": "4"
+  },
+  {
+   "tag": "td",
+   "text": "1"
+  },
+  {
+   "tag": "td",
+   "text": "7"
+  },
+  {
+   "tag": "td",
+   "text": "61"
+  },
+  {
+   "tag": "td",
+   "text": "925"
+  },
+  {
+   "tag": "td",
+   "text": "rat"
+  },
+  {
+   "tag": "td",
+   "text": "14"
+  },
+  {
+   "tag": "td",
+   "text": "5"
+  },
+  {
+   "tag": "td",
+   "text": "73"
+  },
+  {
+   "tag": "td",
+   "text": "577"
+  },
+  {
+   "tag": "td",
+   "text": "329"
+  },
+  {
+   "tag": "td",
+   "text": "nematode (C. elegans)"
+  },
+  {
+   "tag": "td",
+   "text": "323"
+  },
+  {
+   "tag": "td",
+   "text": "211"
+  },
+  {
+   "tag": "td",
+   "text": "349"
+  },
+  {
+   "tag": "td",
+   "text": "110"
+  },
+  {
+   "tag": "td",
+   "text": "5"
+  },
+  {
+   "tag": "td",
+   "text": "western clawed frog"
+  },
+  {
+   "tag": "td",
+   "text": "98"
+  },
+  {
+   "tag": "td",
+   "text": "73"
+  },
+  {
+   "tag": "td",
+   "text": "255"
+  },
+  {
+   "tag": "td",
+   "text": "517"
+  },
+  {
+   "tag": "td",
+   "text": "55"
+  },
+  {
+   "tag": "td",
+   "text": "baker's yeast"
+  },
+  {
+   "tag": "td",
+   "text": "584"
+  },
+  {
+   "tag": "td",
+   "text": "149"
+  },
+  {
+   "tag": "td",
+   "text": "211"
+  },
+  {
+   "tag": "td",
+   "text": "53"
+  },
+  {
+   "tag": "td",
+   "text": "1"
+  },
+  {
+   "tag": "td",
+   "text": "zebrafish"
+  },
+  {
+   "tag": "td",
+   "text": "57"
+  },
+  {
+   "tag": "td",
+   "text": "64"
+  },
+  {
+   "tag": "td",
+   "text": "302"
+  },
+  {
+   "tag": "td",
+   "text": "534"
+  },
+  {
+   "tag": "td",
+   "text": "41"
+  },
+  {
+   "tag": "p",
+   "text": "BUSCO on the whole human proteome (primates_odb12): complete 99.6%, fragmented 0.3%, missing 0.1% of 11834 genes."
+  },
+  {
+   "tag": "h2",
+   "text": "No-search baselines"
+  },
+  {
+   "tag": "p",
+   "text": "A baseline row reads only the query sequence: it searches no relative and copies nothing. It answers what score a reader gets with no database at all. Gillis and Pavlidis (2013) asked every function benchmark for such a row, after a method that gave every protein the same annotation scored well in the first CAFA. Each baseline is scored by the same code and against the same truth tables as the search tools."
+  },
+  {
+   "tag": "li",
+   "text": "Kyte-Doolittle scan: Hydropathy (Kyte and Doolittle 1982) averaged over 19-residue windows; windows above 1.6 are called membrane-spanning. The scan of notebook 231. Can address: Swiss-Prot TRANSMEM and INTRAMEM features. Swiss-Prot features, INTRAMEM: Fmax 0.333 (n = 9, fewer than 30: too few to read); Swiss-Prot features, TRANSMEM: Fmax 0.777 (n = 1,124)."
+  },
+  {
+   "tag": "li",
+   "text": "IUPred long: IUPred 1.0, long mode; runs of 20 or more residues scoring above 0.5 are called disordered. Can address: Swiss-Prot REGION features (all, and those noted Disordered) and COMPBIAS. Swiss-Prot features, REGION: Fmax 0.617 (n = 1,849)."
+  },
+  {
+   "tag": "li",
+   "text": "metapredict: metapredict 3.0.1; runs of 20 or more residues scoring above 0.5 are called disordered. Can address: Swiss-Prot REGION features (all, and those noted Disordered) and COMPBIAS. Swiss-Prot features, REGION: Fmax 0.431 (n = 1,849)."
+  },
+  {
+   "tag": "li",
+   "text": "SEG: segmasker from BLAST+ 2.16.0 at its default settings (window 12, locut 2.2, hicut 2.5); each masked stretch is a call. Can address: Swiss-Prot COMPBIAS and REPEAT features. Swiss-Prot features, REPEAT: Fmax 0.040 (n = 589)."
+  },
+  {
+   "tag": "li",
+   "text": "Pfam family frequency: Every query gets, over its whole length, the Pfam family held by the most human proteins of its length, the queries themselves left out. Can address: Pfam and Pfam-N. Pfam, all proteins: Fmax 0.035 (n = 2,435)."
+  },
+  {
+   "tag": "p",
+   "text": "Each baseline can address only some cells: a hydropathy scan can call a membrane-spanning segment but not a Pfam family. Every other cell shows not applicable, never 0. In Table 1 the baselines sit under the search tools, whatever the sort."
+  },
+  {
+   "tag": "p",
+   "text": "Reading a tool below a baseline. Where a search tool's Fmax is below a baseline's on the same truth set and subset, the search has found nothing there that the query sequence alone does not give. On Swiss-Prot TRANSMEM, for example, a tool below the Kyte-Doolittle scan calls membrane-spanning segments less well than a hydropathy average does, so its score there says nothing about whether it found related proteins. On Pfam, a tool below the Pfam family frequency row does no better than giving every protein the most common family of its length."
+  },
+  {
+   "tag": "p",
+   "text": "A baseline row is the same under every relative and under raw and dedup, since it searches no relative and makes no copies to merge. Its cost is the run time of its own tasks per 1,000 queries, from the run's task records; where the table holds none, the cost reads not measured. Source of these rows: /scratch/users/olgabot/2024-kmerseek-analysis/nextflow-runs/qfo-pfam-region-benchmark/data/midi-plus/no-search-baselines/no_search/no_search_baseline_metrics.parquet."
+  },
+  {
+   "tag": "h2",
+   "text": "SCOPe40: ranking a domain's relatives"
+  },
+  {
+   "tag": "p",
+   "text": "Scored so far: Foldseek, MMseqs2 and kmerseek, on the SCOPe40 page. This section gives the rules. The question: given one known domain, does the tool rank the domain's known relatives above the first unrelated hit? Here a relative is a domain of the same family, superfamily or fold, one level at a time; an unrelated hit is a domain of a different fold. The Foldseek (a structure search tool) and MMseqs2 (a sequence search tool) numbers are read from per-query files that other authors published; kmerseek (the k-mer search tool whose settings fill most rows of this site) is scored from its own hit lists."
+  },
+  {
+   "tag": "p",
+   "text": "SCOPe (Structural Classification of Proteins, extended) sorts protein domains into four nested levels. An id such as b.1.1.1 reads class.fold.superfamily.family: class b (all beta), fold 1, superfamily 1, family 1. Domains in one superfamily are taken to share an ancestor. Domains in one fold share a shape, with or without an ancestor. A family numbered 0 holds SCOPe's automated matches: domains placed in the superfamily but in no curated family; two domains in the same family 0 count as the same family, as in the scripts below. Each domain has its own id, such as d6jc0b_: d, the PDB entry (6jc0), the chain (b) and a domain number (_ for the whole chain). SCOPe40 is the set of SCOPe domains with no two above 40% sequence identity, as distributed by ASTRAL, SCOPe's companion set of domain sequences and structures (Chandonia et al. 2022)."
+  },
+  {
+   "tag": "h3",
+   "text": "What Foldseek's paper counts"
+  },
+  {
+   "tag": "p",
+   "text": "The paper that set this benchmark, van Kempen et al. (2024), defines the labels in its Methods (quoted under its CC BY 4.0 licence):"
+  },
+  {
+   "tag": "p",
+   "text": "Its main text gives the denominator: \"the fraction of TPs out of all possible correct matches until the first FP, a match to a different fold\". Its Figure 2a draws the per-query values as a cumulative curve and says \"Sensitivity is the area under the ROC (AUROC) curve up to the first FP\". The paper means each query's own value: the share of that query's TPs ranked above its first FP, the sensitivity defined below. The AUC on this site is a second area, under those values sorted across queries (defined below). The paper's numbers come from a scoring script in Foldseek's analysis repository, bench.noselfhit.awk."
+  },
+  {
+   "tag": "p",
+   "text": "LoL-align (Reifenrath et al. 2026), a structure aligner from the same two groups (Johannes Söding's and Martin Steinegger's), reuses this benchmark. Its paper defines the score as \"the fraction of true positives (TPs) found before the first FP in the list of ranked matches\", with \"TPs ... from the same family, superfamily or fold and FPs ... from different folds\", over SCOPe entries \"with at least one additional family-, superfamily- or fold-level member\": 3,566 queries on SCOPe 2.01. The sentence says \"or\", but 3,566 is the count of domains with members at all three levels (the domain-set table below), which is what the script keeps (line 24). Its copy of the script (soedinglab/LoLalign-analysis, scope_benchmark/bench.noselfhit.awk) is Foldseek's line for line, except for the superfamily and fold denominators, lines 26 and 27."
+  },
+  {
+   "tag": "p",
+   "text": "For one query, a true positive (TP) is a hit at the level being scored. A false positive (FP) is a hit in a different fold. Any other hit is not counted: neither TP nor FP. Sort the hits by the tool's own score, best first, after dropping the query's hit to itself. Walk down the list and stop at the first FP. The sensitivity up to the first false positive is the number of TPs above that cut divided by the number of possible TPs for that query in the whole set. The walk uses every hit the tool reports at the settings it was run with. Every query on this site has at least one possible TP at each level, so no sensitivity is 0 of 0."
+  },
+  {
+   "tag": "p",
+   "text": "This site first planned a nested rule. A hit is a superfamily TP when query and target share the first three fields of the SCOPe id (class letter, fold, superfamily), family included. It is an FP when their folds differ, and not counted when they share the fold only. Figure 19, on the SCOPe40 page, labels one made-up hit list both ways."
+  },
+  {
+   "tag": "p",
+   "text": "Over many queries, the area under the curve (AUC) sorts the queries by sensitivity, highest first, and plots sensitivity against the fraction of queries. Its area is the mean sensitivity over all queries, so the AUC and the mean are the same number. Coverage is the share of queries with at least one hit at the settings the tool was run with; it goes next to every AUC. Coverage says nothing about whether the hits are right: the shuffled-query control has coverage near 100% too."
+  },
+  {
+   "tag": "p",
+   "text": "Every query counts. A query that gets no hits scores 0 and stays in every mean and every area. An earlier kmerseek claim, that it \"outperforms Foldseek on SCOPe\", was computed over only part of the queries. That claim and its number are retired. Its source, notebook 076, ran one hydrophobic-polar alphabet at k = 26 with a strict cutoff (SCOPe40 single-domain set, 14,873 domains, hp_thomas_dill k=26, Bonferroni<0.05; FoldSeek benchmark 5,713 queries), so kmerseek reported hits for few queries: it found a family member for 188 of the 5,713 queries of Foldseek's file (3.3%), and its mean was taken over the 228 queries that both tools returned any hit for (a hit need not be a family member, so 228 is more than 188). The kmerseek settings on the SCOPe40 page are different ones and report hits for nearly every query."
+  },
+  {
+   "tag": "h3",
+   "text": "The paper's rule against the planned rule"
+  },
+  {
+   "tag": "p",
+   "text": "The two rules differ in the rows below. On 2026-10-17 Olga Botvinnik, who runs this benchmark, chose the paper's rule as its Methods and its script state it (\"Foldseek paper\" and \"Foldseek's original script\" columns), with LoL-align's denominators (below). The planned rule is not used."
+  },
+  {
+   "tag": "th",
+   "text": "Point"
+  },
+  {
+   "tag": "th",
+   "text": "Foldseek paper (Methods)"
+  },
+  {
+   "tag": "th",
+   "text": "Foldseek's original script"
+  },
+  {
+   "tag": "th",
+   "text": "This site's planned rule"
+  },
+  {
+   "tag": "td",
+   "text": "Superfamily TP"
+  },
+  {
+   "tag": "td",
+   "text": "same superfamily, different family"
+  },
+  {
+   "tag": "td",
+   "text": "same"
+  },
+  {
+   "tag": "td",
+   "text": "same superfamily, family included"
+  },
+  {
+   "tag": "td",
+   "text": "Same-family hit, superfamily level"
+  },
+  {
+   "tag": "td",
+   "text": "not counted"
+  },
+  {
+   "tag": "td",
+   "text": "not counted"
+  },
+  {
+   "tag": "td",
+   "text": "TP"
+  },
+  {
+   "tag": "td",
+   "text": "Fold TP"
+  },
+  {
+   "tag": "td",
+   "text": "same fold, different superfamily"
+  },
+  {
+   "tag": "td",
+   "text": "same"
+  },
+  {
+   "tag": "td",
+   "text": "no fold level given"
+  },
+  {
+   "tag": "td",
+   "text": "Superfamily denominator"
+  },
+  {
+   "tag": "td",
+   "text": "all possible TPs: superfamily members outside the family"
+  },
+  {
+   "tag": "td",
+   "text": "one more than that (LoL-align's copy: not)"
+  },
+  {
+   "tag": "td",
+   "text": "every other superfamily member"
+  },
+  {
+   "tag": "td",
+   "text": "Fold denominator"
+  },
+  {
+   "tag": "td",
+   "text": "all possible TPs: fold members outside the superfamily"
+  },
+  {
+   "tag": "td",
+   "text": "one more than that (LoL-align's copy: not)"
+  },
+  {
+   "tag": "td",
+   "text": "no fold level given"
+  },
+  {
+   "tag": "td",
+   "text": "Queries scored"
+  },
+  {
+   "tag": "td",
+   "text": "domains with another member at all three levels"
+  },
+  {
+   "tag": "td",
+   "text": "same"
+  },
+  {
+   "tag": "td",
+   "text": "every query with a possible TP at the level"
+  },
+  {
+   "tag": "td",
+   "text": "Hit to a domain missing from the script's domain list (it happens when the list used for scoring is shorter than the set searched)"
+  },
+  {
+   "tag": "td",
+   "text": "not stated"
+  },
+  {
+   "tag": "td",
+   "text": "FP"
+  },
+  {
+   "tag": "td",
+   "text": "not stated"
+  },
+  {
+   "tag": "p",
+   "text": "The paper's Figure 2a legend reads \"TPs are matches within the same superfamily\", which is the nested rule; its Methods, quoted above, and its script leave the family out. A third rule, in the Methods subsection that fits Foldseek's probability of a true match, ignores \"hits to the same family or to another superfamily\". That rule only sets Foldseek's reported probability; it changes no score here."
+  },
+  {
+   "tag": "p",
+   "text": "Where the extra 1 comes from: Foldseek's original script counts the possible family TPs as the family size minus 1, which removes the query itself. For the superfamily it takes the superfamily size minus (the family size minus 1), and for the fold the fold size minus (the superfamily size minus 1). Those two leave the query in, so each is one more than the number of domains that could be found. In the script: lines 7, 10 and 13 count every domain, the query included, into its family, superfamily and fold; line 17 drops the self-hit from the hit list; line 25 takes 1 off the family count, but lines 26 and 27 subtract only the other family members (or the other superfamily members), so the query stays in. It can never be found at those levels: its hit to itself is dropped, and would count at the family level anyway. So no query can reach a superfamily or fold sensitivity of 1 there. LoL-align's copy subtracts the whole family size and the whole superfamily size instead, so its denominators are the domains that can be found. This site uses LoL-align's denominators (chosen by Olga Botvinnik, 2026-10-17)."
+  },
+  {
+   "tag": "p",
+   "text": "The extra 1 is in the per-query files of Foldseek and MMseqs2 on SCOPe 2.08 that other authors published, as copied into seanome/2024-kmerseek-analysis (data/tea_scope40_rocx_files). Query d6jc0b_ (d.41.5.0) has 6 domains in its superfamily and 5 in its family, itself included in both, so 1 possible superfamily TP. Foldseek found it and the file says 0.5: 1 of 2. Over the 5,713 queries of the Foldseek file, the mean superfamily sensitivity is 0.574 as published and 0.641 over the possible TPs; at the fold level 0.102 and 0.111. For MMseqs2: superfamily 0.172 and 0.205, fold 0.001 and 0.001. The family level has no extra 1 (0.817 for Foldseek either way). This site rescales those files to LoL-align's denominators: each row's value times its original denominator is a whole number of TPs, which is divided by the domains that row could find. These means are over the file's 5,713 rows; the SCOPe40 page's AUCs are over all 5,737 queries, with the 24 the files lack scored 0, so they are a little lower. The Foldseek paper's own numbers are on the original scale. The kmerseek SCOPe40 scorer of PR 107 already divides by the domains that can be found, so its numbers that divide by every true pair in the set (column auc_ref_db) are on the LoL-align scale too."
+  },
+  {
+   "tag": "p",
+   "text": "At the fold level, a TP is not always a relative: two domains can share a fold with no shared ancestor (Cheng et al. 2008). So a fold-level TP means \"same shape\", not \"homolog\"."
+  },
+  {
+   "tag": "h3",
+   "text": "The domain set"
+  },
+  {
+   "tag": "p",
+   "text": "Foldseek's set is SCOPe 2.01 at 40% identity, 11,211 domains (Foldseek's list scop_lookup.fix.tsv, as copied into seanome/2024-kmerseek-analysis). The set every kmerseek SCOPe40 run in seanome/2024-kmerseek-analysis searched is a different release: ASTRAL SCOPe 2.08 at 40% identity, 15,177 domains (astral-scopedom-seqres-gd-sel-gs-bib-40-2.08.fa, sha256 e6d3213b3822…). Numbers from the two are not comparable without saying so."
+  },
+  {
+   "tag": "th",
+   "text": "Domains with a possible TP"
+  },
+  {
+   "tag": "th",
+   "text": "SCOPe 2.08, ASTRAL 40%"
+  },
+  {
+   "tag": "th",
+   "text": "SCOPe 2.01, Foldseek"
+  },
+  {
+   "tag": "td",
+   "text": "All domains"
+  },
+  {
+   "tag": "td",
+   "text": "15,177"
+  },
+  {
+   "tag": "td",
+   "text": "11,211"
+  },
+  {
+   "tag": "td",
+   "text": "Family level"
+  },
+  {
+   "tag": "td",
+   "text": "12,723"
+  },
+  {
+   "tag": "td",
+   "text": "8,975"
+  },
+  {
+   "tag": "td",
+   "text": "Superfamily level, paper"
+  },
+  {
+   "tag": "td",
+   "text": "13,275"
+  },
+  {
+   "tag": "td",
+   "text": "8,636"
+  },
+  {
+   "tag": "td",
+   "text": "Superfamily level, nested"
+  },
+  {
+   "tag": "td",
+   "text": "14,362"
+  },
+  {
+   "tag": "td",
+   "text": "10,373"
+  },
+  {
+   "tag": "td",
+   "text": "Fold level, paper"
+  },
+  {
+   "tag": "td",
+   "text": "7,409"
+  },
+  {
+   "tag": "td",
+   "text": "5,488"
+  },
+  {
+   "tag": "td",
+   "text": "All three levels (the paper's queries)"
+  },
+  {
+   "tag": "td",
+   "text": "5,737"
+  },
+  {
+   "tag": "td",
+   "text": "3,566"
+  },
+  {
+   "tag": "p",
+   "text": "The published Foldseek and MMseqs2 per-query files on SCOPe 2.08 hold 5,713 of the 5,737 all-three-level domains; 24 are missing. Their family, superfamily and fold sizes do not match SCOPe 2.08 on 1,131 of the 5,713 rows (fold size on 1,131, superfamily on 252, family on 38), always smaller. So the runs behind those files searched a domain list with some 2.08 domains missing, and a tool scored on the full 2.08 set is not on the same footing as them."
+  },
+  {
+   "tag": "h3",
+   "text": "Choices made (Olga Botvinnik, 2026-10-17)"
+  },
+  {
+   "tag": "li",
+   "text": "The rule: the paper's Methods and script. Its Figure 2a legend reads differently (above)."
+  },
+  {
+   "tag": "li",
+   "text": "The denominator: LoL-align's, the domains that can be found at each level. Foldseek's original, one more at the superfamily and fold levels, is kept beside it in the long table (sensitivity_foldseek_script), and the published Foldseek and MMseqs2 files are rescaled from it."
+  },
+  {
+   "tag": "li",
+   "text": "The queries: Foldseek's set, domains with another member at all three levels, computed on SCOPe 2.08: 5,737."
+  },
+  {
+   "tag": "li",
+   "text": "The set: SCOPe 2.08 at 40% identity, 15,177 domains, searched all against all."
+  },
+  {
+   "tag": "li",
+   "text": "Hit lists: kmerseek is scored from its own hit lists (one row per protein pair, kept by the runs of analysis PR 107). Foldseek and MMseqs2 come from per-query files with no hit lists. The pipeline that keeps hit lists for every other tool is written, not launched (analysis PR 166)."
+  },
+  {
+   "tag": "h3",
+   "text": "The score each tool is ranked by"
+  },
+  {
+   "tag": "p",
+   "text": "Each tool's hits are sorted by its own score, best first, ties broken by target id. In the pipeline: Foldseek, ProstT5 + Foldseek, MMseqs2 (both modes), phmmer, jackhmmer and HH-suite by bit score, higher first; kmerseek by region E-value, smaller first. The two published files do not record the order their runs used. kmerseek's region E-value is the E-value of the best-matching region of the pair: about how many regions that good one search would find by chance."
+  },
+  {
+   "tag": "p",
+   "text": "van Kempen, M., S. S. Kim, C. Tumescheit, M. Mirdita, J. Lee, C. L. M. Gilchrist, J. Söding, and M. Steinegger. \"Fast and Accurate Protein Structure Search with Foldseek.\" Nature Biotechnology 42, no. 2 (2024): 243–46. https://doi.org/10.1038/s41587-023-01773-0. Chandonia, J.-M., L. Guan, S. Lin, C. Yu, N. K. Fox, and S. E. Brenner. \"SCOPe: Improvements to the Structural Classification of Proteins – Extended Database to Facilitate Variant Interpretation and Machine Learning.\" Nucleic Acids Research 50, no. D1 (2022): D553–59. https://doi.org/10.1093/nar/gkab1054. Reifenrath, L., M. van Kempen, G. Kim, S. H. Kim, M. Radnezhad, C. L. M. Gilchrist, M. Mirdita, M. Steinegger, and J. Söding. \"LoL-align: Sensitive and Fast Probabilistic Protein Structure Alignment.\" Nature Methods (2026). https://doi.org/10.1038/s41592-026-03249-w. Cheng, H., B.-H. Kim, and N. V. Grishin. \"MALISAM: A Database of Structurally Analogous Motifs in Proteins.\" Nucleic Acids Research 36, Database issue (2008): D211–17. https://doi.org/10.1093/nar/gkm698."
+  },
+  {
+   "tag": "h2",
+   "text": "Can a tool's weak hits be trusted?"
+  },
+  {
+   "tag": "p",
+   "text": "A separate test from the benchmark above, on the dark set of the kmerseek analysis (PR 133, PR 163). Each protein of four species (human, C. elegans, S. cerevisiae, B. burgdorferi) was searched against Swiss-Prot with the species' own clade removed. A protein is dark when no phmmer, jackhmmer or MMseqs2 hit has E ≤ 1, placed otherwise; only proteins with a known Pfam family count. A tool's best hit on a protein (smallest E-value) is right when the target's Swiss-Prot entry lists a Pfam family the query has, and the stretch of the query the hit covers overlaps a Pfam domain of that family on the query by at least one residue. n counts the best hits whose target has any Pfam family. The share right is given with a 95% Wilson interval, and grey under 30 judged hits. For the sequence tools the stretch of the query comes from aligning the query to its best target again with phmmer, because their hit files keep only the target's positions. kmerseek ran many settings (alphabet, k and scaled). The one shown for each species was picked on one half of the proteins, split by the accession. It is scored here on the other half, and so are the other tools. Botryllus is left out: it has no Pfam annotation. hhblits, one-round MMseqs2, hmmscan, Foldseek and ProstT5 have no dark-set run yet."
   },
   {
    "tag": "h2",
@@ -205,7 +1472,15 @@
   },
   {
    "tag": "p",
-   "text": "A headless browser renders every filter combination and confirms that each \"—\" on the leaderboard is a missing row in results.parquet or compute.parquet. The source table checksums are in data/SOURCE.json of the site repository."
+   "text": "A headless browser renders every filter combination and confirms that each × on the leaderboard is a missing row in results.parquet, and that every number matches the tables. The source table checksums are in data/SOURCE.json of the site repository."
+  },
+  {
+   "tag": "h2",
+   "text": "Experiments in the tables"
+  },
+  {
+   "tag": "p",
+   "text": "The tables hold 4,387,901 rows from 12 experiments; the coverage page counts all of them. Their ids: alphabet_ranking_three_cases, dark_set_accuracy, dark_set_gain, dark_set_pfam_fmax, deep_twilight, elm_cover, qfo_region_midi, qfo_region_midi_plus, qfo_region_mini, scope40_v040, scope40_v040_below_kmin, scope40_v040_shuffled_k2_seed1."
   }
  ],
  "data": null

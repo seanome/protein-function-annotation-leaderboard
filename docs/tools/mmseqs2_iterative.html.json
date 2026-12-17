@@ -3,29 +3,396 @@
  "title": "MMseqs2, three rounds card",
  "source": {
   "repo": "seanome/2024-kmerseek-analysis",
-  "commit": "548ec5b89dccedd329849d7a1b4ada2ae89478ee",
-  "commit_date": "2026-10-15T12:40:15Z",
+  "commit": "7eca428b763ccb5b4209d5b76ca2f7db1e0f6ab0",
+  "commit_date": "2026-10-20T13:23:48Z",
   "path": "results/leaderboard",
-  "copied_at": "2026-10-15T12:40:50Z",
+  "copied_at": "2026-10-20T14:15:57Z",
   "sha256": {
-   "results.parquet": "e7856899290c7efdb75b18764ed826388166169d7eecfbd9a9cf312c10c5623c",
-   "compute.parquet": "9121fe7c65a62dcb05bd175e3a426767dee7576229e35912038298a7b92ef870",
-   "coverage.md": "a1092eca82d46a8c506ed4f1c549f23280188b2858b7965fc6b859627f9260f8",
-   "provenance.json": "91ed1ec5e537cca199453ce6b28a328b62a9ad87a317a2f575dcabc003b2b28d"
-  }
+   "results.parquet": "03cb81a169384868f2d51dd7f55839f47c771e515d0a4a83f81334c3ad6bdc74",
+   "compute.parquet": "163c5b93ac32be77d95998462cf31f3fd7d25329bb1f93c194d2508fa34e4a2c",
+   "coverage.md": "cc1b2273680bd4c39806525bcade5c816506ce70ca1b0a7b5dbad137836d77e2",
+   "provenance.json": "c6061c1f1cc51ce18225a4c9bf9588c9b98f68f8a210e00302d84d7cf5292491",
+   "inventory.md": "24402a32a0b75a1103fa3f9275e9191d2dfaa198075d93f12a0a11b94aea5e1c",
+   "pileup/regions.parquet": "e97701d2fcb601babe25c7d5c6c82760ea19e460e9bc1d555fe5f8f69cb4d6d8",
+   "pileup/calls.parquet": "41bc1f6db7bf54f00370b11db2ffed61031d90a42895aa1697be26fc449ea958",
+   "pileup/provenance.json": "5ed6e70dd9e82b5200f089b9da3afc62d0a10cc6a51da86715f5f26d3aac9b9e",
+   "no_search_baselines.parquet": "977198351dda8a58becfc86819d6c6eba8cc3fb72522f5f7b4193675a8db3f2b",
+   "no_search_compute.parquet": "0b8ecdb9d27a499e5c6fa9f025cf63d347f637c4d7c03483b2b4e563f2bb5b81",
+   "best_hit/rows.parquet": "22492bed2e0b82895e18651a9d3148089f0dba5bf89fd2cc98e8ef6bd6458894",
+   "best_hit/compute.parquet": "af3dd9994ae2b7ab063ffd0faed3bc8dce3c00f5664fba1bff6b897f1b29caf7",
+   "best_hit/call_rules.parquet": "c4ec3c68d8924c8bf67848ba212f84496729a4b3ae871b0899a0636a9a53f25c",
+   "best_hit/cards/diamond_besthit.sensitive.json": "913553aad4f7a1c7f4af63b17fc66a902d2f37c46b6475209ef0c98475be696a",
+   "best_hit/cards/diamond_besthit.ultra-sensitive.json": "ba5121d09f559360f17c2518ccfe5f441507a3ffc66aa74b76087671ea3dea43",
+   "best_hit/cards/mmseqs2_besthit.s7.5.json": "a8437d4451f07dae114eb47eb96160fb0901344c09ac4ad69d331371a5718db6",
+   "best_hit/fmax_best_hit_vs_qfo_relatives_midi_plus.png": "7e52633f4c40cf7d65fd59f126fa03ac6946fc863ec4f2af23fe2fdd0d9588d9",
+   "best_hit/median_iou_best_hit_vs_qfo_relatives_midi_plus.png": "1ff5271264ae492e34f6fbe1e4222fbce67f75093b9b879267d8082020101948",
+   "query_strata/query_strata.tsv": "90cac50229e65df8bda83a26dd256e28e6461b4aa9655391cfaf7ab3d1954024",
+   "query_strata/query_nearest_hits.tsv": "d4ceb1e7a762820fea492cc3a01c810293cf910d2e9a9c51d131a111e3a3862b",
+   "query_strata/busco_summary.json": "16475186c75d9e4bab2dfe060d77f39127a93be7f3590fb16adc2474b07f9736",
+   "query_strata/commands.sh": "62a48445c2a07a927e44c2704c85f505c4d337aa608fb17aa8b6cebab42e55a4",
+   "query_strata/RULES.md": "da15ff78a41ca8a43a64a5cf0cf738569776f274b938be776218923490a44bae",
+   "query_strata/provenance.json": "136f4e6d55028117591cd069e83b63ae543687f0f758630f846e3d703aa4cb0b",
+   "weak_hits/weak_hits.parquet": "cec1343e6d18f9dc35eb732e606828462899193ccf10249e2fd15a38b8c7a548",
+   "weak_hits/provenance.json": "2a6293b56b27819a7e934bd62d35b17f9efe97bfe9f073f361996db2fdd6c699"
+  },
+  "pileup_commit": "39d81ec90815cacbf3744199d1fa8e99ab28c6f4",
+  "supplements": [
+   {
+    "tool": "kmerseek_06_pilot",
+    "repo": "seanome/2024-kmerseek-analysis",
+    "commit": "b3a0b83d26734de22830f30b5429e3488a9af910",
+    "run_date": "2026-12-15",
+    "controller": "55953111",
+    "scope": "Pfam only; 998 human queries; mouse and zebrafish; four extended settings",
+    "cost_convention": "Reserved core-hours averaged over the two searched targets, as on the published site. Database build recorded separately.",
+    "input_sha256": {
+     "metrics.parquet": "12fdccc0155621164a2264d8569d1e0d2396607755ba06ae552763891caf2caa",
+     "trace.tsv": "4de746daabf4c87fc85b0892e30b33ca88731cc18fea09cdd36cfd05bd620b40"
+    }
+   }
+  ],
+  "nosearch_commit": "5b644dc8195cba4535d06d59c6b15748a30874b0",
+  "nosearch_path": "results/leaderboard",
+  "besthit_commit": "f0802ebe12a15d752580798f37a32c0033d6a81a",
+  "query_strata_commit": "275e195e230a2a808881d320b036365af41beee9",
+  "weak_hits_commit": "cc33016e578f4cf2440f249b10992670347978cb",
+  "alphabets_commit": "98e9bccb9a4e2c7fda2583065730e3a51291ee22",
+  "alphabets_commit_date": "2026-10-16T17:14:15Z",
+  "alphabets_sha256": {
+   "alphabets/classes.parquet": "ba64bbfba0c5804f0e6181dfc95a93444e3e6dd8ef1cf6a6f40deef041a3285a",
+   "alphabets/evidence.parquet": "947b79a951cde9015f7e1de8eab40964e82990d8de34617eb604f2ec8714c49e",
+   "alphabets/kappa.parquet": "fc07558b430578a41afc7bb03c632a7f777ba6ff4383f7de326f9aeec5ba83b7",
+   "alphabets/usable_k.parquet": "7c5a1b4e7d20c0194ac4c0113ecbef888ee77117cee44b07a5573e0ec10f1659",
+   "alphabets/k_reach.parquet": "1f96063abf11db04948837c2e5783d733659b7e1629077a492ba5a9d6f2ed4c2",
+   "alphabets/provenance.json": "e8adcff2584cc73a425b303e22eb89606d921da2f3abda70de83ea4a9061b929",
+   "alphabets/hp_borderline_residues.csv": "a9ee91d6c88db8e4343bd337de297626106720c4c7bf9a36d1194099ffdf0a38"
+  },
+  "alphabets_copied_at": "2026-10-16T17:21:13Z"
  },
  "text": [
-  {
-   "tag": "p",
-   "text": "Numbers from seanome/2024-kmerseek-analysis at commit 548ec5b8 (results/leaderboard), copied 2026-10-15."
-  },
   {
    "tag": "h1",
    "text": "MMseqs2, three rounds"
   },
   {
    "tag": "p",
-   "text": "Tool id mmseqs2_iterative. Numbers from seanome/2024-kmerseek-analysis commit 548ec5b8."
+   "text": "A profile of a protein family, built by MMseqs2 from its own hits over three rounds of search, as jackhmmer does."
+  },
+  {
+   "tag": "h2",
+   "text": "Will it work for you?"
+  },
+  {
+   "tag": "li",
+   "text": "Is the closest same-family domain in the relative you will search at least 40% identical, for most of your proteins? If yes, Fmax here is 40–60% 0.241 (n = 563), 60–100% 0.300 (n = 1,289). If no, 20–30% 0.337 (n = 93), 30–40% 0.209 (n = 165). (Pfam truth set, raw calls, zebrafish (435 Mya) as the relative searched, setting sensitivity 7, 3 rounds; subsets with at least 30 true instances.)"
+  },
+  {
+   "tag": "li",
+   "text": "Are the features you care about longer than 60 residues? If yes, Fmax here is 61–120 aa 0.245 (n = 963), 121–250 aa 0.319 (n = 504), 251 aa or more 0.462 (n = 277). If no, 16–30 aa 0.028 (n = 271), 31–60 aa 0.085 (n = 420). (Pfam truth set, raw calls, zebrafish (435 Mya) as the relative searched, setting sensitivity 7, 3 rounds.)"
+  },
+  {
+   "tag": "li",
+   "text": "Can you spend about 0.0787 core-hours per 1,000 proteins for each relative you search? That is the measured mean per relative; see \"Cost per 1,000 queries\" below."
+  },
+  {
+   "tag": "h2",
+   "text": "Best Fmax and cost"
+  },
+  {
+   "tag": "p",
+   "text": "Under the Pfam truth set, raw calls, zebrafish (435 Mya) as the relative searched, its best setting is sensitivity 7, 3 rounds (s7): Fmax 0.324 over 2,435 true instances. Searching costs about $0.00351 per 1,000 queries (0.0787 core-hours), for each relative searched."
+  },
+  {
+   "tag": "h2",
+   "text": "Where it is strong and weak"
+  },
+  {
+   "tag": "p",
+   "text": "Each line compares this setting with the best setting of any other tool on the same subset of the proteins, so the other tool's setting can change from line to line. Only subsets with at least 30 true instances are compared."
+  },
+  {
+   "tag": "p",
+   "text": "Where it is closest to, or furthest ahead of, the best other tool:"
+  },
+  {
+   "tag": "li",
+   "text": "identity 30–40% to the closest same-family domain: Fmax 0.209 (n = 165); best other: phmmer, default options, 0.199."
+  },
+  {
+   "tag": "li",
+   "text": "AlphaFold confidence (pLDDT) 90–100: Fmax 0.484 (n = 186); best other: MMseqs2, sensitivity 7, 0.480."
+  },
+  {
+   "tag": "p",
+   "text": "Where it is furthest behind the best other tool:"
+  },
+  {
+   "tag": "li",
+   "text": "regions 16–30 aa long: Fmax 0.028 (n = 271); best other: kmerseek 0.6.0-rc1 (pilot), protein20, k = 5, 0.479."
+  },
+  {
+   "tag": "li",
+   "text": "identity 60–100% to the closest same-family domain: Fmax 0.300 (n = 1,289); best other: kmerseek 0.6.0-rc1 (pilot), protein20, k = 5, 0.715."
+  },
+  {
+   "tag": "p",
+   "text": "Swiss-Prot features, raw calls, zebrafish, setting sensitivity 7, 3 rounds: best feature type domain, Fmax 0.321 (n = 1,107); worst short motif, Fmax 0.004 (n = 190)."
+  },
+  {
+   "tag": "h2",
+   "text": "Can its weak hits be trusted?"
+  },
+  {
+   "tag": "p",
+   "text": "When this tool's best hit on a protein is weak, is it right? It was measured on the dark set of four species, each searched against Swiss-Prot without its own clade. Dark proteins have no phmmer, jackhmmer or MMseqs2 hit at E ≤ 1; placed proteins are the rest. A best hit is right when the target shares a Pfam family with the query and the hit covers a Pfam domain of that family on the query. n counts the best hits whose target has any Pfam family. Test half of the proteins only. Grey: fewer than 30 judged hits (how it was measured)."
+  },
+  {
+   "tag": "p",
+   "text": "Dark proteins, best hit right:"
+  },
+  {
+   "tag": "th",
+   "text": "species"
+  },
+  {
+   "tag": "th",
+   "text": "E ≤ 0.001"
+  },
+  {
+   "tag": "th",
+   "text": "0.001 < E ≤ 1"
+  },
+  {
+   "tag": "th",
+   "text": "1 < E ≤ 10"
+  },
+  {
+   "tag": "td",
+   "text": "human"
+  },
+  {
+   "tag": "td",
+   "text": "no judged hits (n = 0)"
+  },
+  {
+   "tag": "td",
+   "text": "no judged hits (n = 0)"
+  },
+  {
+   "tag": "td",
+   "text": "5.9% (5 of 85; 95% CI 2.5–13.0%)"
+  },
+  {
+   "tag": "td",
+   "text": "C. elegans"
+  },
+  {
+   "tag": "td",
+   "text": "no judged hits (n = 0)"
+  },
+  {
+   "tag": "td",
+   "text": "no judged hits (n = 0)"
+  },
+  {
+   "tag": "td",
+   "text": "4.2% (4 of 96; 95% CI 1.6–10.2%)"
+  },
+  {
+   "tag": "td",
+   "text": "S. cerevisiae"
+  },
+  {
+   "tag": "td",
+   "text": "no judged hits (n = 0)"
+  },
+  {
+   "tag": "td",
+   "text": "no judged hits (n = 0)"
+  },
+  {
+   "tag": "td",
+   "text": "3.2% (1 of 31; 95% CI 0.6–16.2%)"
+  },
+  {
+   "tag": "td",
+   "text": "B. burgdorferi"
+  },
+  {
+   "tag": "td",
+   "text": "no judged hits (n = 0)"
+  },
+  {
+   "tag": "td",
+   "text": "no judged hits (n = 0)"
+  },
+  {
+   "tag": "td",
+   "text": "0.0% (0 of 13; 95% CI 0.0–22.8%)"
+  },
+  {
+   "tag": "p",
+   "text": "Placed proteins, best hit right:"
+  },
+  {
+   "tag": "th",
+   "text": "species"
+  },
+  {
+   "tag": "th",
+   "text": "E ≤ 0.001"
+  },
+  {
+   "tag": "th",
+   "text": "0.001 < E ≤ 1"
+  },
+  {
+   "tag": "th",
+   "text": "1 < E ≤ 10"
+  },
+  {
+   "tag": "td",
+   "text": "human"
+  },
+  {
+   "tag": "td",
+   "text": "94.4% (7,941 of 8,414; 95% CI 93.9–94.9%)"
+  },
+  {
+   "tag": "td",
+   "text": "53.3% (57 of 107; 95% CI 43.9–62.4%)"
+  },
+  {
+   "tag": "td",
+   "text": "12.9% (18 of 140; 95% CI 8.3–19.4%)"
+  },
+  {
+   "tag": "td",
+   "text": "C. elegans"
+  },
+  {
+   "tag": "td",
+   "text": "92.4% (4,471 of 4,840; 95% CI 91.6–93.1%)"
+  },
+  {
+   "tag": "td",
+   "text": "30.1% (34 of 113; 95% CI 22.4–39.1%)"
+  },
+  {
+   "tag": "td",
+   "text": "15.4% (36 of 234; 95% CI 11.3–20.6%)"
+  },
+  {
+   "tag": "td",
+   "text": "S. cerevisiae"
+  },
+  {
+   "tag": "td",
+   "text": "92.3% (2,018 of 2,187; 95% CI 91.1–93.3%)"
+  },
+  {
+   "tag": "td",
+   "text": "46.5% (20 of 43; 95% CI 32.5–61.1%)"
+  },
+  {
+   "tag": "td",
+   "text": "21.3% (10 of 47; 95% CI 12.0–34.9%)"
+  },
+  {
+   "tag": "td",
+   "text": "B. burgdorferi"
+  },
+  {
+   "tag": "td",
+   "text": "93.5% (301 of 322; 95% CI 90.2–95.7%)"
+  },
+  {
+   "tag": "td",
+   "text": "10.0% (1 of 10; 95% CI 1.8–40.4%)"
+  },
+  {
+   "tag": "td",
+   "text": "6.2% (1 of 16; 95% CI 1.1–28.3%)"
+  },
+  {
+   "tag": "p",
+   "text": "Setting in the dark-set run: MMseqs2, sensitivity 7, 3 rounds, E ≤ 10."
+  },
+  {
+   "tag": "p",
+   "text": "PR 133's looser test counts a shared Pfam family or clan anywhere on the two proteins. By that test, on dark proteins at E 1–10:"
+  },
+  {
+   "tag": "li",
+   "text": "human 5.9% (5 of 85)"
+  },
+  {
+   "tag": "li",
+   "text": "C. elegans 13.5% (13 of 96)"
+  },
+  {
+   "tag": "li",
+   "text": "S. cerevisiae 3.2% (1 of 31)"
+  },
+  {
+   "tag": "li",
+   "text": "B. burgdorferi 0.0% (0 of 13)"
+  },
+  {
+   "tag": "figcaption",
+   "text": "Figure 2. Where MMseqs2, three rounds is ahead and behind: its Fmax on each subset of the proteins, against the best other tool on that subset (Pfam truth set, raw calls, zebrafish as the relative; its best setting, sensitivity 7, 3 rounds). Left out, under 30 true instances: 0–20%."
+  },
+  {
+   "tag": "figcaption",
+   "text": "Figure 14. Precision and recall of MMseqs2, three rounds (sensitivity 7, 3 rounds) at its Fmax cutoff, one point per subset of the proteins. The tables keep precision and recall at that one cutoff only, so the curve through the other cutoffs cannot be drawn. Pfam truth set, raw calls, zebrafish as the relative; subsets with at least 30 true domains. Up and to the right is better."
+  },
+  {
+   "tag": "p",
+   "text": "On all proteins MMseqs2, three rounds reaches precision 0.234 and recall 0.530 at its Fmax cutoff (Fmax 0.324, n = 2,435). Its best subset is regions 251 aa or more long (Fmax 0.462, n = 277), its worst no same-family domain in the relative (0.014, n = 321)."
+  },
+  {
+   "tag": "h2",
+   "text": "Known failure modes"
+  },
+  {
+   "tag": "p",
+   "text": "each row: how it fails, the number from the run that showed it, and the PR that reports it. Each quote is checked against its source on every push."
+  },
+  {
+   "tag": "summary",
+   "text": "The source text, the run and its commit"
+  },
+  {
+   "tag": "p",
+   "text": "Run: the time-split pilot's tune half (notebook 280), rapeseed protein A0A078HBQ0, LRR_1 repeats 64-86 and 88-110 · commit 787bc31 in seanome/2024-kmerseek-analysis"
+  },
+  {
+   "tag": "li",
+   "text": "phmmer A call is the whole alignment, not the target's domain placed on the query, so a long alignment over repeats never lands on one repeat. On a 23-aa LRR_1 repeat, every MMseqs2 and phmmer call was 47 aa or longer, so none landed.open · the number: 47 aa or longer, on a 23-aa repeat · reported 13 Oct 2026 in seanome/2024-kmerseek-analysis PR 121Also on the cards of: MMseqs2, three roundsWhat to do: Place the target's domain on the query through the alignment before scoring. Notebook 280 switched to this rule; the leaderboard's own calls are still whole alignments.But every one of their calls is 47 aa or longer, so under half of it lies inside a 23-aa repeat, and the landing rule (at least half the call inside the domain) rejects it.seanome/2024-kmerseek-analysis PR 121, comment 6154499159a call is the whole alignment, not the target's domain projected onto the query, so long alignments over repeats never land on one repeat.seanome/2024-kmerseek-analysis PR 121, comment 6154499159Olga's decision (2026-10-14, before the test half was read): a call is the target domain placed on the query through the hit, and MMseqs2 runs one round (2067fa1; recorded in notebook 280's first cell).seanome/2024-kmerseek-analysis PR 121, comment 6169102356"
+  },
+  {
+   "tag": "summary",
+   "text": "The source text, the run and its commit"
+  },
+  {
+   "tag": "p",
+   "text": "Run: make leaderboard-pileup and the region pile-up page (Figure 4) · commit 39d81ec9 in seanome/2024-kmerseek-analysis"
+  },
+  {
+   "tag": "li",
+   "text": "phmmer Aligner calls run past the domain, because a call spans the whole aligned stretch. Over correct calls, they start a median 5 to 21 residues early. Over all calls, 45% to 60% start more than 100 residues early.open · the number: median 5 to 21 residues early; 45% to 60% more than 100 residues early · reported 15 Oct 2026 in seanome/2024-kmerseek-analysis PR 146, PR 3Also on the cards of: jackhmmer, MMseqs2, MMseqs2, three rounds, HH-suite (hhsearch), Foldseek, ProstT5 + FoldseekWhat to do: Read a call's ends as the alignment's ends, not the domain's. To score where a domain sits, place the target's domain through the alignment.Over correct calls, the median of call start minus true start is 0 for hmmscan, whose models define the Pfam truth, so the 1-based reading of truth and aligners holds. Aligners start a median 5 to 21 residues early, because a call spans the whole aligned stretch.seanome/2024-kmerseek-analysis PR 14645% to 60% of aligner calls start more than 100 residues early, not \"most\"PR 3, comment 6193138553"
+  },
+  {
+   "tag": "summary",
+   "text": "The source text, the run and its commit"
+  },
+  {
+   "tag": "p",
+   "text": "Run: make mmseqs-one-round, Slurm job 47690191, on the time-split pilot's tune half; tables in pilot_partial_2026-10-13/mmseqs_one_round/ · commit 3a12009 in seanome/2024-kmerseek-analysis"
+  },
+  {
+   "tag": "li",
+   "text": "Three rounds of profile search gave dipeptide-shuffled decoy proteins hits as strong as E 1e-22. One round gave them none below E 0.026. So with three rounds, a cutoff matched to decoys is set by the profile's own drift toward a family.open · the number: E 1e-22 (three rounds) vs E 0.026 (one round) · reported 13 Oct 2026 in seanome/2024-kmerseek-analysis PR 121What to do: Run one round (--num-iterations 1) when a cutoff is matched to decoys, or set the cutoff separately for each number of rounds.The 3-round profile search gave dipeptide-shuffled decoys hits down to E 1e-22, and one round gives none below E 0.026.seanome/2024-kmerseek-analysis PR 121, comment 6155881035"
   },
   {
    "tag": "h2",
@@ -45,7 +412,7 @@
   },
   {
    "tag": "li",
-   "text": "AlphaFold model: no"
+   "text": "3D structure prediction: no"
   },
   {
    "tag": "li",
@@ -69,43 +436,7 @@
   },
   {
    "tag": "h2",
-   "text": "Strong and weak strata"
-  },
-  {
-   "tag": "p",
-   "text": "Under the Pfam truth set, raw calls, zebrafish (430 Mya) as the relative searched, its best setting is s7: Fmax 0.324 over 2,435 true instances. Below, each stratum compares this setting with the best setting of any other tool in that same stratum, so the other tool's setting can change from line to line. Only strata with at least 30 true instances are compared."
-  },
-  {
-   "tag": "p",
-   "text": "Where it is closest to, or furthest ahead of, the best other tool:"
-  },
-  {
-   "tag": "li",
-   "text": "identity 30–40% to the closest same-family domain: Fmax 0.209 (n = 165); best other: phmmer default, 0.199."
-  },
-  {
-   "tag": "li",
-   "text": "AlphaFold confidence (pLDDT) 90–100: Fmax 0.484 (n = 186); best other: MMseqs2 s7, 0.480."
-  },
-  {
-   "tag": "p",
-   "text": "Where it is furthest behind the best other tool:"
-  },
-  {
-   "tag": "li",
-   "text": "regions 16–30 aa long: Fmax 0.028 (n = 271); best other: kmerseek wwmj5_k11_lcFalse, 0.330."
-  },
-  {
-   "tag": "li",
-   "text": "regions 31–60 aa long: Fmax 0.085 (n = 420); best other: kmerseek gbmr4_k21_lcFalse, 0.232."
-  },
-  {
-   "tag": "p",
-   "text": "Swiss-Prot features, raw calls, zebrafish, setting s7: best feature type DOMAIN (domain), Fmax 0.321 (n = 1,107); worst MOTIF (short motif), Fmax 0.004 (n = 190)."
-  },
-  {
-   "tag": "h2",
-   "text": "Known failure modes"
+   "text": "Caveats of how this run was set up"
   },
   {
    "tag": "li",
@@ -121,11 +452,27 @@
   },
   {
    "tag": "p",
-   "text": "Setting s7, searching zebrafish: 0.0743 CPU-hours, measured on Sherlock. Peak memory 1.1 GB. That is about $0.00332 at $0.044625 per CPU-hour. This search completed 2 times; the runs took 0.0743 to 0.119 CPU-hours per 1,000 queries, and the newest is shown. Across the 15 relatives searched with this setting: 0.0236 to 0.0769 CPU-hours per 1,000 queries; peak memory up to 1.1 GB."
+   "text": "Setting s7, searching one relative (mean over the 15 relatives it searched): 0.0787 core-hours reserved per 1,000 queries (16 cores for the task's wall time), measured on Sherlock. Peak memory 1.1 GB. That is about $0.00351 at $0.044625 per CPU-hour. Building its databases took 0.00889 core-hours over 7 databases. A database is built once and reused, so this is not in the per-query cost. This covers the 7 database builds the task records hold; the search used 15 relatives."
   },
   {
    "tag": "p",
-   "text": "CPU-hours count the search only, not building the relative's database."
+   "text": "The per-query cost counts the search only. The run recorded cost per tool and setting, summed over all relatives, so the cost for one relative is the mean."
+  },
+  {
+   "tag": "h2",
+   "text": "Hardware"
+  },
+  {
+   "tag": "p",
+   "text": "Hardware of the search (setting s7, every task): Sherlock partition hns, from the trace. Host name: not recorded in the trace, so the node is the one SLURM's job record (sacct) gives. 15 tasks on 8 nodes. CPU: AMD 9754 (6 tasks); AMD 7543 (5 tasks); AMD 8224P (4 tasks). GPU: none allocated."
+  },
+  {
+   "tag": "p",
+   "text": "Hardware of the database build: Sherlock partition hns, from the trace. Host name: not recorded in the trace, so the node is the one SLURM's job record (sacct) gives. 7 tasks on 5 nodes. CPU: AMD 8224P (3 tasks); AMD 7543 (1 task); AMD 7742 (1 task); AMD 9754 (1 task); not recorded, as scontrol no longer finds the node (1 task). GPU: none allocated."
+  },
+  {
+   "tag": "p",
+   "text": "Sources, read 2026-10-16: the partition is the queue column of the run's Nextflow traces. The traces have no hostname column, so the node is the one SLURM's job record (sacct) gives for the trace's job id. CPU and GPU are that node's features in SLURM (scontrol show node: CPU_MNF, CPU_SKU, GPU_SKU), named as on Sherlock's node features page. Partition hns is owned by a research group, and Sherlock's tech specs page lists no CPU models for such partitions. Script: scripts/read_hardware.py."
   },
   {
    "tag": "h2",
@@ -145,7 +492,7 @@
   },
   {
    "tag": "li",
-   "text": "s7: sensitivity 7 (-s 7), three rounds"
+   "text": "sensitivity 7, 3 rounds (s7): sensitivity 7 (-s 7), three rounds"
   },
   {
    "tag": "h2",
@@ -168,20 +515,8 @@
    "text": "Followed by mmseqs convertalis to write the table of hits."
   },
   {
-   "tag": "h2",
-   "text": "Will it work for you?"
-  },
-  {
-   "tag": "li",
-   "text": "Is the closest same-family domain in the relative you will search at least 40% identical, for most of your proteins? If yes, Fmax here is 40–60% 0.241 (n = 563), 60–100% 0.300 (n = 1,289). If no, 20–30% 0.337 (n = 93), 30–40% 0.209 (n = 165). (Pfam truth set, raw calls, zebrafish (430 Mya) as the relative searched, setting s7; strata with at least 30 true instances.)"
-  },
-  {
-   "tag": "li",
-   "text": "Are the features you care about longer than 60 residues? If yes, Fmax here is 61–120 aa 0.245 (n = 963), 121–250 aa 0.319 (n = 504), 251 aa or more 0.462 (n = 277). If no, 16–30 aa 0.028 (n = 271), 31–60 aa 0.085 (n = 420). (Pfam truth set, raw calls, zebrafish (430 Mya) as the relative searched, setting s7.)"
-  },
-  {
-   "tag": "li",
-   "text": "Can you spend about 0.0743 CPU-hours per 1,000 proteins for each relative you search? That is the measured cost against zebrafish; the range over relatives is under \"Cost per 1,000 queries\" above."
+   "tag": "p",
+   "text": "Tool id mmseqs2_iterative. Numbers from seanome/2024-kmerseek-analysis commit 7eca428b."
   },
   {
    "tag": "p",
@@ -195,16 +530,153 @@
   "compares": "A profile of a protein family, built by MMseqs2 from its own hits over three rounds of search, as jackhmmer does.",
   "needs": {
    "sequence only": true,
-   "AlphaFold model": false,
+   "3D structure prediction": false,
    "GPU": false
   },
   "reference": "The relative's proteome (Quest for Orthologs reference proteomes, release 2020_04), as an MMseqs2 database.",
   "score": "Bit score: higher ranks first. The E-value cutoff was 10.",
-  "failure_modes": [
+  "caveats": [
    "At most 1,000 target proteins are kept per query (--max-seqs 1000). How often that cut hits: not measured.",
    "Each round can pull in proteins from a different family. How often: not measured."
   ],
   "version": "MMseqs2 18.8cc5c",
+  "known_failure_modes": [
+   {
+    "tool": "hmmer3_phmmer",
+    "tool_name": "phmmer",
+    "file": "failure_modes/hmmer3_phmmer.yaml",
+    "id": "whole-alignment-call-misses-repeats",
+    "shown_on_cards": [
+     "hmmer3_phmmer",
+     "mmseqs2_iterative"
+    ],
+    "finding": "A call is the whole alignment, not the target's domain placed on the query, so a long alignment over repeats never lands on one repeat. On a 23-aa LRR_1 repeat, every MMseqs2 and phmmer call was 47 aa or longer, so none landed.",
+    "number": "47 aa or longer, on a 23-aa repeat",
+    "number_note": null,
+    "evidence": [
+     {
+      "source": "seanome/2024-kmerseek-analysis PR 121, comment 6154499159",
+      "url": "https://github.com/seanome/2024-kmerseek-analysis/pull/121#issuecomment-6154499159",
+      "quote": "But every one of their calls is 47 aa or longer, so under half of it lies inside a 23-aa repeat, and the landing rule (at least half the call inside the domain) rejects it."
+     },
+     {
+      "source": "seanome/2024-kmerseek-analysis PR 121, comment 6154499159",
+      "url": "https://github.com/seanome/2024-kmerseek-analysis/pull/121#issuecomment-6154499159",
+      "quote": "a call is the whole alignment, not the target's domain projected onto the query, so long alignments over repeats never land on one repeat."
+     },
+     {
+      "source": "seanome/2024-kmerseek-analysis PR 121, comment 6169102356",
+      "url": "https://github.com/seanome/2024-kmerseek-analysis/pull/121#issuecomment-6169102356",
+      "quote": "Olga's decision (2026-10-14, before the test half was read): a call is the target domain placed on the query through the hit, and MMseqs2 runs one round (2067fa1; recorded in nb 280's first cell)."
+     }
+    ],
+    "run": "the time-split pilot's tune half (notebook 280), rapeseed protein A0A078HBQ0, LRR_1 repeats 64-86 and 88-110",
+    "commit": {
+     "repo": "seanome/2024-kmerseek-analysis",
+     "sha": "787bc31",
+     "url": "https://github.com/seanome/2024-kmerseek-analysis/commit/787bc31"
+    },
+    "pr": [
+     {
+      "repo": "seanome/2024-kmerseek-analysis",
+      "number": 121,
+      "url": "https://github.com/seanome/2024-kmerseek-analysis/pull/121"
+     }
+    ],
+    "what_to_do": "Place the target's domain on the query through the alignment before scoring. Notebook 280 switched to this rule; the leaderboard's own calls are still whole alignments.",
+    "date": "2026-10-13",
+    "status": "open",
+    "fixed": false
+   },
+   {
+    "tool": "hmmer3_phmmer",
+    "tool_name": "phmmer",
+    "file": "failure_modes/hmmer3_phmmer.yaml",
+    "id": "calls-run-past-domain-edges",
+    "shown_on_cards": [
+     "hmmer3_phmmer",
+     "hmmer3_jackhmmer",
+     "mmseqs2_seqseq",
+     "mmseqs2_iterative",
+     "hhblits",
+     "foldseek",
+     "prostt5"
+    ],
+    "finding": "Aligner calls run past the domain, because a call spans the whole aligned stretch. Over correct calls, they start a median 5 to 21 residues early. Over all calls, 45% to 60% start more than 100 residues early.",
+    "number": "median 5 to 21 residues early; 45% to 60% more than 100 residues early",
+    "number_note": null,
+    "evidence": [
+     {
+      "source": "seanome/2024-kmerseek-analysis PR 146",
+      "url": "https://github.com/seanome/2024-kmerseek-analysis/pull/146",
+      "quote": "Over correct calls, the median of call start minus true start is 0 for hmmscan, whose models define the Pfam truth, so the 1-based reading of truth and aligners holds. Aligners start a median 5 to 21 residues early, because a call spans the whole aligned stretch."
+     },
+     {
+      "source": "PR 3, comment 6193138553",
+      "url": "https://github.com/seanome/protein-function-annotation-leaderboard/pull/3#issuecomment-6193138553",
+      "quote": "45% to 60% of aligner calls start more than 100 residues early, not \"most\""
+     }
+    ],
+    "run": "`make leaderboard-pileup` and the region pile-up page (Figure 4)",
+    "commit": {
+     "repo": "seanome/2024-kmerseek-analysis",
+     "sha": "39d81ec9",
+     "url": "https://github.com/seanome/2024-kmerseek-analysis/commit/39d81ec9"
+    },
+    "pr": [
+     {
+      "repo": "seanome/2024-kmerseek-analysis",
+      "number": 146,
+      "url": "https://github.com/seanome/2024-kmerseek-analysis/pull/146"
+     },
+     {
+      "repo": "seanome/protein-function-annotation-leaderboard",
+      "number": 3,
+      "url": "https://github.com/seanome/protein-function-annotation-leaderboard/pull/3"
+     }
+    ],
+    "what_to_do": "Read a call's ends as the alignment's ends, not the domain's. To score where a domain sits, place the target's domain through the alignment.",
+    "date": "2026-10-15",
+    "status": "open",
+    "fixed": false
+   },
+   {
+    "tool": "mmseqs2_iterative",
+    "tool_name": "MMseqs2, three rounds",
+    "file": "failure_modes/mmseqs2_iterative.yaml",
+    "id": "profile-drift-decoy-hits",
+    "shown_on_cards": [
+     "mmseqs2_iterative"
+    ],
+    "finding": "Three rounds of profile search gave dipeptide-shuffled decoy proteins hits as strong as E 1e-22. One round gave them none below E 0.026. So with three rounds, a cutoff matched to decoys is set by the profile's own drift toward a family.",
+    "number": "E 1e-22 (three rounds) vs E 0.026 (one round)",
+    "number_note": null,
+    "evidence": [
+     {
+      "source": "seanome/2024-kmerseek-analysis PR 121, comment 6155881035",
+      "url": "https://github.com/seanome/2024-kmerseek-analysis/pull/121#issuecomment-6155881035",
+      "quote": "The 3-round profile search gave dipeptide-shuffled decoys hits down to E 1e-22, and one round gives none below E 0.026."
+     }
+    ],
+    "run": "`make mmseqs-one-round`, Slurm job 47690191, on the time-split pilot's tune half; tables in `pilot_partial_2026-10-13/mmseqs_one_round/`",
+    "commit": {
+     "repo": "seanome/2024-kmerseek-analysis",
+     "sha": "3a12009",
+     "url": "https://github.com/seanome/2024-kmerseek-analysis/commit/3a12009"
+    },
+    "pr": [
+     {
+      "repo": "seanome/2024-kmerseek-analysis",
+      "number": 121,
+      "url": "https://github.com/seanome/2024-kmerseek-analysis/pull/121"
+     }
+    ],
+    "what_to_do": "Run one round (`--num-iterations 1`) when a cutoff is matched to decoys, or set the cutoff separately for each number of rounds.",
+    "date": "2026-10-13",
+    "status": "open",
+    "fixed": false
+   }
+  ],
   "licence": "MIT",
   "commercial_use": "Yes.",
   "licence_url": "https://github.com/soedinglab/MMseqs2",
@@ -212,7 +684,7 @@
   "command": "mmseqs search \\\n    human-38fdd87d_mmdb/db zebrafish_mmdb/db result mmseqs_tmp \\\n    --threads 16 \\\n    -s 7 \\\n    --num-iterations 3 \\\n    --max-seqs 1000 \\\n    -e 10.0",
   "numbers_from": {
    "repo": "seanome/2024-kmerseek-analysis",
-   "commit": "548ec5b89dccedd329849d7a1b4ada2ae89478ee",
+   "commit": "7eca428b763ccb5b4209d5b76ca2f7db1e0f6ab0",
    "filters": "pfam, raw, zebrafish"
   },
   "best_setting": "s7",
@@ -244,31 +716,116 @@
     "stratum": "16-30",
     "fmax": 0.027591549087534743,
     "n": 271,
-    "other_tool": "kmerseek",
-    "other_setting": "wwmj5_k11_lcFalse",
-    "other_fmax": 0.3297506857792661,
-    "margin": -0.30215913669173133
+    "other_tool": "kmerseek_06_pilot",
+    "other_setting": "protein20_k5_lcFalse",
+    "other_fmax": 0.4788612354844116,
+    "margin": -0.45126968639687687
    },
    {
-    "axis": "feature_length_bin",
-    "stratum": "31-60",
-    "fmax": 0.08485680470619356,
-    "n": 420,
-    "other_tool": "kmerseek",
-    "other_setting": "gbmr4_k21_lcFalse",
-    "other_fmax": 0.23209537155652643,
-    "margin": -0.14723856685033287
+    "axis": "identity",
+    "stratum": "60-100%",
+    "fmax": 0.3001094183093713,
+    "n": 1289,
+    "other_tool": "kmerseek_06_pilot",
+    "other_setting": "protein20_k5_lcFalse",
+    "other_fmax": 0.7145749465844093,
+    "margin": -0.414465528275038
    }
   ],
   "cost_per_1000_queries": {
-   "cpu_h_measured": 0.07433144065909597,
+   "core_h_reserved_per_relative": 0.07867587025903659,
+   "n_relatives": 15,
+   "database_build_core_h": 0.008888888888888889,
+   "database_build_gpu_h": null,
    "peak_rss_gb": 1.1,
-   "hardware": "Stanford Sherlock, SLURM partition hns; searches on CPU only"
+   "hardware": "Stanford Sherlock, SLURM partition hns"
+  },
+  "hardware": {
+   "search": {
+    "recorded": true,
+    "n_tasks": 15,
+    "partitions": [
+     {
+      "value": "hns",
+      "n_tasks": 15
+     }
+    ],
+    "hostname_in_trace": false,
+    "n_nodes": 8,
+    "n_tasks_without_node": 0,
+    "cpu_models": [
+     {
+      "value": "AMD 9754",
+      "n_tasks": 6
+     },
+     {
+      "value": "AMD 7543",
+      "n_tasks": 5
+     },
+     {
+      "value": "AMD 8224P",
+      "n_tasks": 4
+     }
+    ],
+    "gpu_models": [],
+    "n_tasks_with_gpu": 0
+   },
+   "database_build": {
+    "recorded": true,
+    "n_tasks": 7,
+    "partitions": [
+     {
+      "value": "hns",
+      "n_tasks": 7
+     }
+    ],
+    "hostname_in_trace": false,
+    "n_nodes": 5,
+    "n_tasks_without_node": 0,
+    "cpu_models": [
+     {
+      "value": "AMD 8224P",
+      "n_tasks": 3
+     },
+     {
+      "value": "AMD 7543",
+      "n_tasks": 1
+     },
+     {
+      "value": "AMD 7742",
+      "n_tasks": 1
+     },
+     {
+      "value": "AMD 9754",
+      "n_tasks": 1
+     },
+     {
+      "value": null,
+      "n_tasks": 1
+     }
+    ],
+    "gpu_models": [],
+    "n_tasks_with_gpu": 0
+   },
+   "source": {
+    "read_on": "2026-10-16",
+    "experiment": "qfo_region_midi_plus",
+    "traces": "/scratch/users/olgabot/2024-kmerseek-analysis/nextflow-runs/qfo-pfam-region-benchmark/{run-midi-plus,run-midi-plus-all-qfo}/*trace*.txt",
+    "trace_files_with_hostname_column": [],
+    "n_trace_files": 11,
+    "node_from": "sacct -u olgabot -X -n -P -S 2026-08-31 -E 2026-09-14 --format=JobID,NodeList,Partition,AllocTRES, matched on the trace's native_id",
+    "hardware_from": "scontrol -o show node <node>: AvailableFeatures CPU_MNF, CPU_SKU, GPU_SKU",
+    "feature_names_documented_at": "https://www.sherlock.stanford.edu/docs/advanced-topics/node-features/",
+    "partition_specs": "https://www.sherlock.stanford.edu/docs/tech/",
+    "n_tasks": 6260,
+    "n_tasks_with_node": 6260,
+    "n_nodes": 131
+   }
   },
   "questions": [
-   "Is the closest same-family domain in the relative you will search at least 40% identical, for most of your proteins? If yes, Fmax here is 40–60% 0.241 (n = 563), 60–100% 0.300 (n = 1,289). If no, 20–30% 0.337 (n = 93), 30–40% 0.209 (n = 165). (Pfam truth set, raw calls, zebrafish (430 Mya) as the relative searched, setting `s7`; strata with at least 30 true instances.)",
-   "Are the features you care about longer than 60 residues? If yes, Fmax here is 61–120 aa 0.245 (n = 963), 121–250 aa 0.319 (n = 504), 251 aa or more 0.462 (n = 277). If no, 16–30 aa 0.028 (n = 271), 31–60 aa 0.085 (n = 420). (Pfam truth set, raw calls, zebrafish (430 Mya) as the relative searched, setting `s7`.)",
-   "Can you spend about 0.0743 CPU-hours per 1,000 proteins for each relative you search? That is the measured cost against zebrafish; the range over relatives is under \"Cost per 1,000 queries\" above."
+   "Is the closest same-family domain in the relative you will search at least 40% identical, for most of your proteins? If yes, Fmax here is 40–60% 0.241 (n = 563), 60–100% 0.300 (n = 1,289). If no, 20–30% 0.337 (n = 93), 30–40% 0.209 (n = 165). (Pfam truth set, raw calls, zebrafish (435 Mya) as the relative searched, setting sensitivity 7, 3 rounds; subsets with at least 30 true instances.)",
+   "Are the features you care about longer than 60 residues? If yes, Fmax here is 61–120 aa 0.245 (n = 963), 121–250 aa 0.319 (n = 504), 251 aa or more 0.462 (n = 277). If no, 16–30 aa 0.028 (n = 271), 31–60 aa 0.085 (n = 420). (Pfam truth set, raw calls, zebrafish (435 Mya) as the relative searched, setting sensitivity 7, 3 rounds.)",
+   "Can you spend about 0.0787 core-hours per 1,000 proteins for each relative you search? That is the measured mean per relative; see \"Cost per 1,000 queries\" below."
   ],
   "markdown": "mmseqs2_iterative.md"
  }

@@ -1,0 +1,645 @@
+{
+ "page": "explainers.html",
+ "title": "How the scores work",
+ "source": {
+  "repo": "seanome/2024-kmerseek-analysis",
+  "commit": "7eca428b763ccb5b4209d5b76ca2f7db1e0f6ab0",
+  "commit_date": "2026-10-20T13:23:48Z",
+  "path": "results/leaderboard",
+  "copied_at": "2026-10-20T14:15:57Z",
+  "sha256": {
+   "results.parquet": "03cb81a169384868f2d51dd7f55839f47c771e515d0a4a83f81334c3ad6bdc74",
+   "compute.parquet": "163c5b93ac32be77d95998462cf31f3fd7d25329bb1f93c194d2508fa34e4a2c",
+   "coverage.md": "cc1b2273680bd4c39806525bcade5c816506ce70ca1b0a7b5dbad137836d77e2",
+   "provenance.json": "c6061c1f1cc51ce18225a4c9bf9588c9b98f68f8a210e00302d84d7cf5292491",
+   "inventory.md": "24402a32a0b75a1103fa3f9275e9191d2dfaa198075d93f12a0a11b94aea5e1c",
+   "pileup/regions.parquet": "e97701d2fcb601babe25c7d5c6c82760ea19e460e9bc1d555fe5f8f69cb4d6d8",
+   "pileup/calls.parquet": "41bc1f6db7bf54f00370b11db2ffed61031d90a42895aa1697be26fc449ea958",
+   "pileup/provenance.json": "5ed6e70dd9e82b5200f089b9da3afc62d0a10cc6a51da86715f5f26d3aac9b9e",
+   "no_search_baselines.parquet": "977198351dda8a58becfc86819d6c6eba8cc3fb72522f5f7b4193675a8db3f2b",
+   "no_search_compute.parquet": "0b8ecdb9d27a499e5c6fa9f025cf63d347f637c4d7c03483b2b4e563f2bb5b81",
+   "best_hit/rows.parquet": "22492bed2e0b82895e18651a9d3148089f0dba5bf89fd2cc98e8ef6bd6458894",
+   "best_hit/compute.parquet": "af3dd9994ae2b7ab063ffd0faed3bc8dce3c00f5664fba1bff6b897f1b29caf7",
+   "best_hit/call_rules.parquet": "c4ec3c68d8924c8bf67848ba212f84496729a4b3ae871b0899a0636a9a53f25c",
+   "best_hit/cards/diamond_besthit.sensitive.json": "913553aad4f7a1c7f4af63b17fc66a902d2f37c46b6475209ef0c98475be696a",
+   "best_hit/cards/diamond_besthit.ultra-sensitive.json": "ba5121d09f559360f17c2518ccfe5f441507a3ffc66aa74b76087671ea3dea43",
+   "best_hit/cards/mmseqs2_besthit.s7.5.json": "a8437d4451f07dae114eb47eb96160fb0901344c09ac4ad69d331371a5718db6",
+   "best_hit/fmax_best_hit_vs_qfo_relatives_midi_plus.png": "7e52633f4c40cf7d65fd59f126fa03ac6946fc863ec4f2af23fe2fdd0d9588d9",
+   "best_hit/median_iou_best_hit_vs_qfo_relatives_midi_plus.png": "1ff5271264ae492e34f6fbe1e4222fbce67f75093b9b879267d8082020101948",
+   "query_strata/query_strata.tsv": "90cac50229e65df8bda83a26dd256e28e6461b4aa9655391cfaf7ab3d1954024",
+   "query_strata/query_nearest_hits.tsv": "d4ceb1e7a762820fea492cc3a01c810293cf910d2e9a9c51d131a111e3a3862b",
+   "query_strata/busco_summary.json": "16475186c75d9e4bab2dfe060d77f39127a93be7f3590fb16adc2474b07f9736",
+   "query_strata/commands.sh": "62a48445c2a07a927e44c2704c85f505c4d337aa608fb17aa8b6cebab42e55a4",
+   "query_strata/RULES.md": "da15ff78a41ca8a43a64a5cf0cf738569776f274b938be776218923490a44bae",
+   "query_strata/provenance.json": "136f4e6d55028117591cd069e83b63ae543687f0f758630f846e3d703aa4cb0b",
+   "weak_hits/weak_hits.parquet": "cec1343e6d18f9dc35eb732e606828462899193ccf10249e2fd15a38b8c7a548",
+   "weak_hits/provenance.json": "2a6293b56b27819a7e934bd62d35b17f9efe97bfe9f073f361996db2fdd6c699"
+  },
+  "pileup_commit": "39d81ec90815cacbf3744199d1fa8e99ab28c6f4",
+  "supplements": [
+   {
+    "tool": "kmerseek_06_pilot",
+    "repo": "seanome/2024-kmerseek-analysis",
+    "commit": "b3a0b83d26734de22830f30b5429e3488a9af910",
+    "run_date": "2026-12-15",
+    "controller": "55953111",
+    "scope": "Pfam only; 998 human queries; mouse and zebrafish; four extended settings",
+    "cost_convention": "Reserved core-hours averaged over the two searched targets, as on the published site. Database build recorded separately.",
+    "input_sha256": {
+     "metrics.parquet": "12fdccc0155621164a2264d8569d1e0d2396607755ba06ae552763891caf2caa",
+     "trace.tsv": "4de746daabf4c87fc85b0892e30b33ca88731cc18fea09cdd36cfd05bd620b40"
+    }
+   }
+  ],
+  "nosearch_commit": "5b644dc8195cba4535d06d59c6b15748a30874b0",
+  "nosearch_path": "results/leaderboard",
+  "besthit_commit": "f0802ebe12a15d752580798f37a32c0033d6a81a",
+  "query_strata_commit": "275e195e230a2a808881d320b036365af41beee9",
+  "weak_hits_commit": "cc33016e578f4cf2440f249b10992670347978cb",
+  "alphabets_commit": "98e9bccb9a4e2c7fda2583065730e3a51291ee22",
+  "alphabets_commit_date": "2026-10-16T17:14:15Z",
+  "alphabets_sha256": {
+   "alphabets/classes.parquet": "ba64bbfba0c5804f0e6181dfc95a93444e3e6dd8ef1cf6a6f40deef041a3285a",
+   "alphabets/evidence.parquet": "947b79a951cde9015f7e1de8eab40964e82990d8de34617eb604f2ec8714c49e",
+   "alphabets/kappa.parquet": "fc07558b430578a41afc7bb03c632a7f777ba6ff4383f7de326f9aeec5ba83b7",
+   "alphabets/usable_k.parquet": "7c5a1b4e7d20c0194ac4c0113ecbef888ee77117cee44b07a5573e0ec10f1659",
+   "alphabets/k_reach.parquet": "1f96063abf11db04948837c2e5783d733659b7e1629077a492ba5a9d6f2ed4c2",
+   "alphabets/provenance.json": "e8adcff2584cc73a425b303e22eb89606d921da2f3abda70de83ea4a9061b929",
+   "alphabets/hp_borderline_residues.csv": "a9ee91d6c88db8e4343bd337de297626106720c4c7bf9a36d1194099ffdf0a38"
+  },
+  "alphabets_copied_at": "2026-10-16T17:21:13Z"
+ },
+ "text": [
+  {
+   "tag": "h1",
+   "text": "How the scores work"
+  },
+  {
+   "tag": "p",
+   "text": "The leaderboard ranks tools by three scores and one cost. Each section below works one of them through on a made-up protein that you can change. Every number in Figures 4 to 7 is computed in your browser from that made-up example, not from the benchmark."
+  },
+  {
+   "tag": "p",
+   "text": "Data from 20 Oct 2026, commit 7eca428b (source)"
+  },
+  {
+   "tag": "p",
+   "text": "Includes kmerseek 0.6.0-rc1 pilot: Pfam, mouse and zebrafish, December 15, 2026. Core-hours are averaged over those two targets."
+  },
+  {
+   "tag": "li",
+   "text": "The made-up example"
+  },
+  {
+   "tag": "li",
+   "text": "Fmax: the best single score cutoff (Figure 4)"
+  },
+  {
+   "tag": "li",
+   "text": "AUPRC: every cutoff at once (Figure 5)"
+  },
+  {
+   "tag": "li",
+   "text": "Median IoU: are the ends in the right place? (Figure 6)"
+  },
+  {
+   "tag": "li",
+   "text": "Raw or dedup: one domain, many calls (Figure 7)"
+  },
+  {
+   "tag": "li",
+   "text": "Cost: core-hours, GPU-hours and the price of an hour (Figure 8)"
+  },
+  {
+   "tag": "h2",
+   "text": "The made-up example"
+  },
+  {
+   "tag": "p",
+   "text": "Protein A is 400 residues (aa) long and has three true domains: the known annotations a tool should find. A tool searched it and made seven calls. A call is a region the tool says carries a domain of a given family, copied from a protein of the relative it searched. Each call has the tool's score: higher means the tool is more sure. The family names are only labels."
+  },
+  {
+   "tag": "p",
+   "text": "A call is correct when it names the family of a true domain and overlaps that domain with an IoU of at least 0.5 (Figure 6 shows IoU). Each true domain can be found once. If two calls find the same domain, the higher-scoring one is correct and the other counts as wrong, as on the leaderboard."
+  },
+  {
+   "tag": "p",
+   "text": "In this example every domain can be found in the relative, and every call lies on an annotated part of the protein. So the small differences in what Fmax and AUPRC count (see Methods) do not arise here."
+  },
+  {
+   "tag": "h2",
+   "text": "Fmax: the best single score cutoff"
+  },
+  {
+   "tag": "p",
+   "text": "To use a tool's calls you pick a score cutoff: you keep every call scoring at least that much and drop the rest. At a cutoff, precision is the share of kept calls that are correct. Recall is the share of true domains that a kept, correct call found. A high cutoff keeps few calls, mostly correct; a low cutoff finds more domains but keeps more wrong calls. F combines the two into one number, high only when both are high:"
+  },
+  {
+   "tag": "p",
+   "text": "\\[F = \\frac{2 \\times \\text{precision} \\times \\text{recall}}{\\text{precision} + \\text{recall}}\\]"
+  },
+  {
+   "tag": "p",
+   "text": "Fmax is the highest F over all cutoffs: the score of the tool at its best single cutoff. Move the slider in Figure 4 to try each cutoff."
+  },
+  {
+   "tag": "summary",
+   "text": "How to read Figure 4"
+  },
+  {
+   "tag": "figcaption",
+   "text": "made-up exampleFigure 4. Fmax on protein A. Top: the protein as a line with its three true domains as boxes. Each call is a bar below it, at the residues it covers, labelled with its family and score. Bottom: F at each cutoff. Move the cutoff and read off which calls are kept and what F they give; the ring marks the highest F, which is the Fmax."
+  },
+  {
+   "tag": "summary",
+   "text": "How the leaderboard does this over many proteins"
+  },
+  {
+   "tag": "p",
+   "text": "The leaderboard has many proteins, not one. At each cutoff it works out precision and recall for each protein, then averages them over proteins; F comes from the two averages. This is the protein-by-protein Fmax of the CAFA function-prediction challenge. Precision is averaged over the proteins with at least one call kept; recall over every protein with a true annotation. The true instances (n) on the leaderboard are those true annotations, the denominator of recall. The leaderboard tries 101 cutoffs, evenly spaced through the tool's own scores; here every whole-number cutoff from 0 to 100 is tried."
+  },
+  {
+   "tag": "h2",
+   "text": "AUPRC: every cutoff at once"
+  },
+  {
+   "tag": "p",
+   "text": "Fmax keeps one cutoff. AUPRC, the area under the precision-recall curve, looks at every cutoff. Put every call in one list, best score first. Take the calls one at a time; after each, write down the precision and recall so far. Each call that finds a new domain adds a strip of area: its width is the recall gained and its height is the precision at that point."
+  },
+  {
+   "tag": "p",
+   "text": "\\[\\text{AUPRC} = \\sum_k (R_k - R_{k-1})\\,P_k\\]"
+  },
+  {
+   "tag": "p",
+   "text": "Here \\(P_k\\) and \\(R_k\\) are the precision and recall after the \\(k\\)-th call of the list. A wrong call adds no area itself, but it lowers the precision, and so the height of every strip after it. AUPRC runs from 0 to 1, and higher is better."
+  },
+  {
+   "tag": "summary",
+   "text": "How to read Figure 5"
+  },
+  {
+   "tag": "figcaption",
+   "text": "made-up exampleFigure 5. The precision-recall curve of protein A's calls, and what happens when protein B is added. Each point is one call, taken in score order; its position is the precision and recall after taking it. The shaded strips add up to the AUPRC. Lower the cutoff to add calls one by one, and switch protein B on to see Fmax and AUPRC move in opposite directions."
+  },
+  {
+   "tag": "p",
+   "text": "Area of the calls taken so far: . AUPRC, with every call taken: . Fmax of the same proteins: ."
+  },
+  {
+   "tag": "th",
+   "text": "score"
+  },
+  {
+   "tag": "th",
+   "text": "protein A only"
+  },
+  {
+   "tag": "th",
+   "text": "A and B"
+  },
+  {
+   "tag": "td",
+   "text": "Fmax"
+  },
+  {
+   "tag": "td",
+   "text": "AUPRC"
+  },
+  {
+   "tag": "p",
+   "text": "The list behind the curve, best score first. Grey rows score below the cutoff."
+  },
+  {
+   "tag": "th",
+   "text": "rank"
+  },
+  {
+   "tag": "th",
+   "text": "protein"
+  },
+  {
+   "tag": "th",
+   "text": "call"
+  },
+  {
+   "tag": "th",
+   "text": "precision"
+  },
+  {
+   "tag": "th",
+   "text": "recall"
+  },
+  {
+   "tag": "th",
+   "text": "area added"
+  },
+  {
+   "tag": "summary",
+   "text": "Why adding protein B moves Fmax up and AUPRC down"
+  },
+  {
+   "tag": "p",
+   "text": "Protein B has five Ig domains, and its five calls are all correct, but they score 45 to 60. Fmax averages protein by protein, so protein B counts as one protein of two, whatever its number of domains. On its own protein B is perfect, so Fmax goes up. AUPRC pools every call of every protein into one list. Protein B's domains are five of the eight true domains. In the list its calls come after one or two of protein A's wrong calls (scores 70 and 55), so AUPRC goes down. Use Fmax when you will keep every call above one cutoff. Use AUPRC when you will rank calls and read down the list."
+  },
+  {
+   "tag": "h2",
+   "text": "Median IoU: are the ends in the right place?"
+  },
+  {
+   "tag": "p",
+   "text": "IoU (intersection over union) is the number of residues the call and the true domain share, divided by the number of residues covered by either. It is 1 when the call starts and ends where the domain does, and 0 when they do not overlap. A call needs an IoU of 0.5 or more to be correct."
+  },
+  {
+   "tag": "p",
+   "text": "\\[\\text{IoU} = \\frac{|\\text{call} \\cap \\text{true domain}|}{|\\text{call} \\cup \\text{true domain}|}\\]"
+  },
+  {
+   "tag": "summary",
+   "text": "How to read Figure 6"
+  },
+  {
+   "tag": "figcaption",
+   "text": "made-up exampleFigure 6. IoU of one call with one true domain. Top: a 200-residue protein with one true domain, and the call below it; the brackets underneath show the shared residues and the residues covered by either. It starts at the example on the Methods page (call 30–129, domain 10–109). Drag the call, or its handles, to see IoU change. Bottom: the IoU of each correct call of protein A in Figure 4, with your call added when it is correct; the dashed line is their median."
+  },
+  {
+   "tag": "p",
+   "text": "Drag the black call to move it, or drag its handles to move one end."
+  },
+  {
+   "tag": "summary",
+   "text": "Median IoU on the leaderboard"
+  },
+  {
+   "tag": "p",
+   "text": "Median IoU on the leaderboard is the middle IoU of all of a tool's correct calls. Half of the correct calls match their domain at least that well. Since a correct call has an IoU of at least 0.5, the median runs from 0.5 to 1. Single-residue annotations, such as an active site, are left out: an IoU against one residue says nothing about where the ends are."
+  },
+  {
+   "tag": "h2",
+   "text": "Raw or dedup: one domain, many calls"
+  },
+  {
+   "tag": "p",
+   "text": "A tool often finds the same domain through several proteins of the relative, and reports one call for each. Raw keeps every call: the first copy can be correct, and every other copy counts as wrong. Dedup merges calls of the same family on the same protein that overlap each other with an IoU of 0.5 or more, keeping the highest-scoring one. Two copies of a domain side by side barely overlap, so both are kept."
+  },
+  {
+   "tag": "summary",
+   "text": "How to read Figure 7"
+  },
+  {
+   "tag": "figcaption",
+   "text": "made-up exampleFigure 7. Protein A's seven calls, raw and after dedup. Switch between the two: dedup merges the two lower-scoring PH calls into the PH call scoring 95, and the table shows how the scores change."
+  },
+  {
+   "tag": "th",
+   "text": "score"
+  },
+  {
+   "tag": "th",
+   "text": "raw"
+  },
+  {
+   "tag": "th",
+   "text": "dedup"
+  },
+  {
+   "tag": "td",
+   "text": "calls"
+  },
+  {
+   "tag": "td",
+   "text": "precision, every call kept"
+  },
+  {
+   "tag": "td",
+   "text": "Fmax"
+  },
+  {
+   "tag": "td",
+   "text": "AUPRC"
+  },
+  {
+   "tag": "summary",
+   "text": "When dedup raises a score, and when it lowers one"
+  },
+  {
+   "tag": "p",
+   "text": "Here both merged calls were wrong copies, so recall does not change, and precision, Fmax and AUPRC go up. Dedup can also lower a score: when the higher-scoring call misses the domain's ends and a lower-scoring copy matches them, dedup keeps the one that misses. Comparing raw with dedup separates finding a domain from reporting it many times."
+  },
+  {
+   "tag": "h2",
+   "text": "Cost: core-hours, GPU-hours and the price of an hour"
+  },
+  {
+   "tag": "p",
+   "text": "Core-hours are the cores a search reserved multiplied by its wall time, so a task that sat partly idle still counts all its cores. They come from the run's own task records on Stanford's Sherlock cluster, so they are marked measured. Numbers a tool's submitter gives, on hardware they name, would be marked reported (CPU-h reported); none have been submitted yet. The leaderboard divides the search's core-hours by the number of relatives searched and scales them to 1,000 human proteins (queries). GPU-hours are the same for GPU time; no search here used a GPU. Peak RAM is the largest memory any of the search's tasks held, in GB; it is not priced."
+  },
+  {
+   "tag": "p",
+   "text": "The leaderboard shows estimated cost per 50k proteins (20k protein-coding genes, 2.5 isoforms/gene). It multiplies the per-1,000-query example below by 50, assuming search time scales linearly with query count."
+  },
+  {
+   "tag": "p",
+   "text": "The example puts a price on each hour:"
+  },
+  {
+   "tag": "p",
+   "text": "\\[\\begin{aligned}\\text{cost\\_usd\\_est} &= \\text{core-hours} \\times r_\\text{cpu}\\\\ &+ \\text{GPU-hours} \\times r_\\text{gpu}\\end{aligned}\\]"
+  },
+  {
+   "tag": "p",
+   "text": "per 1,000 queries, where \\(r_\\text{cpu}\\) is the price of one CPU-hour and \\(r_\\text{gpu}\\) of one GPU-hour, in US dollars. A core-hour is priced as one CPU-hour."
+  },
+  {
+   "tag": "summary",
+   "text": "How to read Figure 8"
+  },
+  {
+   "tag": "figcaption",
+   "text": "Figure 8. The cost formula with your own numbers. It starts at phmmer's measured core-hours per 1,000 queries against zebrafish (from Table 1) and the site's default prices. These are AWS on-demand rates for a c7i.large CPU (half its 2-vCPU hourly price) and a g5.xlarge GPU. Drag any underlined number to see the cost change."
+  },
+  {
+   "tag": "p",
+   "text": "Drag any underlined number left or right to change it (hold Shift for small steps), or click it and use the arrow keys."
+  },
+  {
+   "tag": "p",
+   "text": "cost per 1,000 queries = core-hours × $ per CPU-hour + GPU-hours × $ per GPU-hour"
+  },
+  {
+   "tag": "summary",
+   "text": "Type exact numbers"
+  },
+  {
+   "tag": "p",
+   "text": "The made-up example is also in this page's JSON copy. Definitions of every score as the benchmark computes them, with a worked example from the real data, are on Methods."
+  }
+ ],
+ "data": {
+  "made_up_example": {
+   "note": "A made-up example for explaining the scores. Not benchmark data.",
+   "proteins": {
+    "A": {
+     "name": "protein A",
+     "short": "A",
+     "length": 400,
+     "true": [
+      {
+       "family": "PH",
+       "start": 20,
+       "end": 120
+      },
+      {
+       "family": "SH2",
+       "start": 150,
+       "end": 230
+      },
+      {
+       "family": "SH3",
+       "start": 280,
+       "end": 340
+      }
+     ],
+     "calls": [
+      {
+       "id": "a1",
+       "family": "PH",
+       "start": 25,
+       "end": 118,
+       "score": 95
+      },
+      {
+       "id": "a2",
+       "family": "SH2",
+       "start": 155,
+       "end": 228,
+       "score": 80
+      },
+      {
+       "id": "a3",
+       "family": "PH",
+       "start": 30,
+       "end": 115,
+       "score": 70
+      },
+      {
+       "id": "a4",
+       "family": "PDZ",
+       "start": 160,
+       "end": 225,
+       "score": 55
+      },
+      {
+       "id": "a5",
+       "family": "SH3",
+       "start": 285,
+       "end": 338,
+       "score": 40
+      },
+      {
+       "id": "a6",
+       "family": "SH3",
+       "start": 200,
+       "end": 260,
+       "score": 25
+      },
+      {
+       "id": "a7",
+       "family": "PH",
+       "start": 22,
+       "end": 120,
+       "score": 15
+      }
+     ]
+    },
+    "B": {
+     "name": "protein B",
+     "short": "B",
+     "length": 600,
+     "true": [
+      {
+       "family": "Ig",
+       "start": 20,
+       "end": 110
+      },
+      {
+       "family": "Ig",
+       "start": 130,
+       "end": 220
+      },
+      {
+       "family": "Ig",
+       "start": 240,
+       "end": 330
+      },
+      {
+       "family": "Ig",
+       "start": 350,
+       "end": 440
+      },
+      {
+       "family": "Ig",
+       "start": 460,
+       "end": 550
+      }
+     ],
+     "calls": [
+      {
+       "id": "b1",
+       "family": "Ig",
+       "start": 22,
+       "end": 108,
+       "score": 60
+      },
+      {
+       "id": "b2",
+       "family": "Ig",
+       "start": 132,
+       "end": 218,
+       "score": 58
+      },
+      {
+       "id": "b3",
+       "family": "Ig",
+       "start": 242,
+       "end": 328,
+       "score": 52
+      },
+      {
+       "id": "b4",
+       "family": "Ig",
+       "start": 352,
+       "end": 438,
+       "score": 50
+      },
+      {
+       "id": "b5",
+       "family": "Ig",
+       "start": 462,
+       "end": 548,
+       "score": 45
+      }
+     ]
+    }
+   },
+   "iou": {
+    "length": 200,
+    "true": {
+     "start": 10,
+     "end": 109
+    },
+    "call": {
+     "start": 30,
+     "end": 129
+    }
+   }
+  },
+  "terms": {
+   "fmax": {
+    "name": "Fmax",
+    "in_plain_words": "Does the tool find the real domains and features without adding wrong ones? Fmax balances the two at the tool's best score cutoff. 1 is perfect; 0 means it found none.",
+    "short": "right calls, few wrong ones",
+    "explainer": "explainers.html#fmax",
+    "definition": "The best balance of precision and recall at any one score cutoff, with both worked out protein by protein and averaged. Precision is the share of calls that are correct; recall is the share of true annotations found. 0 to 1, higher is better."
+   },
+   "auprc": {
+    "name": "AUPRC",
+    "in_plain_words": "Line up every call the tool makes, most confident first. AUPRC asks how well the correct calls stay near the top of that list, whatever cutoff you pick. 1 is perfect; 0 means none are correct.",
+    "short": "right calls stay on top",
+    "explainer": "explainers.html#auprc",
+    "definition": "Area under the precision-recall curve: precision summed over every score cutoff, weighted by the recall gained there. It pools every call of every protein into one list. 0 to 1, higher is better."
+   },
+   "iou": {
+    "name": "Median IoU",
+    "in_plain_words": "For the calls that are right, how closely the start and end match the real domain. 1 means exactly the same residues; 0.5 means half of the residues the two cover together are shared.",
+    "short": "how well the ends line up",
+    "explainer": "explainers.html#iou",
+    "definition": "How well a correct call's ends match the true region. IoU is the residues the call and the region share divided by the residues either covers: 1 is a perfect match. The median is the middle IoU over all correct calls."
+   },
+   "n": {
+    "name": "True instances",
+    "in_plain_words": "How many known domains or features the human proteins have here. A tool can find at most this many.",
+    "short": "known annotations to find",
+    "explainer": "explainers.html#fmax",
+    "definition": "The number of known annotations on the human proteins in this slice, whether or not the relative could supply them. Recall in Fmax is counted out of these."
+   },
+   "cpu": {
+    "name": "Core-hours per 1,000 queries",
+    "in_plain_words": "How much computer time the search took for 1,000 human proteins against one relative. Lower is cheaper.",
+    "short": "computer time used",
+    "explainer": "explainers.html#cost",
+    "definition": "Cores the search reserved × its wall time, for the search alone, divided by the number of relatives searched and scaled to 1,000 human proteins. A task that sat partly idle still counts all its cores. Less is cheaper."
+   },
+   "cpu_rep": {
+    "name": "CPU-h reported",
+    "in_plain_words": "Computer time the tool's authors report on their own hardware. None sent yet.",
+    "short": "the authors' own figure",
+    "explainer": "explainers.html#cost",
+    "definition": "CPU-hours per 1,000 queries as reported by a tool's submitter, on hardware they name. None have been submitted yet."
+   },
+   "ram": {
+    "name": "Peak RAM",
+    "in_plain_words": "The most memory the search needed at one time. A computer with less memory than this cannot run it.",
+    "short": "memory needed",
+    "explainer": "explainers.html#cost",
+    "definition": "The largest resident memory, in GB, of any of the search's tasks, from the run's task records. Memory is not priced in the cost."
+   },
+   "gpu": {
+    "name": "GPU-hours",
+    "in_plain_words": "Time on a graphics card (GPU). No search here used one.",
+    "short": "graphics-card time",
+    "explainer": "explainers.html#cost",
+    "definition": "GPU time the search used, per 1,000 queries. No search here used a GPU. ProstT5 used one to predict 3Di shape letters while building its databases; that time is on its card."
+   },
+   "cost": {
+    "name": "Estimated cost",
+    "in_plain_words": "What the search would cost, in US dollars, to annotate 50k proteins (20k protein-coding genes, 2.5 isoforms/gene) against one relative at cloud prices. You can change the prices. Lower is cheaper.",
+    "short": "(20k protein-coding genes, 2.5 isoforms/gene)",
+    "explainer": "explainers.html#cost",
+    "definition": "Estimated cost in US dollars per 50k proteins: 50 × (core-hours × r_cpu + GPU-hours × r_gpu), using hours per 1,000 queries. Prices r_cpu and r_gpu are per hour. The default prices are AWS on-demand rates."
+   },
+   "calls": {
+    "name": "Raw or dedup",
+    "in_plain_words": "Raw counts every call. Dedup counts a domain once, even when several of the relative's proteins point to it.",
+    "short": "count each domain once?",
+    "explainer": "explainers.html#dedup",
+    "definition": "Raw keeps every call a tool makes. Dedup merges calls of the same family on the same protein that overlap with an IoU of 0.5 or more, keeping the highest-scoring one, so one domain hit by many of the relative's proteins counts once."
+   },
+   "wall": {
+    "name": "Wall-clock hours per 1,000 queries",
+    "in_plain_words": "How long you wait for the search to finish, for 1,000 proteins against one relative.",
+    "short": "time to finish",
+    "explainer": "explainers.html#cost",
+    "definition": "How long the search took from start to finish on the cores it was given (4 to 16), per relative searched, scaled to 1,000 human proteins. Less is faster."
+   },
+   "db": {
+    "name": "Database build",
+    "in_plain_words": "Time to get the relative's proteins ready to search. It is done once, before any search.",
+    "short": "set-up time",
+    "explainer": "explainers.html#cost",
+    "definition": "Core-hours to build one relative's search database, done once before any search. The mean over the builds the run's task records hold. Not in the per-query cost."
+   },
+   "weak": {
+    "name": "Weak hits right",
+    "in_plain_words": "When the tool's best hit on a protein no other search can place is weak (E 1 to 10), how often does it point to a protein of the right family?",
+    "short": "is a weak best hit right?",
+    "explainer": "methods.html#weak-hits",
+    "definition": "Of the dark proteins of one species (no phmmer, jackhmmer or MMseqs2 hit at E ≤ 1) whose best hit from this tool has E between 1 and 10 and a target with a Pfam family: the share where the target shares a Pfam family with the query and the hit covers a domain of that family on the query. Test half of the proteins; n in brackets; grey under 30. Measured on the dark set, not on the benchmark above, so it does not change with the filters."
+   },
+   "measured": {
+    "name": "measured",
+    "in_plain_words": "We timed it ourselves, on Stanford's Sherlock computer cluster.",
+    "short": "timed by us",
+    "explainer": "explainers.html#cost",
+    "definition": "Measured on Stanford's Sherlock cluster, from the run's own task records."
+   },
+   "reported": {
+    "name": "reported",
+    "in_plain_words": "The tool's authors timed it on their own computers.",
+    "short": "timed by the authors",
+    "explainer": "explainers.html#cost",
+    "definition": "Reported by the tool's submitter, on the hardware they name. None yet."
+   }
+  }
+ }
+}
