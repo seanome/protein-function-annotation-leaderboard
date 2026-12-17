@@ -35,7 +35,10 @@ from pathlib import Path
 import polars as pl
 
 CHECK = {29159: "bivalve: Pacific oyster", 46731: "coral: cauliflower coral", 2850: "diatom: Phaeodactylum tricornutum",
-         5141: "fungus: Neurospora crassa", 59729: "bird: zebra finch"}
+         5141: "fungus: Neurospora crassa", 59729: "bird: zebra finch",
+         81824: "choanoflagellate: Monosiga brevicollis",
+         946362: "choanoflagellate: Salpingoeca rosetta",
+         1628268: "dinoflagellate: Symbiodinium necroappetens"}
 BANDS = ["0-50", "50-70", "70-90", "90-100"]
 TRUTH = "Pfam-A domain instances"
 EXP = "qfo_region_midi_plus"

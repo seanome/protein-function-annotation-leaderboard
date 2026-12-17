@@ -50,6 +50,7 @@ TIMETREE = "https://timetree.org/api"
 AFDB = "https://alphafold.ebi.ac.uk/api/search"
 # The five reference species every build pre-builds, whatever the target list says.
 REFERENCE = {9606: "human", 10090: "mouse", 4932: "yeast", 562: "E. coli", 3702: "Arabidopsis"}
+ANNOTATION_CLADES = {2864: "dinoflagellates", 28009: "choanoflagellates"}
 MIN_REVIEWED = 100
 PLDDT_STEP = 5
 
@@ -378,10 +379,13 @@ def step_timetree(raw):
 
 def prebuilt_species(raw):
     """Species pre-built as static pages: the five reference species and every species on the
-    Earth BioGenome target list that has a UniProt reference proteome."""
+    Earth BioGenome target list, plus the requested protist clades, with reference proteomes."""
     ebp = set(pl.read_parquet(OUT / "ebp_species.parquet")["taxid"].to_list())
     prot = pl.read_parquet(OUT / "reference_proteomes.parquet").drop_nulls("species_taxid")
-    keep = prot.filter(pl.col("species_taxid").is_in(list(ebp | set(REFERENCE))))
+    parent, _ = lineage_table(raw)
+    protists = {t for t in prot["species_taxid"].unique()
+                if set(ancestors(t, parent)) & ANNOTATION_CLADES.keys()}
+    keep = prot.filter(pl.col("species_taxid").is_in(list(ebp | set(REFERENCE) | protists)))
     return choose_proteome(keep)
 
 
