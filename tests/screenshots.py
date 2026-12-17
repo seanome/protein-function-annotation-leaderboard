@@ -33,6 +33,13 @@ EXTRA = {
     "3b_compare_cost_usd_auprc": "cost.html#x=cost&y=auprc",
     "3c_compare_fmax_auprc": "cost.html#x=fmax&y=auprc",
     "3d_compare_ram_iou": "cost.html#x=ram&y=iou",
+    "2b_compare_cost_usd_auprc": "cost.html#x=cost&y=auprc",
+    "2c_compare_fmax_auprc": "cost.html#x=fmax&y=auprc",
+    "2d_compare_ram_iou": "cost.html#x=ram&y=iou",
+    "2f_compare_cpu_fmax": "cost.html#x=cpu&y=fmax",
+    "8a_calculator_budget_1": "cost.html#x=cost&y=fmax&n=20000&budget=1",
+    "8b_calculator_n_200000": "cost.html#x=cost&y=auprc&n=200000&budget=10",
+    "3c_tool_card_prostt5": "tools/prostt5.html",
 }
 # Every page at desktop and phone width, light and dark: <name>.png is 1280 px light,
 # <name>_400.png 400 px light, and _dark is added for the dark theme.

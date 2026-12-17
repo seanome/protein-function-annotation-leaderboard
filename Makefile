@@ -49,6 +49,12 @@ known-cases:
 
 .PHONY: tables site check serve rows release quotes-online
 
+.PHONY: tables hardware site check serve
+
+# Needs `ssh sherlock` (open the socket first with `ssh -fN sherlock`).
+hardware:
+	$(PY) scripts/read_hardware.py --data data
+
 tables:
 	$(PY) scripts/copy_tables.py --repo $(SOURCE_REPO) --commit $(SOURCE_COMMIT) --pileup-commit $(PILEUP_COMMIT) --nosearch-commit $(NOSEARCH_COMMIT) --nosearch-path $(NOSEARCH_PATH) --besthit-commit $(BESTHIT_COMMIT) --weak-hits-commit $(WEAK_HITS_COMMIT) --query-strata-commit 275e195e --alphabets-commit $(ALPHABETS_COMMIT) --out data
 
