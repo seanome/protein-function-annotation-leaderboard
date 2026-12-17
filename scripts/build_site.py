@@ -3804,6 +3804,13 @@ def main() -> None:
         (out / "data" / "inventory.md").write_text((a.data / "inventory.md").read_text())
     else:
         (out / "data" / "inventory.md").unlink(missing_ok=True)
+    page_json(out, "contribute/index.html", src, {
+        "submission_guide": "https://github.com/seanome/protein-function-annotation-leaderboard/blob/main/CONTRIBUTING.md", "tested_region_form": "truth/index.html"})
+    page_json(out, "contribute/truth/index.html", src, {
+        "repository": contribute_pages.REPO, "issue_label": contribute_pages.ISSUE_LABEL,
+        "experiment_types": contribute_pages.SHOWN})
+    page_json(out, "known-cases.html", src,
+              json.loads((out / "data/known_cases.json").read_text()))
     page_json(out, "methods.html", src, None)
     if s40 is not None:
         page_json(out, "scope40.html", src, s40["summary"])

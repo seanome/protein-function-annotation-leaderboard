@@ -13,7 +13,8 @@ query-side ProstT5 prediction; these costs are described separately.
 Integration repairs include calculator scaling and baseline fields, omission of
 not-applicable baselines from calculator choices, current coverage counts in JSON,
 leaderboard links after the home-page move, and distinct numbering for the known-case
-matrix (Figure 22). Generated pages were rebuilt from the combined sources.
+matrix (Figure 22). All HTML pages now have JSON exports, including the contribution
+forms, known cases, and the live organism page. Generated pages were rebuilt from the combined sources.
 
 ## Original PR heads
 
@@ -56,7 +57,8 @@ matrix (Figure 22). Generated pages were rebuilt from the combined sources.
 - Organism pages matched 145 comparisons with local source snapshots.
 - Browser smoke check: phmmer search costs $0.018587953685148075 for 1,000 proteins,
   $0.9293976842574038 for 50,000, and $1.8587953685148075 for 100,000. No page errors.
-- Exhaustive leaderboard browser and prose checks: pending at this checkpoint.
+- Prose checks passed across all generated HTML pages.
+- Exhaustive leaderboard browser check: pending at this checkpoint.
 - External live organism lookups did not finish within the test's 180-second timeout.
   This is not counted as a pass; pre-built pages and offline fallback checks passed.
 

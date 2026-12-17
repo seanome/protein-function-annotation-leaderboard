@@ -86,6 +86,10 @@ def build(data: Path, out: Path, bs) -> int:
     bs.page_json(out, "index.html", src, {"prebuilt_species": len(recs),
                                           "pages": "organism/index.html.json lists them"})
     (pages / "live.html").write_text(page_live(bs, src))
+    bs.page_json(out, "organism/live.html", src, {
+        "built_in_browser": True, "input": "taxid in the URL hash",
+        "note": "The completed species answer can be downloaded as JSON from the live page.",
+        "prebuilt_pages": "index.html.json"})
     (pages / "index.html").write_text(page_list(bs, src, index_rows))
     bs.page_json(out, "organism/index.html", src, {"pages": [
         {"name": n, "page": f"{s}.html", "json": f"{s}.html.json"} for n, s, _ in index_rows]})

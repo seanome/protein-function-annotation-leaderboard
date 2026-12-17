@@ -556,11 +556,16 @@ def main() -> int:
                 failures.append(f"{s}: table rows {sorted(set(got_rows) ^ set(order))} differ from the tool-setting rows")
             vals = {}
             for row in snap["rows"]:
+                key = (s["truth"], s["calls"], s["species"], s["axis"], s["stratum"], row["tool"], row["setting"])
+                want = expect.get(key)
                 for sp in ("human", "worm", "yeast", "borrelia"):
                     c = row["cells"].get("wh_" + sp)
                     kn = wexp.get(row["tool"], {}).get(sp)
                     if c is None:
                         failures.append(f"{s} {row['tool']}: no weak-hit cell for {sp}")
+                    elif want is not None and want.get("na"):
+                        if c["missing"] != "na" or c["text"] != "not applicable":
+                            failures.append(f"{row['tool']} {sp}: inapplicable baseline weak cell {c}")
                     elif kn is None:
                         if c["missing"] != "weak" or c["text"] != "× not run" or not c["few"]:
                             failures.append(f"{row['tool']} {sp}: no weak-hit row but cell {c}")
@@ -568,9 +573,9 @@ def main() -> int:
                         if c["text"] != "no judged hits" or not c["few"]:
                             failures.append(f"{row['tool']} {sp}: 0 judged but cell {c}")
                     else:
-                        want = f"({kn[0]:,}/{kn[1]:,})"
+                        weak_count = f"({kn[0]:,}/{kn[1]:,})"
                         pct = float(c["text"].split("%")[0])
-                        if (abs(pct - 100 * kn[0] / kn[1]) > 0.05 + 1e-9 or not c["text"].endswith(want)
+                        if (abs(pct - 100 * kn[0] / kn[1]) > 0.05 + 1e-9 or not c["text"].endswith(weak_count)
                                 or c["few"] != (kn[1] < 30)):
                             failures.append(f"{row['tool']} {sp}: weak-hit cell {c} != {kn}")
                     stats["weak_cells_checked"] = stats.get("weak_cells_checked", 0) + 1
@@ -957,6 +962,8 @@ def main() -> int:
         # ---- 2b. the cost calculator: ten random (proteins, budget) pairs ----
         # For each pair, on a random relative, every scaled number and the set of tool and
         # setting rows that fit is recomputed here from compute.parquet: cost for N proteins =
+        page.goto(base + "cost.html")
+        page.wait_for_function("window.__lb !== undefined")
         # (core-hours per 1,000 x r_cpu + GPU-hours per 1,000 x r_gpu) x N / 1000; it fits
         # when that is at most the budget. Markers must be filled exactly for those rows.
         def db_gpu_per_db(tool, setting):
@@ -1145,7 +1152,7 @@ def main() -> int:
     from build_site import calculator  # noqa: E402
     cj = json.loads((a.site / "cost.html.json").read_text())["data"]
     for b, fits in ((edge_usd, True), (edge_usd * 0.95, False)):
-        got = calculator(cj["results"], cj["compute"], cj["rows"], dict(d, species="zebrafish", budget=b))
+        got = calculator(cj["results"], cj["compute"], cj["rows"], dict(d, species="zebrafish", n=20000, budget=b))
         if ("hmmer3_phmmer|default" in got["fit"]) != fits:
             failures.append(f"build_site.calculator(): phmmer at budget {b} fits={not fits}, expected {fits}")
 
