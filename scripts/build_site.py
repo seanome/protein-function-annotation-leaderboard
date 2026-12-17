@@ -143,7 +143,7 @@ KMER_SETTING = re.compile(r"(.+)_k(\d+)_lc(False|True)")
 def setting_label(tool: str, setting: str) -> str:
     """"gbmr4, k = 21" for kmerseek (plus a note when low-complexity k-mers were removed)."""
     m = KMER_SETTING.fullmatch(setting)
-    if tool == "kmerseek" and m:
+    if tool in {"kmerseek", "kmerseek_06_pilot"} and m:
         return f"{m[1]}, k = {m[2]}" + (", low-complexity removed" if m[3] == "True" else "")
     return SETTING_LABEL.get((tool, setting), setting)
 
@@ -151,7 +151,7 @@ def setting_label(tool: str, setting: str) -> str:
 def setting_key(tool: str, setting: str) -> tuple:
     """Sort key: kmerseek by alphabet size group, then k; other tools by setting name."""
     m = KMER_SETTING.fullmatch(setting)
-    if tool == "kmerseek" and m:
+    if tool in {"kmerseek", "kmerseek_06_pilot"} and m:
         a = ALPHA_ORDER.index(m[1]) if m[1] in ALPHA_ORDER else len(ALPHA_ORDER)
         return (a, int(m[2]), m[3], setting)
     return (0, 0, "", setting)
@@ -161,7 +161,7 @@ def setting_words(tool: str, setting: str) -> str:
     if (tool, setting) in SETTING_WORDS:
         return SETTING_WORDS[(tool, setting)]
     m = re.fullmatch(r"(.+)_k(\d+)_lc(False|True)", setting)
-    if tool == "kmerseek" and m:
+    if tool in {"kmerseek", "kmerseek_06_pilot"} and m:
         lc = "low-complexity k-mers kept" if m[3] == "False" else "low-complexity k-mers removed"
         return f"alphabet {m[1]} ({ALPHABETS.get(m[1], 'see the kmerseek README')}), k = {m[2]}, {lc}"
     return setting
@@ -417,9 +417,14 @@ def layout(title: str, page: str, body: str, src: dict, depth: int = 0,
         f'{src["repo"]}</a> at commit <a class="mono" href="https://github.com/{src["repo"]}/commit/{commit}">'
         f'{commit[:8]}</a> (<span class="mono">{src["path"]}</span>), copied {src["copied_at"][:10]}.'
     )
+    if src.get("supplements"):
+        src_line += (' Added December 15 pilot: <a href="https://github.com/seanome/2024-kmerseek-analysis/pull/239">'
+                     'kmerseek 0.6.0-rc1</a>, Pfam only, mouse and zebrafish. Older rows retain their original run and evaluator.')
     # A short "data from" line right after the page's lede; the full source is in the footer.
     asof = (f'<p class="asof">Data from {fmt_date(src.get("commit_date") or src["copied_at"])}, '
             f'commit <span class="mono">{commit[:8]}</span> (<a href="#source-commit">source</a>)</p>')
+    if src.get("supplements"):
+        asof += '<p class="asof">Includes kmerseek 0.6.0-rc1 pilot: Pfam, mouse and zebrafish, December 15, 2026. Core-hours are averaged over those two targets.</p>'
     m = re.search(r'<p class="lede">.*?</p>', body, flags=re.S)
     if m:
         body = body[:m.end()] + "\n" + asof + body[m.end():]
@@ -570,7 +575,7 @@ def row_order(res: pl.DataFrame) -> list[dict]:
     out = []
     for i, p in enumerate(pairs):
         alpha = KMER_SETTING.fullmatch(p["setting"])
-        shape = KMERSEEK_SHAPES.get(alpha[1], "circle") if p["tool"] == "kmerseek" and alpha else TOOLS[p["tool"]]["shape"]
+        shape = KMERSEEK_SHAPES.get(alpha[1], "circle") if p["tool"] in {"kmerseek", "kmerseek_06_pilot"} and alpha else TOOLS[p["tool"]]["shape"]
         out.append(dict(p, order=i, label=setting_label(p["tool"], p["setting"]),
                         words=setting_words(p["tool"], p["setting"]), shape=shape))
     return out

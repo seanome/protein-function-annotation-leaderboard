@@ -27,16 +27,6 @@
  "best_setting": "n3",
  "strong": [
   {
-   "axis": "feature_length_bin",
-   "stratum": "121-250",
-   "fmax": 0.3329766444504547,
-   "n": 504,
-   "other_tool": "hmmer3_phmmer",
-   "other_setting": "default",
-   "other_fmax": 0.329341857962297,
-   "margin": 0.0036347864881577374
-  },
-  {
    "axis": "identity",
    "stratum": "no_homolog",
    "fmax": 0.022590530497941866,
@@ -45,6 +35,16 @@
    "other_setting": "single_seq",
    "other_fmax": 0.03236195478661682,
    "margin": -0.009771424288674953
+  },
+  {
+   "axis": "identity",
+   "stratum": "20-30%",
+   "fmax": 0.3271960498274791,
+   "n": 93,
+   "other_tool": "hmmer3_phmmer",
+   "other_setting": "default",
+   "other_fmax": 0.35875364786222397,
+   "margin": -0.031557598034744894
   }
  ],
  "weak": [
@@ -53,20 +53,20 @@
    "stratum": "16-30",
    "fmax": 0.02851890266845075,
    "n": 271,
-   "other_tool": "kmerseek",
-   "other_setting": "wwmj5_k11_lcFalse",
-   "other_fmax": 0.3297506857792661,
-   "margin": -0.30123178311081533
+   "other_tool": "kmerseek_06_pilot",
+   "other_setting": "protein20_k5_lcFalse",
+   "other_fmax": 0.4788612354844116,
+   "margin": -0.45034233281596087
   },
   {
-   "axis": "feature_length_bin",
-   "stratum": "31-60",
-   "fmax": 0.0659647996799396,
-   "n": 420,
-   "other_tool": "kmerseek",
-   "other_setting": "gbmr4_k21_lcFalse",
-   "other_fmax": 0.23209537155652643,
-   "margin": -0.16613057187658684
+   "axis": "identity",
+   "stratum": "60-100%",
+   "fmax": 0.26443680270250125,
+   "n": 1289,
+   "other_tool": "kmerseek_06_pilot",
+   "other_setting": "protein20_k5_lcFalse",
+   "other_fmax": 0.7145749465844093,
+   "margin": -0.4501381438819081
   }
  ],
  "cost_per_1000_queries": {

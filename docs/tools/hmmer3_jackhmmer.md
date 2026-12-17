@@ -18,13 +18,13 @@ Each line compares this setting with the best setting of any other tool on the s
 
 Where it is closest to, or furthest ahead of, the best other tool:
 
-- regions 121–250 aa long: Fmax 0.333 (n = 504); best other: phmmer, default options, 0.329.
 - no same-family domain in the relative: Fmax 0.023 (n = 321); best other: HH-suite (hhsearch), single-protein profiles, 0.032.
+- identity 20–30% to the closest same-family domain: Fmax 0.327 (n = 93); best other: phmmer, default options, 0.359.
 
 Where it is furthest behind the best other tool:
 
-- regions 16–30 aa long: Fmax 0.029 (n = 271); best other: kmerseek, wwmj5, k = 11, 0.330.
-- regions 31–60 aa long: Fmax 0.066 (n = 420); best other: kmerseek, gbmr4, k = 21, 0.232.
+- regions 16–30 aa long: Fmax 0.029 (n = 271); best other: kmerseek 0.6.0-rc1 (pilot), protein20, k = 5, 0.479.
+- identity 60–100% to the closest same-family domain: Fmax 0.264 (n = 1,289); best other: kmerseek 0.6.0-rc1 (pilot), protein20, k = 5, 0.715.
 
 Swiss-Prot features, raw calls, zebrafish, setting 3 rounds: best feature type active site, Fmax 0.287 (n = 176); worst short motif, Fmax 0.002 (n = 190).
 

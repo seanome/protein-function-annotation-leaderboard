@@ -23,8 +23,8 @@ Where it is closest to, or furthest ahead of, the best other tool:
 
 Where it is furthest behind the best other tool:
 
-- regions 16–30 aa long: Fmax 0.000 (n = 271); best other: kmerseek, wwmj5, k = 11, 0.330.
-- regions 31–60 aa long: Fmax 0.032 (n = 420); best other: kmerseek, gbmr4, k = 21, 0.232.
+- identity 60–100% to the closest same-family domain: Fmax 0.209 (n = 1,289); best other: kmerseek 0.6.0-rc1 (pilot), protein20, k = 5, 0.715.
+- regions 16–30 aa long: Fmax 0.000 (n = 271); best other: kmerseek 0.6.0-rc1 (pilot), protein20, k = 5, 0.479.
 
 Swiss-Prot features, raw calls, zebrafish, setting shape letters from sequence: best feature type active site, Fmax 0.278 (n = 176); worst membrane-spanning, Fmax 0.000 (n = 1,124).
 

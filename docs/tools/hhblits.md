@@ -19,12 +19,12 @@ Each line compares this setting with the best setting of any other tool on the s
 Where it is closest to, or furthest ahead of, the best other tool:
 
 - no same-family domain in the relative: Fmax 0.032 (n = 321); best other: Foldseek, shape letters + amino acids, 0.027.
-- identity 40–60% to the closest same-family domain: Fmax 0.248 (n = 563); best other: phmmer, default options, 0.252.
+- AlphaFold confidence (pLDDT) 50–70: Fmax 0.308 (n = 748); best other: phmmer, default options, 0.325.
 
 Where it is furthest behind the best other tool:
 
-- regions 16–30 aa long: Fmax 0.066 (n = 271); best other: kmerseek, wwmj5, k = 11, 0.330.
-- regions 31–60 aa long: Fmax 0.085 (n = 420); best other: kmerseek, gbmr4, k = 21, 0.232.
+- identity 60–100% to the closest same-family domain: Fmax 0.283 (n = 1,289); best other: kmerseek 0.6.0-rc1 (pilot), protein20, k = 5, 0.715.
+- regions 16–30 aa long: Fmax 0.066 (n = 271); best other: kmerseek 0.6.0-rc1 (pilot), protein20, k = 5, 0.479.
 
 Swiss-Prot features, raw calls, zebrafish, setting single-protein profiles: best feature type domain, Fmax 0.294 (n = 1,107); worst short motif, Fmax 0.003 (n = 190).
 
