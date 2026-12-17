@@ -40,19 +40,25 @@ how the truth sets were built.</p>
 <li><a href="#experiments">Experiments in the tables</a></li></ol></nav>
 <div class="prose">
 <h2 id="data">The benchmark run</h2>
-<p>Everything on this site except the coverage page comes from one experiment,
-<span class="mono">qfo_region_midi_plus</span>, a single benchmark run. It searched 998 human
+<p>The historical leaderboard uses experiment
+<span class="mono">qfo_region_midi_plus</span>. It searched 998 human
 proteins against the proteomes of 15 relatives from the Quest for Orthologs reference proteomes,
 release 2020_04. Most of the human proteins are encoded on chromosome 6; the rest are immune
 proteins (KIR and LILR receptors, CD1 and MR1, and β2-microglobulin). The copied tables do not
 record how many are in each group. The run finished on 2026-09-13 on Stanford's Sherlock
 cluster. It has 235,952 of the 4,387,901 rows of <span class="mono">results.parquet</span>,
-one per score. The leaderboard groups them into 29,579 combinations of tool, setting, relative,
+one per score. The leaderboard groups them into 29,563 combinations of tool, setting, relative,
 truth set, raw or dedup, and subset. Its cost is in <span class="mono">compute.parquet</span>. Both
 tables were built by
 <span class="mono">make leaderboard-tables</span> in seanome/2024-kmerseek-analysis at commit
 <a class="mono" href="https://github.com/seanome/2024-kmerseek-analysis/commit/7eca428b763ccb5b4209d5b76ca2f7db1e0f6ab0">7eca428b</a>.
 These 998 proteins are not a random sample of the human proteome.</p>
+<p>The immune supplement adds 16 combinations from
+<span class="mono">gene_groups/results.parquet</span>, scored from the December kmerseek pilot.
+The <a href="gene-group-immune.html">dedicated immune page</a> also includes saved November
+baseline calls. Those calls reproduced their original scores before immune scoring; no searches
+were rerun. See <a href="gene-groups.html">membership and validation</a> for the separate sources,
+input hashes and scoring rules. These supplements are not part of the historical row counts above.</p>
 
 <h2 id="no-winner">No tool wins everywhere</h2>
 <p>No tool wins everywhere. So this board ranks tools within a subset of the proteins (by

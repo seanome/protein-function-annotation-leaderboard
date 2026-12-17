@@ -2532,7 +2532,8 @@ def page_methods(res: pl.DataFrame, comp: pl.DataFrame, src: dict, prov: dict, g
     cost = per1k * R_CPU
     ded = best_by(res, tool="hmmer3_phmmer", setting="default", truth_set="pfam", calls="dedup",
                   species="zebrafish", stratum_axis="all", stratum="all").row(0, named=True)
-    n_rows = res.height
+    n_group_rows = res.filter(pl.col("stratum_axis") == "gene_group").height
+    n_rows = res.height - n_group_rows
     pr5 = comp.filter(pl.col("tool") == "prostt5").row(0, named=True)
     long = pl.read_parquet(Path(DATA_DIR) / "results.parquet")
     n_long = long.height
@@ -2561,8 +2562,8 @@ how the truth sets were built.</p>
 <li><a href="#experiments">Experiments in the tables</a></li></ol></nav>
 <div class="prose">
 <h2 id="data">The benchmark run</h2>
-<p>Everything on this site except the coverage page comes from one experiment,
-<span class="mono">{EXPERIMENT}</span>, a single benchmark run. It searched {prov['n_queries']:,} human
+<p>The historical leaderboard uses experiment
+<span class="mono">{EXPERIMENT}</span>. It searched {prov['n_queries']:,} human
 proteins against the proteomes of {n_rel} relatives from the Quest for Orthologs reference proteomes,
 release 2020_04. Most of the human proteins are encoded on chromosome 6; the rest are immune
 proteins (KIR and LILR receptors, CD1 and MR1, and β2-microglobulin). The copied tables do not
@@ -2574,6 +2575,12 @@ tables were built by
 <span class="mono">make leaderboard-tables</span> in {src['repo']} at commit
 <a class="mono" href="https://github.com/{src['repo']}/commit/{src['commit']}">{src['commit'][:8]}</a>.
 These {prov['n_queries']:,} proteins are not a random sample of the human proteome.</p>
+<p>The immune supplement adds {n_group_rows:,} combinations from
+<span class="mono">gene_groups/results.parquet</span>, scored from the December kmerseek pilot.
+The <a href="gene-group-immune.html">dedicated immune page</a> also includes saved November
+baseline calls. Those calls reproduced their original scores before immune scoring; no searches
+were rerun. See <a href="gene-groups.html">membership and validation</a> for the separate sources,
+input hashes and scoring rules. These supplements are not part of the historical row counts above.</p>
 
 <h2 id="no-winner">No tool wins everywhere</h2>
 <p>No tool wins everywhere. So this board ranks tools within a subset of the proteins (by
