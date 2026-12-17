@@ -75,7 +75,7 @@ shape letters from sequence). Left out, under 30 true instances: 0–20%.</figca
 <h2 id="caveats">Caveats of how this run was set up</h2>
 <ul>
 <li>Proteins longer than 6,000 residues are skipped before the 3Di letters are predicted, and are listed in a skipped-proteins file.</li>
-<li>Predicting the 3Di letters ran on one GPU (foldseek createdb --gpu 1). For the 998 queries that step is counted in the GPU column and the cost; for each relative's proteome it is a one-off database build and is not counted.</li>
+<li>Predicting the 3Di letters ran on one GPU (foldseek createdb --gpu 1). For the 998 queries and the relatives, those tasks are recorded as database builds. They are excluded from the search cost shown here; a new proteome also needs query-side GPU time to predict its 3Di letters.</li>
 </ul>
 <h2>Cost per 1,000 queries</h2>
 <p>Setting <code>3di_from_seq</code>, searching one relative (mean over the 15 relatives it searched): 0.109 core-hours reserved per 1,000 queries (16 cores for the task's wall time), measured on Sherlock. Peak memory 1.5 GB. That is about $0.00486 at $0.044625 per CPU-hour.

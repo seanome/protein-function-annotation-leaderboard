@@ -687,19 +687,20 @@ def main() -> int:
         for snap in page.evaluate(SNAP_TABLE, every):
             check_snap(snap, "all")
         stats["every_setting_views"] = len(every)
+        print(f"Checked {len(all_combos)} filter combinations and {len(every)} every-setting views", flush=True)
         page.evaluate("window.__lb.set({view: 'best'})")
 
         # ---- 1b. Figure 1, what was tested: its counts against the tables ----
-        prov = json.loads((a.data / "provenance.json").read_text())
+        n_queries = int(search["n_queries"].max())
         res = pl.DataFrame([{
             "truth_set": k[0], "tool": k[5], "setting": k[6], "species": k[2],
-            "species_mya": mya_want.get(k[2])} for k in expect])
+            "species_mya": mya_want.get(k[2])} for k in expect if k[5] not in base_tools])
         real = res.filter(pl.col("species") != "all")
         mya = dict(real.select("species", "species_mya").unique().iter_rows())
         n_rel = len(mya)
         per_tool = dict(res.select("tool", "setting").unique().group_by("tool").len().iter_rows())
         want_text = [
-            f"{prov['n_queries']:,} human proteins",
+            f"{n_queries:,} human proteins",
             f"searched by {len(per_tool)} tools at {sum(per_tool.values())} settings",
             f"against {n_rel} relatives",
             f"{int(round(min(v for v in mya.values() if v is not None)))} million years ago",

@@ -1556,237 +1556,463 @@
   }
  ],
  "data": {
-  "tools": [
-   "target species",
-   "identity",
-   "plddt",
-   "feature_type",
-   "feature_length_bin",
-   "nearest_identity",
-   "membrane",
-   "low_complexity",
-   "protein_length",
-   "region_length",
-   "family_superkingdoms",
-   "family_phyla",
-   "busco"
-  ],
-  "rows": [
+  "tables": [
    {
-    "axis": "folddisco",
-    "value": "590,559",
-    "measured": {
-     "target species": false,
-     "identity": false,
-     "plddt": false,
-     "feature_type": false,
-     "feature_length_bin": false,
-     "nearest_identity": false,
-     "membrane": false,
-     "low_complexity": false,
-     "protein_length": false,
-     "region_length": false,
-     "family_superkingdoms": false,
-     "family_phyla": false
-    }
+    "columns": [
+     "target species",
+     "identity",
+     "plddt",
+     "feature_type",
+     "feature_length_bin",
+     "nearest_identity",
+     "membrane",
+     "low_complexity",
+     "protein_length",
+     "region_length",
+     "family_superkingdoms",
+     "family_phyla",
+     "busco"
+    ],
+    "rows": [
+     {
+      "tool": "folddisco",
+      "instances": {
+       "target species": 590559,
+       "identity": 516687,
+       "plddt": 121049,
+       "feature_type": 73872,
+       "feature_length_bin": 590559,
+       "nearest_identity": null,
+       "membrane": null,
+       "low_complexity": null,
+       "protein_length": null,
+       "region_length": null,
+       "family_superkingdoms": null,
+       "family_phyla": null,
+       "busco": null
+      }
+     },
+     {
+      "tool": "foldseek",
+      "instances": {
+       "target species": 1110504,
+       "identity": 939872,
+       "plddt": 231206,
+       "feature_type": 145722,
+       "feature_length_bin": 1085594,
+       "nearest_identity": null,
+       "membrane": null,
+       "low_complexity": null,
+       "protein_length": null,
+       "region_length": null,
+       "family_superkingdoms": null,
+       "family_phyla": null,
+       "busco": null
+      }
+     },
+     {
+      "tool": "hhblits",
+      "instances": {
+       "target species": 1158512,
+       "identity": 952047,
+       "plddt": 276686,
+       "feature_type": 181647,
+       "feature_length_bin": 1133694,
+       "nearest_identity": null,
+       "membrane": null,
+       "low_complexity": null,
+       "protein_length": null,
+       "region_length": null,
+       "family_superkingdoms": null,
+       "family_phyla": null,
+       "busco": null
+      }
+     },
+     {
+      "tool": "hmmer3_jackhmmer",
+      "instances": {
+       "target species": 1329803,
+       "identity": 952047,
+       "plddt": 276686,
+       "feature_type": 181647,
+       "feature_length_bin": 1133694,
+       "nearest_identity": null,
+       "membrane": null,
+       "low_complexity": null,
+       "protein_length": null,
+       "region_length": null,
+       "family_superkingdoms": null,
+       "family_phyla": null,
+       "busco": null
+      }
+     },
+     {
+      "tool": "hmmer3_phmmer",
+      "instances": {
+       "target species": 1329895,
+       "identity": 952047,
+       "plddt": 276686,
+       "feature_type": 181647,
+       "feature_length_bin": 1133694,
+       "nearest_identity": null,
+       "membrane": null,
+       "low_complexity": null,
+       "protein_length": null,
+       "region_length": null,
+       "family_superkingdoms": null,
+       "family_phyla": null,
+       "busco": null
+      }
+     },
+     {
+      "tool": "hmmscan",
+      "instances": {
+       "target species": 8793,
+       "identity": null,
+       "plddt": 8234,
+       "feature_type": null,
+       "feature_length_bin": 8793,
+       "nearest_identity": null,
+       "membrane": null,
+       "low_complexity": null,
+       "protein_length": null,
+       "region_length": null,
+       "family_superkingdoms": null,
+       "family_phyla": null,
+       "busco": null
+      }
+     },
+     {
+      "tool": "kmerseek",
+      "instances": {
+       "target species": 1584821,
+       "identity": 1105115,
+       "plddt": 276686,
+       "feature_type": 181647,
+       "feature_length_bin": 1133694,
+       "nearest_identity": null,
+       "membrane": null,
+       "low_complexity": null,
+       "protein_length": null,
+       "region_length": null,
+       "family_superkingdoms": null,
+       "family_phyla": null,
+       "busco": null
+      }
+     },
+     {
+      "tool": "mmseqs2",
+      "instances": {
+       "target species": 171383,
+       "identity": null,
+       "plddt": null,
+       "feature_type": null,
+       "feature_length_bin": null,
+       "nearest_identity": null,
+       "membrane": null,
+       "low_complexity": null,
+       "protein_length": null,
+       "region_length": null,
+       "family_superkingdoms": null,
+       "family_phyla": null,
+       "busco": null
+      }
+     },
+     {
+      "tool": "mmseqs2_iterative",
+      "instances": {
+       "target species": 1158512,
+       "identity": 952047,
+       "plddt": 276686,
+       "feature_type": 181647,
+       "feature_length_bin": 1133694,
+       "nearest_identity": null,
+       "membrane": null,
+       "low_complexity": null,
+       "protein_length": null,
+       "region_length": null,
+       "family_superkingdoms": null,
+       "family_phyla": null,
+       "busco": null
+      }
+     },
+     {
+      "tool": "mmseqs2_seqseq",
+      "instances": {
+       "target species": 1158512,
+       "identity": 952047,
+       "plddt": 276686,
+       "feature_type": 181647,
+       "feature_length_bin": 1133694,
+       "nearest_identity": null,
+       "membrane": null,
+       "low_complexity": null,
+       "protein_length": null,
+       "region_length": null,
+       "family_superkingdoms": null,
+       "family_phyla": null,
+       "busco": null
+      }
+     },
+     {
+      "tool": "prostt5",
+      "instances": {
+       "target species": 1158512,
+       "identity": 952047,
+       "plddt": 276686,
+       "feature_type": 181647,
+       "feature_length_bin": 1133694,
+       "nearest_identity": null,
+       "membrane": null,
+       "low_complexity": null,
+       "protein_length": null,
+       "region_length": null,
+       "family_superkingdoms": null,
+       "family_phyla": null,
+       "busco": null
+      }
+     },
+     {
+      "tool": "reseek",
+      "instances": {
+       "target species": 615377,
+       "identity": 516687,
+       "plddt": 121049,
+       "feature_type": 73872,
+       "feature_length_bin": 590559,
+       "nearest_identity": null,
+       "membrane": null,
+       "low_complexity": null,
+       "protein_length": null,
+       "region_length": null,
+       "family_superkingdoms": null,
+       "family_phyla": null,
+       "busco": null
+      }
+     }
+    ]
    },
    {
-    "axis": "foldseek",
-    "value": "1,110,504",
-    "measured": {
-     "target species": false,
-     "identity": false,
-     "plddt": false,
-     "feature_type": false,
-     "feature_length_bin": false,
-     "nearest_identity": false,
-     "membrane": false,
-     "low_complexity": false,
-     "protein_length": false,
-     "region_length": false,
-     "family_superkingdoms": false,
-     "family_phyla": false
-    }
-   },
-   {
-    "axis": "hhblits",
-    "value": "1,158,512",
-    "measured": {
-     "target species": false,
-     "identity": false,
-     "plddt": false,
-     "feature_type": false,
-     "feature_length_bin": false,
-     "nearest_identity": false,
-     "membrane": false,
-     "low_complexity": false,
-     "protein_length": false,
-     "region_length": false,
-     "family_superkingdoms": false,
-     "family_phyla": false
-    }
-   },
-   {
-    "axis": "hmmer3_jackhmmer",
-    "value": "1,329,803",
-    "measured": {
-     "target species": false,
-     "identity": false,
-     "plddt": false,
-     "feature_type": false,
-     "feature_length_bin": false,
-     "nearest_identity": false,
-     "membrane": false,
-     "low_complexity": false,
-     "protein_length": false,
-     "region_length": false,
-     "family_superkingdoms": false,
-     "family_phyla": false
-    }
-   },
-   {
-    "axis": "hmmer3_phmmer",
-    "value": "1,329,895",
-    "measured": {
-     "target species": false,
-     "identity": false,
-     "plddt": false,
-     "feature_type": false,
-     "feature_length_bin": false,
-     "nearest_identity": false,
-     "membrane": false,
-     "low_complexity": false,
-     "protein_length": false,
-     "region_length": false,
-     "family_superkingdoms": false,
-     "family_phyla": false
-    }
-   },
-   {
-    "axis": "hmmscan",
-    "value": "8,793",
-    "measured": {
-     "target species": false,
-     "identity": false,
-     "plddt": false,
-     "feature_type": false,
-     "feature_length_bin": false,
-     "nearest_identity": false,
-     "membrane": false,
-     "low_complexity": false,
-     "protein_length": false,
-     "region_length": false,
-     "family_superkingdoms": false,
-     "family_phyla": false
-    }
-   },
-   {
-    "axis": "kmerseek",
-    "value": "1,584,821",
-    "measured": {
-     "target species": false,
-     "identity": false,
-     "plddt": false,
-     "feature_type": false,
-     "feature_length_bin": false,
-     "nearest_identity": false,
-     "membrane": false,
-     "low_complexity": false,
-     "protein_length": false,
-     "region_length": false,
-     "family_superkingdoms": false,
-     "family_phyla": false
-    }
-   },
-   {
-    "axis": "mmseqs2",
-    "value": "171,383",
-    "measured": {
-     "target species": false,
-     "identity": false,
-     "plddt": false,
-     "feature_type": false,
-     "feature_length_bin": false,
-     "nearest_identity": false,
-     "membrane": false,
-     "low_complexity": false,
-     "protein_length": false,
-     "region_length": false,
-     "family_superkingdoms": false,
-     "family_phyla": false
-    }
-   },
-   {
-    "axis": "mmseqs2_iterative",
-    "value": "1,158,512",
-    "measured": {
-     "target species": false,
-     "identity": false,
-     "plddt": false,
-     "feature_type": false,
-     "feature_length_bin": false,
-     "nearest_identity": false,
-     "membrane": false,
-     "low_complexity": false,
-     "protein_length": false,
-     "region_length": false,
-     "family_superkingdoms": false,
-     "family_phyla": false
-    }
-   },
-   {
-    "axis": "mmseqs2_seqseq",
-    "value": "1,158,512",
-    "measured": {
-     "target species": false,
-     "identity": false,
-     "plddt": false,
-     "feature_type": false,
-     "feature_length_bin": false,
-     "nearest_identity": false,
-     "membrane": false,
-     "low_complexity": false,
-     "protein_length": false,
-     "region_length": false,
-     "family_superkingdoms": false,
-     "family_phyla": false
-    }
-   },
-   {
-    "axis": "prostt5",
-    "value": "1,158,512",
-    "measured": {
-     "target species": false,
-     "identity": false,
-     "plddt": false,
-     "feature_type": false,
-     "feature_length_bin": false,
-     "nearest_identity": false,
-     "membrane": false,
-     "low_complexity": false,
-     "protein_length": false,
-     "region_length": false,
-     "family_superkingdoms": false,
-     "family_phyla": false
-    }
-   },
-   {
-    "axis": "reseek",
-    "value": "615,377",
-    "measured": {
-     "target species": false,
-     "identity": false,
-     "plddt": false,
-     "feature_type": false,
-     "feature_length_bin": false,
-     "nearest_identity": false,
-     "membrane": false,
-     "low_complexity": false,
-     "protein_length": false,
-     "region_length": false,
-     "family_superkingdoms": false,
-     "family_phyla": false
-    }
+    "columns": [
+     "alphabet_ranking_three_cases",
+     "dark_set_accuracy",
+     "dark_set_gain",
+     "dark_set_pfam_fmax",
+     "deep_twilight",
+     "elm_cover",
+     "qfo_region_midi",
+     "qfo_region_midi_plus",
+     "qfo_region_mini",
+     "scope40_v040",
+     "scope40_v040_below_kmin",
+     "scope40_v040_shuffled_k2_seed1"
+    ],
+    "rows": [
+     {
+      "tool": "folddisco",
+      "instances": {
+       "alphabet_ranking_three_cases": null,
+       "dark_set_accuracy": null,
+       "dark_set_gain": null,
+       "dark_set_pfam_fmax": null,
+       "deep_twilight": null,
+       "elm_cover": null,
+       "qfo_region_midi": 1547820,
+       "qfo_region_midi_plus": null,
+       "qfo_region_mini": 344906,
+       "scope40_v040": null,
+       "scope40_v040_below_kmin": null,
+       "scope40_v040_shuffled_k2_seed1": null
+      }
+     },
+     {
+      "tool": "foldseek",
+      "instances": {
+       "alphabet_ranking_three_cases": null,
+       "dark_set_accuracy": null,
+       "dark_set_gain": null,
+       "dark_set_pfam_fmax": null,
+       "deep_twilight": 92,
+       "elm_cover": 24818,
+       "qfo_region_midi": 1547820,
+       "qfo_region_midi_plus": 1595262,
+       "qfo_region_mini": 344906,
+       "scope40_v040": null,
+       "scope40_v040_below_kmin": null,
+       "scope40_v040_shuffled_k2_seed1": null
+      }
+     },
+     {
+      "tool": "hhblits",
+      "instances": {
+       "alphabet_ranking_three_cases": null,
+       "dark_set_accuracy": null,
+       "dark_set_gain": null,
+       "dark_set_pfam_fmax": null,
+       "deep_twilight": null,
+       "elm_cover": 24818,
+       "qfo_region_midi": 1547820,
+       "qfo_region_midi_plus": 1785042,
+       "qfo_region_mini": 344906,
+       "scope40_v040": null,
+       "scope40_v040_below_kmin": null,
+       "scope40_v040_shuffled_k2_seed1": null
+      }
+     },
+     {
+      "tool": "hmmer3_jackhmmer",
+      "instances": {
+       "alphabet_ranking_three_cases": null,
+       "dark_set_accuracy": 159304,
+       "dark_set_gain": null,
+       "dark_set_pfam_fmax": 11987,
+       "deep_twilight": null,
+       "elm_cover": 24818,
+       "qfo_region_midi": 1547820,
+       "qfo_region_midi_plus": 1785042,
+       "qfo_region_mini": 344906,
+       "scope40_v040": null,
+       "scope40_v040_below_kmin": null,
+       "scope40_v040_shuffled_k2_seed1": null
+      }
+     },
+     {
+      "tool": "hmmer3_phmmer",
+      "instances": {
+       "alphabet_ranking_three_cases": null,
+       "dark_set_accuracy": 159304,
+       "dark_set_gain": null,
+       "dark_set_pfam_fmax": 11987,
+       "deep_twilight": 92,
+       "elm_cover": 24818,
+       "qfo_region_midi": 1547820,
+       "qfo_region_midi_plus": 1785042,
+       "qfo_region_mini": 344906,
+       "scope40_v040": null,
+       "scope40_v040_below_kmin": null,
+       "scope40_v040_shuffled_k2_seed1": null
+      }
+     },
+     {
+      "tool": "hmmscan",
+      "instances": {
+       "alphabet_ranking_three_cases": null,
+       "dark_set_accuracy": null,
+       "dark_set_gain": null,
+       "dark_set_pfam_fmax": null,
+       "deep_twilight": null,
+       "elm_cover": null,
+       "qfo_region_midi": 6998,
+       "qfo_region_midi_plus": 7203,
+       "qfo_region_mini": 11619,
+       "scope40_v040": null,
+       "scope40_v040_below_kmin": null,
+       "scope40_v040_shuffled_k2_seed1": null
+      }
+     },
+     {
+      "tool": "kmerseek",
+      "instances": {
+       "alphabet_ranking_three_cases": 2,
+       "dark_set_accuracy": 159304,
+       "dark_set_gain": 93098,
+       "dark_set_pfam_fmax": 11987,
+       "deep_twilight": 92,
+       "elm_cover": 24818,
+       "qfo_region_midi": 1547820,
+       "qfo_region_midi_plus": 1785042,
+       "qfo_region_mini": 344906,
+       "scope40_v040": 44970,
+       "scope40_v040_below_kmin": 147070,
+       "scope40_v040_shuffled_k2_seed1": 122854
+      }
+     },
+     {
+      "tool": "mmseqs2",
+      "instances": {
+       "alphabet_ranking_three_cases": null,
+       "dark_set_accuracy": 159304,
+       "dark_set_gain": null,
+       "dark_set_pfam_fmax": 11987,
+       "deep_twilight": 92,
+       "elm_cover": null,
+       "qfo_region_midi": null,
+       "qfo_region_midi_plus": null,
+       "qfo_region_mini": null,
+       "scope40_v040": null,
+       "scope40_v040_below_kmin": null,
+       "scope40_v040_shuffled_k2_seed1": null
+      }
+     },
+     {
+      "tool": "mmseqs2_iterative",
+      "instances": {
+       "alphabet_ranking_three_cases": null,
+       "dark_set_accuracy": null,
+       "dark_set_gain": null,
+       "dark_set_pfam_fmax": null,
+       "deep_twilight": null,
+       "elm_cover": 24818,
+       "qfo_region_midi": 1547820,
+       "qfo_region_midi_plus": 1785042,
+       "qfo_region_mini": 344906,
+       "scope40_v040": null,
+       "scope40_v040_below_kmin": null,
+       "scope40_v040_shuffled_k2_seed1": null
+      }
+     },
+     {
+      "tool": "mmseqs2_seqseq",
+      "instances": {
+       "alphabet_ranking_three_cases": null,
+       "dark_set_accuracy": null,
+       "dark_set_gain": null,
+       "dark_set_pfam_fmax": null,
+       "deep_twilight": null,
+       "elm_cover": 24818,
+       "qfo_region_midi": 1547820,
+       "qfo_region_midi_plus": 1785042,
+       "qfo_region_mini": 344906,
+       "scope40_v040": null,
+       "scope40_v040_below_kmin": null,
+       "scope40_v040_shuffled_k2_seed1": null
+      }
+     },
+     {
+      "tool": "prostt5",
+      "instances": {
+       "alphabet_ranking_three_cases": null,
+       "dark_set_accuracy": null,
+       "dark_set_gain": null,
+       "dark_set_pfam_fmax": null,
+       "deep_twilight": null,
+       "elm_cover": 24818,
+       "qfo_region_midi": 1547820,
+       "qfo_region_midi_plus": 1785042,
+       "qfo_region_mini": 344906,
+       "scope40_v040": null,
+       "scope40_v040_below_kmin": null,
+       "scope40_v040_shuffled_k2_seed1": null
+      }
+     },
+     {
+      "tool": "reseek",
+      "instances": {
+       "alphabet_ranking_three_cases": null,
+       "dark_set_accuracy": null,
+       "dark_set_gain": null,
+       "dark_set_pfam_fmax": null,
+       "deep_twilight": null,
+       "elm_cover": 24818,
+       "qfo_region_midi": 1547820,
+       "qfo_region_midi_plus": null,
+       "qfo_region_mini": 344906,
+       "scope40_v040": null,
+       "scope40_v040_below_kmin": null,
+       "scope40_v040_shuffled_k2_seed1": null
+      }
+     }
+    ]
    }
   ]
  }

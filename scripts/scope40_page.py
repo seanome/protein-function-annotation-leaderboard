@@ -227,7 +227,7 @@ def page(data_dir: Path, r_cpu: float, r_gpu: float) -> tuple[str, dict]:
 <p class="lede">Given one known domain, does the tool rank the domain's known relatives above the
 first unrelated hit?</p>
 <div class="prose">
-<p>Table 1, on the <a href="index.html">leaderboard page</a>, places annotations on human proteins
+<p>Table 1, on the <a href="leaderboard.html">leaderboard page</a>, places annotations on human proteins
 by searching one relative's proteome, and scores where the ends of each call land. (Figures and
 tables are numbered across the whole site.) This page does something else: it ranks pairs of single
 structural domains from SCOPe, and never scores boundaries. SCOPe sorts domains into

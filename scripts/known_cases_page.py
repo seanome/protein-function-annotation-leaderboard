@@ -10,8 +10,8 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-# Figure numbers continue from the site's last figure (17, on the leaderboard and tool cards).
-FIG_MATRIX = 18
+# Figure 22 follows the SCOPe40 figures (18 through 21).
+FIG_MATRIX = 22
 
 # The four results a tool can have on a case, plus the mark for a search that has not been run.
 # Each mark is a shape as well as a colour, and reuses a mark the site already has: a filled ink
@@ -343,12 +343,12 @@ def page(layout, src: dict, data_dir: Path, tools: dict, kinds: dict, cost: dict
     body = f"""<h1>Known cases</h1>
 <p class="lede">Fourteen pairs of proteins whose shared job was proven in a laboratory, and what
 each of the nine tools on this board does with them. This page shows illustrations, not rates.
-The rates stay in <a href="index.html">Table 1, the leaderboard</a>.</p>
+The rates stay in <a href="leaderboard.html">Table 1, the leaderboard</a>.</p>
 <p class="prose">In each case one protein is searched against the whole of
 {esc(doc["target_db"])}, and the question is whether the protein it shares a job with comes
 back, in the right place. Case 1, for example, searches the worm protein CED-9 against
 Swiss-Prot and asks whether human BCL-2 is among the hits. That is the opposite direction from
-<a href="index.html">Table 1</a>, which searches human proteins against one relative's
+<a href="leaderboard.html">Table 1</a>, which searches human proteins against one relative's
 proteome.</p>
 <p class="prose">Four words this page uses throughout. A <b>call</b> is one hit a tool reports,
 with the first and last residue of the query it covers. <b>IoU</b> (intersection over union) is
@@ -362,7 +362,7 @@ decoy. Every query here has one decoy, shuffled with the random seed {doc["shuff
 the same shuffle comes back on every rebuild.</p>
 <p class="prose">{n_cases} cases, {n_queries} query proteins (two cases search more than one
 protein), each searched by {len(doc["tool_settings"])} tools at the setting
-<a href="index.html">Table 1</a> calls that tool's best. {run_line}</p>
+<a href="leaderboard.html">Table 1</a> calls that tool's best. {run_line}</p>
 
 <h2 id="boxes">The four boxes</h2>
 <p class="prose">Each case sits in one of four boxes, and the box decides what counts as a right
@@ -387,7 +387,7 @@ case below. Numbers along the top are the case numbers of the cards below.</figc
 <p class="prose">The cost on every card is core-hours × the price of a core-hour, plus GPU-hours ×
 the price of a GPU-hour, the same arithmetic <a href="cost.html">Compare two columns</a> uses.
 Typing a different price in either box changes the cost on every card at once. Until a case has
-been run, the core-hours are the ones the <a href="index.html">Table 1</a> run measured for that
+been run, the core-hours are the ones the <a href="leaderboard.html">Table 1</a> run measured for that
 tool against one relative's proteome, so the cost column is the only column on a card that is
 not from this page's own run. Swiss-Prot is larger than any one proteome, so those numbers are
 a floor.</p>

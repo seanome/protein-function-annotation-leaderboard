@@ -301,7 +301,7 @@ proteins was aligned already, by Pfam's curators or by structure; the page asks 
 alignment each alphabet's classes keep. It does not rank search tools, and it does not say which
 alphabet finds the most homologs in a search, because a search has to find the alignment first. Use it
 to choose which alphabets and seed lengths are worth testing in a search, then test them on the
-<a href="index.html">leaderboard</a>.</p>
+<a href="leaderboard.html">leaderboard</a>.</p>
 <p class="verdict" id="al-lead" data-above="{esc(above_names)}" data-best-two="{esc(best_two["alphabet"])}">In the fair
 test on Pfam seed pairs at 20% identity or less, {count_words} more evidence per aligned position than the
 20 amino acids, with the 95% interval above 1 ({esc(above_names)}). sdm12 keeps

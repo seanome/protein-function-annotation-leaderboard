@@ -497,7 +497,7 @@ them today. Residues and features: UniProt 2026_03. Matches: the InterPro web se
 <tbody>{''.join(srows)}</tbody></table></div>
 <figcaption><b>Figure 4.</b> For each group of known features (Swiss-Prot annotations on human proteins), the
 share found by the tool that does best on that group. Each tool uses the score cut-off that suits it best. Picking the best tool for each row raises every row. Each tool
-labelled human proteins by searching the proteins of zebrafish (a freshwater fish), the relative in the leaderboard's <a href="{up}index.html">default view</a>. Source: the leaderboard tables (footer).</figcaption>
+labelled human proteins by searching the proteins of zebrafish (a freshwater fish), the relative in the leaderboard's <a href="{up}leaderboard.html">default view</a>. Source: the leaderboard tables (footer).</figcaption>
 </figure>"""
 
     screen2 = f"""<section class="screen" id="dark">

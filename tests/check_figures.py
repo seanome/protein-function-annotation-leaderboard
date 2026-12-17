@@ -60,7 +60,7 @@ def split_name(s: str) -> tuple[str, str]:
 
 
 def label_to_setting(tool: str, label: str, settings: list[str]) -> str:
-    if tool == "kmerseek":
+    if tool in {"kmerseek", "kmerseek_06_pilot"}:
         m = re.fullmatch(r"(\S+), k = (\d+)", label)
         return f"{m[1]}_k{m[2]}_lcFalse"
     assert len(settings) == 1, (tool, settings)
@@ -92,7 +92,7 @@ def main() -> None:
                         & (pl.col("dedup_or_raw") == "raw") & (pl.col("target_db") == "QfO zebrafish")
                         & (pl.col("stratum_axis") == "all") & (pl.col("metric") == "fmax"))
             .sort(["value", "setting"], descending=[True, False])["setting"][0])
-    t = tips(a.site / "index.html")
+    t = tips(a.site / "leaderboard.html")
     # Figure 11
     rx = re.compile(r"(.+?): (.+) \(([\d,]+) Mya\), Fmax ([\d.]+), n = ([\d,]+) true domains")
     for s in t.get("fig-distance", []):
@@ -109,7 +109,7 @@ def main() -> None:
                 or round(r["target_mya_to_human"]) != int(m[4].replace(",", "")):
             errors.append(f"Figure 11: {s} but table has {r['value']:.3f}, n {r['n_instances']}")
     for fid in ("fig-distance", "fig-identity"):
-        drawn = {split_name(s)[1].split(":")[0] for s in t.get(fid, []) if s.startswith("kmerseek, ")}
+        drawn = {split_name(s)[1].split(":")[0] for s in t.get(fid, []) if s.startswith(TOOLS["kmerseek"]["name"] + ", ")}
         want_label = re.sub(r"(.+)_k(\d+)_lc\w+", r"\1, k = \2", pick)
         if drawn != {want_label}:
             errors.append(f"{fid}: kmerseek drawn in full at {drawn}, not the card's setting {want_label}")
@@ -118,7 +118,7 @@ def main() -> None:
                        & pl.col("target_db").str.starts_with("QfO ") & (pl.col("tool") != "kmerseek")
                        # a relative with no divergence time (E. coli) has no place on the time axis
                        & pl.col("target_mya_to_human").is_not_null())
-    n_marks_other = sum(1 for s in t.get("fig-distance", []) if not s.startswith("kmerseek"))
+    n_marks_other = sum(1 for s in t.get("fig-distance", []) if split_name(s)[0] != "kmerseek")
     if n_marks_other != full.height:
         errors.append(f"Figure 11: {n_marks_other} marks for the other tools, table has {full.height} rows")
     # Figure 12
@@ -141,7 +141,7 @@ def main() -> None:
         m = rx.fullmatch(s)
         name = m[1]
         if name.startswith("kmerseek, "):
-            tool, setting = "kmerseek", label_to_setting("kmerseek", name[len("kmerseek, "):], [])
+            tool, setting = "kmerseek", label_to_setting("kmerseek", name[len("kmerseek, "): ], [])
         else:
             tool = NAME2TOOL[name]
             setting = settings[tool][0]
@@ -217,7 +217,7 @@ def main() -> None:
         if len(tips(a.site / "proteins.html").get("fig-map", [])) != prot.height:
             errors.append("Figure 17: tile count differs from the protein count")
     if not t.get("fig-distance") or not t.get("fig-identity") or not t.get("fig-features"):
-        errors.append("a figure on index.html has no hover marks")
+        errors.append("a figure on leaderboard.html has no hover marks")
     for e in errors:
         print("FAIL", e)
     print(f"figures: {n_checked} hover numbers checked against results.parquet")
