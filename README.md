@@ -183,3 +183,20 @@ Scores currently cover Pfam, mouse and zebrafish, four December pilot settings, 
 or merged calls. Other combinations are unmeasured. Toxins have no score because this
 query set contains none. `gene-groups.html` records membership rules and the input audit.
 Run `python tests/test_gene_groups.py` to check empty groups, no hits, false positives and hashes.
+
+### Immune scores from saved baseline calls
+
+The dedicated immune page also reads `data/gene_groups/baseline_validation.json`.
+Sherlock validates each saved full-cohort call table against five original metrics
+before scoring the 89 immune proteins. `scripts/rescore_saved_gene_groups.py` uses
+the pinned evaluator and frozen truth/maps; it never invokes a search tool. The
+original evaluator's cohort filter is applied before comparing call counts.
+Failed task attempts and mismatched metrics are excluded, with reasons recorded.
+Only aggregate scores and validation metadata are copied back from Sherlock.
+
+The page checks hashes for the scorer, rescoring script, membership, truth and
+maps before accepting the supplement. `tests/test_saved_gene_groups.py` checks
+false-positive and no-hit denominators and rejects altered validation inputs.
+The original leaderboard aggregate rows stay unchanged; the dedicated immune
+page compares the November saved baseline calls with the December pilot using
+the same domain-transfer rule.

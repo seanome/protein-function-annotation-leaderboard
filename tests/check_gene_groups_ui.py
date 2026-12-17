@@ -21,6 +21,8 @@ def main():
     threading.Thread(target=server.serve_forever, daemon=True).start()
     url = f'http://127.0.0.1:{server.server_address[1]}/'
     rows = pl.read_parquet(ROOT / 'data/gene_groups/results.parquet')
+    baseline = json.loads((ROOT / 'data/gene_groups/baseline_validation.json').read_text())
+    baseline_rows = baseline['validated']
     errors = []
     with sync_playwright() as p:
         browser = p.chromium.launch(channel='chrome', headless=True)
@@ -49,15 +51,24 @@ def main():
         page.wait_for_url('**/gene-group-immune.html*')
         assert page.get_by_role('heading',name='Immune genes',exact=True).is_visible()
         assert page.locator('[data-member]').count() == 89
-        for species, calls in itertools.product(['mouse','zebrafish'], ['raw','dedup']):
+        values_checked = 0
+        for species, calls in itertools.product(['mouse','zebrafish','chicken','ciona','fly','worm','yeast','arabidopsis','ecoli'], ['raw','dedup']):
             page.locator('#group-species').select_option(species)
             page.locator('#group-calls').select_option(calls)
             expected = rows.filter((pl.col('target_db')=='QfO '+species)&(pl.col('dedup_or_raw')==calls))
-            actual = page.locator('#group-results tbody tr').evaluate_all('rs => rs.map(r => ({setting:r.dataset.setting, values:[...r.querySelectorAll("td")].slice(1).map(td=>td.textContent)}))')
-            assert len(actual) == 4
+            actual = page.locator('#group-results tbody tr').evaluate_all('rs => rs.map(r => ({tool:r.dataset.tool,setting:r.dataset.setting, values:[...r.querySelectorAll("td")].slice(1).map(td=>td.textContent)}))')
+            baseline_expected = [r for r in baseline_rows if r['species']==species and r['dedup_or_raw']==calls]
+            assert len(actual) == len(baseline_expected) + (4 if species in ('mouse','zebrafish') else 0)
+            assert sum(r['tool']=='reseek' for r in actual) == (0 if species=='mouse' else 1)
+            if species=='mouse': assert 'reseek' in page.locator('#group-missing').inner_text()
+            if species=='worm': assert 'kmerseek' in page.locator('#group-missing').inner_text()
             for r in actual:
                 for metric, value in zip(['fmax','auprc','median_iou_tp'],r['values']):
-                    expected_value=expected.filter((pl.col('setting')==r['setting'])&(pl.col('metric')==metric))['value'][0]
+                    if r['tool']=='kmerseek_06_pilot':
+                        expected_value=expected.filter((pl.col('setting')==r['setting'])&(pl.col('metric')==metric))['value'][0]
+                    else:
+                        expected_value=next(b['immune'][metric] for b in baseline_expected if b['tool']==r['tool'] and b['setting']==r['setting'])
+                    values_checked += 1
                     assert value == f'{expected_value:.3f}', (species,calls,r,metric)
         page.locator('#group-search').fill('HLA')
         assert 0 < page.locator('[data-member]:visible').count() < 89
@@ -93,7 +104,7 @@ def main():
         assert not errors, errors
         browser.close()
     server.shutdown()
-    print(f'Passed {checked} legacy combinations, dedicated-page navigation, all 48 displayed metric values, member search, URL state and mobile layouts.')
+    print(f'Passed {checked} legacy combinations, dedicated-page navigation, {values_checked} displayed metric values, member search, URL state and mobile layouts.')
 
 
 if __name__ == '__main__':

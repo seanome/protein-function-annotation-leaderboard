@@ -9,18 +9,22 @@
   const tbody = document.querySelector('#group-results tbody');
   function readHash() {
     const params = new URLSearchParams(location.hash.slice(1));
-    species.value = ['mouse', 'zebrafish'].includes(params.get('species')) ? params.get('species') : 'zebrafish';
+    species.value = Object.hasOwn(data.species_labels, params.get('species')) ? params.get('species') : 'zebrafish';
     calls.value = params.get('calls') === 'dedup' ? 'dedup' : 'raw';
   }
   function render() {
     const rows = data.results.filter(r => r.target_db === 'QfO ' + species.value && r.dedup_or_raw === calls.value)
-      .sort((a,b) => b.fmax - a.fmax || a.setting.localeCompare(b.setting));
+      .sort((a,b) => b.fmax - a.fmax || a.tool.localeCompare(b.tool) || a.setting.localeCompare(b.setting));
     tbody.replaceChildren();
     for (const r of rows) {
       const tr = document.createElement('tr');
       tr.dataset.setting = r.setting;
-      const label = r.setting.replace('_lcFalse','').replace(/_k(\d+)$/, ', k = $1');
-      for (const value of [label, r.fmax, r.auprc, r.median_iou_tp]) {
+      tr.dataset.tool = r.tool;
+      const settings = {default: 'default options', s7: 'sensitivity 7', s7_iter3: 'sensitivity 7, three rounds',
+        single_seq: 'single-protein profiles', '3di_aa': 'shape letters + amino acids',
+        '3di_from_seq': 'shape letters from sequence', verysensitive: 'very sensitive'};
+      const label = settings[r.setting] || r.setting.replace('_lcFalse','').replace(/_k(\d+)$/, ', k = $1');
+      for (const value of [r.tool_label + ' · ' + label, r.fmax, r.auprc, r.median_iou_tp]) {
         const td = document.createElement('td');
         td.textContent = typeof value === 'number' ? value.toFixed(3) : value;
         tr.append(td);
@@ -28,8 +32,12 @@
       tbody.append(tr);
     }
     document.getElementById('group-result-caption').textContent =
-      `${data.summary.n_queries} human immune proteins searched against ${species.value} proteins. ` +
-      `${data.summary.n_instances} Pfam domains to find. Four settings, sorted by Fmax.`;
+      `${data.summary.n_queries} human immune proteins searched against ${data.species_labels[species.value]} proteins. ` +
+      `${data.summary.n_instances} Pfam domains to find. ${rows.length} settings from ${new Set(rows.map(r => r.tool)).size} tools, sorted by Fmax.`;
+    const present = new Set(rows.map(r => r.tool));
+    const missing = Object.keys(data.tool_labels).filter(t => !present.has(t));
+    document.getElementById('group-missing').textContent = missing.length
+      ? "Not scored for this selection: " + missing.map(t => data.tool_labels[t]).join(", ") + ". Missing scores are not zero." : "";
     history.replaceState(null, '', '#species=' + species.value + '&calls=' + calls.value);
   }
   species.addEventListener('change', render);

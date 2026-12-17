@@ -474,7 +474,7 @@
       t += ` ${name(floor)}, which searches nothing, scores ${fmt3(floor.fmax)}: no search tool beats it here.`;
     }
     if (state.axis === "gene_group" && new Set(vals.filter(v => v.fmax != null).map(v => v.row.tool)).size === 1) {
-      t = `Only one tool has group scores. Best of its settings: ${name(best)}, Fmax ${fmt3(best.fmax)}.`;
+      t = `Only one tool has group scores in this legacy view. Best of its settings: ${name(best)}, Fmax ${fmt3(best.fmax)}.`;
     }
     box.innerHTML = t;
   }
@@ -919,7 +919,7 @@
         note.textContent = `${g.label}: ${g.n_queries} of ${groups.n_queries} queries; ` +
           `${g.n_eligible} proteins with Pfam truth; ${g.n_instances} Pfam instances. ` +
           (g.n_queries === 0 ? "No labelled proteins in this human query set; scores are unavailable, not zero. " :
-           "Scores are available for the December kmerseek pilot against mouse and zebrafish, Pfam only. ") +
+           "This legacy filter contains the December kmerseek pilot only. Open the Immune genes page above for the validated multi-tool comparison. ") +
           "Other missing group scores mean not rescored, not a failed search. Costs remain whole-run estimates. " +
           "Weak-hit columns retain their separate dark-set results. Membership uses reviewed UniProt keywords (2026_04).";
       }
