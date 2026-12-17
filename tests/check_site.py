@@ -279,7 +279,7 @@ def main() -> int:
         # ---- 1. leaderboard ----
         # Every row is in the page, the hidden "other settings" too, so every number is
         # checked; then the one visible row per tool and the sentence above the table.
-        page.goto(base + "index.html")
+        page.goto(base + "leaderboard.html")
         meta = page.evaluate("window.__lb.meta")
         order = {r["tool"] + "|" + r["setting"]: r["order"] for r in meta["rows"]}
         tools_in_order = list(dict.fromkeys(r["tool"] for r in meta["rows"]))
@@ -468,17 +468,17 @@ def main() -> int:
         if fig_gpu != n_gpu:
             failures.append(f"Figure 1: {fig_gpu} tools said to use GPU-hours, the cost table has {n_gpu}")
         # The same text is in the page's JSON copy.
-        twin = " ".join(x["text"] for x in json.loads((a.site / "index.html.json").read_text(encoding="utf-8"))["text"])
+        twin = " ".join(x["text"] for x in json.loads((a.site / "leaderboard.html.json").read_text(encoding="utf-8"))["text"])
         for w in want_text:
             if w not in twin:
-                failures.append(f"index.html.json: Figure 1 text {w!r} is missing")
+                failures.append(f"leaderboard.html.json: Figure 1 text {w!r} is missing")
         for w in want_text:
             if w not in fig:
                 failures.append(f"Figure 1: expected {w!r} from the tables, not on the page")
         stats["figure1_facts"] = len(want_text)
         for width, want_open in ((1280, True), (375, False)):
             page.set_viewport_size({"width": width, "height": 900})
-            page.goto(base + "index.html")
+            page.goto(base + "leaderboard.html")
             if page.evaluate("document.getElementById('tested-steps').open") != want_open:
                 failures.append(f"Figure 1 at {width}px: steps should be {'open' if want_open else 'folded'}")
         page.set_viewport_size({"width": 1280, "height": 900})
@@ -602,7 +602,7 @@ def main() -> int:
         n_rows = len(meta["rows"])
         for bad in ("species=Zebrafish", "axis=identity&stratum=nope", "axis=nope&stratum=all",
                     "truth=pfam2", "metric=x&sort=evil&dir=up", "x=nope&y=cpu", "view=some", "r_cpu=-1&r_gpu=abc"):
-            page.goto(base + "index.html#" + bad)
+            page.goto(base + "leaderboard.html#" + bad)
             got = page.evaluate("window.__lb.state()")
             shown = page.evaluate("document.querySelectorAll('#lb tbody tr').length")
             cost_cells = page.evaluate("[...document.querySelectorAll('#lb tbody td')].map(t => t.textContent).filter(t => t.startsWith('$-'))")
@@ -611,7 +611,7 @@ def main() -> int:
             if {k: got[k] for k in want} != want or shown != n_rows or cost_cells:
                 failures.append(f"hash #{bad}: state {got}, {shown} rows, negative costs {cost_cells[:2]}")
             stats["bad_hashes_checked"] = stats.get("bad_hashes_checked", 0) + 1
-        page.goto(base + "index.html")
+        page.goto(base + "leaderboard.html")
         page.evaluate("location.hash = 'truth=swissprot&species=mouse&axis=feature_type&stratum=TRANSMEM&sort=auprc&dir=asc'")
         page.wait_for_function("window.__lb.state().species === 'mouse'", timeout=5000)
         got = page.evaluate("window.__lb.state()")
@@ -740,12 +740,12 @@ def main() -> int:
         name = pg.split("/")[-1]
         if f'href="{name}.json"' not in (a.site / pg).read_text(encoding="utf-8"):
             failures.append(f"{pg}: no link to {name}.json in the HTML")
-    idx = json.loads((a.site / "index.html.json").read_text(encoding="utf-8"))["data"]
+    idx = json.loads((a.site / "leaderboard.html.json").read_text(encoding="utf-8"))["data"]
     if not idx.get("results") or not idx.get("compute"):
-        failures.append("index.html.json: no results or compute")
+        failures.append("leaderboard.html.json: no results or compute")
     cost = json.loads((a.site / "cost.html.json").read_text(encoding="utf-8"))["data"]
     if cost["results"] != idx["results"] or cost["compute"] != idx["compute"]:
-        failures.append("cost.html.json: rows differ from index.html.json")
+        failures.append("cost.html.json: rows differ from leaderboard.html.json")
     cov = json.loads((a.site / "coverage.html.json").read_text(encoding="utf-8"))
     if not any(t["tag"] in ("td", "th") for t in cov["text"]):
         failures.append("coverage.html.json: table cells missing from text")
