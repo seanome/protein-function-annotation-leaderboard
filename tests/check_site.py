@@ -119,7 +119,7 @@ def main() -> int:
     def db_per_db(tool, setting):
         # Build rows of this tool and setting, or of the tool family's shared build
         # ("mmseqs2" for both MMseqs2 searches): mean core-hours per database built.
-        b = build.filter(pl.col("tool").is_in([tool, tool.split("_")[0]])
+        b = build.filter(pl.col("tool").is_in([tool, {"mmseqs2_seqseq": "mmseqs2", "mmseqs2_iterative": "mmseqs2"}.get(tool, tool)])
                          & pl.col("setting").is_in([setting, "database build"]))
         return b["cpu_h"].sum() / b["n_target_dbs"].sum() if b.height else None
     per_ts = {(r["tool"], r["setting"]): {

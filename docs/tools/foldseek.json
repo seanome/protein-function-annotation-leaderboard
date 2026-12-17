@@ -54,20 +54,20 @@
    "stratum": "16-30",
    "fmax": 0.004474321206119519,
    "n": 271,
-   "other_tool": "kmerseek",
-   "other_setting": "wwmj5_k11_lcFalse",
-   "other_fmax": 0.3297506857792661,
-   "margin": -0.32527636457314657
+   "other_tool": "kmerseek_06_pilot",
+   "other_setting": "protein20_k5_lcFalse",
+   "other_fmax": 0.4788612354844116,
+   "margin": -0.4743869142782921
   },
   {
-   "axis": "feature_length_bin",
-   "stratum": "31-60",
-   "fmax": 0.034179736822508223,
-   "n": 420,
-   "other_tool": "kmerseek",
-   "other_setting": "gbmr4_k21_lcFalse",
-   "other_fmax": 0.23209537155652643,
-   "margin": -0.19791563473401821
+   "axis": "identity",
+   "stratum": "60-100%",
+   "fmax": 0.2411512940315982,
+   "n": 1289,
+   "other_tool": "kmerseek_06_pilot",
+   "other_setting": "protein20_k5_lcFalse",
+   "other_fmax": 0.7145749465844093,
+   "margin": -0.47342365255281116
   }
  ],
  "cost_per_1000_queries": {

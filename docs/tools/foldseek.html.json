@@ -8,16 +8,31 @@
   "path": "results/leaderboard",
   "copied_at": "2026-10-20T13:27:30Z",
   "sha256": {
-   "results.parquet": "de8faba3d84118e1894f3b9348d08cf2c7903a8e2a2d44e1e35f44c8352d166d",
-   "compute.parquet": "8a47ba2123c60cbb41b4833c9f96661934369137b72c5d81ef0808c98247e435",
+   "results.parquet": "03cb81a169384868f2d51dd7f55839f47c771e515d0a4a83f81334c3ad6bdc74",
+   "compute.parquet": "163c5b93ac32be77d95998462cf31f3fd7d25329bb1f93c194d2508fa34e4a2c",
    "coverage.md": "c10b26730d8dc44b16120bd2f6ee87eb8ed0db3efa40398b339ddac0b0cb7781",
-   "provenance.json": "928a70476164c3fa5f5da18160695a1fe80594d5f614e332509c1d0a341b636d",
+   "provenance.json": "f3c1a6a041dfce45921570131a10f999f3de49f7aaf384af32226589531be780",
    "inventory.md": "24402a32a0b75a1103fa3f9275e9191d2dfaa198075d93f12a0a11b94aea5e1c",
    "pileup/regions.parquet": "e97701d2fcb601babe25c7d5c6c82760ea19e460e9bc1d555fe5f8f69cb4d6d8",
    "pileup/calls.parquet": "41bc1f6db7bf54f00370b11db2ffed61031d90a42895aa1697be26fc449ea958",
    "pileup/provenance.json": "5ed6e70dd9e82b5200f089b9da3afc62d0a10cc6a51da86715f5f26d3aac9b9e"
   },
-  "pileup_commit": "39d81ec90815cacbf3744199d1fa8e99ab28c6f4"
+  "pileup_commit": "39d81ec90815cacbf3744199d1fa8e99ab28c6f4",
+  "supplements": [
+   {
+    "tool": "kmerseek_06_pilot",
+    "repo": "seanome/2024-kmerseek-analysis",
+    "commit": "b3a0b83d26734de22830f30b5429e3488a9af910",
+    "run_date": "2026-12-15",
+    "controller": "55953111",
+    "scope": "Pfam only; 998 human queries; mouse and zebrafish; four extended settings",
+    "cost_convention": "Reserved core-hours averaged over the two searched targets, as on the published site. Database build recorded separately.",
+    "input_sha256": {
+     "metrics.parquet": "12fdccc0155621164a2264d8569d1e0d2396607755ba06ae552763891caf2caa",
+     "trace.tsv": "4de746daabf4c87fc85b0892e30b33ca88731cc18fea09cdd36cfd05bd620b40"
+    }
+   }
+  ]
  },
  "text": [
   {
@@ -78,11 +93,11 @@
   },
   {
    "tag": "li",
-   "text": "regions 16–30 aa long: Fmax 0.004 (n = 271); best other: kmerseek, wwmj5, k = 11, 0.330."
+   "text": "regions 16–30 aa long: Fmax 0.004 (n = 271); best other: kmerseek 0.6.0-rc1 (pilot), protein20, k = 5, 0.479."
   },
   {
    "tag": "li",
-   "text": "regions 31–60 aa long: Fmax 0.034 (n = 420); best other: kmerseek, gbmr4, k = 21, 0.232."
+   "text": "identity 60–100% to the closest same-family domain: Fmax 0.241 (n = 1,289); best other: kmerseek 0.6.0-rc1 (pilot), protein20, k = 5, 0.715."
   },
   {
    "tag": "p",
@@ -261,20 +276,20 @@
     "stratum": "16-30",
     "fmax": 0.004474321206119519,
     "n": 271,
-    "other_tool": "kmerseek",
-    "other_setting": "wwmj5_k11_lcFalse",
-    "other_fmax": 0.3297506857792661,
-    "margin": -0.32527636457314657
+    "other_tool": "kmerseek_06_pilot",
+    "other_setting": "protein20_k5_lcFalse",
+    "other_fmax": 0.4788612354844116,
+    "margin": -0.4743869142782921
    },
    {
-    "axis": "feature_length_bin",
-    "stratum": "31-60",
-    "fmax": 0.034179736822508223,
-    "n": 420,
-    "other_tool": "kmerseek",
-    "other_setting": "gbmr4_k21_lcFalse",
-    "other_fmax": 0.23209537155652643,
-    "margin": -0.19791563473401821
+    "axis": "identity",
+    "stratum": "60-100%",
+    "fmax": 0.2411512940315982,
+    "n": 1289,
+    "other_tool": "kmerseek_06_pilot",
+    "other_setting": "protein20_k5_lcFalse",
+    "other_fmax": 0.7145749465844093,
+    "margin": -0.47342365255281116
    }
   ],
   "cost_per_1000_queries": {

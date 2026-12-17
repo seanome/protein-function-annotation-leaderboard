@@ -1,6 +1,6 @@
 {
  "tool": "kmerseek",
- "name": "kmerseek",
+ "name": "kmerseek 0.3.1",
  "kind": "counts shared k-mers in a reduced alphabet",
  "compares": "Short words of k letters (k-mers) shared between two proteins. First, each amino acid is replaced by a letter from a smaller alphabet, for example H for hydrophobic and P for polar. Two proteins can then match where their residues differ but their pattern of residue types is the same.",
  "needs": {
@@ -29,24 +29,24 @@
  "best_setting": "gbmr4_k21_lcFalse",
  "strong": [
   {
-   "axis": "feature_length_bin",
-   "stratum": "16-30",
-   "fmax": 0.280694003473648,
-   "n": 271,
+   "axis": "identity",
+   "stratum": "no_homolog",
+   "fmax": 0.0,
+   "n": 321,
    "other_tool": "hhblits",
    "other_setting": "single_seq",
-   "other_fmax": 0.06589146154089374,
-   "margin": 0.21480254193275422
+   "other_fmax": 0.03236195478661682,
+   "margin": -0.03236195478661682
   },
   {
-   "axis": "feature_length_bin",
-   "stratum": "31-60",
-   "fmax": 0.23209537155652643,
-   "n": 420,
+   "axis": "plddt",
+   "stratum": "50-70",
+   "fmax": 0.2623239759177027,
+   "n": 748,
    "other_tool": "hmmer3_phmmer",
    "other_setting": "default",
-   "other_fmax": 0.09545667362809032,
-   "margin": 0.1366386979284361
+   "other_fmax": 0.3246883921695622,
+   "margin": -0.06236441625185951
   }
  ],
  "weak": [
@@ -62,13 +62,13 @@
   },
   {
    "axis": "identity",
-   "stratum": "20-30%",
-   "fmax": 0.0,
-   "n": 93,
-   "other_tool": "hmmer3_phmmer",
-   "other_setting": "default",
-   "other_fmax": 0.35875364786222397,
-   "margin": -0.35875364786222397
+   "stratum": "60-100%",
+   "fmax": 0.2971313386133108,
+   "n": 1289,
+   "other_tool": "kmerseek_06_pilot",
+   "other_setting": "protein20_k5_lcFalse",
+   "other_fmax": 0.7145749465844093,
+   "margin": -0.41744360797109853
   }
  ],
  "cost_per_1000_queries": {

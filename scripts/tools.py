@@ -376,3 +376,17 @@ SPECIES = {
     "ecoli": "E. coli",
     "all": "none: Pfam models (hmmscan only)",
 }
+
+# Validated pilot, December 15, 2026; separate from historical kmerseek 0.3.1.
+TOOLS["kmerseek"]["name"] = "kmerseek 0.3.1"
+TOOLS["kmerseek_06_pilot"] = {
+    **TOOLS["kmerseek"],
+    "name": "kmerseek 0.6.0-rc1 (pilot)",
+    "version": "kmerseek 0.6.0-rc1, Python-containing image; pilot",
+    "container": "docker.io/olgabot/kmerseek:0.6.0-rc1-py",
+    "compares": "Exact k-mer seeds in the original or reduced amino-acid alphabet, extended across mismatches. This pilot tested four settings against mouse and zebrafish, for Pfam annotations only.",
+    "score": "Ranks region_enrichment; corrected region-tail-probability filtering. Transfers use projected intervals, with at least 0.5 overlap. These scores do not test E-value calibration.",
+    "failure_modes": ["Only two target species and four settings were tested. Other combinations are not run.", "This pilot uses the December evaluator; the older rows retain their original evaluator. A version difference alone does not identify the cause of a score change.", "Core-hours use reserved cores times elapsed time, averaged over the two targets. Database construction is shown separately; evaluation is excluded."],
+    "command": "See analysis PR 239 and data/midi06-pilot/trace.tsv for the validated run.",
+    "command_note": "998 human queries; controller 55953111; all 36 workflow tasks completed.",
+}

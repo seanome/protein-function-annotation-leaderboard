@@ -18,13 +18,13 @@ Each line compares this setting with the best setting of any other tool on the s
 
 Where it is closest to, or furthest ahead of, the best other tool:
 
-- identity 40–60% to the closest same-family domain: Fmax 0.249 (n = 563); best other: phmmer, default options, 0.252.
 - AlphaFold confidence (pLDDT) 90–100: Fmax 0.480 (n = 186); best other: MMseqs2, three rounds, sensitivity 7, 3 rounds, 0.484.
+- AlphaFold confidence (pLDDT) 70–90: Fmax 0.315 (n = 1,399); best other: phmmer, default options, 0.326.
 
 Where it is furthest behind the best other tool:
 
-- regions 16–30 aa long: Fmax 0.027 (n = 271); best other: kmerseek, wwmj5, k = 11, 0.330.
-- regions 31–60 aa long: Fmax 0.089 (n = 420); best other: kmerseek, gbmr4, k = 21, 0.232.
+- regions 16–30 aa long: Fmax 0.027 (n = 271); best other: kmerseek 0.6.0-rc1 (pilot), protein20, k = 5, 0.479.
+- identity 60–100% to the closest same-family domain: Fmax 0.297 (n = 1,289); best other: kmerseek 0.6.0-rc1 (pilot), protein20, k = 5, 0.715.
 
 Swiss-Prot features, raw calls, zebrafish, setting sensitivity 7: best feature type active site, Fmax 0.312 (n = 176); worst short motif, Fmax 0.000 (n = 190).
 

@@ -1,4 +1,4 @@
-# kmerseek
+# kmerseek 0.3.1
 
 Short words of k letters (k-mers) shared between two proteins.
 
@@ -18,13 +18,13 @@ Each line compares this setting with the best setting of any other tool on the s
 
 Where it is closest to, or furthest ahead of, the best other tool:
 
-- regions 16–30 aa long: Fmax 0.281 (n = 271); best other: HH-suite (hhsearch), single-protein profiles, 0.066.
-- regions 31–60 aa long: Fmax 0.232 (n = 420); best other: phmmer, default options, 0.095.
+- no same-family domain in the relative: Fmax 0.000 (n = 321); best other: HH-suite (hhsearch), single-protein profiles, 0.032.
+- AlphaFold confidence (pLDDT) 50–70: Fmax 0.262 (n = 748); best other: phmmer, default options, 0.325.
 
 Where it is furthest behind the best other tool:
 
 - regions 251 aa or more long: Fmax 0.050 (n = 277); best other: phmmer, default options, 0.477.
-- identity 20–30% to the closest same-family domain: Fmax 0.000 (n = 93); best other: phmmer, default options, 0.359.
+- identity 60–100% to the closest same-family domain: Fmax 0.297 (n = 1,289); best other: kmerseek 0.6.0-rc1 (pilot), protein20, k = 5, 0.715.
 
 Swiss-Prot features, raw calls, zebrafish, setting wwmj5, k = 11: best feature type membrane-spanning, Fmax 0.362 (n = 1,124); worst coiled coil, Fmax 0.000 (n = 145).
 

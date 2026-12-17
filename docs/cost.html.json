@@ -8,16 +8,31 @@
   "path": "results/leaderboard",
   "copied_at": "2026-10-20T13:27:30Z",
   "sha256": {
-   "results.parquet": "de8faba3d84118e1894f3b9348d08cf2c7903a8e2a2d44e1e35f44c8352d166d",
-   "compute.parquet": "8a47ba2123c60cbb41b4833c9f96661934369137b72c5d81ef0808c98247e435",
+   "results.parquet": "03cb81a169384868f2d51dd7f55839f47c771e515d0a4a83f81334c3ad6bdc74",
+   "compute.parquet": "163c5b93ac32be77d95998462cf31f3fd7d25329bb1f93c194d2508fa34e4a2c",
    "coverage.md": "c10b26730d8dc44b16120bd2f6ee87eb8ed0db3efa40398b339ddac0b0cb7781",
-   "provenance.json": "928a70476164c3fa5f5da18160695a1fe80594d5f614e332509c1d0a341b636d",
+   "provenance.json": "f3c1a6a041dfce45921570131a10f999f3de49f7aaf384af32226589531be780",
    "inventory.md": "24402a32a0b75a1103fa3f9275e9191d2dfaa198075d93f12a0a11b94aea5e1c",
    "pileup/regions.parquet": "e97701d2fcb601babe25c7d5c6c82760ea19e460e9bc1d555fe5f8f69cb4d6d8",
    "pileup/calls.parquet": "41bc1f6db7bf54f00370b11db2ffed61031d90a42895aa1697be26fc449ea958",
    "pileup/provenance.json": "5ed6e70dd9e82b5200f089b9da3afc62d0a10cc6a51da86715f5f26d3aac9b9e"
   },
-  "pileup_commit": "39d81ec90815cacbf3744199d1fa8e99ab28c6f4"
+  "pileup_commit": "39d81ec90815cacbf3744199d1fa8e99ab28c6f4",
+  "supplements": [
+   {
+    "tool": "kmerseek_06_pilot",
+    "repo": "seanome/2024-kmerseek-analysis",
+    "commit": "b3a0b83d26734de22830f30b5429e3488a9af910",
+    "run_date": "2026-12-15",
+    "controller": "55953111",
+    "scope": "Pfam only; 998 human queries; mouse and zebrafish; four extended settings",
+    "cost_convention": "Reserved core-hours averaged over the two searched targets, as on the published site. Database build recorded separately.",
+    "input_sha256": {
+     "metrics.parquet": "12fdccc0155621164a2264d8569d1e0d2396607755ba06ae552763891caf2caa",
+     "trace.tsv": "4de746daabf4c87fc85b0892e30b33ca88731cc18fea09cdd36cfd05bd620b40"
+    }
+   }
+  ]
  },
  "text": [
   {
@@ -31,6 +46,10 @@
   {
    "tag": "p",
    "text": "Data from 20 Oct 2026, commit 7eca428b (source)"
+  },
+  {
+   "tag": "p",
+   "text": "Includes kmerseek 0.6.0-rc1 pilot: Pfam, mouse and zebrafish, December 15, 2026. Core-hours are averaged over those two targets."
   },
   {
    "tag": "summary",
@@ -15788,6 +15807,30 @@
      0.6428571428571429,
      2435
     ],
+    "kmerseek_06_pilot|dayhoff6_k9_lcFalse": [
+     0.8249301192208522,
+     0.7127886183299026,
+     1.0,
+     2435
+    ],
+    "kmerseek_06_pilot|hp_thomas_dill2_k19_lcFalse": [
+     0.17970029228156129,
+     0.10837423492204369,
+     1.0,
+     2435
+    ],
+    "kmerseek_06_pilot|hp_thomas_dill2_k30_lcFalse": [
+     0.8063778815037197,
+     0.774103938977205,
+     1.0,
+     2435
+    ],
+    "kmerseek_06_pilot|protein20_k5_lcFalse": [
+     0.8826910356021548,
+     0.8266794679067737,
+     1.0,
+     2435
+    ],
     "mmseqs2_iterative|s7": [
      0.47413924228156956,
      0.09757361777597116,
@@ -15920,6 +15963,30 @@
      0.3357790110314755,
      0.14143306181666354,
      0.6475195822454308,
+     504
+    ],
+    "kmerseek_06_pilot|dayhoff6_k9_lcFalse": [
+     0.6782357254949064,
+     0.6590431932537303,
+     1.0,
+     504
+    ],
+    "kmerseek_06_pilot|hp_thomas_dill2_k19_lcFalse": [
+     0.12021432049236647,
+     0.057593125136544555,
+     1.0,
+     504
+    ],
+    "kmerseek_06_pilot|hp_thomas_dill2_k30_lcFalse": [
+     0.6816475629740192,
+     0.7831938995628395,
+     1.0,
+     504
+    ],
+    "kmerseek_06_pilot|protein20_k5_lcFalse": [
+     0.7246108647934336,
+     0.815485806197884,
+     1.0,
      504
     ],
     "mmseqs2_iterative|s7": [
@@ -16056,6 +16123,30 @@
      0.6267857142857143,
      271
     ],
+    "kmerseek_06_pilot|dayhoff6_k9_lcFalse": [
+     0.5937457808145936,
+     0.5464879461077868,
+     1.0,
+     271
+    ],
+    "kmerseek_06_pilot|hp_thomas_dill2_k19_lcFalse": [
+     0.1551539930233899,
+     0.11869068395924459,
+     1.0,
+     271
+    ],
+    "kmerseek_06_pilot|hp_thomas_dill2_k30_lcFalse": [
+     0.5461368792816728,
+     0.6972868619956635,
+     1.0,
+     271
+    ],
+    "kmerseek_06_pilot|protein20_k5_lcFalse": [
+     0.6127398297822333,
+     0.7049078780509108,
+     1.0,
+     271
+    ],
     "mmseqs2_iterative|s7": [
      0.09767891067937626,
      0.0022022161214286184,
@@ -16188,6 +16279,30 @@
      0.21966491011406278,
      0.0714143322719159,
      0.6463157894736842,
+     277
+    ],
+    "kmerseek_06_pilot|dayhoff6_k9_lcFalse": [
+     0.7156579949936094,
+     0.6187542138860435,
+     1.0,
+     277
+    ],
+    "kmerseek_06_pilot|hp_thomas_dill2_k19_lcFalse": [
+     0.12343894815601765,
+     0.04929397849950331,
+     1.0,
+     277
+    ],
+    "kmerseek_06_pilot|hp_thomas_dill2_k30_lcFalse": [
+     0.7264421774081173,
+     0.7654474730216747,
+     1.0,
+     277
+    ],
+    "kmerseek_06_pilot|protein20_k5_lcFalse": [
+     0.750878082690112,
+     0.8221857924822356,
+     1.0,
      277
     ],
     "mmseqs2_iterative|s7": [
@@ -16324,6 +16439,30 @@
      0.6530555555555555,
      420
     ],
+    "kmerseek_06_pilot|dayhoff6_k9_lcFalse": [
+     0.5642686978276801,
+     0.5378671310489254,
+     1.0,
+     420
+    ],
+    "kmerseek_06_pilot|hp_thomas_dill2_k19_lcFalse": [
+     0.12427951874920184,
+     0.06885895433808185,
+     1.0,
+     420
+    ],
+    "kmerseek_06_pilot|hp_thomas_dill2_k30_lcFalse": [
+     0.536956266073551,
+     0.7154005320557372,
+     1.0,
+     420
+    ],
+    "kmerseek_06_pilot|protein20_k5_lcFalse": [
+     0.6213209954076921,
+     0.7529581488478178,
+     1.0,
+     420
+    ],
     "mmseqs2_iterative|s7": [
      0.1682960107669356,
      0.01664051816414514,
@@ -16458,6 +16597,30 @@
      0.6424812030075189,
      963
     ],
+    "kmerseek_06_pilot|dayhoff6_k9_lcFalse": [
+     0.6986778923996972,
+     0.6222139762705443,
+     1.0,
+     963
+    ],
+    "kmerseek_06_pilot|hp_thomas_dill2_k19_lcFalse": [
+     0.1537770186941941,
+     0.0759724338005535,
+     1.0,
+     963
+    ],
+    "kmerseek_06_pilot|hp_thomas_dill2_k30_lcFalse": [
+     0.673734844747883,
+     0.7378043323217437,
+     1.0,
+     963
+    ],
+    "kmerseek_06_pilot|protein20_k5_lcFalse": [
+     0.7676681206613503,
+     0.8130387643677219,
+     1.0,
+     963
+    ],
     "mmseqs2_iterative|s7": [
      0.3323927839983978,
      0.04868215303699118,
@@ -16587,6 +16750,30 @@
      7
     ],
     "kmerseek|wwmj5_k15_lcFalse": [
+     0.0,
+     0.0,
+     0.0,
+     7
+    ],
+    "kmerseek_06_pilot|dayhoff6_k9_lcFalse": [
+     0.0,
+     0.0,
+     0.0,
+     7
+    ],
+    "kmerseek_06_pilot|hp_thomas_dill2_k19_lcFalse": [
+     0.0,
+     0.0,
+     0.0,
+     7
+    ],
+    "kmerseek_06_pilot|hp_thomas_dill2_k30_lcFalse": [
+     0.0,
+     0.0,
+     0.0,
+     7
+    ],
+    "kmerseek_06_pilot|protein20_k5_lcFalse": [
      0.0,
      0.0,
      0.0,
@@ -16726,6 +16913,30 @@
      0.0,
      20
     ],
+    "kmerseek_06_pilot|dayhoff6_k9_lcFalse": [
+     0.0,
+     0.0,
+     0.0,
+     20
+    ],
+    "kmerseek_06_pilot|hp_thomas_dill2_k19_lcFalse": [
+     0.001820589208871235,
+     0.00033588679812089856,
+     0.7436868686868687,
+     20
+    ],
+    "kmerseek_06_pilot|hp_thomas_dill2_k30_lcFalse": [
+     0.006006006006006006,
+     0.0033333333333333335,
+     0.7464788732394366,
+     20
+    ],
+    "kmerseek_06_pilot|protein20_k5_lcFalse": [
+     0.011235955056179777,
+     0.007142857142857143,
+     0.6309523809523809,
+     20
+    ],
     "mmseqs2_iterative|s7": [
      0.5730958062481143,
      0.32264969827049894,
@@ -16858,6 +17069,30 @@
      0.04034003091190108,
      0.018730158730158732,
      0.5882352941176471,
+     120
+    ],
+    "kmerseek_06_pilot|dayhoff6_k9_lcFalse": [
+     0.2538700862673023,
+     0.0785637175911809,
+     0.8147855133614628,
+     120
+    ],
+    "kmerseek_06_pilot|hp_thomas_dill2_k19_lcFalse": [
+     0.029518891870467127,
+     0.0038244885562685113,
+     0.8852459016393442,
+     120
+    ],
+    "kmerseek_06_pilot|hp_thomas_dill2_k30_lcFalse": [
+     0.08963654525613046,
+     0.045030023751346064,
+     0.8791208791208791,
+     120
+    ],
+    "kmerseek_06_pilot|protein20_k5_lcFalse": [
+     0.15631688794134038,
+     0.06827840542548042,
+     0.7904183154324477,
      120
     ],
     "mmseqs2_iterative|s7": [
@@ -16994,6 +17229,30 @@
      0.6428571428571429,
      2247
     ],
+    "kmerseek_06_pilot|dayhoff6_k9_lcFalse": [
+     0.8534948693067667,
+     0.7517584809320577,
+     1.0,
+     2247
+    ],
+    "kmerseek_06_pilot|hp_thomas_dill2_k19_lcFalse": [
+     0.1895146133146346,
+     0.11741815535483083,
+     1.0,
+     2247
+    ],
+    "kmerseek_06_pilot|hp_thomas_dill2_k30_lcFalse": [
+     0.8406213392088466,
+     0.8257054245087214,
+     1.0,
+     2247
+    ],
+    "kmerseek_06_pilot|protein20_k5_lcFalse": [
+     0.9144253239438832,
+     0.8755199518152013,
+     1.0,
+     2247
+    ],
     "mmseqs2_iterative|s7": [
      0.46998884226479015,
      0.0947409363516782,
@@ -17123,6 +17382,30 @@
      41
     ],
     "kmerseek|wwmj5_k15_lcFalse": [
+     0.0,
+     0.0,
+     0.0,
+     41
+    ],
+    "kmerseek_06_pilot|dayhoff6_k9_lcFalse": [
+     0.029411764705882353,
+     0.0065359477124183,
+     0.76,
+     41
+    ],
+    "kmerseek_06_pilot|hp_thomas_dill2_k19_lcFalse": [
+     0.0061157024793388436,
+     0.0005532404509386606,
+     0.7781818181818182,
+     41
+    ],
+    "kmerseek_06_pilot|hp_thomas_dill2_k30_lcFalse": [
+     0.033898305084745756,
+     0.004901960784313725,
+     0.92,
+     41
+    ],
+    "kmerseek_06_pilot|protein20_k5_lcFalse": [
      0.0,
      0.0,
      0.0,
@@ -27406,6 +27689,30 @@
      0.6055088702147525,
      2435
     ],
+    "kmerseek_06_pilot|dayhoff6_k9_lcFalse": [
+     0.584120719793124,
+     0.3827828330453198,
+     1.0,
+     2435
+    ],
+    "kmerseek_06_pilot|hp_thomas_dill2_k19_lcFalse": [
+     0.1316216988732911,
+     0.04397547232501395,
+     1.0,
+     2435
+    ],
+    "kmerseek_06_pilot|hp_thomas_dill2_k30_lcFalse": [
+     0.48805074113901403,
+     0.3335976013334752,
+     1.0,
+     2435
+    ],
+    "kmerseek_06_pilot|protein20_k5_lcFalse": [
+     0.5543941943968608,
+     0.4009897428594818,
+     1.0,
+     2435
+    ],
     "mmseqs2_iterative|s7": [
      0.4695640267709926,
      0.1024230021470193,
@@ -27538,6 +27845,30 @@
      0.06963958460598656,
      0.021817854552294087,
      0.6031746031746031,
+     504
+    ],
+    "kmerseek_06_pilot|dayhoff6_k9_lcFalse": [
+     0.48752568547226127,
+     0.34046598941605594,
+     0.9946236559139785,
+     504
+    ],
+    "kmerseek_06_pilot|hp_thomas_dill2_k19_lcFalse": [
+     0.07615701239085303,
+     0.018447862746636446,
+     0.9945078031212485,
+     504
+    ],
+    "kmerseek_06_pilot|hp_thomas_dill2_k30_lcFalse": [
+     0.43372997971091115,
+     0.3166256481816065,
+     1.0,
+     504
+    ],
+    "kmerseek_06_pilot|protein20_k5_lcFalse": [
+     0.45478535408238413,
+     0.3493364585709741,
+     0.9842480620155039,
      504
     ],
     "mmseqs2_iterative|s7": [
@@ -27674,6 +28005,30 @@
      0.7272727272727273,
      271
     ],
+    "kmerseek_06_pilot|dayhoff6_k9_lcFalse": [
+     0.4876989350878829,
+     0.4232666079114825,
+     1.0,
+     271
+    ],
+    "kmerseek_06_pilot|hp_thomas_dill2_k19_lcFalse": [
+     0.15110118757919924,
+     0.09500773802679631,
+     1.0,
+     271
+    ],
+    "kmerseek_06_pilot|hp_thomas_dill2_k30_lcFalse": [
+     0.38538643786805576,
+     0.40391145629485325,
+     1.0,
+     271
+    ],
+    "kmerseek_06_pilot|protein20_k5_lcFalse": [
+     0.5206545293224442,
+     0.5227448056913772,
+     1.0,
+     271
+    ],
     "mmseqs2_iterative|s7": [
      0.04318678144871463,
      0.0012753589833757453,
@@ -27806,6 +28161,30 @@
      0.018656716417910446,
      0.004263128176171654,
      0.6082474226804123,
+     277
+    ],
+    "kmerseek_06_pilot|dayhoff6_k9_lcFalse": [
+     0.4664924474665221,
+     0.2912755806208327,
+     0.8429003021148036,
+     277
+    ],
+    "kmerseek_06_pilot|hp_thomas_dill2_k19_lcFalse": [
+     0.06942949263264082,
+     0.01539115958541477,
+     0.8664259927797834,
+     277
+    ],
+    "kmerseek_06_pilot|hp_thomas_dill2_k30_lcFalse": [
+     0.4365068623495048,
+     0.30050115316291287,
+     0.9962962454903359,
+     277
+    ],
+    "kmerseek_06_pilot|protein20_k5_lcFalse": [
+     0.41263529555382006,
+     0.29440569151963664,
+     0.7932692307692307,
      277
     ],
     "mmseqs2_iterative|s7": [
@@ -27942,6 +28321,30 @@
      0.5918367346938775,
      420
     ],
+    "kmerseek_06_pilot|dayhoff6_k9_lcFalse": [
+     0.4244568910845426,
+     0.30681033748850833,
+     1.0,
+     420
+    ],
+    "kmerseek_06_pilot|hp_thomas_dill2_k19_lcFalse": [
+     0.09948244730248575,
+     0.03341343778576221,
+     0.9480431848852902,
+     420
+    ],
+    "kmerseek_06_pilot|hp_thomas_dill2_k30_lcFalse": [
+     0.33440938126890735,
+     0.3131641498505887,
+     1.0,
+     420
+    ],
+    "kmerseek_06_pilot|protein20_k5_lcFalse": [
+     0.4446705261819309,
+     0.38496295747141607,
+     1.0,
+     420
+    ],
     "mmseqs2_iterative|s7": [
      0.1271574532265549,
      0.014549252849815394,
@@ -28076,6 +28479,30 @@
      0.5770206826544855,
      963
     ],
+    "kmerseek_06_pilot|dayhoff6_k9_lcFalse": [
+     0.5064762173306124,
+     0.272274798861971,
+     1.0,
+     963
+    ],
+    "kmerseek_06_pilot|hp_thomas_dill2_k19_lcFalse": [
+     0.1133033671207075,
+     0.025890159912592324,
+     1.0,
+     963
+    ],
+    "kmerseek_06_pilot|hp_thomas_dill2_k30_lcFalse": [
+     0.40903139884596124,
+     0.2662744132321806,
+     1.0,
+     963
+    ],
+    "kmerseek_06_pilot|protein20_k5_lcFalse": [
+     0.5016862713142065,
+     0.34831138252817573,
+     1.0,
+     963
+    ],
     "mmseqs2_iterative|s7": [
      0.3235573929073962,
      0.048407862452670154,
@@ -28205,6 +28632,30 @@
      4
     ],
     "kmerseek|wwmj5_k15_lcFalse": [
+     0.0,
+     0.0,
+     0.0,
+     4
+    ],
+    "kmerseek_06_pilot|dayhoff6_k9_lcFalse": [
+     0.0,
+     0.0,
+     0.0,
+     4
+    ],
+    "kmerseek_06_pilot|hp_thomas_dill2_k19_lcFalse": [
+     0.0,
+     0.0,
+     0.0,
+     4
+    ],
+    "kmerseek_06_pilot|hp_thomas_dill2_k30_lcFalse": [
+     0.0,
+     0.0,
+     0.0,
+     4
+    ],
+    "kmerseek_06_pilot|protein20_k5_lcFalse": [
      0.0,
      0.0,
      0.0,
@@ -28344,6 +28795,30 @@
      0.0,
      93
     ],
+    "kmerseek_06_pilot|dayhoff6_k9_lcFalse": [
+     0.0,
+     0.0,
+     0.0,
+     93
+    ],
+    "kmerseek_06_pilot|hp_thomas_dill2_k19_lcFalse": [
+     0.0,
+     0.0,
+     0.0,
+     93
+    ],
+    "kmerseek_06_pilot|hp_thomas_dill2_k30_lcFalse": [
+     0.0,
+     0.0,
+     0.0,
+     93
+    ],
+    "kmerseek_06_pilot|protein20_k5_lcFalse": [
+     0.0,
+     0.0,
+     0.0,
+     93
+    ],
     "mmseqs2_iterative|s7": [
      0.4306856439214139,
      0.05919410119832969,
@@ -28476,6 +28951,30 @@
      0.0,
      0.0,
      0.0,
+     165
+    ],
+    "kmerseek_06_pilot|dayhoff6_k9_lcFalse": [
+     0.030301930614022348,
+     0.002487332931089381,
+     0.7040816326530612,
+     165
+    ],
+    "kmerseek_06_pilot|hp_thomas_dill2_k19_lcFalse": [
+     0.01242763975399771,
+     0.00019701132382425715,
+     0.6466296685494111,
+     165
+    ],
+    "kmerseek_06_pilot|hp_thomas_dill2_k30_lcFalse": [
+     0.012687924925787608,
+     0.0016822963409208903,
+     0.8137931034482759,
+     165
+    ],
+    "kmerseek_06_pilot|protein20_k5_lcFalse": [
+     0.03490759753593429,
+     0.011856661856661857,
+     0.7192982456140351,
      165
     ],
     "mmseqs2_iterative|s7": [
@@ -28612,6 +29111,30 @@
      0.0,
      563
     ],
+    "kmerseek_06_pilot|dayhoff6_k9_lcFalse": [
+     0.2832264242364736,
+     0.07579912156703666,
+     0.6941176470588235,
+     563
+    ],
+    "kmerseek_06_pilot|hp_thomas_dill2_k19_lcFalse": [
+     0.05436757702649306,
+     0.006310295067380434,
+     0.7280976736512127,
+     563
+    ],
+    "kmerseek_06_pilot|hp_thomas_dill2_k30_lcFalse": [
+     0.1463161703234661,
+     0.052344014443306504,
+     0.7883916618856377,
+     563
+    ],
+    "kmerseek_06_pilot|protein20_k5_lcFalse": [
+     0.1195147444218375,
+     0.03327545854629925,
+     0.651740595171252,
+     563
+    ],
     "mmseqs2_iterative|s7": [
      0.37110756124072647,
      0.06207367663762748,
@@ -28746,6 +29269,30 @@
      0.6055088702147525,
      1289
     ],
+    "kmerseek_06_pilot|dayhoff6_k9_lcFalse": [
+     0.7714551417062663,
+     0.5923824057793726,
+     1.0,
+     1289
+    ],
+    "kmerseek_06_pilot|hp_thomas_dill2_k19_lcFalse": [
+     0.18721534571636406,
+     0.08764234131678418,
+     1.0,
+     1289
+    ],
+    "kmerseek_06_pilot|hp_thomas_dill2_k30_lcFalse": [
+     0.6833093231347113,
+     0.5490945227866832,
+     1.0,
+     1289
+    ],
+    "kmerseek_06_pilot|protein20_k5_lcFalse": [
+     0.7809993882243157,
+     0.6444099589558259,
+     1.0,
+     1289
+    ],
     "mmseqs2_iterative|s7": [
      0.4393375183809835,
      0.07884333867465765,
@@ -28878,6 +29425,30 @@
      0.0,
      0.0,
      0.0,
+     321
+    ],
+    "kmerseek_06_pilot|dayhoff6_k9_lcFalse": [
+     0.0086617583369424,
+     0.0004311313335580272,
+     0.9585545120457329,
+     321
+    ],
+    "kmerseek_06_pilot|hp_thomas_dill2_k19_lcFalse": [
+     8.863283846665189e-05,
+     5.076348278102664e-06,
+     0.8870967741935484,
+     321
+    ],
+    "kmerseek_06_pilot|hp_thomas_dill2_k30_lcFalse": [
+     0.004483918254721049,
+     0.0006443643162393162,
+     0.8097455701953657,
+     321
+    ],
+    "kmerseek_06_pilot|protein20_k5_lcFalse": [
+     0.004705882352941176,
+     0.0007309941520467836,
+     0.9354838709677419,
      321
     ],
     "mmseqs2_iterative|s7": [
@@ -45042,6 +45613,30 @@
      0.6428571428571429,
      2435
     ],
+    "kmerseek_06_pilot|dayhoff6_k9_lcFalse": [
+     0.7320664628045926,
+     0.6083868620351363,
+     1.0,
+     2435
+    ],
+    "kmerseek_06_pilot|hp_thomas_dill2_k19_lcFalse": [
+     0.16828319458040505,
+     0.10033256753679064,
+     1.0,
+     2435
+    ],
+    "kmerseek_06_pilot|hp_thomas_dill2_k30_lcFalse": [
+     0.7611547299818137,
+     0.7363344150691384,
+     1.0,
+     2435
+    ],
+    "kmerseek_06_pilot|protein20_k5_lcFalse": [
+     0.8051467584252598,
+     0.772085716575836,
+     1.0,
+     2435
+    ],
     "mmseqs2_iterative|s7": [
      0.3165282069932801,
      0.023369895421071003,
@@ -45174,6 +45769,30 @@
      0.33554391899437963,
      0.141070449615563,
      0.6475195822454308,
+     504
+    ],
+    "kmerseek_06_pilot|dayhoff6_k9_lcFalse": [
+     0.6025157578427465,
+     0.5229454018620632,
+     1.0,
+     504
+    ],
+    "kmerseek_06_pilot|hp_thomas_dill2_k19_lcFalse": [
+     0.11408070487850969,
+     0.053975999548359195,
+     1.0,
+     504
+    ],
+    "kmerseek_06_pilot|hp_thomas_dill2_k30_lcFalse": [
+     0.6544173170462371,
+     0.7212887996232832,
+     1.0,
+     504
+    ],
+    "kmerseek_06_pilot|protein20_k5_lcFalse": [
+     0.6800649127873485,
+     0.7678256315746689,
+     1.0,
      504
     ],
     "mmseqs2_iterative|s7": [
@@ -45310,6 +45929,30 @@
      0.6285714285714286,
      271
     ],
+    "kmerseek_06_pilot|dayhoff6_k9_lcFalse": [
+     0.47517354782563803,
+     0.36991259021288375,
+     1.0,
+     271
+    ],
+    "kmerseek_06_pilot|hp_thomas_dill2_k19_lcFalse": [
+     0.13004273728969062,
+     0.09921709390452954,
+     1.0,
+     271
+    ],
+    "kmerseek_06_pilot|hp_thomas_dill2_k30_lcFalse": [
+     0.5106831465481262,
+     0.6420858324999332,
+     1.0,
+     271
+    ],
+    "kmerseek_06_pilot|protein20_k5_lcFalse": [
+     0.5120787470019048,
+     0.5069671596081284,
+     1.0,
+     271
+    ],
     "mmseqs2_iterative|s7": [
      0.08275504149445363,
      0.0006278978504212487,
@@ -45442,6 +46085,30 @@
      0.2177704652169744,
      0.0710752223899229,
      0.6463157894736842,
+     277
+    ],
+    "kmerseek_06_pilot|dayhoff6_k9_lcFalse": [
+     0.6413712832634011,
+     0.4865183263372723,
+     1.0,
+     277
+    ],
+    "kmerseek_06_pilot|hp_thomas_dill2_k19_lcFalse": [
+     0.11663108309486017,
+     0.046459534367259754,
+     1.0,
+     277
+    ],
+    "kmerseek_06_pilot|hp_thomas_dill2_k30_lcFalse": [
+     0.6508650381827877,
+     0.7209799803920135,
+     1.0,
+     277
+    ],
+    "kmerseek_06_pilot|protein20_k5_lcFalse": [
+     0.6918312373045641,
+     0.7593590055373698,
+     1.0,
      277
     ],
     "mmseqs2_iterative|s7": [
@@ -45578,6 +46245,30 @@
      0.6527777777777778,
      420
     ],
+    "kmerseek_06_pilot|dayhoff6_k9_lcFalse": [
+     0.4853128107949189,
+     0.42784076620528316,
+     1.0,
+     420
+    ],
+    "kmerseek_06_pilot|hp_thomas_dill2_k19_lcFalse": [
+     0.111628122463959,
+     0.06279014260319768,
+     1.0,
+     420
+    ],
+    "kmerseek_06_pilot|hp_thomas_dill2_k30_lcFalse": [
+     0.5153098782889185,
+     0.6856562165284485,
+     1.0,
+     420
+    ],
+    "kmerseek_06_pilot|protein20_k5_lcFalse": [
+     0.5697703578917678,
+     0.6982910199723662,
+     1.0,
+     420
+    ],
     "mmseqs2_iterative|s7": [
      0.1198615575636411,
      0.0026928027344001832,
@@ -45712,6 +46403,30 @@
      0.6424812030075189,
      963
     ],
+    "kmerseek_06_pilot|dayhoff6_k9_lcFalse": [
+     0.6124721736539666,
+     0.4764376046088804,
+     1.0,
+     963
+    ],
+    "kmerseek_06_pilot|hp_thomas_dill2_k19_lcFalse": [
+     0.14385129392428955,
+     0.06976182745659061,
+     1.0,
+     963
+    ],
+    "kmerseek_06_pilot|hp_thomas_dill2_k30_lcFalse": [
+     0.6499225223220485,
+     0.67598006448235,
+     1.0,
+     963
+    ],
+    "kmerseek_06_pilot|protein20_k5_lcFalse": [
+     0.694914210615693,
+     0.7295576031317165,
+     1.0,
+     963
+    ],
     "mmseqs2_iterative|s7": [
      0.2283168468869403,
      0.00981857915488217,
@@ -45841,6 +46556,30 @@
      7
     ],
     "kmerseek|wwmj5_k15_lcFalse": [
+     0.0,
+     0.0,
+     0.0,
+     7
+    ],
+    "kmerseek_06_pilot|dayhoff6_k9_lcFalse": [
+     0.0,
+     0.0,
+     0.0,
+     7
+    ],
+    "kmerseek_06_pilot|hp_thomas_dill2_k19_lcFalse": [
+     0.0,
+     0.0,
+     0.0,
+     7
+    ],
+    "kmerseek_06_pilot|hp_thomas_dill2_k30_lcFalse": [
+     0.0,
+     0.0,
+     0.0,
+     7
+    ],
+    "kmerseek_06_pilot|protein20_k5_lcFalse": [
      0.0,
      0.0,
      0.0,
@@ -45980,6 +46719,30 @@
      0.0,
      20
     ],
+    "kmerseek_06_pilot|dayhoff6_k9_lcFalse": [
+     0.0,
+     0.0,
+     0.0,
+     20
+    ],
+    "kmerseek_06_pilot|hp_thomas_dill2_k19_lcFalse": [
+     0.001444147918774602,
+     0.0002984084880636605,
+     0.7436868686868687,
+     20
+    ],
+    "kmerseek_06_pilot|hp_thomas_dill2_k30_lcFalse": [
+     0.006172839506172839,
+     0.003125,
+     0.5555555555555556,
+     20
+    ],
+    "kmerseek_06_pilot|protein20_k5_lcFalse": [
+     0.005780346820809248,
+     0.0035714285714285713,
+     0.6309523809523809,
+     20
+    ],
     "mmseqs2_iterative|s7": [
      0.36853160206224933,
      0.1014011719415466,
@@ -46112,6 +46875,30 @@
      0.04034003091190108,
      0.018730158730158732,
      0.5882352941176471,
+     120
+    ],
+    "kmerseek_06_pilot|dayhoff6_k9_lcFalse": [
+     0.2345918376720399,
+     0.03662768908395904,
+     0.8147855133614628,
+     120
+    ],
+    "kmerseek_06_pilot|hp_thomas_dill2_k19_lcFalse": [
+     0.025397925459978543,
+     0.003216114145825968,
+     0.8852459016393442,
+     120
+    ],
+    "kmerseek_06_pilot|hp_thomas_dill2_k30_lcFalse": [
+     0.0759100752935654,
+     0.0307817690332174,
+     0.8791208791208791,
+     120
+    ],
+    "kmerseek_06_pilot|protein20_k5_lcFalse": [
+     0.1461272627659944,
+     0.030570213670658326,
+     0.7904183154324477,
      120
     ],
     "mmseqs2_iterative|s7": [
@@ -46248,6 +47035,30 @@
      0.6428571428571429,
      2247
     ],
+    "kmerseek_06_pilot|dayhoff6_k9_lcFalse": [
+     0.7567519355993599,
+     0.6432086236538463,
+     1.0,
+     2247
+    ],
+    "kmerseek_06_pilot|hp_thomas_dill2_k19_lcFalse": [
+     0.17706322331514363,
+     0.10885719421030884,
+     1.0,
+     2247
+    ],
+    "kmerseek_06_pilot|hp_thomas_dill2_k30_lcFalse": [
+     0.7919686300371341,
+     0.7866928316996618,
+     1.0,
+     2247
+    ],
+    "kmerseek_06_pilot|protein20_k5_lcFalse": [
+     0.8323764022631506,
+     0.8194009547527503,
+     1.0,
+     2247
+    ],
     "mmseqs2_iterative|s7": [
      0.311912822513462,
      0.02322343863735416,
@@ -46377,6 +47188,30 @@
      41
     ],
     "kmerseek|wwmj5_k15_lcFalse": [
+     0.0,
+     0.0,
+     0.0,
+     41
+    ],
+    "kmerseek_06_pilot|dayhoff6_k9_lcFalse": [
+     0.011363636363636366,
+     0.0013679890560875513,
+     0.76,
+     41
+    ],
+    "kmerseek_06_pilot|hp_thomas_dill2_k19_lcFalse": [
+     0.004424416222859483,
+     0.0004634035788949873,
+     0.7781818181818182,
+     41
+    ],
+    "kmerseek_06_pilot|hp_thomas_dill2_k30_lcFalse": [
+     0.023529411764705885,
+     0.0034602076124567475,
+     0.92,
+     41
+    ],
+    "kmerseek_06_pilot|protein20_k5_lcFalse": [
      0.0,
      0.0,
      0.0,
@@ -56660,6 +57495,30 @@
      0.6055088702147525,
      2435
     ],
+    "kmerseek_06_pilot|dayhoff6_k9_lcFalse": [
+     0.5392324905124579,
+     0.317441285004842,
+     1.0,
+     2435
+    ],
+    "kmerseek_06_pilot|hp_thomas_dill2_k19_lcFalse": [
+     0.11547223745395176,
+     0.040901654102157944,
+     1.0,
+     2435
+    ],
+    "kmerseek_06_pilot|hp_thomas_dill2_k30_lcFalse": [
+     0.46598362508120217,
+     0.3020953506596473,
+     1.0,
+     2435
+    ],
+    "kmerseek_06_pilot|protein20_k5_lcFalse": [
+     0.5204201233892676,
+     0.3435403421654444,
+     1.0,
+     2435
+    ],
     "mmseqs2_iterative|s7": [
      0.3242333985424603,
      0.02570792611219195,
@@ -56792,6 +57651,30 @@
      0.06955986694098872,
      0.019352016030521495,
      0.6031746031746031,
+     504
+    ],
+    "kmerseek_06_pilot|dayhoff6_k9_lcFalse": [
+     0.4442786496405419,
+     0.2575274053890571,
+     0.994370651486401,
+     504
+    ],
+    "kmerseek_06_pilot|hp_thomas_dill2_k19_lcFalse": [
+     0.07004656462159332,
+     0.017453769111778816,
+     0.9941176470588236,
+     504
+    ],
+    "kmerseek_06_pilot|hp_thomas_dill2_k30_lcFalse": [
+     0.4131816914905576,
+     0.28162734365290737,
+     1.0,
+     504
+    ],
+    "kmerseek_06_pilot|protein20_k5_lcFalse": [
+     0.42423787943921293,
+     0.29320846730126554,
+     0.9842480620155039,
      504
     ],
     "mmseqs2_iterative|s7": [
@@ -56928,6 +57811,30 @@
      0.7272727272727273,
      271
     ],
+    "kmerseek_06_pilot|dayhoff6_k9_lcFalse": [
+     0.44424047374917874,
+     0.31579732844213065,
+     1.0,
+     271
+    ],
+    "kmerseek_06_pilot|hp_thomas_dill2_k19_lcFalse": [
+     0.1333254127744875,
+     0.08328871243593439,
+     1.0,
+     271
+    ],
+    "kmerseek_06_pilot|hp_thomas_dill2_k30_lcFalse": [
+     0.37740507859864064,
+     0.36784387225673326,
+     1.0,
+     271
+    ],
+    "kmerseek_06_pilot|protein20_k5_lcFalse": [
+     0.4788612354844116,
+     0.4123757489205322,
+     1.0,
+     271
+    ],
     "mmseqs2_iterative|s7": [
      0.027591549087534743,
      0.00037569925444553307,
@@ -57060,6 +57967,30 @@
      0.018656716417910446,
      0.004263128176171654,
      0.6082474226804123,
+     277
+    ],
+    "kmerseek_06_pilot|dayhoff6_k9_lcFalse": [
+     0.4136916067851167,
+     0.2248164390066245,
+     0.8398993489183644,
+     277
+    ],
+    "kmerseek_06_pilot|hp_thomas_dill2_k19_lcFalse": [
+     0.06386048828578078,
+     0.014726968119716997,
+     0.8608269374086585,
+     277
+    ],
+    "kmerseek_06_pilot|hp_thomas_dill2_k30_lcFalse": [
+     0.3966938625882677,
+     0.271563283314093,
+     0.9962962454903359,
+     277
+    ],
+    "kmerseek_06_pilot|protein20_k5_lcFalse": [
+     0.3897929181258471,
+     0.2515163827183653,
+     0.7932692307692307,
      277
     ],
     "mmseqs2_iterative|s7": [
@@ -57196,6 +58127,30 @@
      0.5918367346938775,
      420
     ],
+    "kmerseek_06_pilot|dayhoff6_k9_lcFalse": [
+     0.3783953921047164,
+     0.24047089458709991,
+     1.0,
+     420
+    ],
+    "kmerseek_06_pilot|hp_thomas_dill2_k19_lcFalse": [
+     0.08241382138271813,
+     0.03089796493806503,
+     0.9441268191268191,
+     420
+    ],
+    "kmerseek_06_pilot|hp_thomas_dill2_k30_lcFalse": [
+     0.30307181150473506,
+     0.258582472450987,
+     1.0,
+     420
+    ],
+    "kmerseek_06_pilot|protein20_k5_lcFalse": [
+     0.40118752674912556,
+     0.30281379415986287,
+     1.0,
+     420
+    ],
     "mmseqs2_iterative|s7": [
      0.08485680470619356,
      0.003516264097004997,
@@ -57330,6 +58285,30 @@
      0.5770206826544855,
      963
     ],
+    "kmerseek_06_pilot|dayhoff6_k9_lcFalse": [
+     0.47005492131161636,
+     0.21004586424904959,
+     1.0,
+     963
+    ],
+    "kmerseek_06_pilot|hp_thomas_dill2_k19_lcFalse": [
+     0.1035837162102431,
+     0.023671108903507276,
+     1.0,
+     963
+    ],
+    "kmerseek_06_pilot|hp_thomas_dill2_k30_lcFalse": [
+     0.392610818492087,
+     0.23127445748563497,
+     1.0,
+     963
+    ],
+    "kmerseek_06_pilot|protein20_k5_lcFalse": [
+     0.46419805355895216,
+     0.28057797580233435,
+     1.0,
+     963
+    ],
     "mmseqs2_iterative|s7": [
      0.24460705858036946,
      0.011148553679175398,
@@ -57459,6 +58438,30 @@
      4
     ],
     "kmerseek|wwmj5_k15_lcFalse": [
+     0.0,
+     0.0,
+     0.0,
+     4
+    ],
+    "kmerseek_06_pilot|dayhoff6_k9_lcFalse": [
+     0.0,
+     0.0,
+     0.0,
+     4
+    ],
+    "kmerseek_06_pilot|hp_thomas_dill2_k19_lcFalse": [
+     0.0,
+     0.0,
+     0.0,
+     4
+    ],
+    "kmerseek_06_pilot|hp_thomas_dill2_k30_lcFalse": [
+     0.0,
+     0.0,
+     0.0,
+     4
+    ],
+    "kmerseek_06_pilot|protein20_k5_lcFalse": [
      0.0,
      0.0,
      0.0,
@@ -57598,6 +58601,30 @@
      0.0,
      93
     ],
+    "kmerseek_06_pilot|dayhoff6_k9_lcFalse": [
+     0.0,
+     0.0,
+     0.0,
+     93
+    ],
+    "kmerseek_06_pilot|hp_thomas_dill2_k19_lcFalse": [
+     0.0,
+     0.0,
+     0.0,
+     93
+    ],
+    "kmerseek_06_pilot|hp_thomas_dill2_k30_lcFalse": [
+     0.0,
+     0.0,
+     0.0,
+     93
+    ],
+    "kmerseek_06_pilot|protein20_k5_lcFalse": [
+     0.0,
+     0.0,
+     0.0,
+     93
+    ],
     "mmseqs2_iterative|s7": [
      0.3369499538756736,
      0.014344279449379013,
@@ -57730,6 +58757,30 @@
      0.0,
      0.0,
      0.0,
+     165
+    ],
+    "kmerseek_06_pilot|dayhoff6_k9_lcFalse": [
+     0.03537677705645492,
+     0.002100541226812496,
+     0.8099355531686359,
+     165
+    ],
+    "kmerseek_06_pilot|hp_thomas_dill2_k19_lcFalse": [
+     0.011352161244023535,
+     0.00018551096633699703,
+     0.6466296685494111,
+     165
+    ],
+    "kmerseek_06_pilot|hp_thomas_dill2_k30_lcFalse": [
+     0.011051883550784078,
+     0.0014589768794208682,
+     0.8137931034482759,
+     165
+    ],
+    "kmerseek_06_pilot|protein20_k5_lcFalse": [
+     0.03416856492027335,
+     0.004240704256184133,
+     0.7192982456140351,
      165
     ],
     "mmseqs2_iterative|s7": [
@@ -57866,6 +58917,30 @@
      0.0,
      563
     ],
+    "kmerseek_06_pilot|dayhoff6_k9_lcFalse": [
+     0.2718514535020179,
+     0.053824332052250456,
+     0.6939056703762586,
+     563
+    ],
+    "kmerseek_06_pilot|hp_thomas_dill2_k19_lcFalse": [
+     0.04743991929016739,
+     0.005701344109409404,
+     0.7280976736512127,
+     563
+    ],
+    "kmerseek_06_pilot|hp_thomas_dill2_k30_lcFalse": [
+     0.14464550084788563,
+     0.04595706997712361,
+     0.7831325301204819,
+     563
+    ],
+    "kmerseek_06_pilot|protein20_k5_lcFalse": [
+     0.11521254554244302,
+     0.019473012887452276,
+     0.6538461538461539,
+     563
+    ],
     "mmseqs2_iterative|s7": [
      0.24120739507683336,
      0.018321280163325165,
@@ -58000,6 +59075,30 @@
      0.6055088702147525,
      1289
     ],
+    "kmerseek_06_pilot|dayhoff6_k9_lcFalse": [
+     0.6919717843197002,
+     0.49088709064547126,
+     1.0,
+     1289
+    ],
+    "kmerseek_06_pilot|hp_thomas_dill2_k19_lcFalse": [
+     0.16995398130625886,
+     0.0809549239247748,
+     1.0,
+     1289
+    ],
+    "kmerseek_06_pilot|hp_thomas_dill2_k30_lcFalse": [
+     0.6436324660404502,
+     0.4976865889619129,
+     1.0,
+     1289
+    ],
+    "kmerseek_06_pilot|protein20_k5_lcFalse": [
+     0.7145749465844093,
+     0.5537630072301385,
+     1.0,
+     1289
+    ],
     "mmseqs2_iterative|s7": [
      0.3001094183093713,
      0.022987558710788076,
@@ -58132,6 +59231,30 @@
      0.0,
      0.0,
      0.0,
+     321
+    ],
+    "kmerseek_06_pilot|dayhoff6_k9_lcFalse": [
+     0.008555317907835893,
+     0.0002904683507399976,
+     0.9585545120457329,
+     321
+    ],
+    "kmerseek_06_pilot|hp_thomas_dill2_k19_lcFalse": [
+     8.474576271186441e-05,
+     4.490426410891978e-06,
+     0.8870967741935484,
+     321
+    ],
+    "kmerseek_06_pilot|hp_thomas_dill2_k30_lcFalse": [
+     0.00444609114486847,
+     0.00042230696992601755,
+     0.8097455701953657,
+     321
+    ],
+    "kmerseek_06_pilot|protein20_k5_lcFalse": [
+     0.004024144869215292,
+     0.0003561253561253561,
+     0.9354838709677419,
      321
     ],
     "mmseqs2_iterative|s7": [
@@ -182575,6 +183698,110 @@
     "db_cpu_h_per_db": 0.024240740740740743,
     "db_n": 6
    },
+   "kmerseek_06_pilot|dayhoff6_k9_lcFalse|mouse": {
+    "cpu_h_per_1000": 0.4581384992206635,
+    "cpu_h_reported_per_1000": null,
+    "peak_rss_gb": 16.4,
+    "gpu": "none",
+    "gpu_h_per_1000": 0.0,
+    "hardware": "Stanford Sherlock, SLURM partition hns",
+    "n_relatives": 2,
+    "cores": 4,
+    "wall_h_per_1000": 0.11453462480516588,
+    "db_cpu_h_per_db": 0.3827777777777778,
+    "db_n": 2
+   },
+   "kmerseek_06_pilot|dayhoff6_k9_lcFalse|zebrafish": {
+    "cpu_h_per_1000": 0.4581384992206635,
+    "cpu_h_reported_per_1000": null,
+    "peak_rss_gb": 16.4,
+    "gpu": "none",
+    "gpu_h_per_1000": 0.0,
+    "hardware": "Stanford Sherlock, SLURM partition hns",
+    "n_relatives": 2,
+    "cores": 4,
+    "wall_h_per_1000": 0.11453462480516588,
+    "db_cpu_h_per_db": 0.3827777777777778,
+    "db_n": 2
+   },
+   "kmerseek_06_pilot|hp_thomas_dill2_k19_lcFalse|mouse": {
+    "cpu_h_per_1000": 0.6112224448897795,
+    "cpu_h_reported_per_1000": null,
+    "peak_rss_gb": 19.1,
+    "gpu": "none",
+    "gpu_h_per_1000": 0.0,
+    "hardware": "Stanford Sherlock, SLURM partition hns",
+    "n_relatives": 2,
+    "cores": 4,
+    "wall_h_per_1000": 0.15280561122244488,
+    "db_cpu_h_per_db": 0.5161111111111111,
+    "db_n": 2
+   },
+   "kmerseek_06_pilot|hp_thomas_dill2_k19_lcFalse|zebrafish": {
+    "cpu_h_per_1000": 0.6112224448897795,
+    "cpu_h_reported_per_1000": null,
+    "peak_rss_gb": 19.1,
+    "gpu": "none",
+    "gpu_h_per_1000": 0.0,
+    "hardware": "Stanford Sherlock, SLURM partition hns",
+    "n_relatives": 2,
+    "cores": 4,
+    "wall_h_per_1000": 0.15280561122244488,
+    "db_cpu_h_per_db": 0.5161111111111111,
+    "db_n": 2
+   },
+   "kmerseek_06_pilot|hp_thomas_dill2_k30_lcFalse|mouse": {
+    "cpu_h_per_1000": 0.02800044533511467,
+    "cpu_h_reported_per_1000": null,
+    "peak_rss_gb": 2.1,
+    "gpu": "none",
+    "gpu_h_per_1000": 0.0,
+    "hardware": "Stanford Sherlock, SLURM partition hns",
+    "n_relatives": 2,
+    "cores": 4,
+    "wall_h_per_1000": 0.007000111333778668,
+    "db_cpu_h_per_db": 0.024388888888888887,
+    "db_n": 2
+   },
+   "kmerseek_06_pilot|hp_thomas_dill2_k30_lcFalse|zebrafish": {
+    "cpu_h_per_1000": 0.02800044533511467,
+    "cpu_h_reported_per_1000": null,
+    "peak_rss_gb": 2.1,
+    "gpu": "none",
+    "gpu_h_per_1000": 0.0,
+    "hardware": "Stanford Sherlock, SLURM partition hns",
+    "n_relatives": 2,
+    "cores": 4,
+    "wall_h_per_1000": 0.007000111333778668,
+    "db_cpu_h_per_db": 0.024388888888888887,
+    "db_n": 2
+   },
+   "kmerseek_06_pilot|protein20_k5_lcFalse|mouse": {
+    "cpu_h_per_1000": 0.1642173235359608,
+    "cpu_h_reported_per_1000": null,
+    "peak_rss_gb": 5.5,
+    "gpu": "none",
+    "gpu_h_per_1000": 0.0,
+    "hardware": "Stanford Sherlock, SLURM partition hns",
+    "n_relatives": 2,
+    "cores": 4,
+    "wall_h_per_1000": 0.0410543308839902,
+    "db_cpu_h_per_db": 0.3838888888888889,
+    "db_n": 2
+   },
+   "kmerseek_06_pilot|protein20_k5_lcFalse|zebrafish": {
+    "cpu_h_per_1000": 0.1642173235359608,
+    "cpu_h_reported_per_1000": null,
+    "peak_rss_gb": 5.5,
+    "gpu": "none",
+    "gpu_h_per_1000": 0.0,
+    "hardware": "Stanford Sherlock, SLURM partition hns",
+    "n_relatives": 2,
+    "cores": 4,
+    "wall_h_per_1000": 0.0410543308839902,
+    "db_cpu_h_per_db": 0.3838888888888889,
+    "db_n": 2
+   },
    "mmseqs2_iterative|s7|arabidopsis": {
     "cpu_h_per_1000": 0.07867587025903659,
     "cpu_h_reported_per_1000": null,
@@ -183339,9 +184566,41 @@
     "shape": "circle"
    },
    {
+    "tool": "kmerseek_06_pilot",
+    "setting": "hp_thomas_dill2_k19_lcFalse",
+    "order": 22,
+    "label": "hp_thomas_dill2, k = 19",
+    "words": "alphabet hp_thomas_dill2 (2 letters, hydrophobic ACFILMVWY and polar DEGHKNPQRST (Thomas and Dill 1996)), k = 19, low-complexity k-mers kept",
+    "shape": "diamond"
+   },
+   {
+    "tool": "kmerseek_06_pilot",
+    "setting": "hp_thomas_dill2_k30_lcFalse",
+    "order": 23,
+    "label": "hp_thomas_dill2, k = 30",
+    "words": "alphabet hp_thomas_dill2 (2 letters, hydrophobic ACFILMVWY and polar DEGHKNPQRST (Thomas and Dill 1996)), k = 30, low-complexity k-mers kept",
+    "shape": "diamond"
+   },
+   {
+    "tool": "kmerseek_06_pilot",
+    "setting": "protein20_k5_lcFalse",
+    "order": 24,
+    "label": "protein20, k = 5",
+    "words": "alphabet protein20 (the 20 amino acids, not reduced), k = 5, low-complexity k-mers kept",
+    "shape": "circle"
+   },
+   {
+    "tool": "kmerseek_06_pilot",
+    "setting": "dayhoff6_k9_lcFalse",
+    "order": 25,
+    "label": "dayhoff6, k = 9",
+    "words": "alphabet dayhoff6 (see the kmerseek README), k = 9, low-complexity k-mers kept",
+    "shape": "circle"
+   },
+   {
     "tool": "hmmscan",
     "setting": "direct",
-    "order": 22,
+    "order": 26,
     "label": "Pfam models",
     "words": "scans Pfam's models; no relative searched",
     "shape": "circle"
