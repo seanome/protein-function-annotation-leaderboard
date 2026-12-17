@@ -3,7 +3,7 @@
 Every entry was read from the run itself on 2026-10-15: the command line from the task's
 .command.sh on Sherlock (the zebrafish search), the container from the Nextflow trace, and
 the container's version tag from quay.io's API by the digest the trace names. Numbers
-(scores, cost, strong and weak strata) are NOT here; build_site.py reads those from the
+(scores, cost, strong and weak subsets) are NOT here; build_site.py reads those from the
 tables so a card cannot disagree with the leaderboard.
 """
 
@@ -31,7 +31,7 @@ TOOLS = {
             "can then match where their residues differ but their pattern of residue types "
             "is the same."
         ),
-        "needs": {"sequence only": True, "AlphaFold model": False, "GPU": False},
+        "needs": {"sequence only": True, "3D structure prediction": False, "GPU": False},
         "reference": (
             f"An index of the relative's proteome ({QFO}), built once per alphabet and "
             "k-mer length."
@@ -44,7 +44,7 @@ TOOLS = {
         ),
         "failure_modes": [
             "A feature shorter than k residues contains no complete k-mer, so it cannot be "
-            "found. The strata above show how Fmax changes with region "
+            "found. Figure 2 above shows how Fmax changes with region "
             "length.",
             "The task script records a kmerseek search that exits with an error as a search "
             "with no hits, so a crash would look like a miss. How often that happened in "
@@ -67,6 +67,7 @@ TOOLS = {
         "--alphabet and --ksize only.",
         "licence": 'MIT',
         "commercial": 'Yes.',
+        "licence_tag": 'permissive licence',
         "licence_url": 'https://github.com/seanome/kmerseek',
         "requirement_question": None,
     },
@@ -79,7 +80,7 @@ TOOLS = {
             "scored with a substitution matrix the way BLAST does but with HMMER's model "
             "of insertions and deletions."
         ),
-        "needs": {"sequence only": True, "AlphaFold model": False, "GPU": False},
+        "needs": {"sequence only": True, "3D structure prediction": False, "GPU": False},
         "reference": f"The relative's proteome ({QFO}), as a FASTA file.",
         "score": "Domain bit score: higher ranks first. The E-value cutoff was 10.",
         "failure_modes": ["Failure modes specific to phmmer: not measured in this run."],
@@ -97,6 +98,7 @@ TOOLS = {
         "command_note": "Query: 998 human proteins. Target: the zebrafish proteome.",
         "licence": 'BSD 3-clause (HMMER)',
         "commercial": 'Yes.',
+        "licence_tag": 'permissive licence',
         "licence_url": 'https://github.com/EddyRivasLab/hmmer/blob/master/LICENSE',
         "requirement_question": None,
     },
@@ -108,7 +110,7 @@ TOOLS = {
             "A profile of a protein family: it searches with one protein, builds a profile "
             "from the hits, and searches again with that profile, three rounds in all."
         ),
-        "needs": {"sequence only": True, "AlphaFold model": False, "GPU": False},
+        "needs": {"sequence only": True, "3D structure prediction": False, "GPU": False},
         "reference": f"The relative's proteome ({QFO}), as a FASTA file.",
         "score": "Domain bit score: higher ranks first. The E-value cutoff was 10.",
         "failure_modes": [
@@ -130,6 +132,7 @@ TOOLS = {
         "command_note": "Query: 998 human proteins. Target: the zebrafish proteome.",
         "licence": 'BSD 3-clause (HMMER)',
         "commercial": 'Yes.',
+        "licence_tag": 'permissive licence',
         "licence_url": 'https://github.com/EddyRivasLab/hmmer/blob/master/LICENSE',
         "requirement_question": None,
     },
@@ -142,7 +145,7 @@ TOOLS = {
             "words with the query, then aligns only those, which makes it much faster than "
             "aligning every pair."
         ),
-        "needs": {"sequence only": True, "AlphaFold model": False, "GPU": False},
+        "needs": {"sequence only": True, "3D structure prediction": False, "GPU": False},
         "reference": f"The relative's proteome ({QFO}), as an MMseqs2 database.",
         "score": "Bit score: higher ranks first. The E-value cutoff was 10.",
         "failure_modes": [
@@ -161,6 +164,7 @@ TOOLS = {
         "command_note": "Followed by mmseqs convertalis to write the table of hits.",
         "licence": 'MIT',
         "commercial": 'Yes.',
+        "licence_tag": 'permissive licence',
         "licence_url": 'https://github.com/soedinglab/MMseqs2',
         "requirement_question": None,
     },
@@ -172,7 +176,7 @@ TOOLS = {
             "A profile of a protein family, built by MMseqs2 from its own hits over three "
             "rounds of search, as jackhmmer does."
         ),
-        "needs": {"sequence only": True, "AlphaFold model": False, "GPU": False},
+        "needs": {"sequence only": True, "3D structure prediction": False, "GPU": False},
         "reference": f"The relative's proteome ({QFO}), as an MMseqs2 database.",
         "score": "Bit score: higher ranks first. The E-value cutoff was 10.",
         "failure_modes": [
@@ -194,6 +198,7 @@ TOOLS = {
         "command_note": "Followed by mmseqs convertalis to write the table of hits.",
         "licence": 'MIT',
         "commercial": 'Yes.',
+        "licence_tag": 'permissive licence',
         "licence_url": 'https://github.com/soedinglab/MMseqs2',
         "requirement_question": None,
     },
@@ -205,7 +210,7 @@ TOOLS = {
             "Two profiles against each other. Here each profile was built from a single "
             "protein, not from a family alignment, because no UniRef30 database was given."
         ),
-        "needs": {"sequence only": True, "AlphaFold model": False, "GPU": False},
+        "needs": {"sequence only": True, "3D structure prediction": False, "GPU": False},
         "reference": (
             f"Single-protein profiles of the relative's proteome ({QFO}), as an HH-suite "
             "database."
@@ -226,6 +231,7 @@ TOOLS = {
         "command_note": "One hhsearch per query protein, run through ffindex_apply.",
         "licence": 'GPL-3.0',
         "commercial": 'Yes. If you distribute a changed version, you must release its source under GPL-3.0 too.',
+        "licence_tag": 'GPL-3.0',
         "licence_url": 'https://github.com/soedinglab/hh-suite',
         "requirement_question": None,
     },
@@ -238,7 +244,7 @@ TOOLS = {
             "letters (3Di) from its local fold. The shape letters are aligned together with "
             "the amino acids."
         ),
-        "needs": {"sequence only": False, "AlphaFold model": True, "GPU": False},
+        "needs": {"sequence only": False, "3D structure prediction": True, "GPU": False},
         "reference": (
             f"AlphaFold models of the relative's proteome ({QFO} accessions), as a Foldseek "
             "database."
@@ -264,9 +270,10 @@ TOOLS = {
         "command_note": "Followed by foldseek convertalis to write the table of hits.",
         "licence": 'GPL-3.0',
         "commercial": 'Yes. If you distribute a changed version, you must release its source under GPL-3.0 too.',
+        "licence_tag": 'GPL-3.0',
         "licence_url": 'https://github.com/steineggerlab/foldseek',
         "requirement_question": (
-            "Do you have an AlphaFold model for every protein you want to annotate?",
+            "Do you have a 3D structure prediction for every protein you want to annotate?",
             "If not, Foldseek cannot search the proteins without one.",
         ),
     },
@@ -279,7 +286,7 @@ TOOLS = {
             "protein language model, then searched with Foldseek, so no AlphaFold model "
             "is needed."
         ),
-        "needs": {"sequence only": True, "AlphaFold model": False, "GPU": True},
+        "needs": {"sequence only": True, "3D structure prediction": False, "GPU": True},
         "reference": (
             f"3Di letters predicted by ProstT5 for the relative's proteome ({QFO}), as a "
             "Foldseek database."
@@ -307,6 +314,7 @@ foldseek search \\
         "3Di letters. The second is the search the cost columns measure.",
         "licence": 'GPL-3.0 (Foldseek); MIT (ProstT5 model weights)',
         "commercial": "Yes. Foldseek's GPL-3.0 applies to changed versions you distribute.",
+        "licence_tag": 'GPL-3.0',
         "licence_url": 'https://huggingface.co/Rostlab/ProstT5',
         "requirement_question": (
             "Do you have a GPU to predict the 3Di letters for your proteins?",
@@ -321,7 +329,7 @@ foldseek search \\
             "Each query protein against the curated profile models of every Pfam family, "
             "without searching any relative."
         ),
-        "needs": {"sequence only": True, "AlphaFold model": False, "GPU": False},
+        "needs": {"sequence only": True, "3D structure prediction": False, "GPU": False},
         "reference": "Pfam-A 38.2 family models (30,134 models).",
         "score": "Domain bit score: higher ranks first. E-value cutoffs 10 (sequence and domain).",
         "failure_modes": [
@@ -344,6 +352,7 @@ foldseek search \\
         "command_note": "Query: the same 998 human proteins.",
         "licence": 'BSD 3-clause (HMMER); CC0 1.0 (Pfam-A models, per the Pfam 38.2 release notes)',
         "commercial": 'Yes.',
+        "licence_tag": 'permissive licence',
         "licence_url": 'https://github.com/EddyRivasLab/hmmer/blob/master/LICENSE',
         "requirement_question": None,
     },
@@ -367,4 +376,18 @@ SPECIES = {
     "arabidopsis": "thale cress (Arabidopsis)",
     "ecoli": "E. coli",
     "all": "none: Pfam models (hmmscan only)",
+}
+
+# Validated pilot, December 15, 2026; separate from historical kmerseek 0.3.1.
+TOOLS["kmerseek"]["name"] = "kmerseek 0.3.1"
+TOOLS["kmerseek_06_pilot"] = {
+    **TOOLS["kmerseek"],
+    "name": "kmerseek 0.6.0-rc1 (pilot)",
+    "version": "kmerseek 0.6.0-rc1, Python-containing image; pilot",
+    "container": "docker.io/olgabot/kmerseek:0.6.0-rc1-py",
+    "compares": "Exact k-mer seeds in the original or reduced amino-acid alphabet, extended across mismatches. This pilot tested four settings against mouse and zebrafish, for Pfam annotations only.",
+    "score": "Ranks region_enrichment; corrected region-tail-probability filtering. Transfers use projected intervals, with at least 0.5 overlap. These scores do not test E-value calibration.",
+    "failure_modes": ["Only two target species and four settings were tested. Other combinations are not run.", "This pilot uses the December evaluator; the older rows retain their original evaluator. A version difference alone does not identify the cause of a score change.", "Core-hours use reserved cores times elapsed time, averaged over the two targets. Database construction is shown separately; evaluation is excluded."],
+    "command": "See analysis PR 239 and data/midi06-pilot/trace.tsv for the validated run.",
+    "command_note": "998 human queries; controller 55953111; all 36 workflow tasks completed.",
 }

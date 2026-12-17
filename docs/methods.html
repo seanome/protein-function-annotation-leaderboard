@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Methods</title>
 <meta name="description" content="How each score is defined and computed, how the truth sets were built, and what dedup means.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -10,30 +10,50 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Source+Sans+3:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="assets/site.css">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script defer src="assets/terms.js"></script>
+<script defer src="assets/nav.js"></script>
 
 </head>
 <body data-page="methods">
 <header class="site"><div class="wrap">
 <a class="brand" href="index.html">Protein annotation leaderboard</a>
-<nav class="site" aria-label="Pages"><a href="index.html" data-keep-filters>Leaderboard</a><a href="cost.html" data-keep-filters>Score against cost</a><a href="tools/index.html">Tool cards</a><a href="coverage.html">Coverage</a><a href="methods.html" aria-current="page">Methods</a></nav>
+<nav class="site" aria-label="Pages"><a href="index.html" data-keep-filters>Leaderboard</a><a href="tools/index.html">Tool cards</a><a href="cost.html" data-keep-filters>Compare two columns</a><a href="explainers.html">How the scores work</a><a href="pileup.html">Region pile-up</a><a href="methods.html" aria-current="page">Methods</a><details class="navmore"><summary>More</summary>
+<div class="navpop"><a href="claims.html">Claims</a><a href="coverage.html">Coverage</a></div></details></nav>
+<details class="navmenu"><summary aria-label="Pages: Methods">Methods</summary>
+<div class="navpop"><a href="index.html" data-keep-filters>Leaderboard</a><a href="tools/index.html">Tool cards</a><a href="cost.html" data-keep-filters>Compare two columns</a><a href="explainers.html">How the scores work</a><a href="pileup.html">Region pile-up</a><a href="methods.html" aria-current="page">Methods</a><a href="claims.html">Claims</a><a href="coverage.html">Coverage</a></div></details>
 </div></header>
-<main class="wrap">
-<p class="source" id="source-commit" data-commit="548ec5b89dccedd329849d7a1b4ada2ae89478ee">Numbers from <a href="https://github.com/seanome/2024-kmerseek-analysis/tree/548ec5b89dccedd329849d7a1b4ada2ae89478ee/results/leaderboard">seanome/2024-kmerseek-analysis</a> at commit <a class="mono" href="https://github.com/seanome/2024-kmerseek-analysis/commit/548ec5b89dccedd329849d7a1b4ada2ae89478ee">548ec5b8</a> (<span class="mono">results/leaderboard</span>), copied 2026-10-15.</p>
+<main class="wrap" data-page="methods">
 <h1>Methods</h1>
+<p class="lede">How each score and cost on this site is computed, which proteins were searched, and
+how the truth sets were built.</p>
+<p class="asof">Data from 20 Oct 2026, commit <span class="mono">7eca428b</span> (<a href="#source-commit">source</a>)</p><p class="asof">Includes kmerseek 0.6.0-rc1 pilot: Pfam, mouse and zebrafish, December 15, 2026. Core-hours are averaged over those two targets.</p>
+<nav class="toc" aria-label="Contents"><b>Contents</b>
+<ol><li><a href="#data">The benchmark run</a></li><li><a href="#no-winner">No tool wins everywhere</a></li>
+<li><a href="#calls">From a search hit to a call</a></li>
+<li><a href="#scores">The scores</a>: <a href="#fmax">Fmax</a>, <a href="#auprc">AUPRC</a>, <a href="#iou">median IoU</a>,
+<a href="#n">true instances</a>, <a href="#cpu">core-hours</a>, <a href="#cost">estimated cost</a></li>
+<li><a href="#truth">Truth sets</a></li><li><a href="#dedup">Dedup against raw</a></li>
+<li><a href="#subsets">Subsets of the proteins</a></li><li><a href="#checks">Checks on this site</a></li>
+<li><a href="#experiments">Experiments in the tables</a></li></ol></nav>
 <div class="prose">
-<p>Everything on this site comes from one benchmark run. It searched 998 human
+<h2 id="data">The benchmark run</h2>
+<p>Everything on this site except the coverage page comes from one experiment,
+<span class="mono">qfo_region_midi_plus</span>, a single benchmark run. It searched 998 human
 proteins against the proteomes of 15 relatives from the Quest for Orthologs reference proteomes,
-release 2020_04. Of the human proteins, 964 are encoded on chromosome 6; the other 34 are immune
-proteins (KIR and LILR receptors, CD1 and MR1, and β2-microglobulin). The run finished on 2026-09-13 on Stanford's Sherlock
-cluster. Its tables are <span class="mono">results.parquet</span> (30,029 rows) and
-<span class="mono">compute.parquet</span> (311 rows), built by
+release 2020_04. Most of the human proteins are encoded on chromosome 6; the rest are immune
+proteins (KIR and LILR receptors, CD1 and MR1, and β2-microglobulin). The copied tables do not
+record how many are in each group. The run finished on 2026-09-13 on Stanford's Sherlock
+cluster. It has 235,952 of the 4,387,901 rows of <span class="mono">results.parquet</span>,
+one per score. The leaderboard groups them into 29,563 combinations of tool, setting, relative,
+truth set, raw or dedup, and subset. Its cost is in <span class="mono">compute.parquet</span>. Both
+tables were built by
 <span class="mono">make leaderboard-tables</span> in seanome/2024-kmerseek-analysis at commit
-<a class="mono" href="https://github.com/seanome/2024-kmerseek-analysis/commit/548ec5b89dccedd329849d7a1b4ada2ae89478ee">548ec5b8</a>.
+<a class="mono" href="https://github.com/seanome/2024-kmerseek-analysis/commit/7eca428b763ccb5b4209d5b76ca2f7db1e0f6ab0">7eca428b</a>.
 These 998 proteins are not a random sample of the human proteome.</p>
 
-<h2>No tool wins everywhere</h2>
-<p>No tool wins everywhere. So this board ranks tools within a stratum, a slice of the proteins
-by relative, identity, region length, disorder or feature type, and gives no overall score. Two
+<h2 id="no-winner">No tool wins everywhere</h2>
+<p>No tool wins everywhere. So this board ranks tools within a subset of the proteins (by
+relative, identity, region length, disorder or feature type), and gives no overall score. Two
 earlier community benchmarks found the same. The Quest for Orthologs benchmark ran 15 orthology
 methods on 20 benchmarks. Among the balanced methods, "no method consistently obtained a better
 balance than the other methods across all data sets". Its authors chose not to compute a combined
@@ -48,7 +68,7 @@ Benchmark." In <i>Proceedings of the 17th Conference of the European Chapter of 
 Computational Linguistics</i>, 2014–37. Dubrovnik, Croatia, 2023.
 <a href="https://doi.org/10.18653/v1/2023.eacl-main.148">https://doi.org/10.18653/v1/2023.eacl-main.148</a>.</p>
 
-<h2>From a search hit to a call</h2>
+<h2 id="calls">From a search hit to a call</h2>
 <p>Each tool reports aligned regions: a stretch of the human protein matched to a stretch of a
 protein in the relative. A region becomes a <b>call</b> when it covers at least half of an annotated
 domain or feature on the relative's protein. The call names that annotation and sits on the human
@@ -59,12 +79,13 @@ residues covered by either:</p>
 <p>\[\text{IoU} = \frac{|\text{call} \cap \text{true region}|}{|\text{call} \cup \text{true region}|}\]</p>
 <p>For example, a call on residues 30–129 and a true domain on residues 10–109 share 80 residues
 (30–109). Together they cover 120 (10–129). So IoU = 80 / 120 = 0.67, and the call counts as
-correct. A call of the right family that misses the region counts as wrong.</p>
+correct. A call of the right family that misses the region counts as wrong. The IoU is drawn as
+bars on a protein line, with ends you can move, on <a href="explainers.html#iou">How the scores work</a>.</p>
 <p>A true annotation is <b>reachable</b> when its family occurs somewhere in the relative's
 proteome. A family the relative lacks cannot be copied from it by any tool.</p>
 
-<h2>The scores</h2>
-<h3>Fmax</h3>
+<h2 id="scores">The scores</h2>
+<h3 id="fmax">Fmax</h3>
 <p><b>Fmax</b> is the best balance of precision and recall a tool reaches at any score cutoff,
 counted protein by protein as in the CAFA function-prediction challenge. At a cutoff \(t\), the
 precision of protein \(i\) is its correct calls divided by all its calls scoring at least \(t\). Its
@@ -72,17 +93,15 @@ recall is the true annotations found divided by its true annotations. Precision 
 the \(m(t)\) proteins with at least one call at or above \(t\). Recall is averaged over all \(n\)
 proteins with an annotation, and counts every true annotation, whether or not the relative could
 supply it:</p>
-<p>\[\begin{aligned}
-\text{Pr}(t) &= \frac{1}{m(t)}\sum_{i} \frac{\text{correct}_i(t)}{\text{calls}_i(t)} \\[8pt]
-\text{Rc}(t) &= \frac{1}{n}\sum_{i} \frac{\text{found}_i(t)}{\text{true}_i} \\[8pt]
-F_{\max} &= \max_t \frac{2\,\text{Pr}(t)\,\text{Rc}(t)}{\text{Pr}(t)+\text{Rc}(t)}
-\end{aligned}\]</p>
+<p>\[\text{Pr}(t) = \frac{1}{m(t)}\sum_{i} \frac{\text{correct}_i(t)}{\text{calls}_i(t)}\]</p>
+<p>\[\text{Rc}(t) = \frac{1}{n}\sum_{i} \frac{\text{found}_i(t)}{\text{true}_i}\]</p>
+<p>\[F_{\max} = \max_t \frac{2\,\text{Pr}(t)\,\text{Rc}(t)}{\text{Pr}(t)+\text{Rc}(t)}\]</p>
 <p>The cutoffs tried are 101 evenly spaced quantiles of the tool's call scores. Worked example:
 phmmer searching zebrafish, Pfam truth set, raw calls, all proteins. At the best cutoff (bit score
-34.3) precision is 0.2471 and recall is 0.5108. So
+on the tool's bit score) precision is 0.2471 and recall is 0.5108. So
 F = 2 × 0.2471 × 0.5108 / (0.2471 + 0.5108) = 0.3331, the Fmax in Table 1.</p>
 
-<h3>AUPRC</h3>
+<h3 id="auprc">AUPRC</h3>
 <p><b>AUPRC</b>, the area under the precision-recall curve, sums precision over every cutoff,
 weighted by the recall gained at that cutoff:</p>
 <p>\[\text{AUPRC} = \sum_k (R_k - R_{k-1})\,P_k\]</p>
@@ -94,49 +113,53 @@ example, same row: AUPRC = 0.0291. The curve itself is in the source run
 (<span class="mono">all_domain_curves.parquet</span>), not in these tables, so the sum cannot be
 recomputed here.</p>
 
-<h3>Median IoU</h3>
+<h3 id="iou">Median IoU</h3>
 <p><b>Median IoU</b> is the middle IoU of all correct calls, with single-residue annotations left
 out (an IoU against one residue says nothing about where the ends are). Worked example, same row:
 0.700, so half of phmmer's correct calls on zebrafish overlap their true domain
 by at least that much. A correct call on a region longer than one residue has an IoU of at least
 0.5. So the run stores 0 only when there is no such call. Either there are no correct calls at
 all, or the correct calls are on single residues only (the 1 aa length bin and the ACT_SITE,
-BINDING and SITE features).
-The pages show those as <i>no correct calls</i>, not as 0.</p>
+BINDING and SITE features). The pages show the first case as <i>no correct calls</i> and the
+second as <i>correct calls only on single residues</i>, never as 0. They tell the two apart by
+Fmax: an Fmax above 0 means at least one call was correct.</p>
 
-<h3>True instances</h3>
-<p><b>True instances</b> (n) is the number of annotations on the human proteins in the stratum,
+<h3 id="n">True instances</h3>
+<p><b>True instances</b> (n) is the number of annotations on the human proteins in the subset,
 reachable or not. Same row: 2,435.</p>
 
-<h3>CPU-hours per 1,000 queries</h3>
-<p><b>CPU-hours</b> are taken from the run's Nextflow task records: the search task's run time
-multiplied by its average CPU use. 63 of 311 searches completed more than once,
-after a code change or a crash. The trace does not say which run wrote the scored
-calls, so the newest run gives the headline number and the leaderboard prints the range over all
-runs beside it. Only the search is counted; building the relative's database is not, because a
-reused database leaves no task record. Dividing by the 998 queries and multiplying by 1,000
-gives the cost per 1,000 queries. Worked example: phmmer against zebrafish ran 5 min
-21.0 s at 426.7% CPU. That is 321.0 s × 4.267
-/ 3,600 = 0.3805 CPU-hours, or 0.3805 × 1,000 / 998 = 0.3812 CPU-hours
-per 1,000 queries. Peak RAM is the task's largest resident memory.</p>
+<h3 id="cpu">Core-hours per 1,000 queries</h3>
+<p><b>Core-hours</b> are taken from the run's Nextflow task records: the cores a task reserved
+multiplied by its wall time, so a task that sat partly idle still counts all its cores. The tables
+record them per tool and setting, summed over every relative searched, with building the databases
+as separate rows. The leaderboard divides the search's core-hours by the number of relatives
+searched and by the 998 queries, times 1,000: the mean cost of searching one relative.
+Worked example: phmmer reserved 8 cores for 2,806 s over its
+15 searches. That is 8 × 2,806 / 3,600 = 6.2356
+core-hours, and 6.2356 / 15 × 1,000 / 998 = 0.4165
+core-hours per 1,000 queries per relative. Peak RAM is the largest resident memory of any of
+those tasks. The tool cards give the database builds separately.</p>
 <p>Numbers marked <span class="prov measured">measured</span> come from these records, on Sherlock
-(partition hns). No search used a GPU. ProstT5 also has to turn the query sequences into 3Di
-shape letters before it can search. That step ran on one GPU for 69 s for the
-998 queries: 0.0192 GPU-hours per 1,000 queries, counted on every ProstT5 row. The same step for each relative's proteome is a one-off per relative and, like every
-database build, is not counted. Numbers marked
+(partition hns). No search used a GPU. ProstT5 has to turn sequences into 3Di shape letters
+before it can search; that step ran on one GPU as part of building its databases, queries
+included, and is on the ProstT5 card (0.664 GPU-hours over 3
+databases), not in the per-query cost. Numbers marked
 <span class="prov reported">reported</span> would come from a tool's submitter, on hardware they
 name; none have been submitted yet.</p>
 
-<h3>Estimated cost</h3>
+<h3 id="cost">Estimated cost</h3>
+<p>The leaderboard estimates the cost for 50k proteins (20k protein-coding genes, 2.5 isoforms/gene).
+Multiply the per-1,000-query calculation below by 50. This assumes search time scales linearly with query count.</p>
 <p>\[\text{cost\_usd\_est} = \text{CPU-hours} \times r_\text{cpu} + \text{GPU-hours} \times r_\text{gpu}\]</p>
 <p>per 1,000 queries. The default \(r_\text{cpu}\) = $0.044625 per CPU-hour is half of AWS's
 on-demand price for a c7i.large (2 vCPU, $0.08925 per hour). The default \(r_\text{gpu}\) =
 $1.006 per GPU-hour is a g5.xlarge (one NVIDIA A10G). Both are for US East (N. Virginia), Linux,
 from the <a href="https://aws.amazon.com/ec2/pricing/on-demand/">EC2 on-demand price page</a> (<a href="https://b0.p.awsstatic.com/pricing/2.0/meteredUnitMaps/ec2/USD/current/ec2-ondemand-without-sec-sel/US%20East%20(N.%20Virginia)/Linux/index.json">price
-file</a>, published 2026-10-12, read 2026-10-15). Memory is not priced. Worked example: 0.3812 × 0.044625 + 0 ×
-1.006 = $0.01701 for phmmer against zebrafish. Change either price on the leaderboard page.</p>
+file</a>, published 2026-10-12, read 2026-10-15). A core-hour is priced as one CPU-hour. Memory is not
+priced. Worked example: 0.4165 × 0.044625 + 0 ×
+1.006 = $0.01859 for phmmer against zebrafish. Change either price on the leaderboard page.</p>
 
-<h2>Truth sets</h2>
+<h2 id="truth">Truth sets</h2>
 <h3>Pfam</h3>
 <p>Every Pfam-A domain with coordinates on the human proteins, from the Pfam regions file for
 UniProt reference proteomes. The same file supplies the domains on each relative's proteins, which
@@ -159,21 +182,25 @@ come from the literature, not from any sequence or structure model. Single-resid
 one residue cannot reach 0.5. A Swiss-Prot feature counts as reachable when the relative has a
 protein that carries the same feature type and shares a Pfam family with the human protein.</p>
 
-<h2>Dedup against raw</h2>
+<h2 id="dedup">Dedup against raw</h2>
 <p><b>Raw</b> keeps every call a tool makes. One human region that matches 300 mouse kinases
 becomes 300 kinase calls on nearly the same residues, and all but one count as wrong.
 <b>Dedup</b> merges calls of the same family on the same human protein that overlap each other with
 an IoU of 0.5 or more, keeping the highest-scoring one. Two copies of a domain side by side
 barely overlap, so both are kept. Comparing the two separates finding a domain from reporting it many times.
-For phmmer on zebrafish (Pfam, all proteins): Fmax 0.333 raw and 0.457 dedup.</p>
+For phmmer on zebrafish (Pfam, all proteins): Fmax 0.333 raw and 0.457 dedup.
+The same calls drawn raw and after dedup, on a made-up protein: <a href="explainers.html#dedup">How the scores work</a>.</p>
 
-<h2>Strata</h2>
+<h2 id="subsets">Subsets of the proteins</h2>
+<p>The tables call each subset a stratum. There are four ways to cut the proteins:</p>
 <ul>
 <li><b>Nearest reviewed relative, % identity</b>: for each human domain, the percent identity to the
 closest domain of the same family in the relative. Bins: 0–20, 20–30, 30–40, 40–60 and 60–100%. A
 domain whose family is absent from the relative is "no same-family domain".</li>
 <li><b>Nearest reviewed relative, Mya</b>: the relative searched, labelled with how many million
-years ago its line split from ours.</li>
+years ago its line split from ours: the pairwise divergence time from human in
+<a href="https://timetree.org/">TimeTree 5</a>, rounded to the nearest million years. TimeTree
+gives no time for human and a bacterium, so E. coli has none.</li>
 <li><b>Region type and length</b>: the length of the annotated region, in residues. Bins up to 60
 aa are short features; 61 aa and up is the size of a folded domain. Whole-protein annotations
 were not scored in this run.</li>
@@ -181,22 +208,25 @@ were not scored in this run.</li>
 marks regions without a fixed shape.</li>
 <li><b>Feature type</b>: the Swiss-Prot feature key, for the Swiss-Prot truth set only.</li>
 </ul>
-<p>The run computed each stratum on its own, so two strata cannot be combined; a combination with
-no row shows "—" and "not run".</p>
+<p>The run computed each subset on its own, so two subsets cannot be combined; a combination with
+no row shows × and "not run".</p>
 
-<h2>Checks on this site</h2>
-<p>A headless browser renders every filter combination and confirms that each "—" on the
-leaderboard is a missing row in results.parquet or compute.parquet. The source table checksums are
-in <span class="mono">data/SOURCE.json</span> of the site repository.</p>
+<h2 id="checks">Checks on this site</h2>
+<p>A headless browser renders every filter combination and confirms that each × on the
+leaderboard is a missing row in results.parquet, and that every number matches the tables. The
+source table checksums are in <span class="mono">data/SOURCE.json</span> of the site repository.</p>
+<h2 id="experiments">Experiments in the tables</h2>
+<p>The tables hold 4,387,901 rows from 12 experiments; the coverage page counts all of
+them. Their ids: <span class="mono">alphabet_ranking_three_cases</span>, <span class="mono">dark_set_accuracy</span>, <span class="mono">dark_set_gain</span>, <span class="mono">dark_set_pfam_fmax</span>, <span class="mono">deep_twilight</span>, <span class="mono">elm_cover</span>, <span class="mono">qfo_region_midi</span>, <span class="mono">qfo_region_midi_plus</span>, <span class="mono">qfo_region_mini</span>, <span class="mono">scope40_v040</span>, <span class="mono">scope40_v040_below_kmin</span>, <span class="mono">scope40_v040_shuffled_k2_seed1</span>.</p>
 </div>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
-<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
-<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js"
  onload="renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
 
 </main>
 <footer class="site"><div class="wrap">
-<p>Numbers from <a href="https://github.com/seanome/2024-kmerseek-analysis/tree/548ec5b89dccedd329849d7a1b4ada2ae89478ee/results/leaderboard">seanome/2024-kmerseek-analysis</a> at commit <a class="mono" href="https://github.com/seanome/2024-kmerseek-analysis/commit/548ec5b89dccedd329849d7a1b4ada2ae89478ee">548ec5b8</a> (<span class="mono">results/leaderboard</span>), copied 2026-10-15.</p>
+<p id="source-commit" data-commit="7eca428b763ccb5b4209d5b76ca2f7db1e0f6ab0">Numbers from <a href="https://github.com/seanome/2024-kmerseek-analysis/tree/7eca428b763ccb5b4209d5b76ca2f7db1e0f6ab0/results/leaderboard">seanome/2024-kmerseek-analysis</a> at commit <a class="mono" href="https://github.com/seanome/2024-kmerseek-analysis/commit/7eca428b763ccb5b4209d5b76ca2f7db1e0f6ab0">7eca428b</a> (<span class="mono">results/leaderboard</span>), copied 2026-10-20. Added December 15 pilot: <a href="https://github.com/seanome/2024-kmerseek-analysis/pull/239">kmerseek 0.6.0-rc1</a>, Pfam only, mouse and zebrafish. Older rows retain their original run and evaluator.</p>
 <p>Site source: <a href="https://github.com/seanome/protein-function-annotation-leaderboard">seanome/protein-function-annotation-leaderboard</a>. Code font: Fantasque Sans Mono 1.8.0 (SIL Open Font License).</p>
 <p>This page as JSON, for scripts and agents: <a class="mono" href="methods.html.json">methods.html.json</a></p>
 </div></footer>

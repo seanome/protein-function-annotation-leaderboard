@@ -3,29 +3,89 @@
  "title": "hmmscan with Pfam card",
  "source": {
   "repo": "seanome/2024-kmerseek-analysis",
-  "commit": "548ec5b89dccedd329849d7a1b4ada2ae89478ee",
-  "commit_date": "2026-10-15T12:40:15Z",
+  "commit": "7eca428b763ccb5b4209d5b76ca2f7db1e0f6ab0",
+  "commit_date": "2026-10-20T13:23:48Z",
   "path": "results/leaderboard",
-  "copied_at": "2026-10-15T12:40:50Z",
+  "copied_at": "2026-10-20T13:27:30Z",
   "sha256": {
-   "results.parquet": "e7856899290c7efdb75b18764ed826388166169d7eecfbd9a9cf312c10c5623c",
-   "compute.parquet": "9121fe7c65a62dcb05bd175e3a426767dee7576229e35912038298a7b92ef870",
-   "coverage.md": "a1092eca82d46a8c506ed4f1c549f23280188b2858b7965fc6b859627f9260f8",
-   "provenance.json": "91ed1ec5e537cca199453ce6b28a328b62a9ad87a317a2f575dcabc003b2b28d"
-  }
+   "results.parquet": "03cb81a169384868f2d51dd7f55839f47c771e515d0a4a83f81334c3ad6bdc74",
+   "compute.parquet": "163c5b93ac32be77d95998462cf31f3fd7d25329bb1f93c194d2508fa34e4a2c",
+   "coverage.md": "c10b26730d8dc44b16120bd2f6ee87eb8ed0db3efa40398b339ddac0b0cb7781",
+   "provenance.json": "f3c1a6a041dfce45921570131a10f999f3de49f7aaf384af32226589531be780",
+   "inventory.md": "24402a32a0b75a1103fa3f9275e9191d2dfaa198075d93f12a0a11b94aea5e1c",
+   "pileup/regions.parquet": "e97701d2fcb601babe25c7d5c6c82760ea19e460e9bc1d555fe5f8f69cb4d6d8",
+   "pileup/calls.parquet": "41bc1f6db7bf54f00370b11db2ffed61031d90a42895aa1697be26fc449ea958",
+   "pileup/provenance.json": "5ed6e70dd9e82b5200f089b9da3afc62d0a10cc6a51da86715f5f26d3aac9b9e"
+  },
+  "pileup_commit": "39d81ec90815cacbf3744199d1fa8e99ab28c6f4",
+  "supplements": [
+   {
+    "tool": "kmerseek_06_pilot",
+    "repo": "seanome/2024-kmerseek-analysis",
+    "commit": "b3a0b83d26734de22830f30b5429e3488a9af910",
+    "run_date": "2026-12-15",
+    "controller": "55953111",
+    "scope": "Pfam only; 998 human queries; mouse and zebrafish; four extended settings",
+    "cost_convention": "Reserved core-hours averaged over the two searched targets, as on the published site. Database build recorded separately.",
+    "input_sha256": {
+     "metrics.parquet": "12fdccc0155621164a2264d8569d1e0d2396607755ba06ae552763891caf2caa",
+     "trace.tsv": "4de746daabf4c87fc85b0892e30b33ca88731cc18fea09cdd36cfd05bd620b40"
+    }
+   }
+  ]
  },
  "text": [
-  {
-   "tag": "p",
-   "text": "Numbers from seanome/2024-kmerseek-analysis at commit 548ec5b8 (results/leaderboard), copied 2026-10-15."
-  },
   {
    "tag": "h1",
    "text": "hmmscan with Pfam"
   },
   {
    "tag": "p",
-   "text": "Tool id hmmscan. Numbers from seanome/2024-kmerseek-analysis commit 548ec5b8."
+   "text": "Each query protein against the curated profile models of every Pfam family, without searching any relative."
+  },
+  {
+   "tag": "h2",
+   "text": "Will it work for you?"
+  },
+  {
+   "tag": "li",
+   "text": "Is every family you expect to find already in Pfam? If no, this tool cannot find it: it only reports families that have a Pfam model."
+  },
+  {
+   "tag": "li",
+   "text": "Are the features you care about longer than 60 residues? If yes, Fmax here is 61–120 aa 0.785 (n = 963), 121–250 aa 0.802 (n = 504), 251 aa or more 0.871 (n = 277). If no, 16–30 aa 0.580 (n = 271), 31–60 aa 0.573 (n = 420). (Pfam truth set, raw calls, no relative searched, setting Pfam models.)"
+  },
+  {
+   "tag": "li",
+   "text": "Can you spend about 0.389 core-hours per 1,000 proteins? That is the measured cost of scanning them against Pfam's models."
+  },
+  {
+   "tag": "h2",
+   "text": "Best Fmax and cost"
+  },
+  {
+   "tag": "p",
+   "text": "Under the Pfam truth set, raw calls, no relative (hmmscan searches the Pfam models), its best setting is Pfam models (direct): Fmax 0.886 over 2,435 true instances. Searching costs about $0.0173 per 1,000 queries (0.389 core-hours), for scanning Pfam's models."
+  },
+  {
+   "tag": "h2",
+   "text": "Where it is strong and weak"
+  },
+  {
+   "tag": "p",
+   "text": "Each line compares this setting with the best setting of any other tool on the same subset of the proteins, so the other tool's setting can change from line to line. Only subsets with at least 30 true instances are compared."
+  },
+  {
+   "tag": "p",
+   "text": "No other tool was scored on the same subsets, so no comparison: not run."
+  },
+  {
+   "tag": "p",
+   "text": "Swiss-Prot feature types: not run."
+  },
+  {
+   "tag": "figcaption",
+   "text": "Figure 2. Where hmmscan with Pfam is ahead and behind: its Fmax on each subset of the proteins, against the best other tool on that subset (Pfam truth set, raw calls, no relative; its best setting, Pfam models)."
   },
   {
    "tag": "h2",
@@ -45,7 +105,7 @@
   },
   {
    "tag": "li",
-   "text": "AlphaFold model: no"
+   "text": "3D structure prediction: no"
   },
   {
    "tag": "li",
@@ -69,22 +129,6 @@
   },
   {
    "tag": "h2",
-   "text": "Strong and weak strata"
-  },
-  {
-   "tag": "p",
-   "text": "Under the Pfam truth set, raw calls, no relative (hmmscan searches the Pfam models), its best setting is direct: Fmax 0.886 over 2,435 true instances. Below, each stratum compares this setting with the best setting of any other tool in that same stratum, so the other tool's setting can change from line to line. Only strata with at least 30 true instances are compared."
-  },
-  {
-   "tag": "p",
-   "text": "No other tool was scored in the same strata, so no comparison: not run."
-  },
-  {
-   "tag": "p",
-   "text": "Swiss-Prot feature types: not run."
-  },
-  {
-   "tag": "h2",
    "text": "Known failure modes"
   },
   {
@@ -101,11 +145,11 @@
   },
   {
    "tag": "p",
-   "text": "Setting direct, scanning Pfam's models: 0.198 CPU-hours, measured on Sherlock. Peak memory 0.5 GB. That is about $0.00883 at $0.044625 per CPU-hour. This search completed 2 times; the runs took 0.198 to 0.313 CPU-hours per 1,000 queries, and the newest is shown."
+   "text": "Setting direct, scanning Pfam's models: 0.389 core-hours reserved per 1,000 queries (4 cores for the task's wall time), measured on Sherlock. Peak memory 0.5 GB. That is about $0.0173 at $0.044625 per CPU-hour. Building its databases for setting direct: not measured (no task record holds a database build for this tool and setting)."
   },
   {
    "tag": "p",
-   "text": "CPU-hours count the search only, not building the relative's database."
+   "text": "The per-query cost counts the search only. The run recorded cost per tool and setting, summed over all relatives, so the cost for one relative is the mean."
   },
   {
    "tag": "h2",
@@ -125,7 +169,7 @@
   },
   {
    "tag": "li",
-   "text": "direct: scans Pfam's models; no relative searched"
+   "text": "Pfam models (direct): scans Pfam's models; no relative searched"
   },
   {
    "tag": "h2",
@@ -148,20 +192,8 @@
    "text": "Query: the same 998 human proteins."
   },
   {
-   "tag": "h2",
-   "text": "Will it work for you?"
-  },
-  {
-   "tag": "li",
-   "text": "Is every family you expect to find already in Pfam? If no, this tool cannot find it: it only reports families that have a Pfam model."
-  },
-  {
-   "tag": "li",
-   "text": "Are the features you care about longer than 60 residues? If yes, Fmax here is 61–120 aa 0.785 (n = 963), 121–250 aa 0.802 (n = 504), 251 aa or more 0.871 (n = 277). If no, 16–30 aa 0.580 (n = 271), 31–60 aa 0.573 (n = 420). (Pfam truth set, raw calls, no relative searched, setting direct.)"
-  },
-  {
-   "tag": "li",
-   "text": "Can you spend about 0.198 CPU-hours per 1,000 proteins? That is the measured cost of scanning them against Pfam's models."
+   "tag": "p",
+   "text": "Tool id hmmscan. Numbers from seanome/2024-kmerseek-analysis commit 7eca428b."
   },
   {
    "tag": "p",
@@ -175,7 +207,7 @@
   "compares": "Each query protein against the curated profile models of every Pfam family, without searching any relative.",
   "needs": {
    "sequence only": true,
-   "AlphaFold model": false,
+   "3D structure prediction": false,
    "GPU": false
   },
   "reference": "Pfam-A 38.2 family models (30,134 models).",
@@ -192,21 +224,24 @@
   "command": "hmmscan \\\n    --domtblout /dev/stdout \\\n    -o /dev/null \\\n    --noali \\\n    -E 10.0 --domE 10.0 \\\n    --cpu 4 \\\n    Pfam-A.hmm UP000005640_9606.fasta",
   "numbers_from": {
    "repo": "seanome/2024-kmerseek-analysis",
-   "commit": "548ec5b89dccedd329849d7a1b4ada2ae89478ee",
+   "commit": "7eca428b763ccb5b4209d5b76ca2f7db1e0f6ab0",
    "filters": "pfam, raw, all"
   },
   "best_setting": "direct",
   "strong": [],
   "weak": [],
   "cost_per_1000_queries": {
-   "cpu_h_measured": 0.19777443776441772,
+   "core_h_reserved_per_relative": 0.38855488755288353,
+   "n_relatives": 1,
+   "database_build_core_h": null,
+   "database_build_gpu_h": null,
    "peak_rss_gb": 0.46298828125,
-   "hardware": "Stanford Sherlock, SLURM partition hns; searches on CPU only"
+   "hardware": "Stanford Sherlock, SLURM partition hns"
   },
   "questions": [
    "Is every family you expect to find already in Pfam? If no, this tool cannot find it: it only reports families that have a Pfam model.",
-   "Are the features you care about longer than 60 residues? If yes, Fmax here is 61–120 aa 0.785 (n = 963), 121–250 aa 0.802 (n = 504), 251 aa or more 0.871 (n = 277). If no, 16–30 aa 0.580 (n = 271), 31–60 aa 0.573 (n = 420). (Pfam truth set, raw calls, no relative searched, setting `direct`.)",
-   "Can you spend about 0.198 CPU-hours per 1,000 proteins? That is the measured cost of scanning them against Pfam's models."
+   "Are the features you care about longer than 60 residues? If yes, Fmax here is 61–120 aa 0.785 (n = 963), 121–250 aa 0.802 (n = 504), 251 aa or more 0.871 (n = 277). If no, 16–30 aa 0.580 (n = 271), 31–60 aa 0.573 (n = 420). (Pfam truth set, raw calls, no relative searched, setting Pfam models.)",
+   "Can you spend about 0.389 core-hours per 1,000 proteins? That is the measured cost of scanning them against Pfam's models."
   ],
   "markdown": "hmmscan.md"
  }

@@ -3,65 +3,185 @@
  "title": "Tool cards",
  "source": {
   "repo": "seanome/2024-kmerseek-analysis",
-  "commit": "548ec5b89dccedd329849d7a1b4ada2ae89478ee",
-  "commit_date": "2026-10-15T12:40:15Z",
+  "commit": "7eca428b763ccb5b4209d5b76ca2f7db1e0f6ab0",
+  "commit_date": "2026-10-20T13:23:48Z",
   "path": "results/leaderboard",
-  "copied_at": "2026-10-15T12:40:50Z",
+  "copied_at": "2026-10-20T13:27:30Z",
   "sha256": {
-   "results.parquet": "e7856899290c7efdb75b18764ed826388166169d7eecfbd9a9cf312c10c5623c",
-   "compute.parquet": "9121fe7c65a62dcb05bd175e3a426767dee7576229e35912038298a7b92ef870",
-   "coverage.md": "a1092eca82d46a8c506ed4f1c549f23280188b2858b7965fc6b859627f9260f8",
-   "provenance.json": "91ed1ec5e537cca199453ce6b28a328b62a9ad87a317a2f575dcabc003b2b28d"
-  }
+   "results.parquet": "03cb81a169384868f2d51dd7f55839f47c771e515d0a4a83f81334c3ad6bdc74",
+   "compute.parquet": "163c5b93ac32be77d95998462cf31f3fd7d25329bb1f93c194d2508fa34e4a2c",
+   "coverage.md": "c10b26730d8dc44b16120bd2f6ee87eb8ed0db3efa40398b339ddac0b0cb7781",
+   "provenance.json": "f3c1a6a041dfce45921570131a10f999f3de49f7aaf384af32226589531be780",
+   "inventory.md": "24402a32a0b75a1103fa3f9275e9191d2dfaa198075d93f12a0a11b94aea5e1c",
+   "pileup/regions.parquet": "e97701d2fcb601babe25c7d5c6c82760ea19e460e9bc1d555fe5f8f69cb4d6d8",
+   "pileup/calls.parquet": "41bc1f6db7bf54f00370b11db2ffed61031d90a42895aa1697be26fc449ea958",
+   "pileup/provenance.json": "5ed6e70dd9e82b5200f089b9da3afc62d0a10cc6a51da86715f5f26d3aac9b9e"
+  },
+  "pileup_commit": "39d81ec90815cacbf3744199d1fa8e99ab28c6f4",
+  "supplements": [
+   {
+    "tool": "kmerseek_06_pilot",
+    "repo": "seanome/2024-kmerseek-analysis",
+    "commit": "b3a0b83d26734de22830f30b5429e3488a9af910",
+    "run_date": "2026-12-15",
+    "controller": "55953111",
+    "scope": "Pfam only; 998 human queries; mouse and zebrafish; four extended settings",
+    "cost_convention": "Reserved core-hours averaged over the two searched targets, as on the published site. Database build recorded separately.",
+    "input_sha256": {
+     "metrics.parquet": "12fdccc0155621164a2264d8569d1e0d2396607755ba06ae552763891caf2caa",
+     "trace.tsv": "4de746daabf4c87fc85b0892e30b33ca88731cc18fea09cdd36cfd05bd620b40"
+    }
+   }
+  ]
  },
  "text": [
-  {
-   "tag": "p",
-   "text": "Numbers from seanome/2024-kmerseek-analysis at commit 548ec5b8 (results/leaderboard), copied 2026-10-15."
-  },
   {
    "tag": "h1",
    "text": "Tool cards"
   },
   {
    "tag": "p",
-   "text": "One card per tool: what it compares, what it needs, how to read its score, where it is strong and weak in the table, what it costs, and the exact command that was run."
+   "text": "One card per tool, best Fmax first: what it compares, whether it will work for your proteins, where it is strong and weak, what it costs, and the exact command that was run."
+  },
+  {
+   "tag": "p",
+   "text": "Data from 20 Oct 2026, commit 7eca428b (source)"
+  },
+  {
+   "tag": "p",
+   "text": "Includes kmerseek 0.6.0-rc1 pilot: Pfam, mouse and zebrafish, December 15, 2026. Core-hours are averaged over those two targets."
+  },
+  {
+   "tag": "summary",
+   "text": "Filter the cards"
+  },
+  {
+   "tag": "figcaption",
+   "text": "Figure 1. Each tool's best Fmax at each of the 15 relatives, one bar per relative from the nearest (chimpanzee, 6 Mya) to the farthest (thale cress (Arabidopsis), 1,516 Mya), then E. coli, which has no TimeTree age: Pfam domains, raw calls, all proteins, best over the tool's settings. Every card uses the same scale, 0 to 0.85. Hover a bar for its relative and number."
+  },
+  {
+   "tag": "h2",
+   "text": "kmerseek 0.6.0-rc1 (pilot)"
+  },
+  {
+   "tag": "p",
+   "text": "Exact k-mer seeds in the original or reduced amino-acid alphabet, extended across mismatches."
   },
   {
    "tag": "li",
-   "text": "phmmeraligns amino-acid letters"
+   "text": "0.539 best Fmax$0.0204 per 1,000 queriesPfam, raw calls, zebrafish; dayhoff6, k = 9 permissive licence"
+  },
+  {
+   "tag": "h2",
+   "text": "phmmer"
+  },
+  {
+   "tag": "p",
+   "text": "Amino-acid letters, one query protein against each protein of the relative, scored with a substitution matrix the way BLAST does but with HMMER's model of insertions and deletions."
   },
   {
    "tag": "li",
-   "text": "MMseqs2aligns amino-acid letters"
+   "text": "0.333 best Fmax$0.0186 per 1,000 queriesPfam, raw calls, zebrafish; default options permissive licence"
+  },
+  {
+   "tag": "h2",
+   "text": "MMseqs2"
+  },
+  {
+   "tag": "p",
+   "text": "Amino-acid letters: it first keeps target proteins that share similar short words with the query, then aligns only those, which makes it much faster than aligning every pair."
   },
   {
    "tag": "li",
-   "text": "jackhmmersearches with a profile: the amino acids seen at each position"
+   "text": "0.327 best Fmax$0.00113 per 1,000 queriesPfam, raw calls, zebrafish; sensitivity 7 permissive licence"
+  },
+  {
+   "tag": "h2",
+   "text": "MMseqs2, three rounds"
+  },
+  {
+   "tag": "p",
+   "text": "A profile of a protein family, built by MMseqs2 from its own hits over three rounds of search, as jackhmmer does."
   },
   {
    "tag": "li",
-   "text": "MMseqs2, three roundssearches with a profile: the amino acids seen at each position"
+   "text": "0.324 best Fmax$0.00351 per 1,000 queriesPfam, raw calls, zebrafish; sensitivity 7, 3 rounds permissive licence"
+  },
+  {
+   "tag": "h2",
+   "text": "HH-suite (hhsearch)"
+  },
+  {
+   "tag": "p",
+   "text": "Two profiles against each other."
   },
   {
    "tag": "li",
-   "text": "HH-suite (hhsearch)searches with a profile: the amino acids seen at each position"
+   "text": "0.313 best Fmax$1.11 per 1,000 queriesPfam, raw calls, zebrafish; single-protein profiles GPL-3.0"
+  },
+  {
+   "tag": "h2",
+   "text": "jackhmmer"
+  },
+  {
+   "tag": "p",
+   "text": "A profile of a protein family: it searches with one protein, builds a profile from the hits, and searches again with that profile, three rounds in all."
   },
   {
    "tag": "li",
-   "text": "Foldseekaligns 3-D shape letters (3Di) together with amino acids"
+   "text": "0.290 best Fmax$0.109 per 1,000 queriesPfam, raw calls, zebrafish; 3 rounds permissive licence"
+  },
+  {
+   "tag": "h2",
+   "text": "Foldseek"
+  },
+  {
+   "tag": "p",
+   "text": "Predicted 3-D shapes."
   },
   {
    "tag": "li",
-   "text": "ProstT5 + Foldseekaligns 3-D shape letters (3Di) together with amino acids"
+   "text": "0.250 best Fmax$0.00574 per 1,000 queriesPfam, raw calls, zebrafish; shape letters + amino acids needs 3D structure predictionGPL-3.0"
+  },
+  {
+   "tag": "h2",
+   "text": "ProstT5 + Foldseek"
+  },
+  {
+   "tag": "p",
+   "text": "Shape letters (3Di) predicted from the amino-acid sequence by the ProstT5 protein language model, then searched with Foldseek, so no AlphaFold model is needed."
   },
   {
    "tag": "li",
-   "text": "kmerseekcounts shared k-mers, in the 20 amino acids or a reduced alphabet"
+   "text": "0.223 best Fmax$0.00486 per 1,000 queriesPfam, raw calls, zebrafish; shape letters from sequence needs GPUGPL-3.0"
+  },
+  {
+   "tag": "h2",
+   "text": "kmerseek 0.3.1"
+  },
+  {
+   "tag": "p",
+   "text": "Short words of k letters (k-mers) shared between two proteins."
   },
   {
    "tag": "li",
-   "text": "hmmscan with Pfamscans curated Pfam family models"
+   "text": "0.192 best Fmax$0.00246 per 1,000 queriesPfam, raw calls, zebrafish; gbmr4, k = 21 permissive licenceclaims: 1 holds, 2 disproved"
+  },
+  {
+   "tag": "h2",
+   "text": "hmmscan with Pfam"
+  },
+  {
+   "tag": "p",
+   "text": "Each query protein against the curated profile models of every Pfam family, without searching any relative."
+  },
+  {
+   "tag": "p",
+   "text": "Searches Pfam's models, not a relative, so it has one number and no bar per relative."
+  },
+  {
+   "tag": "li",
+   "text": "0.886 best Fmax$0.0173 per 1,000 queriesPfam, raw calls, no relative; Pfam models permissive licencegraded on its own models under Pfam"
   }
  ],
  "data": {
@@ -72,6 +192,7 @@
    "hmmer3_phmmer.json",
    "hmmscan.json",
    "kmerseek.json",
+   "kmerseek_06_pilot.json",
    "mmseqs2_iterative.json",
    "mmseqs2_seqseq.json",
    "prostt5.json"

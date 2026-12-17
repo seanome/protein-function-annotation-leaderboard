@@ -1,13 +1,33 @@
 {
  "repo": "seanome/2024-kmerseek-analysis",
- "commit": "548ec5b89dccedd329849d7a1b4ada2ae89478ee",
- "commit_date": "2026-10-15T12:40:15Z",
+ "commit": "7eca428b763ccb5b4209d5b76ca2f7db1e0f6ab0",
+ "commit_date": "2026-10-20T13:23:48Z",
  "path": "results/leaderboard",
- "copied_at": "2026-10-15T12:40:50Z",
+ "copied_at": "2026-10-20T13:27:30Z",
  "sha256": {
-  "results.parquet": "e7856899290c7efdb75b18764ed826388166169d7eecfbd9a9cf312c10c5623c",
-  "compute.parquet": "9121fe7c65a62dcb05bd175e3a426767dee7576229e35912038298a7b92ef870",
-  "coverage.md": "a1092eca82d46a8c506ed4f1c549f23280188b2858b7965fc6b859627f9260f8",
-  "provenance.json": "91ed1ec5e537cca199453ce6b28a328b62a9ad87a317a2f575dcabc003b2b28d"
- }
+  "results.parquet": "03cb81a169384868f2d51dd7f55839f47c771e515d0a4a83f81334c3ad6bdc74",
+  "compute.parquet": "163c5b93ac32be77d95998462cf31f3fd7d25329bb1f93c194d2508fa34e4a2c",
+  "coverage.md": "c10b26730d8dc44b16120bd2f6ee87eb8ed0db3efa40398b339ddac0b0cb7781",
+  "provenance.json": "f3c1a6a041dfce45921570131a10f999f3de49f7aaf384af32226589531be780",
+  "inventory.md": "24402a32a0b75a1103fa3f9275e9191d2dfaa198075d93f12a0a11b94aea5e1c",
+  "pileup/regions.parquet": "e97701d2fcb601babe25c7d5c6c82760ea19e460e9bc1d555fe5f8f69cb4d6d8",
+  "pileup/calls.parquet": "41bc1f6db7bf54f00370b11db2ffed61031d90a42895aa1697be26fc449ea958",
+  "pileup/provenance.json": "5ed6e70dd9e82b5200f089b9da3afc62d0a10cc6a51da86715f5f26d3aac9b9e"
+ },
+ "pileup_commit": "39d81ec90815cacbf3744199d1fa8e99ab28c6f4",
+ "supplements": [
+  {
+   "tool": "kmerseek_06_pilot",
+   "repo": "seanome/2024-kmerseek-analysis",
+   "commit": "b3a0b83d26734de22830f30b5429e3488a9af910",
+   "run_date": "2026-12-15",
+   "controller": "55953111",
+   "scope": "Pfam only; 998 human queries; mouse and zebrafish; four extended settings",
+   "cost_convention": "Reserved core-hours averaged over the two searched targets, as on the published site. Database build recorded separately.",
+   "input_sha256": {
+    "metrics.parquet": "12fdccc0155621164a2264d8569d1e0d2396607755ba06ae552763891caf2caa",
+    "trace.tsv": "4de746daabf4c87fc85b0892e30b33ca88731cc18fea09cdd36cfd05bd620b40"
+   }
+  }
+ ]
 }

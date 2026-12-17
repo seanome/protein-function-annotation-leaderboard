@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>kmerseek 0.6.0-rc1 (pilot) card</title>
+<meta name="description" content="What kmerseek 0.6.0-rc1 (pilot) compares, what it needs, where it is strong and weak, and what it costs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Source+Sans+3:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script defer src="../assets/terms.js"></script>
+<script defer src="../assets/nav.js"></script>
+
+</head>
+<body data-page="tools">
+<header class="site"><div class="wrap">
+<a class="brand" href="../index.html">Protein annotation leaderboard</a>
+<nav class="site" aria-label="Pages"><a href="../index.html" data-keep-filters>Leaderboard</a><a href="../tools/index.html" aria-current="page">Tool cards</a><a href="../cost.html" data-keep-filters>Compare two columns</a><a href="../explainers.html">How the scores work</a><a href="../pileup.html">Region pile-up</a><a href="../methods.html">Methods</a><details class="navmore"><summary>More</summary>
+<div class="navpop"><a href="../claims.html">Claims</a><a href="../coverage.html">Coverage</a></div></details></nav>
+<details class="navmenu"><summary aria-label="Pages: Tool cards">Tool cards</summary>
+<div class="navpop"><a href="../index.html" data-keep-filters>Leaderboard</a><a href="../tools/index.html" aria-current="page">Tool cards</a><a href="../cost.html" data-keep-filters>Compare two columns</a><a href="../explainers.html">How the scores work</a><a href="../pileup.html">Region pile-up</a><a href="../methods.html">Methods</a><a href="../claims.html">Claims</a><a href="../coverage.html">Coverage</a></div></details>
+</div></header>
+<main class="wrap" data-page="tools">
+<nav class="crumb" aria-label="Breadcrumb"><a href="index.html">Tool cards</a> › kmerseek 0.6.0-rc1 (pilot)</nav><div class="card"><h1>kmerseek 0.6.0-rc1 (pilot)</h1>
+<p>Exact k-mer seeds in the original or reduced amino-acid alphabet, extended across mismatches.</p>
+<h2>Will it work for you?</h2>
+<ol>
+<li><strong>Is the closest same-family domain in the relative you will search at least 40% identical, for most of your proteins?</strong> If yes, Fmax here is 40–60% 0.272 (n = 563), 60–100% 0.692 (n = 1,289). If no, 20–30% 0.000 (n = 93), 30–40% 0.035 (n = 165). (Pfam truth set, raw calls, zebrafish (435 Mya) as the relative searched, setting dayhoff6, k = 9; subsets with at least 30 true instances.)</li>
+<li><strong>Are the features you care about longer than 60 residues?</strong> If yes, Fmax here is 61–120 aa 0.470 (n = 963), 121–250 aa 0.444 (n = 504), 251 aa or more 0.414 (n = 277). If no, 16–30 aa 0.444 (n = 271), 31–60 aa 0.378 (n = 420). (Pfam truth set, raw calls, zebrafish (435 Mya) as the relative searched, setting dayhoff6, k = 9.)</li>
+<li><strong>Can you spend about 0.458 core-hours per 1,000 proteins for each relative you search?</strong> That is the measured mean per relative; see "Cost per 1,000 queries" below.</li>
+</ol>
+<h2>Best Fmax and cost</h2>
+<p>Under the Pfam truth set, raw calls, zebrafish (435 Mya) as the relative searched, its best setting is dayhoff6, k = 9 (<code>dayhoff6_k9_lcFalse</code>): Fmax 0.539 over 2,435 true instances. Searching costs about $0.0204 per 1,000 queries (0.458 core-hours), for each relative searched.</p>
+<h2>Where it is strong and weak</h2>
+<p>Each line compares this setting with the best setting of any other tool on the same subset of the proteins, so the other tool's setting can change from line to line. Only subsets with at least 30 true instances are compared.</p>
+<p>Where it is closest to, or furthest ahead of, the best other tool:</p>
+<ul>
+<li>identity 60–100% to the closest same-family domain: Fmax 0.692 (n = 1,289); best other: phmmer, default options, 0.308.</li>
+<li>regions 61–120 aa long: Fmax 0.470 (n = 963); best other: phmmer, default options, 0.250.</li>
+</ul>
+<p>Where it is furthest behind the best other tool:</p>
+<ul>
+<li>identity 20–30% to the closest same-family domain: Fmax 0.000 (n = 93); best other: phmmer, default options, 0.359.</li>
+<li>identity 30–40% to the closest same-family domain: Fmax 0.035 (n = 165); best other: MMseqs2, three rounds, sensitivity 7, 3 rounds, 0.209.</li>
+</ul>
+<p>Swiss-Prot feature types: not run.</p><figure class="cardfig">
+<figcaption><b>Figure 2.</b> Where kmerseek 0.6.0-rc1 (pilot) is ahead and behind: its Fmax on each subset of the
+proteins, against the best other tool on that subset (Pfam truth set, raw calls, zebrafish as the relative; its best setting,
+dayhoff6, k = 9). Left out, under 30 true instances: 0–20%.</figcaption>
+<div class="legend"><span class="item"><svg width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="var(--k-kmers)"/></svg>kmerseek 0.6.0-rc1 (pilot)</span>
+<span class="item"><svg width="14" height="14" aria-hidden="true"><path d="M7,2 l5,5 l-5,5 l-5,-5 z" class="cf-o"/></svg>best other tool on that subset, named at the right</span></div>
+<svg class="cf" viewBox="0 0 360 306" role="img" aria-label="Fmax by subset for kmerseek 0.6.0-rc1 (pilot) and the best other tool"><text x="0" y="22" class="cf-h">% identity to the closest same-family domain</text><line x1="104" x2="238" y1="44" y2="44" class="cf-row"/><text x="98" y="48" text-anchor="end" class="cf-l">20–30%</text><path d="M172.7,39 l5,5 l-5,5 l-5,-5 z" class="cf-o"><title>best other tool: phmmer, default options, Fmax 0.359</title></path><text x="244" y="48" class="cf-n">phmmer</text><circle cx="104.0" cy="44" r="5" fill="var(--k-kmers)" stroke="var(--surface)" stroke-width="1"><title>kmerseek 0.6.0-rc1 (pilot): Fmax 0.000, n = 93</title></circle><line x1="104" x2="238" y1="64" y2="64" class="cf-row"/><text x="98" y="68" text-anchor="end" class="cf-l">30–40%</text><path d="M144.0,59 l5,5 l-5,5 l-5,-5 z" class="cf-o"><title>best other tool: MMseqs2, three rounds, sensitivity 7, 3 rounds, Fmax 0.209</title></path><text x="244" y="68" class="cf-n">MMseqs2, three rounds</text><circle cx="110.8" cy="64" r="5" fill="var(--k-kmers)" stroke="var(--surface)" stroke-width="1"><title>kmerseek 0.6.0-rc1 (pilot): Fmax 0.035, n = 165</title></circle><line x1="104" x2="238" y1="84" y2="84" class="cf-row"/><text x="98" y="88" text-anchor="end" class="cf-l">40–60%</text><path d="M152.2,79 l5,5 l-5,5 l-5,-5 z" class="cf-o"><title>best other tool: phmmer, default options, Fmax 0.252</title></path><text x="244" y="88" class="cf-n">phmmer</text><circle cx="156.0" cy="84" r="5" fill="var(--k-kmers)" stroke="var(--surface)" stroke-width="1"><title>kmerseek 0.6.0-rc1 (pilot): Fmax 0.272, n = 563</title></circle><line x1="104" x2="238" y1="104" y2="104" class="cf-row"/><text x="98" y="108" text-anchor="end" class="cf-l">60–100%</text><path d="M163.0,99 l5,5 l-5,5 l-5,-5 z" class="cf-o"><title>best other tool: phmmer, default options, Fmax 0.308</title></path><text x="244" y="108" class="cf-n">phmmer</text><circle cx="236.5" cy="104" r="5" fill="var(--k-kmers)" stroke="var(--surface)" stroke-width="1"><title>kmerseek 0.6.0-rc1 (pilot): Fmax 0.692, n = 1,289</title></circle><line x1="104" x2="238" y1="124" y2="124" class="cf-row"/><text x="98" y="128" text-anchor="end" class="cf-l">none in relative</text><path d="M110.2,119 l5,5 l-5,5 l-5,-5 z" class="cf-o"><title>best other tool: HH-suite (hhsearch), single-protein profiles, Fmax 0.032</title></path><text x="244" y="128" class="cf-n">HH-suite (hhsearch)</text><circle cx="105.6" cy="124" r="5" fill="var(--k-kmers)" stroke="var(--surface)" stroke-width="1"><title>kmerseek 0.6.0-rc1 (pilot): Fmax 0.009, n = 321</title></circle><text x="0" y="152" class="cf-h">length of the annotated region</text><line x1="104" x2="238" y1="174" y2="174" class="cf-row"/><text x="98" y="178" text-anchor="end" class="cf-l">16–30 aa</text><path d="M167.1,169 l5,5 l-5,5 l-5,-5 z" class="cf-o"><title>best other tool: kmerseek 0.3.1, wwmj5, k = 11, Fmax 0.330</title></path><text x="244" y="178" class="cf-n">kmerseek 0.3.1</text><circle cx="189.0" cy="174" r="5" fill="var(--k-kmers)" stroke="var(--surface)" stroke-width="1"><title>kmerseek 0.6.0-rc1 (pilot): Fmax 0.444, n = 271</title></circle><line x1="104" x2="238" y1="194" y2="194" class="cf-row"/><text x="98" y="198" text-anchor="end" class="cf-l">31–60 aa</text><path d="M148.4,189 l5,5 l-5,5 l-5,-5 z" class="cf-o"><title>best other tool: kmerseek 0.3.1, gbmr4, k = 21, Fmax 0.232</title></path><text x="244" y="198" class="cf-n">kmerseek 0.3.1</text><circle cx="176.4" cy="194" r="5" fill="var(--k-kmers)" stroke="var(--surface)" stroke-width="1"><title>kmerseek 0.6.0-rc1 (pilot): Fmax 0.378, n = 420</title></circle><line x1="104" x2="238" y1="214" y2="214" class="cf-row"/><text x="98" y="218" text-anchor="end" class="cf-l">61–120 aa</text><path d="M151.8,209 l5,5 l-5,5 l-5,-5 z" class="cf-o"><title>best other tool: phmmer, default options, Fmax 0.250</title></path><text x="244" y="218" class="cf-n">phmmer</text><circle cx="194.0" cy="214" r="5" fill="var(--k-kmers)" stroke="var(--surface)" stroke-width="1"><title>kmerseek 0.6.0-rc1 (pilot): Fmax 0.470, n = 963</title></circle><line x1="104" x2="238" y1="234" y2="234" class="cf-row"/><text x="98" y="238" text-anchor="end" class="cf-l">121–250 aa</text><path d="M167.7,229 l5,5 l-5,5 l-5,-5 z" class="cf-o"><title>best other tool: jackhmmer, 3 rounds, Fmax 0.333</title></path><text x="244" y="238" class="cf-n">jackhmmer</text><circle cx="189.0" cy="234" r="5" fill="var(--k-kmers)" stroke="var(--surface)" stroke-width="1"><title>kmerseek 0.6.0-rc1 (pilot): Fmax 0.444, n = 504</title></circle><line x1="104" x2="238" y1="254" y2="254" class="cf-row"/><text x="98" y="258" text-anchor="end" class="cf-l">251 aa or more</text><path d="M195.3,249 l5,5 l-5,5 l-5,-5 z" class="cf-o"><title>best other tool: phmmer, default options, Fmax 0.477</title></path><text x="244" y="258" class="cf-n">phmmer</text><circle cx="183.2" cy="254" r="5" fill="var(--k-kmers)" stroke="var(--surface)" stroke-width="1"><title>kmerseek 0.6.0-rc1 (pilot): Fmax 0.414, n = 277</title></circle><line x1="104.0" x2="104.0" y1="28" y2="268" class="cf-grid"/><text x="104.0" y="282" text-anchor="middle" class="cf-t">0</text><line x1="142.3" x2="142.3" y1="28" y2="268" class="cf-grid"/><text x="142.3" y="282" text-anchor="middle" class="cf-t">0.2</text><line x1="180.6" x2="180.6" y1="28" y2="268" class="cf-grid"/><text x="180.6" y="282" text-anchor="middle" class="cf-t">0.4</text><line x1="218.9" x2="218.9" y1="28" y2="268" class="cf-grid"/><text x="218.9" y="282" text-anchor="middle" class="cf-t">0.6</text><text x="171.0" y="298" text-anchor="middle" class="cf-l">Fmax (higher is better)</text></svg>
+</figure></div>
+<div class="card card-rest"><h2>What it compares</h2>
+<p>Exact k-mer seeds in the original or reduced amino-acid alphabet, extended across mismatches. This pilot tested four settings against mouse and zebrafish, for Pfam annotations only.</p>
+<h2>What it needs</h2>
+<ul>
+<li>sequence only: yes</li>
+<li>3D structure prediction: no</li>
+<li>GPU: no</li>
+</ul>
+<h2>Reference searched</h2>
+<p>An index of the relative's proteome (Quest for Orthologs reference proteomes, release 2020_04), built once per alphabet and k-mer length.</p>
+<h2>How to read its score</h2>
+<p>Ranks region_enrichment; corrected region-tail-probability filtering. Transfers use projected intervals, with at least 0.5 overlap. These scores do not test E-value calibration.</p>
+<h2 id="failure-modes">Known failure modes</h2>
+<ul>
+<li>Only two target species and four settings were tested. Other combinations are not run.</li>
+<li>This pilot uses the December evaluator; the older rows retain their original evaluator. A version difference alone does not identify the cause of a score change.</li>
+<li>Core-hours use reserved cores times elapsed time, averaged over the two targets. Database construction is shown separately; evaluation is excluded.</li>
+</ul>
+<h2>Cost per 1,000 queries</h2>
+<p>Setting <code>dayhoff6_k9_lcFalse</code>, searching one relative (mean over the 2 relatives it searched): 0.458 core-hours reserved per 1,000 queries (4 cores for the task's wall time), measured on Sherlock. Peak memory 16.4 GB. That is about $0.0204 at $0.044625 per CPU-hour.
+Building its databases took 0.766 core-hours over 2 databases. A database is built once and reused, so this is not in the per-query cost.</p>
+<p>The per-query cost counts the search only. The run recorded cost per tool and setting, summed over all relatives, so the cost for one relative is the mean.</p>
+<h2>Licence</h2>
+<ul>
+<li>Licence: MIT (<a href="https://github.com/seanome/kmerseek">source</a>)</li>
+<li>Commercial use allowed: Yes.</li>
+</ul>
+<h2>Settings in the table</h2>
+<ul>
+<li>hp_thomas_dill2, k = 19 (<code>hp_thomas_dill2_k19_lcFalse</code>): alphabet hp_thomas_dill2 (2 letters, hydrophobic ACFILMVWY and polar DEGHKNPQRST (Thomas and Dill 1996)), k = 19, low-complexity k-mers kept</li>
+<li>hp_thomas_dill2, k = 30 (<code>hp_thomas_dill2_k30_lcFalse</code>): alphabet hp_thomas_dill2 (2 letters, hydrophobic ACFILMVWY and polar DEGHKNPQRST (Thomas and Dill 1996)), k = 30, low-complexity k-mers kept</li>
+<li>protein20, k = 5 (<code>protein20_k5_lcFalse</code>): alphabet protein20 (the 20 amino acids, not reduced), k = 5, low-complexity k-mers kept</li>
+<li>dayhoff6, k = 9 (<code>dayhoff6_k9_lcFalse</code>): alphabet dayhoff6 (see the kmerseek README), k = 9, low-complexity k-mers kept</li>
+</ul>
+<h2>Version, container, command</h2>
+<ul>
+<li>Version: kmerseek 0.6.0-rc1, Python-containing image; pilot</li>
+<li>Container: <code>docker.io/olgabot/kmerseek:0.6.0-rc1-py</code></li>
+</ul>
+<pre><code class="language-bash">See analysis PR 239 and data/midi06-pilot/trace.tsv for the validated run.
+</code></pre>
+<p>998 human queries; controller 55953111; all 36 workflow tasks completed.</p>
+<p>Tool id <code>kmerseek_06_pilot</code>. Numbers from seanome/2024-kmerseek-analysis commit <code>7eca428b</code>.</p></div>
+<p><a href="index.html">All tool cards</a> · <a href="kmerseek_06_pilot.md">this card as Markdown</a> · <a href="kmerseek_06_pilot.json">as JSON</a></p>
+</main>
+<footer class="site"><div class="wrap">
+<p id="source-commit" data-commit="7eca428b763ccb5b4209d5b76ca2f7db1e0f6ab0">Numbers from <a href="https://github.com/seanome/2024-kmerseek-analysis/tree/7eca428b763ccb5b4209d5b76ca2f7db1e0f6ab0/results/leaderboard">seanome/2024-kmerseek-analysis</a> at commit <a class="mono" href="https://github.com/seanome/2024-kmerseek-analysis/commit/7eca428b763ccb5b4209d5b76ca2f7db1e0f6ab0">7eca428b</a> (<span class="mono">results/leaderboard</span>), copied 2026-10-20. Added December 15 pilot: <a href="https://github.com/seanome/2024-kmerseek-analysis/pull/239">kmerseek 0.6.0-rc1</a>, Pfam only, mouse and zebrafish. Older rows retain their original run and evaluator.</p>
+<p>Site source: <a href="https://github.com/seanome/protein-function-annotation-leaderboard">seanome/protein-function-annotation-leaderboard</a>. Code font: Fantasque Sans Mono 1.8.0 (SIL Open Font License).</p>
+<p>This page as JSON, for scripts and agents: <a class="mono" href="kmerseek_06_pilot.html.json">kmerseek_06_pilot.html.json</a></p>
+</div></footer>
+</body>
+</html>

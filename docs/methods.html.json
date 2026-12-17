@@ -3,29 +3,97 @@
  "title": "Methods",
  "source": {
   "repo": "seanome/2024-kmerseek-analysis",
-  "commit": "548ec5b89dccedd329849d7a1b4ada2ae89478ee",
-  "commit_date": "2026-10-15T12:40:15Z",
+  "commit": "7eca428b763ccb5b4209d5b76ca2f7db1e0f6ab0",
+  "commit_date": "2026-10-20T13:23:48Z",
   "path": "results/leaderboard",
-  "copied_at": "2026-10-15T12:40:50Z",
+  "copied_at": "2026-10-20T13:27:30Z",
   "sha256": {
-   "results.parquet": "e7856899290c7efdb75b18764ed826388166169d7eecfbd9a9cf312c10c5623c",
-   "compute.parquet": "9121fe7c65a62dcb05bd175e3a426767dee7576229e35912038298a7b92ef870",
-   "coverage.md": "a1092eca82d46a8c506ed4f1c549f23280188b2858b7965fc6b859627f9260f8",
-   "provenance.json": "91ed1ec5e537cca199453ce6b28a328b62a9ad87a317a2f575dcabc003b2b28d"
-  }
+   "results.parquet": "03cb81a169384868f2d51dd7f55839f47c771e515d0a4a83f81334c3ad6bdc74",
+   "compute.parquet": "163c5b93ac32be77d95998462cf31f3fd7d25329bb1f93c194d2508fa34e4a2c",
+   "coverage.md": "c10b26730d8dc44b16120bd2f6ee87eb8ed0db3efa40398b339ddac0b0cb7781",
+   "provenance.json": "f3c1a6a041dfce45921570131a10f999f3de49f7aaf384af32226589531be780",
+   "inventory.md": "24402a32a0b75a1103fa3f9275e9191d2dfaa198075d93f12a0a11b94aea5e1c",
+   "pileup/regions.parquet": "e97701d2fcb601babe25c7d5c6c82760ea19e460e9bc1d555fe5f8f69cb4d6d8",
+   "pileup/calls.parquet": "41bc1f6db7bf54f00370b11db2ffed61031d90a42895aa1697be26fc449ea958",
+   "pileup/provenance.json": "5ed6e70dd9e82b5200f089b9da3afc62d0a10cc6a51da86715f5f26d3aac9b9e"
+  },
+  "pileup_commit": "39d81ec90815cacbf3744199d1fa8e99ab28c6f4",
+  "supplements": [
+   {
+    "tool": "kmerseek_06_pilot",
+    "repo": "seanome/2024-kmerseek-analysis",
+    "commit": "b3a0b83d26734de22830f30b5429e3488a9af910",
+    "run_date": "2026-12-15",
+    "controller": "55953111",
+    "scope": "Pfam only; 998 human queries; mouse and zebrafish; four extended settings",
+    "cost_convention": "Reserved core-hours averaged over the two searched targets, as on the published site. Database build recorded separately.",
+    "input_sha256": {
+     "metrics.parquet": "12fdccc0155621164a2264d8569d1e0d2396607755ba06ae552763891caf2caa",
+     "trace.tsv": "4de746daabf4c87fc85b0892e30b33ca88731cc18fea09cdd36cfd05bd620b40"
+    }
+   }
+  ]
  },
  "text": [
-  {
-   "tag": "p",
-   "text": "Numbers from seanome/2024-kmerseek-analysis at commit 548ec5b8 (results/leaderboard), copied 2026-10-15."
-  },
   {
    "tag": "h1",
    "text": "Methods"
   },
   {
    "tag": "p",
-   "text": "Everything on this site comes from one benchmark run. It searched 998 human proteins against the proteomes of 15 relatives from the Quest for Orthologs reference proteomes, release 2020_04. Of the human proteins, 964 are encoded on chromosome 6; the other 34 are immune proteins (KIR and LILR receptors, CD1 and MR1, and β2-microglobulin). The run finished on 2026-09-13 on Stanford's Sherlock cluster. Its tables are results.parquet (30,029 rows) and compute.parquet (311 rows), built by make leaderboard-tables in seanome/2024-kmerseek-analysis at commit 548ec5b8. These 998 proteins are not a random sample of the human proteome."
+   "text": "How each score and cost on this site is computed, which proteins were searched, and how the truth sets were built."
+  },
+  {
+   "tag": "p",
+   "text": "Data from 20 Oct 2026, commit 7eca428b (source)"
+  },
+  {
+   "tag": "p",
+   "text": "Includes kmerseek 0.6.0-rc1 pilot: Pfam, mouse and zebrafish, December 15, 2026. Core-hours are averaged over those two targets."
+  },
+  {
+   "tag": "li",
+   "text": "The benchmark run"
+  },
+  {
+   "tag": "li",
+   "text": "No tool wins everywhere"
+  },
+  {
+   "tag": "li",
+   "text": "From a search hit to a call"
+  },
+  {
+   "tag": "li",
+   "text": "The scores: Fmax, AUPRC, median IoU, true instances, core-hours, estimated cost"
+  },
+  {
+   "tag": "li",
+   "text": "Truth sets"
+  },
+  {
+   "tag": "li",
+   "text": "Dedup against raw"
+  },
+  {
+   "tag": "li",
+   "text": "Subsets of the proteins"
+  },
+  {
+   "tag": "li",
+   "text": "Checks on this site"
+  },
+  {
+   "tag": "li",
+   "text": "Experiments in the tables"
+  },
+  {
+   "tag": "h2",
+   "text": "The benchmark run"
+  },
+  {
+   "tag": "p",
+   "text": "Everything on this site except the coverage page comes from one experiment, qfo_region_midi_plus, a single benchmark run. It searched 998 human proteins against the proteomes of 15 relatives from the Quest for Orthologs reference proteomes, release 2020_04. Most of the human proteins are encoded on chromosome 6; the rest are immune proteins (KIR and LILR receptors, CD1 and MR1, and β2-microglobulin). The copied tables do not record how many are in each group. The run finished on 2026-09-13 on Stanford's Sherlock cluster. It has 235,952 of the 4,387,901 rows of results.parquet, one per score. The leaderboard groups them into 29,563 combinations of tool, setting, relative, truth set, raw or dedup, and subset. Its cost is in compute.parquet. Both tables were built by make leaderboard-tables in seanome/2024-kmerseek-analysis at commit 7eca428b. These 998 proteins are not a random sample of the human proteome."
   },
   {
    "tag": "h2",
@@ -33,7 +101,7 @@
   },
   {
    "tag": "p",
-   "text": "No tool wins everywhere. So this board ranks tools within a stratum, a slice of the proteins by relative, identity, region length, disorder or feature type, and gives no overall score. Two earlier community benchmarks found the same. The Quest for Orthologs benchmark ran 15 orthology methods on 20 benchmarks. Among the balanced methods, \"no method consistently obtained a better balance than the other methods across all data sets\". Its authors chose not to compute a combined score, because the right trade-off depends on the application (Altenhoff et al. 2016). The Massive Text Embedding Benchmark (MTEB), for text embedding models, reported that \"no particular text embedding method dominates across all tasks\" (Muennighoff et al. 2023)."
+   "text": "No tool wins everywhere. So this board ranks tools within a subset of the proteins (by relative, identity, region length, disorder or feature type), and gives no overall score. Two earlier community benchmarks found the same. The Quest for Orthologs benchmark ran 15 orthology methods on 20 benchmarks. Among the balanced methods, \"no method consistently obtained a better balance than the other methods across all data sets\". Its authors chose not to compute a combined score, because the right trade-off depends on the application (Altenhoff et al. 2016). The Massive Text Embedding Benchmark (MTEB), for text embedding models, reported that \"no particular text embedding method dominates across all tasks\" (Muennighoff et al. 2023)."
   },
   {
    "tag": "p",
@@ -53,7 +121,7 @@
   },
   {
    "tag": "p",
-   "text": "For example, a call on residues 30–129 and a true domain on residues 10–109 share 80 residues (30–109). Together they cover 120 (10–129). So IoU = 80 / 120 = 0.67, and the call counts as correct. A call of the right family that misses the region counts as wrong."
+   "text": "For example, a call on residues 30–129 and a true domain on residues 10–109 share 80 residues (30–109). Together they cover 120 (10–129). So IoU = 80 / 120 = 0.67, and the call counts as correct. A call of the right family that misses the region counts as wrong. The IoU is drawn as bars on a protein line, with ends you can move, on How the scores work."
   },
   {
    "tag": "p",
@@ -73,11 +141,19 @@
   },
   {
    "tag": "p",
-   "text": "\\[\\begin{aligned} \\text{Pr}(t) &= \\frac{1}{m(t)}\\sum_{i} \\frac{\\text{correct}_i(t)}{\\text{calls}_i(t)} \\\\[8pt] \\text{Rc}(t) &= \\frac{1}{n}\\sum_{i} \\frac{\\text{found}_i(t)}{\\text{true}_i} \\\\[8pt] F_{\\max} &= \\max_t \\frac{2\\,\\text{Pr}(t)\\,\\text{Rc}(t)}{\\text{Pr}(t)+\\text{Rc}(t)} \\end{aligned}\\]"
+   "text": "\\[\\text{Pr}(t) = \\frac{1}{m(t)}\\sum_{i} \\frac{\\text{correct}_i(t)}{\\text{calls}_i(t)}\\]"
   },
   {
    "tag": "p",
-   "text": "The cutoffs tried are 101 evenly spaced quantiles of the tool's call scores. Worked example: phmmer searching zebrafish, Pfam truth set, raw calls, all proteins. At the best cutoff (bit score 34.3) precision is 0.2471 and recall is 0.5108. So F = 2 × 0.2471 × 0.5108 / (0.2471 + 0.5108) = 0.3331, the Fmax in Table 1."
+   "text": "\\[\\text{Rc}(t) = \\frac{1}{n}\\sum_{i} \\frac{\\text{found}_i(t)}{\\text{true}_i}\\]"
+  },
+  {
+   "tag": "p",
+   "text": "\\[F_{\\max} = \\max_t \\frac{2\\,\\text{Pr}(t)\\,\\text{Rc}(t)}{\\text{Pr}(t)+\\text{Rc}(t)}\\]"
+  },
+  {
+   "tag": "p",
+   "text": "The cutoffs tried are 101 evenly spaced quantiles of the tool's call scores. Worked example: phmmer searching zebrafish, Pfam truth set, raw calls, all proteins. At the best cutoff (bit score on the tool's bit score) precision is 0.2471 and recall is 0.5108. So F = 2 × 0.2471 × 0.5108 / (0.2471 + 0.5108) = 0.3331, the Fmax in Table 1."
   },
   {
    "tag": "h3",
@@ -101,7 +177,7 @@
   },
   {
    "tag": "p",
-   "text": "Median IoU is the middle IoU of all correct calls, with single-residue annotations left out (an IoU against one residue says nothing about where the ends are). Worked example, same row: 0.700, so half of phmmer's correct calls on zebrafish overlap their true domain by at least that much. A correct call on a region longer than one residue has an IoU of at least 0.5. So the run stores 0 only when there is no such call. Either there are no correct calls at all, or the correct calls are on single residues only (the 1 aa length bin and the ACT_SITE, BINDING and SITE features). The pages show those as no correct calls, not as 0."
+   "text": "Median IoU is the middle IoU of all correct calls, with single-residue annotations left out (an IoU against one residue says nothing about where the ends are). Worked example, same row: 0.700, so half of phmmer's correct calls on zebrafish overlap their true domain by at least that much. A correct call on a region longer than one residue has an IoU of at least 0.5. So the run stores 0 only when there is no such call. Either there are no correct calls at all, or the correct calls are on single residues only (the 1 aa length bin and the ACT_SITE, BINDING and SITE features). The pages show the first case as no correct calls and the second as correct calls only on single residues, never as 0. They tell the two apart by Fmax: an Fmax above 0 means at least one call was correct."
   },
   {
    "tag": "h3",
@@ -109,19 +185,19 @@
   },
   {
    "tag": "p",
-   "text": "True instances (n) is the number of annotations on the human proteins in the stratum, reachable or not. Same row: 2,435."
+   "text": "True instances (n) is the number of annotations on the human proteins in the subset, reachable or not. Same row: 2,435."
   },
   {
    "tag": "h3",
-   "text": "CPU-hours per 1,000 queries"
+   "text": "Core-hours per 1,000 queries"
   },
   {
    "tag": "p",
-   "text": "CPU-hours are taken from the run's Nextflow task records: the search task's run time multiplied by its average CPU use. 63 of 311 searches completed more than once, after a code change or a crash. The trace does not say which run wrote the scored calls, so the newest run gives the headline number and the leaderboard prints the range over all runs beside it. Only the search is counted; building the relative's database is not, because a reused database leaves no task record. Dividing by the 998 queries and multiplying by 1,000 gives the cost per 1,000 queries. Worked example: phmmer against zebrafish ran 5 min 21.0 s at 426.7% CPU. That is 321.0 s × 4.267 / 3,600 = 0.3805 CPU-hours, or 0.3805 × 1,000 / 998 = 0.3812 CPU-hours per 1,000 queries. Peak RAM is the task's largest resident memory."
+   "text": "Core-hours are taken from the run's Nextflow task records: the cores a task reserved multiplied by its wall time, so a task that sat partly idle still counts all its cores. The tables record them per tool and setting, summed over every relative searched, with building the databases as separate rows. The leaderboard divides the search's core-hours by the number of relatives searched and by the 998 queries, times 1,000: the mean cost of searching one relative. Worked example: phmmer reserved 8 cores for 2,806 s over its 15 searches. That is 8 × 2,806 / 3,600 = 6.2356 core-hours, and 6.2356 / 15 × 1,000 / 998 = 0.4165 core-hours per 1,000 queries per relative. Peak RAM is the largest resident memory of any of those tasks. The tool cards give the database builds separately."
   },
   {
    "tag": "p",
-   "text": "Numbers marked measured come from these records, on Sherlock (partition hns). No search used a GPU. ProstT5 also has to turn the query sequences into 3Di shape letters before it can search. That step ran on one GPU for 69 s for the 998 queries: 0.0192 GPU-hours per 1,000 queries, counted on every ProstT5 row. The same step for each relative's proteome is a one-off per relative and, like every database build, is not counted. Numbers marked reported would come from a tool's submitter, on hardware they name; none have been submitted yet."
+   "text": "Numbers marked measured come from these records, on Sherlock (partition hns). No search used a GPU. ProstT5 has to turn sequences into 3Di shape letters before it can search; that step ran on one GPU as part of building its databases, queries included, and is on the ProstT5 card (0.664 GPU-hours over 3 databases), not in the per-query cost. Numbers marked reported would come from a tool's submitter, on hardware they name; none have been submitted yet."
   },
   {
    "tag": "h3",
@@ -129,11 +205,15 @@
   },
   {
    "tag": "p",
+   "text": "The leaderboard estimates the cost for 50k proteins (20k protein-coding genes, 2.5 isoforms/gene). Multiply the per-1,000-query calculation below by 50. This assumes search time scales linearly with query count."
+  },
+  {
+   "tag": "p",
    "text": "\\[\\text{cost\\_usd\\_est} = \\text{CPU-hours} \\times r_\\text{cpu} + \\text{GPU-hours} \\times r_\\text{gpu}\\]"
   },
   {
    "tag": "p",
-   "text": "per 1,000 queries. The default \\(r_\\text{cpu}\\) = $0.044625 per CPU-hour is half of AWS's on-demand price for a c7i.large (2 vCPU, $0.08925 per hour). The default \\(r_\\text{gpu}\\) = $1.006 per GPU-hour is a g5.xlarge (one NVIDIA A10G). Both are for US East (N. Virginia), Linux, from the EC2 on-demand price page (price file, published 2026-10-12, read 2026-10-15). Memory is not priced. Worked example: 0.3812 × 0.044625 + 0 × 1.006 = $0.01701 for phmmer against zebrafish. Change either price on the leaderboard page."
+   "text": "per 1,000 queries. The default \\(r_\\text{cpu}\\) = $0.044625 per CPU-hour is half of AWS's on-demand price for a c7i.large (2 vCPU, $0.08925 per hour). The default \\(r_\\text{gpu}\\) = $1.006 per GPU-hour is a g5.xlarge (one NVIDIA A10G). Both are for US East (N. Virginia), Linux, from the EC2 on-demand price page (price file, published 2026-10-12, read 2026-10-15). A core-hour is priced as one CPU-hour. Memory is not priced. Worked example: 0.4165 × 0.044625 + 0 × 1.006 = $0.01859 for phmmer against zebrafish. Change either price on the leaderboard page."
   },
   {
    "tag": "h2",
@@ -169,11 +249,15 @@
   },
   {
    "tag": "p",
-   "text": "Raw keeps every call a tool makes. One human region that matches 300 mouse kinases becomes 300 kinase calls on nearly the same residues, and all but one count as wrong. Dedup merges calls of the same family on the same human protein that overlap each other with an IoU of 0.5 or more, keeping the highest-scoring one. Two copies of a domain side by side barely overlap, so both are kept. Comparing the two separates finding a domain from reporting it many times. For phmmer on zebrafish (Pfam, all proteins): Fmax 0.333 raw and 0.457 dedup."
+   "text": "Raw keeps every call a tool makes. One human region that matches 300 mouse kinases becomes 300 kinase calls on nearly the same residues, and all but one count as wrong. Dedup merges calls of the same family on the same human protein that overlap each other with an IoU of 0.5 or more, keeping the highest-scoring one. Two copies of a domain side by side barely overlap, so both are kept. Comparing the two separates finding a domain from reporting it many times. For phmmer on zebrafish (Pfam, all proteins): Fmax 0.333 raw and 0.457 dedup. The same calls drawn raw and after dedup, on a made-up protein: How the scores work."
   },
   {
    "tag": "h2",
-   "text": "Strata"
+   "text": "Subsets of the proteins"
+  },
+  {
+   "tag": "p",
+   "text": "The tables call each subset a stratum. There are four ways to cut the proteins:"
   },
   {
    "tag": "li",
@@ -181,7 +265,7 @@
   },
   {
    "tag": "li",
-   "text": "Nearest reviewed relative, Mya: the relative searched, labelled with how many million years ago its line split from ours."
+   "text": "Nearest reviewed relative, Mya: the relative searched, labelled with how many million years ago its line split from ours: the pairwise divergence time from human in TimeTree 5, rounded to the nearest million years. TimeTree gives no time for human and a bacterium, so E. coli has none."
   },
   {
    "tag": "li",
@@ -197,7 +281,7 @@
   },
   {
    "tag": "p",
-   "text": "The run computed each stratum on its own, so two strata cannot be combined; a combination with no row shows \"—\" and \"not run\"."
+   "text": "The run computed each subset on its own, so two subsets cannot be combined; a combination with no row shows × and \"not run\"."
   },
   {
    "tag": "h2",
@@ -205,7 +289,15 @@
   },
   {
    "tag": "p",
-   "text": "A headless browser renders every filter combination and confirms that each \"—\" on the leaderboard is a missing row in results.parquet or compute.parquet. The source table checksums are in data/SOURCE.json of the site repository."
+   "text": "A headless browser renders every filter combination and confirms that each × on the leaderboard is a missing row in results.parquet, and that every number matches the tables. The source table checksums are in data/SOURCE.json of the site repository."
+  },
+  {
+   "tag": "h2",
+   "text": "Experiments in the tables"
+  },
+  {
+   "tag": "p",
+   "text": "The tables hold 4,387,901 rows from 12 experiments; the coverage page counts all of them. Their ids: alphabet_ranking_three_cases, dark_set_accuracy, dark_set_gain, dark_set_pfam_fmax, deep_twilight, elm_cover, qfo_region_midi, qfo_region_midi_plus, qfo_region_mini, scope40_v040, scope40_v040_below_kmin, scope40_v040_shuffled_k2_seed1."
   }
  ],
  "data": null

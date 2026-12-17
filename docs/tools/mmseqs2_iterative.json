@@ -5,7 +5,7 @@
  "compares": "A profile of a protein family, built by MMseqs2 from its own hits over three rounds of search, as jackhmmer does.",
  "needs": {
   "sequence only": true,
-  "AlphaFold model": false,
+  "3D structure prediction": false,
   "GPU": false
  },
  "reference": "The relative's proteome (Quest for Orthologs reference proteomes, release 2020_04), as an MMseqs2 database.",
@@ -22,7 +22,7 @@
  "command": "mmseqs search \\\n    human-38fdd87d_mmdb/db zebrafish_mmdb/db result mmseqs_tmp \\\n    --threads 16 \\\n    -s 7 \\\n    --num-iterations 3 \\\n    --max-seqs 1000 \\\n    -e 10.0",
  "numbers_from": {
   "repo": "seanome/2024-kmerseek-analysis",
-  "commit": "548ec5b89dccedd329849d7a1b4ada2ae89478ee",
+  "commit": "7eca428b763ccb5b4209d5b76ca2f7db1e0f6ab0",
   "filters": "pfam, raw, zebrafish"
  },
  "best_setting": "s7",
@@ -54,31 +54,34 @@
    "stratum": "16-30",
    "fmax": 0.027591549087534743,
    "n": 271,
-   "other_tool": "kmerseek",
-   "other_setting": "wwmj5_k11_lcFalse",
-   "other_fmax": 0.3297506857792661,
-   "margin": -0.30215913669173133
+   "other_tool": "kmerseek_06_pilot",
+   "other_setting": "protein20_k5_lcFalse",
+   "other_fmax": 0.4788612354844116,
+   "margin": -0.45126968639687687
   },
   {
-   "axis": "feature_length_bin",
-   "stratum": "31-60",
-   "fmax": 0.08485680470619356,
-   "n": 420,
-   "other_tool": "kmerseek",
-   "other_setting": "gbmr4_k21_lcFalse",
-   "other_fmax": 0.23209537155652643,
-   "margin": -0.14723856685033287
+   "axis": "identity",
+   "stratum": "60-100%",
+   "fmax": 0.3001094183093713,
+   "n": 1289,
+   "other_tool": "kmerseek_06_pilot",
+   "other_setting": "protein20_k5_lcFalse",
+   "other_fmax": 0.7145749465844093,
+   "margin": -0.414465528275038
   }
  ],
  "cost_per_1000_queries": {
-  "cpu_h_measured": 0.07433144065909597,
+  "core_h_reserved_per_relative": 0.07867587025903659,
+  "n_relatives": 15,
+  "database_build_core_h": 0.008888888888888889,
+  "database_build_gpu_h": null,
   "peak_rss_gb": 1.1,
-  "hardware": "Stanford Sherlock, SLURM partition hns; searches on CPU only"
+  "hardware": "Stanford Sherlock, SLURM partition hns"
  },
  "questions": [
-  "Is the closest same-family domain in the relative you will search at least 40% identical, for most of your proteins? If yes, Fmax here is 40\u201360% 0.241 (n = 563), 60\u2013100% 0.300 (n = 1,289). If no, 20\u201330% 0.337 (n = 93), 30\u201340% 0.209 (n = 165). (Pfam truth set, raw calls, zebrafish (430 Mya) as the relative searched, setting `s7`; strata with at least 30 true instances.)",
-  "Are the features you care about longer than 60 residues? If yes, Fmax here is 61\u2013120 aa 0.245 (n = 963), 121\u2013250 aa 0.319 (n = 504), 251 aa or more 0.462 (n = 277). If no, 16\u201330 aa 0.028 (n = 271), 31\u201360 aa 0.085 (n = 420). (Pfam truth set, raw calls, zebrafish (430 Mya) as the relative searched, setting `s7`.)",
-  "Can you spend about 0.0743 CPU-hours per 1,000 proteins for each relative you search? That is the measured cost against zebrafish; the range over relatives is under \"Cost per 1,000 queries\" above."
+  "Is the closest same-family domain in the relative you will search at least 40% identical, for most of your proteins? If yes, Fmax here is 40\u201360% 0.241 (n = 563), 60\u2013100% 0.300 (n = 1,289). If no, 20\u201330% 0.337 (n = 93), 30\u201340% 0.209 (n = 165). (Pfam truth set, raw calls, zebrafish (435 Mya) as the relative searched, setting sensitivity 7, 3 rounds; subsets with at least 30 true instances.)",
+  "Are the features you care about longer than 60 residues? If yes, Fmax here is 61\u2013120 aa 0.245 (n = 963), 121\u2013250 aa 0.319 (n = 504), 251 aa or more 0.462 (n = 277). If no, 16\u201330 aa 0.028 (n = 271), 31\u201360 aa 0.085 (n = 420). (Pfam truth set, raw calls, zebrafish (435 Mya) as the relative searched, setting sensitivity 7, 3 rounds.)",
+  "Can you spend about 0.0787 core-hours per 1,000 proteins for each relative you search? That is the measured mean per relative; see \"Cost per 1,000 queries\" below."
  ],
  "markdown": "mmseqs2_iterative.md"
 }
