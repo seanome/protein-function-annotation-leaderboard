@@ -63,6 +63,8 @@ def build(data, out, layout, source):
     groups = summary['groups']
     baseline = load_baselines(data)
     validated_n = len(baseline['validated']) if baseline else 0
+    if baseline:
+        (out / 'data/gene_groups_baseline_validation.json').write_text(json.dumps(baseline, indent=2)+'\n')
     rows = ''.join(f'<tr><td><a href="gene-group-{key}.html">{g["label"]}</a></td>'
                    f'<td>{g["n_queries"]}</td><td>{g["n_eligible"]}</td><td>{g["n_instances"]}</td></tr>'
                    for key, g in groups.items())
@@ -76,8 +78,8 @@ def build(data, out, layout, source):
 <h2>What the scores measure</h2>
 <p>The immune view measures domain finding within immune proteins. It does not test whether a tool predicts immune function.</p>
 <p>The dedicated immune page combines the December kmerseek 0.6.0-rc1 pilot with validated saved calls from the November baseline scoring run. Both copy target domains through the alignment. Raw and merged calls are kept separate.</p>
-<p>{validated_n} baseline call tables passed whole-cohort validation before immune scoring. The legacy leaderboard filter still contains only the pilot supplement.</p>
-<p>All 16 complete call tables survived. Recomputing the full query set reproduced all 80 published values before scoring the immune subset.</p>
+<p>{validated_n} baseline call tables reproduced {validated_n * 5} original metric values before immune scoring. The legacy leaderboard filter still contains only the pilot supplement.</p>
+<p>All 16 complete pilot call tables survived. Recomputing the full query set reproduced all 80 published values before scoring the immune subset.</p>
 <p>Every call on an eligible protein is retained, including false positives. Proteins with no hits remain in the recall denominator.</p>
 <p>Fmax averages over proteins with Pfam truth. AUPRC uses the existing scorer's denominator: domains whose family occurs in the reference proteome.</p>
 <p>Each group gets its own score-threshold sweep. These are descriptive benchmark scores, not performance at a threshold selected on separate training data.</p>
@@ -138,6 +140,7 @@ def build_detail_pages(data, out, layout, source, page_json):
 <details><summary>What the three scores measure</summary>
 <p>Fmax measures finding the known domains while limiting wrong calls. AUPRC measures how well correct calls stay above incorrect calls as the score threshold changes.</p>
 <p>Median IoU measures overlap between correct predictions and known domains, divided by their combined span. All three scores run from 0 to 1; higher is better.</p>
+<p>Here, the target domain boundaries are copied through each alignment onto the query. The historical leaderboard uses the whole aligned query region.</p>
 <p>Each subset gets its own score threshold; these are descriptive scores, not performance at a threshold chosen on separate training data.</p>
 <p>Fmax averages over proteins. AUPRC counts domains whose family occurs in the searched species. These are domain-finding scores within immune proteins, not predictions of immune function.</p>
 </details></section>'''
@@ -158,7 +161,7 @@ def build_detail_pages(data, out, layout, source, page_json):
 <h3>What is needed for toxin results</h3><p>A toxin query set, its reference annotations, and complete saved predictions from each tool.</p>
 <a href="gene-groups.html">Read the data availability check</a></section>'''
         if group == 'immune' and baseline:
-            content += f'<section><h2>Saved-result validation</h2><p>{len(baseline["validated"])} call tables reproduced five original scores each before immune scoring. {len(baseline["rejected"])} tables failed validation; {len(baseline["excluded"])} failed task attempts were excluded.</p><p>Mouse reseek is unavailable because its scoring tasks failed. The older kmerseek settings and the direct-Pfam hmmscan reference are not included in this comparison.</p></section>'
+            content += f'<section><h2>Saved-result validation</h2><p>{len(baseline["validated"])} call tables reproduced five original scores each before immune scoring. {len(baseline["rejected"])} tables failed validation; {len(baseline["excluded"])} failed task attempts were excluded. <a href="data/gene_groups_baseline_validation.json">Download original scores, reproduced scores and input hashes</a>.</p><p>Mouse reseek is unavailable because its scoring tasks failed. The older kmerseek settings and the direct-Pfam hmmscan reference are not included in this comparison.</p></section>'
         body = navigation + f'<h1>{info["label"]}</h1><p class="group-intro">{intro}</p>' + facts + content
         body += f'''<section class="group-evidence"><h2>Why these proteins belong to this group</h2>
 <p>Membership uses the <a href="https://www.uniprot.org/keywords/{info['keyword']}">{info['label']} keyword ({info['keyword']})</a> on reviewed UniProt entries, release 2026_04.</p>

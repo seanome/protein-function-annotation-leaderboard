@@ -1,5 +1,15 @@
 # Saved predictions for immune-gene rescoring
 
+## Completed validation
+
+Sherlock job 56195347 reproduced five original metric values for each of 142 call tables from 71 completed tasks (710 comparisons), then recomputed their scores on the 89 immune proteins and 217 Pfam domains. All 142 passed with absolute tolerance 1e-10. No searches were run. Two failed mouse reseek attempts remain excluded.
+
+The frozen [validation report](baseline_validation.json) records original, reproduced and immune scores, input hashes, call counts and software versions. The largest absolute difference was 2.220446049250313e-16. The original evaluator filters calls by the truth cohort before computing scores. Applying that same filter accounts for a few extra HH-suite calls outside the 998 scored proteins; their counts are recorded as `n_outside_cohort`.
+
+The dedicated immune page now combines these results with the validated December pilot. Both use projected domain boundaries. The historical general-leaderboard rows use a different call rule and remain unchanged.
+
+## Initial audit (before validation)
+
 Checked on 17 December 2026. No searches were run and no new immune scores are published by this audit.
 
 Complete-task Pfam call files survive for seven methods across all nine benchmark species, and for reseek across eight species. They are candidates for rescoring without searches. They still need full-table validation and reproduction of their original metrics before entering the leaderboard.

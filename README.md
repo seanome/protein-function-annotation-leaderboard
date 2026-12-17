@@ -179,9 +179,9 @@ The script first reproduces all 80 displayed pilot metrics from the complete cal
 It then scores each group with the same scorer, retaining false positives and no-hit proteins.
 Group results are a separate supplement; historical aggregate rows stay unchanged.
 
-Scores currently cover Pfam, mouse and zebrafish, four December pilot settings, and raw
-or merged calls. Other combinations are unmeasured. Toxins have no score because this
-query set contains none. `gene-groups.html` records membership rules and the input audit.
+The pilot supplement covers Pfam, mouse and zebrafish, four December settings, and raw
+or merged calls. The dedicated immune page adds validated baseline calls as described
+below. Toxins have no score because this query set contains none. `gene-groups.html` records membership rules and the input audit.
 Run `python tests/test_gene_groups.py` to check empty groups, no hits, false positives and hashes.
 
 ### Immune scores from saved baseline calls

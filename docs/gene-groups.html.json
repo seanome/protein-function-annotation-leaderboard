@@ -148,11 +148,15 @@
   },
   {
    "tag": "p",
-   "text": "Measured scores cover the December kmerseek 0.6.0-rc1 pilot: four settings, mouse and zebrafish references, and raw or merged calls."
+   "text": "The dedicated immune page combines the December kmerseek 0.6.0-rc1 pilot with validated saved calls from the November baseline scoring run. Both copy target domains through the alignment. Raw and merged calls are kept separate."
   },
   {
    "tag": "p",
-   "text": "All 16 complete call tables survived. Recomputing the full query set reproduced all 80 published values before scoring the immune subset."
+   "text": "142 baseline call tables reproduced 710 original metric values before immune scoring. The legacy leaderboard filter still contains only the pilot supplement."
+  },
+  {
+   "tag": "p",
+   "text": "All 16 complete pilot call tables survived. Recomputing the full query set reproduced all 80 published values before scoring the immune subset."
   },
   {
    "tag": "p",
@@ -212,7 +216,7 @@
   },
   {
    "tag": "p",
-   "text": "On 17 December, the original historical calls directory contained only the hmmscan table. Other historical searches have not been rescored here."
+   "text": "Baseline calls survived in scorer task directories even though their published output directories were empty. Their saved whole-cohort metrics were checked against the frozen truth and target maps before scoring immune proteins. Failed tasks and mismatched inputs are excluded."
   },
   {
    "tag": "p",

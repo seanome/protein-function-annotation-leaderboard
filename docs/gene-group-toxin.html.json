@@ -96,7 +96,7 @@
   },
   {
    "tag": "dt",
-   "text": "Tools scored"
+   "text": "Tools scored across species"
   },
   {
    "tag": "dd",
@@ -140,6 +140,28 @@
   }
  ],
  "data": {
+  "tool_labels": {
+   "kmerseek_06_pilot": "kmerseek 0.6.0-rc1 (pilot)",
+   "mmseqs2_seqseq": "MMseqs2",
+   "mmseqs2_iterative": "MMseqs2, three rounds",
+   "hmmer3_phmmer": "phmmer",
+   "hmmer3_jackhmmer": "jackhmmer",
+   "hhblits": "HH-suite (hhsearch)",
+   "foldseek": "Foldseek",
+   "prostt5": "ProstT5 + Foldseek",
+   "reseek": "reseek"
+  },
+  "species_labels": {
+   "zebrafish": "Zebrafish",
+   "mouse": "Mouse",
+   "chicken": "Chicken",
+   "ciona": "Ciona",
+   "fly": "Fly",
+   "worm": "Worm",
+   "yeast": "Yeast",
+   "arabidopsis": "Arabidopsis",
+   "ecoli": "E. coli"
+  },
   "group": "toxin",
   "summary": {
    "label": "Toxins",
