@@ -167,7 +167,7 @@ def main() -> int:
         all_combos = combos(meta)
 
         def cost_of(cw):
-            return cw["cpu_h_per_1000_queries"] * 0.044625 + cw["gpu_h_per_1000_queries"] * 1.006
+            return 50 * (cw["cpu_h_per_1000_queries"] * 0.044625 + cw["gpu_h_per_1000_queries"] * 1.006)
 
         def check_snap(snap, view):
             s = snap["s"]
@@ -286,7 +286,7 @@ def main() -> int:
             if k not in expect or cw is None:
                 return None
             return {"cpu": cw["cpu_h_per_1000_queries"],
-                    "cost": cw["cpu_h_per_1000_queries"] * 0.044625 + cw["gpu_h_per_1000_queries"] * 1.006,
+                    "cost": cost_of(cw),
                     "wall": cw["wall_h_per_1000_queries"], "ram": cw["peak_rss_gb"],
                     "db": cw["db_cpu_h_per_db"]}[ax]
 

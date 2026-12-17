@@ -205,6 +205,10 @@
   },
   {
    "tag": "p",
+   "text": "The leaderboard estimates the cost for 50,000 queries (approximately one new proteome). Multiply the per-1,000-query calculation below by 50. This assumes search time scales linearly with query count."
+  },
+  {
+   "tag": "p",
    "text": "\\[\\text{cost\\_usd\\_est} = \\text{CPU-hours} \\times r_\\text{cpu} + \\text{GPU-hours} \\times r_\\text{gpu}\\]"
   },
   {
