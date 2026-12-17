@@ -171,7 +171,7 @@
   const COLS = [
     { id: "tool", label: "Tool", txt: true },
     { id: "fmax", label: "Fmax", key: "fmax", term: "fmax" },
-    { id: "cost", label: "Estimated cost per 50,000 queries", key: "cost_usd_est", term: "cost" },
+    { id: "cost", label: "Estimated cost per 50k proteins", key: "cost_usd_est", term: "cost" },
     { id: "auprc", label: "AUPRC", key: "auprc", term: "auprc", cls: "c-wide" },
     { id: "iou", label: "Median IoU", key: "median_iou_tp", term: "iou", cls: "c-wide" },
     { id: "n", label: "True instances", key: "n_truth_instances", term: "n", cls: "c-more" },
@@ -384,11 +384,11 @@
       t += ` ${cheap.row.tool === best.row.tool ? "Its setting " + cheap.row.label : name(cheap)} is within 0.01 of it (${fmt3(cheap.fmax)})`;
       if (best.cost != null && cheap.cost > 0) {
         const r = best.cost / cheap.cost;
-        t += ` at ${r >= 1.95 ? "1/" + Math.round(r) + " of the cost" : "less cost"}: ${fmtCost(cheap.cost)} against ${fmtCost(best.cost)} per 50,000 queries.`;
-      } else t += ` for ${fmtCost(cheap.cost)} per 50,000 queries; the top tool's cost was not measured.`;
+        t += ` at ${r >= 1.95 ? "1/" + Math.round(r) + " of the cost" : "less cost"}: ${fmtCost(cheap.cost)} against ${fmtCost(best.cost)} per 50k proteins.`;
+      } else t += ` for ${fmtCost(cheap.cost)} per 50k proteins; the top tool's cost was not measured.`;
     } else if (cheap) {
       box.dataset.cheap = cheap.row.tool + "|" + cheap.row.setting;
-      t += ` No tool within 0.01 of it costs less (${fmtCost(cheap.cost)} per 50,000 queries).`;
+      t += ` No tool within 0.01 of it costs less (${fmtCost(cheap.cost)} per 50k proteins).`;
     }
     const ap = top("auprc");
     if (ap) {
@@ -623,7 +623,7 @@
             `Fmax ${fmt3(p.v.fmax)} · AUPRC ${fmt3(p.v.auprc)} · median IoU ${p.v.iou == null ? "— no correct calls" : fmt3(p.v.iou)}<br>` +
             `${fmtInt(p.v.n)} true instances<br>` +
             (c ? `${sig(c.cpu_h_per_1000, 3)} core-hours · ${sig(c.wall_h_per_1000, 3)} wall-clock hours on ${c.cores} cores, per 1,000 queries per relative<br>` +
-              `$${sig(p.v.cost, 3)} per 50,000 queries (≈ 1 new proteome), per relative<br>` +
+              `$${sig(p.v.cost, 3)} per 50k proteins (20k protein-coding genes, 2.5 isoforms/gene), per relative<br>` +
               `peak RAM ${p.v.ram.toFixed(1)} GB · database build ` +
               (c.db_cpu_h_per_db == null ? "— no record" : `${sig(c.db_cpu_h_per_db, 3)} core-hours per database (${c.db_n} recorded)`) +
               (c.gpu_h_per_1000 ? `<br>plus ${sig(c.gpu_h_per_1000, 3)} GPU-h` : "")

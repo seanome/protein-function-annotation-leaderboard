@@ -65,11 +65,11 @@
   },
   {
    "tag": "p",
-   "text": "Colour is the kind of method; within a kind, marker shape is the tool, and for kmerseek the alphabet. Every cost here was measured on Sherlock; none was reported by a submitter. Core-hours, cost and wall-clock time are per 1,000 queries for searching one relative, the mean over the relatives each tool searched, measured on Stanford's Sherlock cluster. Peak RAM is the largest memory any one search task used. Wall-clock time is on the cores each tool was given (between 4 and 16; hover a marker for the number), so it can rank tools differently from core-hours. The database build is the mean over the builds the run's task records hold; a database reused from an earlier run left no record. Definitions: Methods."
+   "text": "Colour is the kind of method; within a kind, marker shape is the tool, and for kmerseek the alphabet. Every cost here was measured on Sherlock; none was reported by a submitter. Core-hours and wall-clock time are per 1,000 queries. Estimated cost is per 50k proteins (20k protein-coding genes, 2.5 isoforms/gene). Each is for searching one relative, the mean over the relatives each tool searched on Stanford's Sherlock cluster. Peak RAM is the largest memory any one search task used. Wall-clock time is on the cores each tool was given (between 4 and 16; hover a marker for the number), so it can rank tools differently from core-hours. The database build is the mean over the builds the run's task records hold; a database reused from an earlier run left no record. Definitions: Methods."
   }
  ],
  "data": {
-  "note": "Same rows as index.html.json. Figure 1 plots any two of the columns in 'axes' for every tool and setting that has both: scores from results [fmax, auprc, median_iou_tp], cpu = cpu_h_per_1000, cost = cpu_h_per_1000 * r_cpu + gpu_h_per_1000 * r_gpu, wall = wall_h_per_1000, ram = peak_rss_gb, db = db_cpu_h_per_db.",
+  "note": "Same rows as index.html.json. Figure 1 plots any two of the columns in 'axes' for every tool and setting that has both: scores from results [fmax, auprc, median_iou_tp], cpu = cpu_h_per_1000, cost = 50 * (cpu_h_per_1000 * r_cpu + gpu_h_per_1000 * r_gpu) per 50k proteins, wall = wall_h_per_1000, ram = peak_rss_gb, db = db_cpu_h_per_db.",
   "axes": [
    {
     "id": "fmax",
@@ -102,7 +102,7 @@
    },
    {
     "id": "cost",
-    "label": "Estimated cost, USD per 50,000 queries (≈ 1 new proteome), per relative searched",
+    "label": "Estimated cost, USD per 50k proteins (20k protein-coding genes, 2.5 isoforms/gene), per relative searched",
     "short": "cost",
     "kind": "cost",
     "better": "lower",

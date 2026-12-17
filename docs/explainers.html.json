@@ -301,7 +301,7 @@
   },
   {
    "tag": "p",
-   "text": "The leaderboard shows estimated cost per 50,000 queries (approximately one new proteome). It multiplies the per-1,000-query example below by 50, assuming search time scales linearly with query count."
+   "text": "The leaderboard shows estimated cost per 50k proteins (20k protein-coding genes, 2.5 isoforms/gene). It multiplies the per-1,000-query example below by 50, assuming search time scales linearly with query count."
   },
   {
    "tag": "p",
@@ -558,10 +558,10 @@
    },
    "cost": {
     "name": "Estimated cost",
-    "in_plain_words": "What the search would cost, in US dollars, to annotate 50,000 proteins (approximately one new proteome) against one relative at cloud prices. You can change the prices. Lower is cheaper.",
-    "short": "≈ 1 new proteome",
+    "in_plain_words": "What the search would cost, in US dollars, to annotate 50k proteins (20k protein-coding genes, 2.5 isoforms/gene) against one relative at cloud prices. You can change the prices. Lower is cheaper.",
+    "short": "(20k protein-coding genes, 2.5 isoforms/gene)",
     "explainer": "explainers.html#cost",
-    "definition": "Estimated cost in US dollars per 50,000 queries: 50 × (core-hours × r_cpu + GPU-hours × r_gpu), using hours per 1,000 queries. Prices r_cpu and r_gpu are per hour. The default prices are AWS on-demand rates."
+    "definition": "Estimated cost in US dollars per 50k proteins: 50 × (core-hours × r_cpu + GPU-hours × r_gpu), using hours per 1,000 queries. Prices r_cpu and r_gpu are per hour. The default prices are AWS on-demand rates."
    },
    "calls": {
     "name": "Raw or dedup",

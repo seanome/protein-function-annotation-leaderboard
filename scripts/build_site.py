@@ -188,7 +188,7 @@ AXES = [
      "better": "higher"},
     {"id": "cpu", "label": "Core-hours per 1,000 queries, per relative searched", "short": "core-hours",
      "kind": "cost", "better": "lower", "less": "cheaper in core-hours"},
-    {"id": "cost", "label": "Estimated cost, USD per 50,000 queries (≈ 1 new proteome), per relative searched", "short": "cost",
+    {"id": "cost", "label": "Estimated cost, USD per 50k proteins (20k protein-coding genes, 2.5 isoforms/gene), per relative searched", "short": "cost",
      "kind": "cost", "better": "lower", "less": "cheaper"},
     {"id": "wall", "label": "Wall-clock hours per 1,000 queries, per relative searched", "short": "wall-clock time",
      "kind": "cost", "better": "lower", "less": "faster"},
@@ -231,7 +231,7 @@ TERMS = {
             "one to predict 3Di shape letters while building its databases; that time is on its "
             "card."),
     "cost": ("Estimated cost", "explainers.html#cost",
-             "Estimated cost in US dollars per 50,000 queries: 50 × (core-hours × r_cpu + GPU-hours × "
+             "Estimated cost in US dollars per 50k proteins: 50 × (core-hours × r_cpu + GPU-hours × "
              "r_gpu), using hours per 1,000 queries. Prices r_cpu and r_gpu are per hour. The default prices are AWS on-demand "
              "rates."),
     "calls": ("Raw or dedup", "explainers.html#dedup",
@@ -279,8 +279,8 @@ PLAIN = {
             "cannot run it."),
     "gpu": ("graphics-card time",
             "Time on a graphics card (GPU). No search here used one."),
-    "cost": ("≈ 1 new proteome",
-             "What the search would cost, in US dollars, to annotate 50,000 proteins (approximately one new proteome) against one "
+    "cost": ("(20k protein-coding genes, 2.5 isoforms/gene)",
+             "What the search would cost, in US dollars, to annotate 50k proteins (20k protein-coding genes, 2.5 isoforms/gene) against one "
              "relative at cloud prices. You can change the prices. Lower is cheaper."),
     "calls": ("count each domain once?",
               "Raw counts every call. Dedup counts a domain once, even when several of the "
@@ -681,7 +681,7 @@ without adding wrong ones. <b>AUPRC</b> asks whether its correct calls stay at t
 <a href="explainers.html">How the scores work</a>, which works each through on a made-up protein.</p>
 <p class="prose oneline">Each tool searched {n_queries:,} human proteins, most from chromosome 6, against one
 relative's proteome and copied its annotations (<a href="methods.html#data">which proteins</a>).</p>
-<p class="prose oneline">Estimated cost per 50,000 queries (≈ 1 new proteome) = 50 × (core-hours × r_cpu + GPU-hours × r_gpu), using hours per 1,000 queries,
+<p class="prose oneline">Estimated cost per 50k proteins (20k protein-coding genes, 2.5 isoforms/gene) = 50 × (core-hours × r_cpu + GPU-hours × r_gpu), using hours per 1,000 queries,
 for the search alone (<a href="methods.html#cost">how cost is counted</a>).</p>
 <details class="prose"><summary>How to choose between Fmax and AUPRC, and raw against dedup</summary>
 <p>Fmax is the score at the single best cutoff on the tool's own score, protein by protein: use it
@@ -746,9 +746,9 @@ the filters above. Hover or focus a marker to see its row; click it to open the 
 </figure>
 <p id="notplotted" class="prose muted"></p>
 <p class="prose muted">Colour is the kind of method; within a kind, marker shape is the tool, and for
-kmerseek the alphabet. Every cost here was measured on Sherlock; none was reported by a submitter. Core-hours, cost and wall-clock time are per 1,000 queries for searching
-one relative, the mean over the relatives each tool searched, measured on Stanford's Sherlock
-cluster. Peak RAM is the largest memory any one search task used. Wall-clock
+kmerseek the alphabet. Every cost here was measured on Sherlock; none was reported by a submitter. Core-hours and wall-clock time are per 1,000 queries. Estimated cost is per
+50k proteins (20k protein-coding genes, 2.5 isoforms/gene). Each is for searching one relative,
+the mean over the relatives each tool searched on Stanford's Sherlock cluster. Peak RAM is the largest memory any one search task used. Wall-clock
 time is on the cores each tool was given (between 4 and 16; hover a marker for the number), so it
 can rank tools differently from core-hours. The database build is the mean over the builds the run's task records
 hold; a database reused from an earlier run left no record. Definitions:
@@ -1523,7 +1523,7 @@ databases), not in the per-query cost. Numbers marked
 name; none have been submitted yet.</p>
 
 <h3 id="cost">Estimated cost</h3>
-<p>The leaderboard estimates the cost for 50,000 queries (approximately one new proteome).
+<p>The leaderboard estimates the cost for 50k proteins (20k protein-coding genes, 2.5 isoforms/gene).
 Multiply the per-1,000-query calculation below by 50. This assumes search time scales linearly with query count.</p>
 <p>\[\text{{cost\_usd\_est}} = \text{{CPU-hours}} \times r_\text{{cpu}} + \text{{GPU-hours}} \times r_\text{{gpu}}\]</p>
 <p>per 1,000 queries. The default \(r_\text{{cpu}}\) = ${R_CPU:.6g} per CPU-hour is half of AWS's
@@ -2148,7 +2148,7 @@ submitter gives, on hardware they name, would be marked <span class="prov report
 the number of relatives searched and scales them to 1,000 human proteins (queries). <b>GPU-hours</b>
 are the same for GPU time; no search here used a GPU. <b>Peak RAM</b> is the largest memory any of
 the search's tasks held, in GB; it is not priced.</p>
-<p>The leaderboard shows estimated cost per 50,000 queries (approximately one new proteome).
+<p>The leaderboard shows estimated cost per 50k proteins (20k protein-coding genes, 2.5 isoforms/gene).
 It multiplies the per-1,000-query example below by 50, assuming search time scales linearly with query count.</p>
 <p>The example puts a price on each hour:</p>
 <p>\[\begin{aligned}\text{cost\_usd\_est} &= \text{core-hours} \times r_\text{cpu}\\ &+ \text{GPU-hours} \times r_\text{gpu}\end{aligned}\]</p>
@@ -2394,8 +2394,8 @@ def main() -> None:
               "prices": {"r_cpu": R_CPU, "r_gpu": R_GPU, "source": PRICE_PAGE, "price_file": PRICE_FILE}})
     page_json(out, "cost.html", src, {"note": "Same rows as index.html.json. Figure 1 plots any two of "
               "the columns in 'axes' for every tool and setting that has both: scores from results "
-              "[fmax, auprc, median_iou_tp], cpu = cpu_h_per_1000, cost = cpu_h_per_1000 * r_cpu + "
-              "gpu_h_per_1000 * r_gpu, wall = wall_h_per_1000, ram = peak_rss_gb, db = db_cpu_h_per_db.",
+              "[fmax, auprc, median_iou_tp], cpu = cpu_h_per_1000, cost = 50 * (cpu_h_per_1000 * r_cpu + "
+              "gpu_h_per_1000 * r_gpu) per 50k proteins, wall = wall_h_per_1000, ram = peak_rss_gb, db = db_cpu_h_per_db.",
               "axes": AXES, "prices": {"r_cpu": R_CPU, "r_gpu": R_GPU}, "results": full["results"],
               "compute": full["compute"], "rows": full["meta"]["rows"]})
     page_json(out, "coverage.html", src, {"tables": [

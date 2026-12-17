@@ -205,7 +205,7 @@
   },
   {
    "tag": "p",
-   "text": "The leaderboard estimates the cost for 50,000 queries (approximately one new proteome). Multiply the per-1,000-query calculation below by 50. This assumes search time scales linearly with query count."
+   "text": "The leaderboard estimates the cost for 50k proteins (20k protein-coding genes, 2.5 isoforms/gene). Multiply the per-1,000-query calculation below by 50. This assumes search time scales linearly with query count."
   },
   {
    "tag": "p",

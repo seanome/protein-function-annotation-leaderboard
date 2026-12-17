@@ -148,7 +148,7 @@ databases), not in the per-query cost. Numbers marked
 name; none have been submitted yet.</p>
 
 <h3 id="cost">Estimated cost</h3>
-<p>The leaderboard estimates the cost for 50,000 queries (approximately one new proteome).
+<p>The leaderboard estimates the cost for 50k proteins (20k protein-coding genes, 2.5 isoforms/gene).
 Multiply the per-1,000-query calculation below by 50. This assumes search time scales linearly with query count.</p>
 <p>\[\text{cost\_usd\_est} = \text{CPU-hours} \times r_\text{cpu} + \text{GPU-hours} \times r_\text{gpu}\]</p>
 <p>per 1,000 queries. The default \(r_\text{cpu}\) = $0.044625 per CPU-hour is half of AWS's
