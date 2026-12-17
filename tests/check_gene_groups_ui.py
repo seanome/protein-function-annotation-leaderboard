@@ -58,6 +58,8 @@ def main():
             expected = rows.filter((pl.col('target_db')=='QfO '+species)&(pl.col('dedup_or_raw')==calls))
             actual = page.locator('#group-results tbody tr').evaluate_all('rs => rs.map(r => ({tool:r.dataset.tool,setting:r.dataset.setting, values:[...r.querySelectorAll("td")].slice(1).map(td=>td.textContent)}))')
             baseline_expected = [r for r in baseline_rows if r['species']==species and r['dedup_or_raw']==calls]
+            wanted_denominator = baseline_expected[0]['n_group_reachable']
+            assert f'AUPRC uses {wanted_denominator} domains' in page.locator('#group-result-caption').inner_text()
             assert len(actual) == len(baseline_expected) + (4 if species in ('mouse','zebrafish') else 0)
             assert sum(r['tool']=='reseek' for r in actual) == (0 if species=='mouse' else 1)
             if species=='mouse': assert 'reseek' in page.locator('#group-missing').inner_text()
@@ -70,6 +72,25 @@ def main():
                         expected_value=next(b['immune'][metric] for b in baseline_expected if b['tool']==r['tool'] and b['setting']==r['setting'])
                     values_checked += 1
                     assert value == f'{expected_value:.3f}', (species,calls,r,metric)
+        for unsupported in ['ptroglodytes','all','unknown_reference']:
+            page.goto(url + 'gene-group-immune.html#species='+unsupported+'&calls=raw')
+            assert page.locator('#group-species').input_value()==unsupported
+            assert page.locator('#group-results tbody tr').count()==0
+            assert 'No validated immune scores' in page.locator('#group-result-caption').inner_text()
+            assert 'species='+unsupported in page.url
+        for reference in ['mouse','ptroglodytes','all']:
+            page.goto(url + 'leaderboard.html#species='+reference+'&calls=dedup')
+            page.get_by_role('link',name='Immune genes',exact=True).click()
+            page.wait_for_url('**/gene-group-immune.html*')
+            assert page.locator('#group-species').input_value()==reference
+            assert page.locator('#group-calls').input_value()=='dedup'
+        page.goto(url + 'leaderboard.html#species=ptroglodytes')
+        page.locator('#choices summary').click()
+        page.locator('[data-row="gene_group"]').get_by_role('button',name='Immune genes',exact=True).click()
+        page.wait_for_url('**/gene-group-immune.html*')
+        assert page.locator('#group-species').input_value()=='ptroglodytes'
+        assert page.locator('#group-results tbody tr').count()==0
+        page.locator('#group-species').select_option('zebrafish')
         page.locator('#group-search').fill('HLA')
         assert 0 < page.locator('[data-member]:visible').count() < 89
         assert all('HLA' in t for t in page.locator('[data-member]:visible').all_text_contents())
@@ -90,7 +111,7 @@ def main():
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         page.goto(url + 'leaderboard.html')
         page.get_by_role('link',name='Toxins',exact=True).click()
-        page.wait_for_url('**/gene-group-toxin.html')
+        page.wait_for_url('**/gene-group-toxin.html*')
         assert page.get_by_role('heading',name='Toxins',exact=True).is_visible()
         assert page.get_by_role('heading',name='No toxin proteins in the current query set').is_visible()
         assert page.locator('#group-results').count() == 0

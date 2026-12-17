@@ -35,7 +35,7 @@
 <p>All 16 complete pilot call tables survived. Recomputing the full query set reproduced all 80 published values before scoring the immune subset.</p>
 <p>Every call on an eligible protein is retained, including false positives. Proteins with no hits remain in the recall denominator.</p>
 <p>Fmax averages over proteins with Pfam truth. AUPRC uses the existing scorer's denominator: domains whose family occurs in the reference proteome.</p>
-<p>Each group gets its own score-threshold sweep. These are descriptive benchmark scores, not performance at a threshold selected on separate training data.</p>
+<p>Each group is scored across a set of thresholds. These are descriptive benchmark scores, not performance at a threshold selected on separate training data.</p>
 <p>Costs still describe the whole search run. They are not new measurements of searching only immune proteins.</p>
 <h2>Why toxin scores are unavailable</h2>
 <p>No query in this human benchmark carries the reviewed UniProt Toxin keyword. The toxin view therefore has no score; this is not zero performance.</p>

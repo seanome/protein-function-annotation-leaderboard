@@ -168,7 +168,7 @@
   },
   {
    "tag": "p",
-   "text": "Each group gets its own score-threshold sweep. These are descriptive benchmark scores, not performance at a threshold selected on separate training data."
+   "text": "Each group is scored across a set of thresholds. These are descriptive benchmark scores, not performance at a threshold selected on separate training data."
   },
   {
    "tag": "p",

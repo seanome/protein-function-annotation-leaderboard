@@ -1181,8 +1181,8 @@ def page_leaderboard(meta_json: str, src: dict, n_queries: int, tools_used: set[
 <p class="lede">Which tool puts the known domains and features of human proteins in the right
 place, and what does it cost?</p>
 {tested}
-<p>Open a gene group: <a href="gene-group-immune.html" aria-label="Immune genes">Immune genes →</a> ·
-<a href="gene-group-toxin.html" aria-label="Toxins">Toxins →</a>.
+<p>Open a gene group: <a href="gene-group-immune.html" data-keep-filters aria-label="Immune genes">Immune genes →</a> ·
+<a href="gene-group-toxin.html" data-keep-filters aria-label="Toxins">Toxins →</a>.
 <a href="gene-groups.html">Membership, evidence and available scores</a>.</p>
 <p class="verdict" id="verdict" aria-live="polite"></p>
 <p id="gene-group-note" class="axisnote" aria-live="polite"></p>

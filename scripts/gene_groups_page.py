@@ -17,6 +17,9 @@ TOOL_LABELS = {
 SPECIES_LABELS = {'zebrafish': 'Zebrafish', 'mouse': 'Mouse', 'chicken': 'Chicken',
                   'ciona': 'Ciona', 'fly': 'Fly', 'worm': 'Worm', 'yeast': 'Yeast',
                   'arabidopsis': 'Arabidopsis', 'ecoli': 'E. coli'}
+UNSCORED_SPECIES = {'ptroglodytes': 'Chimpanzee', 'rnorvegicus': 'Rat', 'clupus': 'Dog',
+                    'btaurus': 'Cow', 'mdomestica': 'Opossum', 'xtropicalis': 'Western clawed frog',
+                    'all': 'Pfam models (no species)'}
 
 
 def load_baselines(data):
@@ -82,7 +85,7 @@ def build(data, out, layout, source):
 <p>All 16 complete pilot call tables survived. Recomputing the full query set reproduced all 80 published values before scoring the immune subset.</p>
 <p>Every call on an eligible protein is retained, including false positives. Proteins with no hits remain in the recall denominator.</p>
 <p>Fmax averages over proteins with Pfam truth. AUPRC uses the existing scorer's denominator: domains whose family occurs in the reference proteome.</p>
-<p>Each group gets its own score-threshold sweep. These are descriptive benchmark scores, not performance at a threshold selected on separate training data.</p>
+<p>Each group is scored across a set of thresholds. These are descriptive benchmark scores, not performance at a threshold selected on separate training data.</p>
 <p>Costs still describe the whole search run. They are not new measurements of searching only immune proteins.</p>
 <h2>Why toxin scores are unavailable</h2>
 <p>No query in this human benchmark carries the reviewed UniProt Toxin keyword. The toxin view therefore has no score; this is not zero performance.</p>
@@ -120,7 +123,12 @@ def build_detail_pages(data, out, layout, source, page_json):
         for r in records:
             r['tool_label'] = TOOL_LABELS[r['tool']]
         n_tools = len({r['tool'] for r in records})
-        payload = {'tool_labels': TOOL_LABELS, 'species_labels': SPECIES_LABELS, 'group': group, 'summary': info, 'results': records, 'members': chosen.to_dicts()}
+        group_truth = pl.read_parquet(folder / 'pilot_truth.parquet').join(chosen.select('accession'),on='accession',how='semi')
+        reachable_domains = {}
+        for species in SPECIES_LABELS:
+            target_map = pl.read_parquet(data / f'query_sets/human_midi_plus/truth/pfam/maps/{species}.parquet')
+            reachable_domains[species] = group_truth.join(target_map.select('pfam_id').unique(),on='pfam_id',how='semi').height
+        payload = {'tool_labels': TOOL_LABELS, 'species_labels': {**SPECIES_LABELS, **UNSCORED_SPECIES}, 'reachable_domains': reachable_domains, 'group': group, 'summary': info, 'results': records, 'members': chosen.to_dicts()}
         navigation = ('<nav class="group-breadcrumb" aria-label="Breadcrumb"><a href="leaderboard.html">All proteins</a> '
                       f' / <span aria-current="page">{info["label"]}</span></nav>')
         facts = (f'<dl class="group-facts"><div><dt>Human proteins</dt><dd>{info["n_queries"]}</dd></div>'
@@ -131,7 +139,7 @@ def build_detail_pages(data, out, layout, source, page_json):
 <h2 id="group-results-title">Finding domains in immune proteins</h2>
 <p>Scores were recomputed from saved predictions after reproducing each run’s original scores. No searches were rerun. The November baseline calls and December kmerseek pilot use the same domain-transfer rule.</p>
 <div class="group-controls">
-<label>Search against <select id="group-species">''' + ''.join(f'<option value="{key}">{label} proteins</option>' for key,label in SPECIES_LABELS.items()) + '''</select></label>
+<label>Search against <select id="group-species">''' + ''.join(f'<option value="{key}">{label} proteins</option>' for key,label in SPECIES_LABELS.items()) + ''.join(f'<option value="{key}">{label} (not scored)</option>' for key,label in UNSCORED_SPECIES.items()) + '''</select></label>
 <label>Overlapping predictions <select id="group-calls"><option value="raw">Keep every call</option><option value="dedup">Merge duplicate calls</option></select></label>
 </div>
 <p id="group-result-caption" aria-live="polite"></p>

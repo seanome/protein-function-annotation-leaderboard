@@ -1288,7 +1288,25 @@
    "worm": "Worm",
    "yeast": "Yeast",
    "arabidopsis": "Arabidopsis",
-   "ecoli": "E. coli"
+   "ecoli": "E. coli",
+   "ptroglodytes": "Chimpanzee",
+   "rnorvegicus": "Rat",
+   "clupus": "Dog",
+   "btaurus": "Cow",
+   "mdomestica": "Opossum",
+   "xtropicalis": "Western clawed frog",
+   "all": "Pfam models (no species)"
+  },
+  "reachable_domains": {
+   "zebrafish": 201,
+   "mouse": 217,
+   "chicken": 189,
+   "ciona": 119,
+   "fly": 148,
+   "worm": 121,
+   "yeast": 41,
+   "arabidopsis": 50,
+   "ecoli": 34
   },
   "group": "immune",
   "summary": {
