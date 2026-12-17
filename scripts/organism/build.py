@@ -52,6 +52,8 @@ def build(data: Path, out: Path, bs) -> int:
         shutil.copyfile(f, web / "names" / f.name)
 
     shutil.copytree(od / "web/taxonomy", web / "taxonomy")
+    if (od / "alphafold_supplement.json").exists():
+        shutil.copyfile(od / "alphafold_supplement.json", web / "alphafold_supplement.json")
 
     recs = [json.loads(x) for x in (od / "lookups.jsonl").read_text().splitlines() if x.strip()]
     seen = {}
@@ -86,6 +88,12 @@ def build(data: Path, out: Path, bs) -> int:
         name = f'{rec["common_name"]} ({rec["name"]})' if rec["common_name"] else rec["name"]
         body = (f'<nav class="crumb" aria-label="Breadcrumb"><a href="../organism.html">Taxonomy</a> › {bs.esc(name)}</nav>\n'
                 + html_body + sources_html(S, src))
+        af_source = (rec.get("alphafold") or {}).get("source")
+        if af_source:
+            body += ('<p>Supplemental AlphaFold counts: UniProt '
+                     + esc(af_source["uniprot_release"]) + ', fetched '
+                     + esc(af_source["fetched_utc"][:10])
+                     + '. <a href="../data/organism/alphafold_supplement.json">Source responses and query URLs</a>.</p>')
         rel = f'organism/{rec["slug"]}.html'
         (out / rel).write_text(bs.layout(f"{name}: which tools to run", "organism", body, src, depth=1,
                                          head=head(1), description=f"Which annotation tools to run on {name}, "

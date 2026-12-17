@@ -92,6 +92,9 @@ def lineage_list(t, parent, rank, name):
 
 def cmd_tables(raw):
     parent, rank, name, common = load_tax(raw)
+    supplement_path = OUT / "alphafold_supplement.json"
+    supplements = ({r["counts"]["upid"]: r for r in json.loads(supplement_path.read_text())["species"]}
+                   if supplement_path.exists() else {})
     allsp = pl.read_parquet(OUT / "swissprot_per_species.parquet")
     entries = dict(allsp.iter_rows())
     rev = reviewed()
@@ -149,6 +152,11 @@ def cmd_tables(raw):
                 "proteome_entries": c["proteome_entries"], "with_model": c["proteome_entries_with_afdb"],
                 "share_with_model": c["proteome_entries_with_afdb"] / c["proteome_entries"] if c["proteome_entries"] else None,
                 "afdb_models": c["afdb_models"], "bands5": bands, "models_in_bands": total}
+            if p["upid"] in supplements:
+                evidence = supplements[p["upid"]]
+                rec["alphafold"]["source"] = {
+                    "fetched_utc": evidence["fetched_utc"], "uniprot_release": c["uniprot_release"],
+                    "file": "alphafold_supplement.json"}
         else:
             rec["alphafold"] = None
         recs.append(rec)
