@@ -1,0 +1,925 @@
+{
+  "species": [
+    {
+      "taxid": 81824,
+      "name": "Monosiga brevicollis",
+      "fetched_utc": "2026-12-17T14:20:30Z",
+      "counts": {
+        "upid": "UP000001357",
+        "proteome_entries_with_afdb": 8402,
+        "proteome_entries": 9150,
+        "uniprot_release": "2026_04",
+        "afdb_models": 8414,
+        "plddt_00_005": 0,
+        "plddt_05_010": 0,
+        "plddt_10_015": 0,
+        "plddt_15_020": 0,
+        "plddt_20_025": 0,
+        "plddt_25_030": 23,
+        "plddt_30_035": 114,
+        "plddt_35_040": 229,
+        "plddt_40_045": 387,
+        "plddt_45_050": 485,
+        "plddt_50_055": 580,
+        "plddt_55_060": 736,
+        "plddt_60_065": 768,
+        "plddt_65_070": 775,
+        "plddt_70_075": 821,
+        "plddt_75_080": 849,
+        "plddt_80_085": 907,
+        "plddt_85_090": 841,
+        "plddt_90_095": 680,
+        "plddt_95_100": 219
+      },
+      "responses": [
+        {
+          "url": "https://rest.uniprot.org/uniprotkb/search?query=proteome%3AUP000001357%20AND%20database%3Aalphafolddb&size=0&fields=accession",
+          "fetched_utc": "2026-12-17T14:20:26Z",
+          "uniprot_release": "2026_04",
+          "total_results": "8402",
+          "response": {
+            "results": []
+          }
+        },
+        {
+          "url": "https://rest.uniprot.org/uniprotkb/search?query=proteome%3AUP000001357&size=0&fields=accession",
+          "fetched_utc": "2026-12-17T14:20:27Z",
+          "uniprot_release": "2026_04",
+          "total_results": "9150",
+          "response": {
+            "results": []
+          }
+        },
+        {
+          "url": "https://alphafold.ebi.ac.uk/api/search?q=taxId%3A81824%20AND%20isUniProtReferenceProteome%3Atrue&type=main&rows=0",
+          "fetched_utc": "2026-12-17T14:20:27Z",
+          "uniprot_release": null,
+          "total_results": null,
+          "response": {
+            "numFound": 8414,
+            "start": 0,
+            "maxScore": 17.433945,
+            "numFoundExact": true,
+            "docs": []
+          }
+        },
+        {
+          "url": "https://alphafold.ebi.ac.uk/api/search?q=taxId%3A81824%20AND%20isUniProtReferenceProteome%3Atrue%20AND%20globalMetricValue%3A%5B25%20TO%2030%7D&type=main&rows=0",
+          "fetched_utc": "2026-12-17T14:20:28Z",
+          "uniprot_release": null,
+          "total_results": null,
+          "response": {
+            "numFound": 23,
+            "start": 0,
+            "maxScore": 3.0014462,
+            "numFoundExact": true,
+            "docs": []
+          }
+        },
+        {
+          "url": "https://alphafold.ebi.ac.uk/api/search?q=taxId%3A81824%20AND%20isUniProtReferenceProteome%3Atrue%20AND%20globalMetricValue%3A%5B30%20TO%2035%7D&type=main&rows=0",
+          "fetched_utc": "2026-12-17T14:20:28Z",
+          "uniprot_release": null,
+          "total_results": null,
+          "response": {
+            "numFound": 114,
+            "start": 0,
+            "maxScore": 3.1553464,
+            "numFoundExact": true,
+            "docs": []
+          }
+        },
+        {
+          "url": "https://alphafold.ebi.ac.uk/api/search?q=taxId%3A81824%20AND%20isUniProtReferenceProteome%3Atrue%20AND%20globalMetricValue%3A%5B35%20TO%2040%7D&type=main&rows=0",
+          "fetched_utc": "2026-12-17T14:20:28Z",
+          "uniprot_release": null,
+          "total_results": null,
+          "response": {
+            "numFound": 229,
+            "start": 0,
+            "maxScore": 17.038868,
+            "numFoundExact": true,
+            "docs": []
+          }
+        },
+        {
+          "url": "https://alphafold.ebi.ac.uk/api/search?q=taxId%3A81824%20AND%20isUniProtReferenceProteome%3Atrue%20AND%20globalMetricValue%3A%5B40%20TO%2045%7D&type=main&rows=0",
+          "fetched_utc": "2026-12-17T14:20:28Z",
+          "uniprot_release": null,
+          "total_results": null,
+          "response": {
+            "numFound": 387,
+            "start": 0,
+            "maxScore": 3.4544463,
+            "numFoundExact": true,
+            "docs": []
+          }
+        },
+        {
+          "url": "https://alphafold.ebi.ac.uk/api/search?q=taxId%3A81824%20AND%20isUniProtReferenceProteome%3Atrue%20AND%20globalMetricValue%3A%5B45%20TO%2050%7D&type=main&rows=0",
+          "fetched_utc": "2026-12-17T14:20:29Z",
+          "uniprot_release": null,
+          "total_results": null,
+          "response": {
+            "numFound": 485,
+            "start": 0,
+            "maxScore": 3.6053462,
+            "numFoundExact": true,
+            "docs": []
+          }
+        },
+        {
+          "url": "https://alphafold.ebi.ac.uk/api/search?q=taxId%3A81824%20AND%20isUniProtReferenceProteome%3Atrue%20AND%20globalMetricValue%3A%5B50%20TO%2055%7D&type=main&rows=0",
+          "fetched_utc": "2026-12-17T14:20:29Z",
+          "uniprot_release": null,
+          "total_results": null,
+          "response": {
+            "numFound": 580,
+            "start": 0,
+            "maxScore": 3.7553463,
+            "numFoundExact": true,
+            "docs": []
+          }
+        },
+        {
+          "url": "https://alphafold.ebi.ac.uk/api/search?q=taxId%3A81824%20AND%20isUniProtReferenceProteome%3Atrue%20AND%20globalMetricValue%3A%5B55%20TO%2060%7D&type=main&rows=0",
+          "fetched_utc": "2026-12-17T14:20:29Z",
+          "uniprot_release": null,
+          "total_results": null,
+          "response": {
+            "numFound": 736,
+            "start": 0,
+            "maxScore": 3.9044461,
+            "numFoundExact": true,
+            "docs": []
+          }
+        },
+        {
+          "url": "https://alphafold.ebi.ac.uk/api/search?q=taxId%3A81824%20AND%20isUniProtReferenceProteome%3Atrue%20AND%20globalMetricValue%3A%5B60%20TO%2065%7D&type=main&rows=0",
+          "fetched_utc": "2026-12-17T14:20:29Z",
+          "uniprot_release": null,
+          "total_results": null,
+          "response": {
+            "numFound": 768,
+            "start": 0,
+            "maxScore": 17.03201,
+            "numFoundExact": true,
+            "docs": []
+          }
+        },
+        {
+          "url": "https://alphafold.ebi.ac.uk/api/search?q=taxId%3A81824%20AND%20isUniProtReferenceProteome%3Atrue%20AND%20globalMetricValue%3A%5B65%20TO%2070%7D&type=main&rows=0",
+          "fetched_utc": "2026-12-17T14:20:29Z",
+          "uniprot_release": null,
+          "total_results": null,
+          "response": {
+            "numFound": 775,
+            "start": 0,
+            "maxScore": 17.546125,
+            "numFoundExact": true,
+            "docs": []
+          }
+        },
+        {
+          "url": "https://alphafold.ebi.ac.uk/api/search?q=taxId%3A81824%20AND%20isUniProtReferenceProteome%3Atrue%20AND%20globalMetricValue%3A%5B70%20TO%2075%7D&type=main&rows=0",
+          "fetched_utc": "2026-12-17T14:20:29Z",
+          "uniprot_release": null,
+          "total_results": null,
+          "response": {
+            "numFound": 821,
+            "start": 0,
+            "maxScore": 17.433947,
+            "numFoundExact": true,
+            "docs": []
+          }
+        },
+        {
+          "url": "https://alphafold.ebi.ac.uk/api/search?q=taxId%3A81824%20AND%20isUniProtReferenceProteome%3Atrue%20AND%20globalMetricValue%3A%5B75%20TO%2080%7D&type=main&rows=0",
+          "fetched_utc": "2026-12-17T14:20:29Z",
+          "uniprot_release": null,
+          "total_results": null,
+          "response": {
+            "numFound": 849,
+            "start": 0,
+            "maxScore": 17.581846,
+            "numFoundExact": true,
+            "docs": []
+          }
+        },
+        {
+          "url": "https://alphafold.ebi.ac.uk/api/search?q=taxId%3A81824%20AND%20isUniProtReferenceProteome%3Atrue%20AND%20globalMetricValue%3A%5B80%20TO%2085%7D&type=main&rows=0",
+          "fetched_utc": "2026-12-17T14:20:30Z",
+          "uniprot_release": null,
+          "total_results": null,
+          "response": {
+            "numFound": 907,
+            "start": 0,
+            "maxScore": 17.70977,
+            "numFoundExact": true,
+            "docs": []
+          }
+        },
+        {
+          "url": "https://alphafold.ebi.ac.uk/api/search?q=taxId%3A81824%20AND%20isUniProtReferenceProteome%3Atrue%20AND%20globalMetricValue%3A%5B85%20TO%2090%7D&type=main&rows=0",
+          "fetched_utc": "2026-12-17T14:20:30Z",
+          "uniprot_release": null,
+          "total_results": null,
+          "response": {
+            "numFound": 841,
+            "start": 0,
+            "maxScore": 17.84477,
+            "numFoundExact": true,
+            "docs": []
+          }
+        },
+        {
+          "url": "https://alphafold.ebi.ac.uk/api/search?q=taxId%3A81824%20AND%20isUniProtReferenceProteome%3Atrue%20AND%20globalMetricValue%3A%5B90%20TO%2095%7D&type=main&rows=0",
+          "fetched_utc": "2026-12-17T14:20:30Z",
+          "uniprot_release": null,
+          "total_results": null,
+          "response": {
+            "numFound": 680,
+            "start": 0,
+            "maxScore": 18.433945,
+            "numFoundExact": true,
+            "docs": []
+          }
+        },
+        {
+          "url": "https://alphafold.ebi.ac.uk/api/search?q=taxId%3A81824%20AND%20isUniProtReferenceProteome%3Atrue%20AND%20globalMetricValue%3A%5B95%20TO%20100%5D&type=main&rows=0",
+          "fetched_utc": "2026-12-17T14:20:30Z",
+          "uniprot_release": null,
+          "total_results": null,
+          "response": {
+            "numFound": 219,
+            "start": 0,
+            "maxScore": 18.058245,
+            "numFoundExact": true,
+            "docs": []
+          }
+        },
+        {
+          "url": "https://alphafold.ebi.ac.uk/api/search?q=taxId%3A81824%20AND%20isUniProtReferenceProteome%3Atrue%20AND%20globalMetricValue%3A%5B0%20TO%205%7D&type=main&rows=0",
+          "fetched_utc": "2026-12-17T14:21:39Z",
+          "http_status": 404,
+          "response": {
+            "numFound": 0
+          }
+        },
+        {
+          "url": "https://alphafold.ebi.ac.uk/api/search?q=taxId%3A81824%20AND%20isUniProtReferenceProteome%3Atrue%20AND%20globalMetricValue%3A%5B5%20TO%2010%7D&type=main&rows=0",
+          "fetched_utc": "2026-12-17T14:21:40Z",
+          "http_status": 404,
+          "response": {
+            "numFound": 0
+          }
+        },
+        {
+          "url": "https://alphafold.ebi.ac.uk/api/search?q=taxId%3A81824%20AND%20isUniProtReferenceProteome%3Atrue%20AND%20globalMetricValue%3A%5B10%20TO%2015%7D&type=main&rows=0",
+          "fetched_utc": "2026-12-17T14:21:40Z",
+          "http_status": 404,
+          "response": {
+            "numFound": 0
+          }
+        },
+        {
+          "url": "https://alphafold.ebi.ac.uk/api/search?q=taxId%3A81824%20AND%20isUniProtReferenceProteome%3Atrue%20AND%20globalMetricValue%3A%5B15%20TO%2020%7D&type=main&rows=0",
+          "fetched_utc": "2026-12-17T14:21:40Z",
+          "http_status": 404,
+          "response": {
+            "numFound": 0
+          }
+        },
+        {
+          "url": "https://alphafold.ebi.ac.uk/api/search?q=taxId%3A81824%20AND%20isUniProtReferenceProteome%3Atrue%20AND%20globalMetricValue%3A%5B20%20TO%2025%7D&type=main&rows=0",
+          "fetched_utc": "2026-12-17T14:21:40Z",
+          "http_status": 404,
+          "response": {
+            "numFound": 0
+          }
+        }
+      ],
+      "independent_check": {
+        "url": "https://rest.uniprot.org/uniprotkb/stream?query=proteome%3AUP000001357%20AND%20database%3Aalphafolddb&format=tsv&fields=accession",
+        "fetched_utc": "2026-12-17T14:21:46Z",
+        "uniprot_release": "2026_04",
+        "unique_accessions": 8402,
+        "sha256": "0a3606a47961b2628de9c69d36ee8d97f87ca7848f824e4da21c8b4471dd6f80"
+      }
+    },
+    {
+      "taxid": 946362,
+      "name": "Salpingoeca rosetta",
+      "fetched_utc": "2026-12-17T14:20:34Z",
+      "counts": {
+        "upid": "UP000007799",
+        "proteome_entries_with_afdb": 10408,
+        "proteome_entries": 11694,
+        "uniprot_release": "2026_04",
+        "afdb_models": 11017,
+        "plddt_00_005": 0,
+        "plddt_05_010": 0,
+        "plddt_10_015": 0,
+        "plddt_15_020": 0,
+        "plddt_20_025": 0,
+        "plddt_25_030": 21,
+        "plddt_30_035": 109,
+        "plddt_35_040": 227,
+        "plddt_40_045": 450,
+        "plddt_45_050": 661,
+        "plddt_50_055": 884,
+        "plddt_55_060": 909,
+        "plddt_60_065": 1077,
+        "plddt_65_070": 1059,
+        "plddt_70_075": 1082,
+        "plddt_75_080": 1204,
+        "plddt_80_085": 1162,
+        "plddt_85_090": 1114,
+        "plddt_90_095": 852,
+        "plddt_95_100": 206
+      },
+      "responses": [
+        {
+          "url": "https://rest.uniprot.org/uniprotkb/search?query=proteome%3AUP000007799%20AND%20database%3Aalphafolddb&size=0&fields=accession",
+          "fetched_utc": "2026-12-17T14:20:31Z",
+          "uniprot_release": "2026_04",
+          "total_results": "10408",
+          "response": {
+            "results": []
+          }
+        },
+        {
+          "url": "https://rest.uniprot.org/uniprotkb/search?query=proteome%3AUP000007799&size=0&fields=accession",
+          "fetched_utc": "2026-12-17T14:20:31Z",
+          "uniprot_release": "2026_04",
+          "total_results": "11694",
+          "response": {
+            "results": []
+          }
+        },
+        {
+          "url": "https://alphafold.ebi.ac.uk/api/search?q=taxId%3A946362%20AND%20isUniProtReferenceProteome%3Atrue&type=main&rows=0",
+          "fetched_utc": "2026-12-17T14:20:32Z",
+          "uniprot_release": null,
+          "total_results": null,
+          "response": {
+            "numFound": 11017,
+            "start": 0,
+            "maxScore": 15.39636,
+            "numFoundExact": true,
+            "docs": []
+          }
+        },
+        {
+          "url": "https://alphafold.ebi.ac.uk/api/search?q=taxId%3A946362%20AND%20isUniProtReferenceProteome%3Atrue%20AND%20globalMetricValue%3A%5B25%20TO%2030%7D&type=main&rows=0",
+          "fetched_utc": "2026-12-17T14:20:32Z",
+          "uniprot_release": null,
+          "total_results": null,
+          "response": {
+            "numFound": 21,
+            "start": 0,
+            "maxScore": 3.0014462,
+            "numFoundExact": true,
+            "docs": []
+          }
+        },
+        {
+          "url": "https://alphafold.ebi.ac.uk/api/search?q=taxId%3A946362%20AND%20isUniProtReferenceProteome%3Atrue%20AND%20globalMetricValue%3A%5B30%20TO%2035%7D&type=main&rows=0",
+          "fetched_utc": "2026-12-17T14:20:33Z",
+          "uniprot_release": null,
+          "total_results": null,
+          "response": {
+            "numFound": 109,
+            "start": 0,
+            "maxScore": 3.1553464,
+            "numFoundExact": true,
+            "docs": []
+          }
+        },
+        {
+          "url": "https://alphafold.ebi.ac.uk/api/search?q=taxId%3A946362%20AND%20isUniProtReferenceProteome%3Atrue%20AND%20globalMetricValue%3A%5B35%20TO%2040%7D&type=main&rows=0",
+          "fetched_utc": "2026-12-17T14:20:33Z",
+          "uniprot_release": null,
+          "total_results": null,
+          "response": {
+            "numFound": 227,
+            "start": 0,
+            "maxScore": 3.3053463,
+            "numFoundExact": true,
+            "docs": []
+          }
+        },
+        {
+          "url": "https://alphafold.ebi.ac.uk/api/search?q=taxId%3A946362%20AND%20isUniProtReferenceProteome%3Atrue%20AND%20globalMetricValue%3A%5B40%20TO%2045%7D&type=main&rows=0",
+          "fetched_utc": "2026-12-17T14:20:33Z",
+          "uniprot_release": null,
+          "total_results": null,
+          "response": {
+            "numFound": 450,
+            "start": 0,
+            "maxScore": 3.455346,
+            "numFoundExact": true,
+            "docs": []
+          }
+        },
+        {
+          "url": "https://alphafold.ebi.ac.uk/api/search?q=taxId%3A946362%20AND%20isUniProtReferenceProteome%3Atrue%20AND%20globalMetricValue%3A%5B45%20TO%2050%7D&type=main&rows=0",
+          "fetched_utc": "2026-12-17T14:20:33Z",
+          "uniprot_release": null,
+          "total_results": null,
+          "response": {
+            "numFound": 661,
+            "start": 0,
+            "maxScore": 3.6053462,
+            "numFoundExact": true,
+            "docs": []
+          }
+        },
+        {
+          "url": "https://alphafold.ebi.ac.uk/api/search?q=taxId%3A946362%20AND%20isUniProtReferenceProteome%3Atrue%20AND%20globalMetricValue%3A%5B50%20TO%2055%7D&type=main&rows=0",
+          "fetched_utc": "2026-12-17T14:20:33Z",
+          "uniprot_release": null,
+          "total_results": null,
+          "response": {
+            "numFound": 884,
+            "start": 0,
+            "maxScore": 3.7553463,
+            "numFoundExact": true,
+            "docs": []
+          }
+        },
+        {
+          "url": "https://alphafold.ebi.ac.uk/api/search?q=taxId%3A946362%20AND%20isUniProtReferenceProteome%3Atrue%20AND%20globalMetricValue%3A%5B55%20TO%2060%7D&type=main&rows=0",
+          "fetched_utc": "2026-12-17T14:20:33Z",
+          "uniprot_release": null,
+          "total_results": null,
+          "response": {
+            "numFound": 909,
+            "start": 0,
+            "maxScore": 3.905035,
+            "numFoundExact": true,
+            "docs": []
+          }
+        },
+        {
+          "url": "https://alphafold.ebi.ac.uk/api/search?q=taxId%3A946362%20AND%20isUniProtReferenceProteome%3Atrue%20AND%20globalMetricValue%3A%5B60%20TO%2065%7D&type=main&rows=0",
+          "fetched_utc": "2026-12-17T14:20:33Z",
+          "uniprot_release": null,
+          "total_results": null,
+          "response": {
+            "numFound": 1077,
+            "start": 0,
+            "maxScore": 4.054446,
+            "numFoundExact": true,
+            "docs": []
+          }
+        },
+        {
+          "url": "https://alphafold.ebi.ac.uk/api/search?q=taxId%3A946362%20AND%20isUniProtReferenceProteome%3Atrue%20AND%20globalMetricValue%3A%5B65%20TO%2070%7D&type=main&rows=0",
+          "fetched_utc": "2026-12-17T14:20:33Z",
+          "uniprot_release": null,
+          "total_results": null,
+          "response": {
+            "numFound": 1059,
+            "start": 0,
+            "maxScore": 16.39636,
+            "numFoundExact": true,
+            "docs": []
+          }
+        },
+        {
+          "url": "https://alphafold.ebi.ac.uk/api/search?q=taxId%3A946362%20AND%20isUniProtReferenceProteome%3Atrue%20AND%20globalMetricValue%3A%5B70%20TO%2075%7D&type=main&rows=0",
+          "fetched_utc": "2026-12-17T14:20:34Z",
+          "uniprot_release": null,
+          "total_results": null,
+          "response": {
+            "numFound": 1082,
+            "start": 0,
+            "maxScore": 16.256155,
+            "numFoundExact": true,
+            "docs": []
+          }
+        },
+        {
+          "url": "https://alphafold.ebi.ac.uk/api/search?q=taxId%3A946362%20AND%20isUniProtReferenceProteome%3Atrue%20AND%20globalMetricValue%3A%5B75%20TO%2080%7D&type=main&rows=0",
+          "fetched_utc": "2026-12-17T14:20:34Z",
+          "uniprot_release": null,
+          "total_results": null,
+          "response": {
+            "numFound": 1204,
+            "start": 0,
+            "maxScore": 4.505046,
+            "numFoundExact": true,
+            "docs": []
+          }
+        },
+        {
+          "url": "https://alphafold.ebi.ac.uk/api/search?q=taxId%3A946362%20AND%20isUniProtReferenceProteome%3Atrue%20AND%20globalMetricValue%3A%5B80%20TO%2085%7D&type=main&rows=0",
+          "fetched_utc": "2026-12-17T14:20:34Z",
+          "uniprot_release": null,
+          "total_results": null,
+          "response": {
+            "numFound": 1162,
+            "start": 0,
+            "maxScore": 4.6544466,
+            "numFoundExact": true,
+            "docs": []
+          }
+        },
+        {
+          "url": "https://alphafold.ebi.ac.uk/api/search?q=taxId%3A946362%20AND%20isUniProtReferenceProteome%3Atrue%20AND%20globalMetricValue%3A%5B85%20TO%2090%7D&type=main&rows=0",
+          "fetched_utc": "2026-12-17T14:20:34Z",
+          "uniprot_release": null,
+          "total_results": null,
+          "response": {
+            "numFound": 1114,
+            "start": 0,
+            "maxScore": 4.804863,
+            "numFoundExact": true,
+            "docs": []
+          }
+        },
+        {
+          "url": "https://alphafold.ebi.ac.uk/api/search?q=taxId%3A946362%20AND%20isUniProtReferenceProteome%3Atrue%20AND%20globalMetricValue%3A%5B90%20TO%2095%7D&type=main&rows=0",
+          "fetched_utc": "2026-12-17T14:20:34Z",
+          "uniprot_release": null,
+          "total_results": null,
+          "response": {
+            "numFound": 852,
+            "start": 0,
+            "maxScore": 4.9553347,
+            "numFoundExact": true,
+            "docs": []
+          }
+        },
+        {
+          "url": "https://alphafold.ebi.ac.uk/api/search?q=taxId%3A946362%20AND%20isUniProtReferenceProteome%3Atrue%20AND%20globalMetricValue%3A%5B95%20TO%20100%5D&type=main&rows=0",
+          "fetched_utc": "2026-12-17T14:20:34Z",
+          "uniprot_release": null,
+          "total_results": null,
+          "response": {
+            "numFound": 206,
+            "start": 0,
+            "maxScore": 5.052535,
+            "numFoundExact": true,
+            "docs": []
+          }
+        },
+        {
+          "url": "https://alphafold.ebi.ac.uk/api/search?q=taxId%3A946362%20AND%20isUniProtReferenceProteome%3Atrue%20AND%20globalMetricValue%3A%5B0%20TO%205%7D&type=main&rows=0",
+          "fetched_utc": "2026-12-17T14:21:46Z",
+          "http_status": 404,
+          "response": {
+            "numFound": 0
+          }
+        },
+        {
+          "url": "https://alphafold.ebi.ac.uk/api/search?q=taxId%3A946362%20AND%20isUniProtReferenceProteome%3Atrue%20AND%20globalMetricValue%3A%5B5%20TO%2010%7D&type=main&rows=0",
+          "fetched_utc": "2026-12-17T14:21:46Z",
+          "http_status": 404,
+          "response": {
+            "numFound": 0
+          }
+        },
+        {
+          "url": "https://alphafold.ebi.ac.uk/api/search?q=taxId%3A946362%20AND%20isUniProtReferenceProteome%3Atrue%20AND%20globalMetricValue%3A%5B10%20TO%2015%7D&type=main&rows=0",
+          "fetched_utc": "2026-12-17T14:21:46Z",
+          "http_status": 404,
+          "response": {
+            "numFound": 0
+          }
+        },
+        {
+          "url": "https://alphafold.ebi.ac.uk/api/search?q=taxId%3A946362%20AND%20isUniProtReferenceProteome%3Atrue%20AND%20globalMetricValue%3A%5B15%20TO%2020%7D&type=main&rows=0",
+          "fetched_utc": "2026-12-17T14:21:46Z",
+          "http_status": 404,
+          "response": {
+            "numFound": 0
+          }
+        },
+        {
+          "url": "https://alphafold.ebi.ac.uk/api/search?q=taxId%3A946362%20AND%20isUniProtReferenceProteome%3Atrue%20AND%20globalMetricValue%3A%5B20%20TO%2025%7D&type=main&rows=0",
+          "fetched_utc": "2026-12-17T14:21:46Z",
+          "http_status": 404,
+          "response": {
+            "numFound": 0
+          }
+        }
+      ],
+      "independent_check": {
+        "url": "https://rest.uniprot.org/uniprotkb/stream?query=proteome%3AUP000007799%20AND%20database%3Aalphafolddb&format=tsv&fields=accession",
+        "fetched_utc": "2026-12-17T14:22:12Z",
+        "uniprot_release": "2026_04",
+        "unique_accessions": 10408,
+        "sha256": "b7cb2bd11be0cc28d5a9550359259072345bf62ae3ebb9d9c41d05a53abe65cf"
+      }
+    },
+    {
+      "taxid": 1628268,
+      "name": "Symbiodinium necroappetens",
+      "fetched_utc": "2026-12-17T14:20:39Z",
+      "counts": {
+        "upid": "UP000601435",
+        "proteome_entries_with_afdb": 33198,
+        "proteome_entries": 35659,
+        "uniprot_release": "2026_04",
+        "afdb_models": 33198,
+        "plddt_00_005": 0,
+        "plddt_05_010": 0,
+        "plddt_10_015": 0,
+        "plddt_15_020": 0,
+        "plddt_20_025": 0,
+        "plddt_25_030": 185,
+        "plddt_30_035": 787,
+        "plddt_35_040": 1195,
+        "plddt_40_045": 1322,
+        "plddt_45_050": 1695,
+        "plddt_50_055": 2404,
+        "plddt_55_060": 3057,
+        "plddt_60_065": 3397,
+        "plddt_65_070": 3821,
+        "plddt_70_075": 3761,
+        "plddt_75_080": 3656,
+        "plddt_80_085": 3370,
+        "plddt_85_090": 2579,
+        "plddt_90_095": 1597,
+        "plddt_95_100": 372
+      },
+      "responses": [
+        {
+          "url": "https://rest.uniprot.org/uniprotkb/search?query=proteome%3AUP000601435%20AND%20database%3Aalphafolddb&size=0&fields=accession",
+          "fetched_utc": "2026-12-17T14:20:35Z",
+          "uniprot_release": "2026_04",
+          "total_results": "33198",
+          "response": {
+            "results": []
+          }
+        },
+        {
+          "url": "https://rest.uniprot.org/uniprotkb/search?query=proteome%3AUP000601435&size=0&fields=accession",
+          "fetched_utc": "2026-12-17T14:20:36Z",
+          "uniprot_release": "2026_04",
+          "total_results": "35659",
+          "response": {
+            "results": []
+          }
+        },
+        {
+          "url": "https://alphafold.ebi.ac.uk/api/search?q=taxId%3A1628268%20AND%20isUniProtReferenceProteome%3Atrue&type=main&rows=0",
+          "fetched_utc": "2026-12-17T14:20:36Z",
+          "uniprot_release": null,
+          "total_results": null,
+          "response": {
+            "numFound": 33198,
+            "start": 0,
+            "maxScore": 4.053746,
+            "numFoundExact": true,
+            "docs": []
+          }
+        },
+        {
+          "url": "https://alphafold.ebi.ac.uk/api/search?q=taxId%3A1628268%20AND%20isUniProtReferenceProteome%3Atrue%20AND%20globalMetricValue%3A%5B25%20TO%2030%7D&type=main&rows=0",
+          "fetched_utc": "2026-12-17T14:20:37Z",
+          "uniprot_release": null,
+          "total_results": null,
+          "response": {
+            "numFound": 185,
+            "start": 0,
+            "maxScore": 3.0056462,
+            "numFoundExact": true,
+            "docs": []
+          }
+        },
+        {
+          "url": "https://alphafold.ebi.ac.uk/api/search?q=taxId%3A1628268%20AND%20isUniProtReferenceProteome%3Atrue%20AND%20globalMetricValue%3A%5B30%20TO%2035%7D&type=main&rows=0",
+          "fetched_utc": "2026-12-17T14:20:37Z",
+          "uniprot_release": null,
+          "total_results": null,
+          "response": {
+            "numFound": 787,
+            "start": 0,
+            "maxScore": 3.1553464,
+            "numFoundExact": true,
+            "docs": []
+          }
+        },
+        {
+          "url": "https://alphafold.ebi.ac.uk/api/search?q=taxId%3A1628268%20AND%20isUniProtReferenceProteome%3Atrue%20AND%20globalMetricValue%3A%5B35%20TO%2040%7D&type=main&rows=0",
+          "fetched_utc": "2026-12-17T14:20:37Z",
+          "uniprot_release": null,
+          "total_results": null,
+          "response": {
+            "numFound": 1195,
+            "start": 0,
+            "maxScore": 3.3053463,
+            "numFoundExact": true,
+            "docs": []
+          }
+        },
+        {
+          "url": "https://alphafold.ebi.ac.uk/api/search?q=taxId%3A1628268%20AND%20isUniProtReferenceProteome%3Atrue%20AND%20globalMetricValue%3A%5B40%20TO%2045%7D&type=main&rows=0",
+          "fetched_utc": "2026-12-17T14:20:37Z",
+          "uniprot_release": null,
+          "total_results": null,
+          "response": {
+            "numFound": 1322,
+            "start": 0,
+            "maxScore": 3.455346,
+            "numFoundExact": true,
+            "docs": []
+          }
+        },
+        {
+          "url": "https://alphafold.ebi.ac.uk/api/search?q=taxId%3A1628268%20AND%20isUniProtReferenceProteome%3Atrue%20AND%20globalMetricValue%3A%5B45%20TO%2050%7D&type=main&rows=0",
+          "fetched_utc": "2026-12-17T14:20:37Z",
+          "uniprot_release": null,
+          "total_results": null,
+          "response": {
+            "numFound": 1695,
+            "start": 0,
+            "maxScore": 3.6053462,
+            "numFoundExact": true,
+            "docs": []
+          }
+        },
+        {
+          "url": "https://alphafold.ebi.ac.uk/api/search?q=taxId%3A1628268%20AND%20isUniProtReferenceProteome%3Atrue%20AND%20globalMetricValue%3A%5B50%20TO%2055%7D&type=main&rows=0",
+          "fetched_utc": "2026-12-17T14:20:38Z",
+          "uniprot_release": null,
+          "total_results": null,
+          "response": {
+            "numFound": 2404,
+            "start": 0,
+            "maxScore": 3.7553463,
+            "numFoundExact": true,
+            "docs": []
+          }
+        },
+        {
+          "url": "https://alphafold.ebi.ac.uk/api/search?q=taxId%3A1628268%20AND%20isUniProtReferenceProteome%3Atrue%20AND%20globalMetricValue%3A%5B55%20TO%2060%7D&type=main&rows=0",
+          "fetched_utc": "2026-12-17T14:20:38Z",
+          "uniprot_release": null,
+          "total_results": null,
+          "response": {
+            "numFound": 3057,
+            "start": 0,
+            "maxScore": 3.9053464,
+            "numFoundExact": true,
+            "docs": []
+          }
+        },
+        {
+          "url": "https://alphafold.ebi.ac.uk/api/search?q=taxId%3A1628268%20AND%20isUniProtReferenceProteome%3Atrue%20AND%20globalMetricValue%3A%5B60%20TO%2065%7D&type=main&rows=0",
+          "fetched_utc": "2026-12-17T14:20:38Z",
+          "uniprot_release": null,
+          "total_results": null,
+          "response": {
+            "numFound": 3397,
+            "start": 0,
+            "maxScore": 4.054446,
+            "numFoundExact": true,
+            "docs": []
+          }
+        },
+        {
+          "url": "https://alphafold.ebi.ac.uk/api/search?q=taxId%3A1628268%20AND%20isUniProtReferenceProteome%3Atrue%20AND%20globalMetricValue%3A%5B65%20TO%2070%7D&type=main&rows=0",
+          "fetched_utc": "2026-12-17T14:20:38Z",
+          "uniprot_release": null,
+          "total_results": null,
+          "response": {
+            "numFound": 3821,
+            "start": 0,
+            "maxScore": 4.2044463,
+            "numFoundExact": true,
+            "docs": []
+          }
+        },
+        {
+          "url": "https://alphafold.ebi.ac.uk/api/search?q=taxId%3A1628268%20AND%20isUniProtReferenceProteome%3Atrue%20AND%20globalMetricValue%3A%5B70%20TO%2075%7D&type=main&rows=0",
+          "fetched_utc": "2026-12-17T14:20:38Z",
+          "uniprot_release": null,
+          "total_results": null,
+          "response": {
+            "numFound": 3761,
+            "start": 0,
+            "maxScore": 4.3544464,
+            "numFoundExact": true,
+            "docs": []
+          }
+        },
+        {
+          "url": "https://alphafold.ebi.ac.uk/api/search?q=taxId%3A1628268%20AND%20isUniProtReferenceProteome%3Atrue%20AND%20globalMetricValue%3A%5B75%20TO%2080%7D&type=main&rows=0",
+          "fetched_utc": "2026-12-17T14:20:38Z",
+          "uniprot_release": null,
+          "total_results": null,
+          "response": {
+            "numFound": 3656,
+            "start": 0,
+            "maxScore": 4.504446,
+            "numFoundExact": true,
+            "docs": []
+          }
+        },
+        {
+          "url": "https://alphafold.ebi.ac.uk/api/search?q=taxId%3A1628268%20AND%20isUniProtReferenceProteome%3Atrue%20AND%20globalMetricValue%3A%5B80%20TO%2085%7D&type=main&rows=0",
+          "fetched_utc": "2026-12-17T14:20:39Z",
+          "uniprot_release": null,
+          "total_results": null,
+          "response": {
+            "numFound": 3370,
+            "start": 0,
+            "maxScore": 4.6544466,
+            "numFoundExact": true,
+            "docs": []
+          }
+        },
+        {
+          "url": "https://alphafold.ebi.ac.uk/api/search?q=taxId%3A1628268%20AND%20isUniProtReferenceProteome%3Atrue%20AND%20globalMetricValue%3A%5B85%20TO%2090%7D&type=main&rows=0",
+          "fetched_utc": "2026-12-17T14:20:39Z",
+          "uniprot_release": null,
+          "total_results": null,
+          "response": {
+            "numFound": 2579,
+            "start": 0,
+            "maxScore": 4.804446,
+            "numFoundExact": true,
+            "docs": []
+          }
+        },
+        {
+          "url": "https://alphafold.ebi.ac.uk/api/search?q=taxId%3A1628268%20AND%20isUniProtReferenceProteome%3Atrue%20AND%20globalMetricValue%3A%5B90%20TO%2095%7D&type=main&rows=0",
+          "fetched_utc": "2026-12-17T14:20:39Z",
+          "uniprot_release": null,
+          "total_results": null,
+          "response": {
+            "numFound": 1597,
+            "start": 0,
+            "maxScore": 4.9544463,
+            "numFoundExact": true,
+            "docs": []
+          }
+        },
+        {
+          "url": "https://alphafold.ebi.ac.uk/api/search?q=taxId%3A1628268%20AND%20isUniProtReferenceProteome%3Atrue%20AND%20globalMetricValue%3A%5B95%20TO%20100%5D&type=main&rows=0",
+          "fetched_utc": "2026-12-17T14:20:39Z",
+          "uniprot_release": null,
+          "total_results": null,
+          "response": {
+            "numFound": 372,
+            "start": 0,
+            "maxScore": 5.053746,
+            "numFoundExact": true,
+            "docs": []
+          }
+        },
+        {
+          "url": "https://alphafold.ebi.ac.uk/api/search?q=taxId%3A1628268%20AND%20isUniProtReferenceProteome%3Atrue%20AND%20globalMetricValue%3A%5B0%20TO%205%7D&type=main&rows=0",
+          "fetched_utc": "2026-12-17T14:22:13Z",
+          "http_status": 404,
+          "response": {
+            "numFound": 0
+          }
+        },
+        {
+          "url": "https://alphafold.ebi.ac.uk/api/search?q=taxId%3A1628268%20AND%20isUniProtReferenceProteome%3Atrue%20AND%20globalMetricValue%3A%5B5%20TO%2010%7D&type=main&rows=0",
+          "fetched_utc": "2026-12-17T14:22:13Z",
+          "http_status": 404,
+          "response": {
+            "numFound": 0
+          }
+        },
+        {
+          "url": "https://alphafold.ebi.ac.uk/api/search?q=taxId%3A1628268%20AND%20isUniProtReferenceProteome%3Atrue%20AND%20globalMetricValue%3A%5B10%20TO%2015%7D&type=main&rows=0",
+          "fetched_utc": "2026-12-17T14:22:13Z",
+          "http_status": 404,
+          "response": {
+            "numFound": 0
+          }
+        },
+        {
+          "url": "https://alphafold.ebi.ac.uk/api/search?q=taxId%3A1628268%20AND%20isUniProtReferenceProteome%3Atrue%20AND%20globalMetricValue%3A%5B15%20TO%2020%7D&type=main&rows=0",
+          "fetched_utc": "2026-12-17T14:22:13Z",
+          "http_status": 404,
+          "response": {
+            "numFound": 0
+          }
+        },
+        {
+          "url": "https://alphafold.ebi.ac.uk/api/search?q=taxId%3A1628268%20AND%20isUniProtReferenceProteome%3Atrue%20AND%20globalMetricValue%3A%5B20%20TO%2025%7D&type=main&rows=0",
+          "fetched_utc": "2026-12-17T14:22:13Z",
+          "http_status": 404,
+          "response": {
+            "numFound": 0
+          }
+        }
+      ],
+      "independent_check": {
+        "url": "https://rest.uniprot.org/uniprotkb/stream?query=proteome%3AUP000601435%20AND%20database%3Aalphafolddb&format=tsv&fields=accession",
+        "fetched_utc": "2026-12-17T14:22:29Z",
+        "uniprot_release": "2026_04",
+        "unique_accessions": 33198,
+        "sha256": "757b8a77f689482217aef832e9da5080dac9d6bc0e6e9caf2184b3965edbd83d"
+      }
+    }
+  ]
+}

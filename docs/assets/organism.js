@@ -99,6 +99,7 @@
       reviewed: { self: L.self_entries, order: L.ranks.order, class: L.ranks.class },
       alphafold: af ? {
         proteome: L.proteome ? L.proteome.upid : null, proteome_entries: af.proteome_entries,
+        ...(af.source ? { source: af.source } : {}),
         with_model: af.with_model, share_with_model: af.share_with_model,
         afdb_models_counted: ps ? ps.models : null, mean_plddt_est: ps ? ps.mean_plddt_est : null,
         band_share: ps ? ps.share : null, band_counts: ps ? ps.counts : null,
@@ -425,7 +426,7 @@ ${card("Reviewed proteins nearby", `${ord ? num(ord.entries) : "—"} <span clas
     `Swiss-Prot reviewed entries, ${esc(S.uniprot_release)}, summed over NCBI Taxonomy`)}
 ${card("Proteins with an AlphaFold model", afc ? pct(afc.share_with_model) : "—",
     afc ? `${num(afc.with_model)} of ${num(afc.proteome_entries)} proteins in ${esc(A.proteome.upid)}; mean pLDDT ${afc.mean_plddt_est === null ? "—" : num(afc.mean_plddt_est, 1)} <span class="est">estimate</span>, from ${num(afc.afdb_models_counted)} AlphaFold DB models of this organism's reference-proteome entries, counted in 5-point bands (AlphaFold DB keeps entries UniProt has since dropped, so this count can differ from the protein count)`
-      : A.proteome ? `not counted for ${esc(A.proteome.upid)}` : "no UniProt reference proteome", afc ? `${esc(S.uniprot_release)} cross-references; AlphaFold DB search, models version 6` : "UniProt proteomes")}
+      : A.proteome ? `not counted for ${esc(A.proteome.upid)}` : "no UniProt reference proteome", afc ? `${esc(afc.source ? "UniProt " + afc.source.uniprot_release : S.uniprot_release)} cross-references; AlphaFold DB search, models version 6${afc.source ? "; fetched " + esc(afc.source.fetched_utc.slice(0, 10)) : ""}` : "UniProt proteomes")}
 ${card("Earth BioGenome Project target", !c.ebp ? "—" : c.ebp.on_list ? "on the list" : "not on the list",
     !c.ebp ? "GoaT did not answer" : c.ebp.on_list ? `listed by ${esc(String(c.ebp.projects || "").split(",").join(", "))}` : "no project lists it",
     `GoaT, attribute long_list (${esc(S.goat_release)})`)}

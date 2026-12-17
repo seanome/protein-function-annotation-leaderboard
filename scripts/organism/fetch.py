@@ -72,7 +72,7 @@ def get(url, tries=5, timeout=300):
         try:
             req = urllib.request.Request(url, headers=UA)
             with urllib.request.urlopen(req, timeout=timeout) as r:
-                return dict(r.headers), r.read()
+                return r.headers, r.read()
         except Exception as e:  # network errors and 5xx: wait and retry
             if i == tries - 1 or getattr(e, "code", None) in (400, 404):
                 raise
@@ -399,35 +399,35 @@ def choose_proteome(prot):
             .unique("species_taxid", keep="first").sort("species_taxid"))
 
 
-def afdb_count(q):
+def afdb_count(q, request=get):
     """Number of AlphaFold DB models matching a search. The API answers HTTP 404 when nothing
     matches (checked 2026-10-16 with taxId:999999999), so 404 is a count of 0."""
     try:
-        return json.loads(get(f"{AFDB}?q={urllib.parse.quote(q)}&type=main&rows=0")[1])["numFound"]
+        return json.loads(request(f"{AFDB}?q={urllib.parse.quote(q)}&type=main&rows=0")[1])["numFound"]
     except urllib.error.HTTPError as e:
         if e.code == 404:
             return 0
         raise
 
 
-def af_counts(row):
+def af_counts(row, request=get):
     upid, taxid = row["upid"], row["taxid"]
     out = {"upid": upid}
-    h, _ = get(f"{UNIPROT}/uniprotkb/search?query={urllib.parse.quote(f'proteome:{upid} AND database:alphafolddb')}"
+    h, _ = request(f"{UNIPROT}/uniprotkb/search?query={urllib.parse.quote(f'proteome:{upid} AND database:alphafolddb')}"
                "&size=0&fields=accession", timeout=120)
     out["proteome_entries_with_afdb"] = int(h["X-Total-Results"])
-    h, _ = get(f"{UNIPROT}/uniprotkb/search?query={urllib.parse.quote(f'proteome:{upid}')}&size=0&fields=accession",
+    h, _ = request(f"{UNIPROT}/uniprotkb/search?query={urllib.parse.quote(f'proteome:{upid}')}&size=0&fields=accession",
                timeout=120)
     out["proteome_entries"] = int(h["X-Total-Results"])
     out["uniprot_release"] = h.get("X-UniProt-Release")
     base = f"taxId:{taxid} AND isUniProtReferenceProteome:true"
-    out["afdb_models"] = afdb_count(base)
+    out["afdb_models"] = afdb_count(base, request)
     for lo in range(0, 100, PLDDT_STEP):
         hi = lo + PLDDT_STEP
         # Solr ranges: [lo TO hi} includes lo, excludes hi; the last band includes 100.
         rng = f"[{lo} TO {hi}]" if hi == 100 else f"[{lo} TO {hi}}}"
         q = f"{base} AND globalMetricValue:{rng}"
-        out[f"plddt_{lo:02d}_{hi:03d}"] = afdb_count(q)
+        out[f"plddt_{lo:02d}_{hi:03d}"] = afdb_count(q, request)
     return out
 
 

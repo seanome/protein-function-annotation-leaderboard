@@ -18,6 +18,7 @@ jobs:
       - run: pip install polars==1.44.2 pyarrow==26.0.0 pyyaml==6.0.2 jsonschema==4.23.0
       - run: python scripts/claims.py --data data --check
       - run: python tests/check_claims.py
+      - run: python tests/check_alphafold_supplement.py
   release-table:
     # The release's results.parquet, built from data/, must pass schema/results_row.json, and
     # the validator and the release dry run must behave (tests/check_release.py).
