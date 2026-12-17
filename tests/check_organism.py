@@ -4,7 +4,7 @@
     python tests/check_organism.py --site docs --data data --raw ~/data/organism-page [--live]
 
 1. The four cards, recomputed here from the source files by a second route:
-   - nearest reviewed relative: every species with >= 100 reviewed entries is scored by the
+   - selected reviewed reference: every species with >= 100 reviewed entries is scored by the
      depth of its last common ancestor with the species (brute force over the NCBI taxdump),
      not by the build's walk up the lineage;
    - order and class counts: Swiss-Prot entries per taxon, summed over every taxon whose
@@ -17,9 +17,8 @@
    tool's best setting scores higher in the stratum.
 3. With --live: the same species built in headless Chrome from live lookups
    (organism/live.html#taxid=…&live=1) must give the same relative, counts, AlphaFold
-   numbers and verdict as the pre-built page. The distance may differ in method: the
-   pre-built page asks TimeTree for the pair, the browser uses TimeTree's age of their
-   shared ancestor (TimeTree's API does not allow calls from a web page).
+   numbers and verdict as the pre-built page. Both use the saved exact species-pair
+   estimate; neither substitutes an ancestral-clade age or another species pair.
 Writes tests/organism_check.json with every comparison.
 """
 
@@ -95,7 +94,7 @@ def check_cards(rep, page, raw, data, lineage, rank):
         if best is None or key > best[0]:
             best = (key, s, e, lca)
     rel = A["cards"]["relative"]
-    rep.add(t, "nearest reviewed relative", rel["taxid"], best[1], rel["taxid"] == best[1])
+    rep.add(t, "selected reviewed reference", rel["taxid"], best[1], rel["taxid"] == best[1])
     rep.add(t, "its reviewed entries", rel["entries"], best[2], rel["entries"] == best[2])
     rep.add(t, "shared ancestor", rel["shared_ancestor"]["taxid"], best[3], rel["shared_ancestor"]["taxid"] == best[3])
     per_taxid = pl.read_parquet(data / "organism/swissprot_per_taxid.parquet")

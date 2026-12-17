@@ -33,20 +33,20 @@ def build(data: Path, out: Path, bs) -> int:
     sources = json.loads((od / "sources.json").read_text())
     S = strata_mod.build(data)
     S["uniprot_release"] = sources["swissprot_per_taxon"]["release"]
-    S["timetree_release"] = sources["timetree_mrca"]["release"].replace("TimeTree 5, ", "")
+    S["timetree_release"] = sources["timetree_pairs"]["release"].replace("TimeTree 5, ", "")
     S["goat_release"] = sources["goat_ebp_list"]["release"]
     S["prices_note"] = PRICES_NOTE
     dl = json.loads((od / "web/dark_lineages.json").read_text())
     for d in S["dark"]:
         d["lineage"] = dl[d["organism"]]
-    S["lookup_sources"] = sources
+    S["lookup_sources"] = {k: v for k, v in sources.items() if k != "timetree_mrca"}
 
     web = out / "data/organism"
     if web.exists():
         shutil.rmtree(web)
     (web / "names").mkdir(parents=True)
     (web / "strata.json").write_text(json.dumps(S, separators=(",", ":"), allow_nan=False))
-    for f in ("reviewed.json", "mrca.json"):
+    for f in ("reviewed.json", "pairs.json"):
         shutil.copyfile(od / "web" / f, web / f)
     for f in (od / "web/names").glob("*.json"):
         shutil.copyfile(f, web / "names" / f.name)

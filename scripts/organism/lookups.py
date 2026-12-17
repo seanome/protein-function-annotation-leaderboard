@@ -3,13 +3,13 @@
 the same lookups for any other species.
 
     python3 -I scripts/organism/lookups.py --raw ~/data/organism-page relatives
-        writes data/organism/relatives.parquet (nearest reviewed relative of each pre-built
+        writes data/organism/relatives.parquet (selected reviewed reference of each pre-built
         species); run `fetch.py --step pairs` after it
     python3 -I scripts/organism/lookups.py --raw ~/data/organism-page tables
         writes data/organism/lookups.jsonl (one record per pre-built species) and the browser
         tables under data/organism/web/
 
-The nearest-relative rule here and in docs/assets/organism.js is the same, and
+The reviewed-reference selection rule here and in docs/assets/organism.js is the same, and
 tests/check_organism.py compares the two on live pages:
   1. Candidates are species with at least 100 reviewed Swiss-Prot entries, other than the
      species itself.
@@ -20,6 +20,7 @@ tests/check_organism.py compares the two on live pages:
 
 import argparse
 import json
+import math
 import pathlib
 import re
 import sys
@@ -105,10 +106,8 @@ def cmd_tables(raw):
         for a in fetch.ancestors(t, parent):
             if rank.get(a) in RANKS:
                 rank_entries[a] = rank_entries.get(a, 0) + e
-    mrca = pl.read_parquet(OUT / "timetree_mrca.parquet")
     pairs = {(a, b): m for a, b, m in pl.read_parquet(OUT / "timetree_pairs.parquet").iter_rows()} \
         if (OUT / "timetree_pairs.parquet").exists() else {}
-    ages = {r["taxid"]: r for r in mrca.iter_rows(named=True)}
     ebp = dict(pl.read_parquet(OUT / "ebp_species.parquet").iter_rows())
     pre = fetch.prebuilt_species(raw)
     af = {r["upid"]: r for r in pl.read_parquet(OUT / "alphafold_counts.parquet").iter_rows(named=True)} \
@@ -135,14 +134,9 @@ def cmd_tables(raw):
         }
         mya = None
         if cand is not None:
-            pa = pairs.get((t, cand))
-            if pa is not None:
+            pa = pairs.get((t, cand), pairs.get((cand, t)))
+            if pa is not None and math.isfinite(pa) and pa > 0:
                 mya = {"value": pa, "method": "pairwise", "between": [t, cand]}
-            else:
-                ag = ages.get(a)
-                if ag and ag["mrca_mya"] is not None:
-                    mya = {"value": ag["mrca_mya"], "method": "node" if ag["method"] == "node" else "node_pair",
-                           "node": a, "pair": [ag["pair_a"], ag["pair_b"]] if ag["method"] == "pair" else None}
         rec["mya"] = mya
         c = af.get(p["upid"])
         if c:
@@ -173,11 +167,10 @@ def cmd_tables(raw):
         "rank_entries": {str(k): v for k, v in sorted(rank_entries.items())},
         "self_entries": {str(t): e for t, e in allsp.iter_rows()},
     }, separators=(",", ":")))
-    (WEB / "mrca.json").write_text(json.dumps({
-        "release": src["timetree_mrca"]["release"],
-        "ages": {str(r["taxid"]): [r["mrca_mya"], r["method"], r["pair_a"], r["pair_b"]]
-                 for r in mrca.iter_rows(named=True) if r["mrca_mya"] is not None},
-        "names": {str(r["taxid"]): name.get(r["taxid"]) for r in mrca.iter_rows(named=True)},
+    (WEB / "pairs.json").write_text(json.dumps({
+        "release": src["timetree_pairs"]["release"],
+        "ages": {f"{min(a, b)}:{max(a, b)}": age for (a, b), age in sorted(pairs.items())
+                 if age is not None and math.isfinite(age) and age > 0},
     }, separators=(",", ":")))
     # Lineages of the organisms the dark-protein share was measured on.
     dark = {"human": 9606, "yeast": 4932, "worm": 6239, "borrelia": 139, "botryllus": 30301}

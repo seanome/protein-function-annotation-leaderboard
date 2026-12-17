@@ -45,7 +45,7 @@
              share: Object.fromEntries(BANDS.map((b) => [b, four[b] / total])), counts: four };
   }
 
-  // The nearest species with >= min reviewed entries, other than the species itself: walk up
+  // Select an annotation reference with >= min reviewed entries, excluding the species itself: walk up
   // the lineage (nearest first); the first ancestor with such a species under it wins, and
   // under it the species with most entries (ties: lower taxon id). Same rule as
   // scripts/organism/lookups.py.
@@ -85,16 +85,32 @@
     return null;
   }
 
+  // Only an estimate for the selected species pair can drive guidance.
+  function pairAge(taxid, reference, pairs) {
+    if (!reference) return null;
+    const between = [taxid, reference].sort((a, b) => a - b);
+    const value = pairs?.ages?.[between.join(":")];
+    return Number.isFinite(value) && value > 0 ? { value, method: "pairwise", between } : null;
+  }
+
+  function supportedAge(L) {
+    const age = L.mya, ids = age?.between;
+    return L.relative && age?.method === "pairwise" && Number.isFinite(age.value) && age.value > 0
+      && Array.isArray(ids) && ids.length === 2 && L.taxid !== L.relative.taxid
+      && ids.includes(L.taxid) && ids.includes(L.relative.taxid) ? age : null;
+  }
+
   // ------------------------------------------------------------------ the answer
   function computeAnswer(L, S) {
     const A = { taxid: L.taxid, name: L.name, common_name: L.common_name, slug: L.slug, built: L.built || null };
+    const age = supportedAge(L);
     const af = L.alphafold;
     const ps = af ? plddtSummary(af.bands5) : null;
     A.cards = {
       relative: L.relative ? {
         taxid: L.relative.taxid, name: L.relative.name, common_name: L.relative.common_name,
         entries: L.relative.entries, shared_ancestor: L.relative.shared_ancestor,
-        mya: L.mya ? L.mya.value : null, mya_method: L.mya ? L.mya.method : null, mya_detail: L.mya || null,
+        mya: age ? age.value : null, mya_method: age ? age.method : null, mya_detail: age,
       } : null,
       reviewed: { self: L.self_entries, order: L.ranks.order, class: L.ranks.class },
       alphafold: af ? {
@@ -255,14 +271,14 @@
     } else {
       lines.push("# UniProt has no reference proteome for this species: put your own protein FASTA at proteome.fasta.gz");
     }
-    // Search all of Swiss-Prot, not only the nearest relative's few reviewed proteins: for the
+    // Search all of Swiss-Prot, not only the selected reference's reviewed proteins: for the
     // oyster those are 158 cone-snail proteins. The relative sets the distance, nothing else.
     const r = A.cards.relative;
-    lines.push(`# All reviewed Swiss-Prot proteins, the source of the labels${r ? ` (they include those of the nearest reviewed relative, ${r.name})` : ""}.`,
+    lines.push(`# All reviewed Swiss-Prot proteins, the source of the labels${r ? ` (they include those of the selected reviewed reference, ${r.name})` : ""}.`,
       "# Swiss-Prot has about 575,000 proteins; the board measured cost against one relative's proteome of about 20,000, so expect longer runs.",
       "curl -L -o swissprot.fasta.gz 'https://ftp.uniprot.org/pub/databases/uniprot/current_release/knowledgebase/complete/uniprot_sprot.fasta.gz'");
     lines.push(`# nf-core/proteinannotator ${PA_VERSION}: Pfam, FunFam and InterProScan on your proteome.`,
-      tools.length === 1 ? `# Version ${PA_VERSION} has no option to run ${S.tools[tools[0]].name}; its command follows.`
+      tools.length === 0 ? "# No distance-selected search tools: a supported species-pair estimate is unavailable." : tools.length === 1 ? `# Version ${PA_VERSION} has no option to run ${S.tools[tools[0]].name}; its command follows.`
         : `# Version ${PA_VERSION} has no option to run ${tools.map((t) => S.tools[t].name).join("; ") || "the tools below"}; their commands follow.`,
       `printf 'id,fasta\\n${sample},proteome.fasta.gz\\n' > samplesheet.csv`,
       `nextflow run nf-core/proteinannotator -r ${PA_VERSION} -profile docker --input samplesheet.csv --outdir results`);
@@ -384,7 +400,7 @@
       if (last) s += `<text x="${X(last[0]) + 8}" y="${Y(last[1]) + 4 + i * 12 - 12}" class="lb">${esc(v.name)}</text>`;
     });
     s += "</svg>";
-    const legend = `<div class="legend">${A.verdict.map((v) => `<span class="item">${legendMark(v)}${esc(v.name)} (${esc(v.setting_label)})</span>`).join("")}<span class="item"><svg width="22" height="12" aria-hidden="true"><line x1="0" y1="6" x2="22" y2="6" stroke="var(--ink)" stroke-width="1.4" stroke-dasharray="5 4"/></svg>this species' distance to its nearest reviewed relative</span></div>`;
+    const legend = `<div class="legend">${A.verdict.map((v) => `<span class="item">${legendMark(v)}${esc(v.name)} (${esc(v.setting_label)})</span>`).join("")}<span class="item"><svg width="22" height="12" aria-hidden="true"><line x1="0" y1="6" x2="22" y2="6" stroke="var(--ink)" stroke-width="1.4" stroke-dasharray="5 4"/></svg>this species' distance to its selected reviewed reference</span></div>`;
     return `<figure><figcaption><b>Figure 3.</b> How Fmax falls with distance, for the three tools above. Fmax is the best balance of finding domains and being right (1 is perfect). Each mark is one relative the human proteins were searched against, all Pfam domains${sharedAge(S) ? `; where two relatives share an age (${sharedAge(S)}) the line goes through their mean` : ""}. Divergence times are TimeTree 5's${S.relatives.some((r) => r.mya === null) ? `; ${S.relatives.filter((r) => r.mya === null).map((r) => r.name).join(" and ")}, with no TimeTree age, is not drawn` : ""}. The step from 10 to 100 Mya takes as much room as the step from 100 to 1,000.</figcaption>${legend}${s}</figure>`;
   }
 
@@ -400,27 +416,26 @@
     const dark = A.dark;
     // The three sentences.
     // The three sentences. Reviewed = checked by a UniProt curator (Swiss-Prot).
-    const s1 = rel ? `The closest species with at least 100 curator-checked (Swiss-Prot) proteins is ${esc(displayName(rel.name, rel.common_name))}; ${rel.mya !== null ? `the two lineages split ${mya} million years ago (Mya)` : "TimeTree has no age for when the two lineages split"}.`
+    const s1 = rel ? `The selected reference with at least 100 curator-checked (Swiss-Prot) proteins is ${esc(displayName(rel.name, rel.common_name))}; ${rel.mya !== null ? `TimeTree estimates the split of this species pair at ${mya} million years ago (Mya)` : "no pair-specific divergence estimate is available in the saved data"}.`
       : "No species with at least 100 curator-checked (Swiss-Prot) proteins could be placed on this species' lineage.";
-    const s2 = v.length ? `In human proteins searched against a species that far away (${esc(st.relative.name)}, ${num(st.relative.mya)} Mya), the three tools with the best Fmax (the balance of finding domains and being right) were ${v.map((x) => esc(x.name)).join("; ")}, and ${esc(v[0].name)} found ${pct(v[0].recall)} of the known Pfam domains.`
-      : "No tool on this board was measured at this distance.";
-    const s3 = dark ? `In the measured organism closest to this one, ${esc(dark.name)}, ${pct(dark.dark_fraction)} of proteins had no hit from any sequence tool, so expect a share like that to stay without a label.` : "";
+    const s2 = v.length ? `In the human-protein benchmark selected by the nearest measured split age (${esc(st.relative.name)}, ${num(st.relative.mya)} Mya), the three tools with the best Fmax (the balance of finding domains and being right) were ${v.map((x) => esc(x.name)).join("; ")}, and ${esc(v[0].name)} found ${pct(v[0].recall)} of the known Pfam domains.`
+      : "No distance-based tool ranking is shown without a supported estimate for this species pair.";
+    const s3 = dark ? `For comparison, ${pct(dark.dark_fraction)} of proteins in ${esc(dark.name)} had no sequence-tool hit in the benchmark. This is not a prediction for ${esc(nm)}.` : "";
     let h = `<h1>${esc(nm)}</h1>
 <p class="lede three">${s1} ${s2} ${s3}</p>
-<div class="cmdrow"><button type="button" class="copy" data-copy="cmd-all">Copy command</button> <span class="small muted">downloads this species' proteins and Swiss-Prot, runs nf-core/proteinannotator ${PA_VERSION}, then the three tools; needs a Unix computer with curl, Nextflow and Docker</span></div>
+<p class="small">Reference selection: start with the smallest ancestral group in NCBI Taxonomy containing another species with at least 100 reviewed proteins; choose the species with the most reviewed entries in that group (ties: lowest taxon ID). This selects an annotation reference, not a uniquely closest evolutionary relative. Taxonomy may leave relationships unresolved.</p>
+<div class="cmdrow"><button type="button" class="copy" data-copy="cmd-all">Copy command</button> <span class="small muted">downloads this species' proteins and Swiss-Prot, runs nf-core/proteinannotator ${PA_VERSION}, ${v.length ? "then the ranked benchmark tools" : "no distance-selected search tools"}; needs a Unix computer with curl, Nextflow and Docker</span></div>
 <pre class="cmd" id="cmd-all"><code>${esc(A.command)}</code></pre>`;
 
     // Four cards.
-    const relSub = rel ? `${esc(displayName(rel.name, rel.common_name))}, ${num(rel.entries)} reviewed proteins; lineages meet at ${esc(rel.shared_ancestor.name)} (${esc(rel.shared_ancestor.rank)})` : "none found";
+    const relSub = rel ? `${esc(displayName(rel.name, rel.common_name))}, ${num(rel.entries)} reviewed proteins; shared NCBI group: ${esc(rel.shared_ancestor.name)} (${esc(rel.shared_ancestor.rank)})` : "none found";
     const mm = rel && rel.mya_detail ? rel.mya_detail : null;
-    const myaSrc = !mm ? "TimeTree: no age for this pair" : mm.method === "pairwise"
-      ? `TimeTree 5 (${esc(S.timetree_release)}), pairwise age of the two species`
-      : mm.method === "node" ? `TimeTree 5 (${esc(S.timetree_release)}), age of their shared ancestor ${esc(rel.shared_ancestor.name)}`
-        : `TimeTree 5 (${esc(S.timetree_release)}), pairwise age of two reviewed species that split at ${esc(rel.shared_ancestor.name)}`;
+    const myaSrc = !mm ? "No pair-specific age in the saved TimeTree data; no other pair or clade age is substituted"
+      : `TimeTree 5 (${esc(S.timetree_release)}), pairwise estimate for NCBI taxa ${mm.between.join(" and ")}`;
     const ord = c.reviewed.order, cls = c.reviewed.class;
     const afc = c.alphafold;
     h += `<h2 id="cards">Four facts about this species</h2><div class="mcards">
-${card("Nearest reviewed relative", rel ? `${mya} Mya` : "—", relSub, `${myaSrc}; Swiss-Prot counts from ${esc(S.uniprot_release)}`)}
+${card("Selected reviewed reference", rel && rel.mya !== null ? `${mya} Mya` : "Age unavailable", relSub, `${myaSrc}; Swiss-Prot counts from ${esc(S.uniprot_release)}`)}
 ${card("Reviewed proteins nearby", `${ord ? num(ord.entries) : "—"} <span class="unit">in the order</span>`,
     `${ord ? esc(ord.name) : "NCBI gives no order"}; class ${cls ? esc(cls.name) + ": " + num(cls.entries) : "not given by NCBI"}; this species: ${num(c.reviewed.self)}`,
     `Swiss-Prot reviewed entries, ${esc(S.uniprot_release)}, summed over NCBI Taxonomy`)}
@@ -433,9 +448,9 @@ ${card("Earth BioGenome Project target", !c.ebp ? "—" : c.ebp.on_list ? "on th
 </div>`;
 
     // Verdict.
-    h += `<h2 id="verdict">Three tools, in the order to run them</h2>`;
+    h += `<h2 id="verdict">Tool ranking from the selected benchmark</h2>`;
     if (!st.relative) {
-      h += `<p class="notice">No verdict: ${st.reason === "no_distance" ? "TimeTree gives no age between this species and its nearest reviewed relative" : "no measured relative"}, so the page cannot place it at a distance.</p>`;
+      h += `<p class="notice">No verdict: ${st.reason === "no_distance" ? "no pair-specific divergence estimate is available in the saved data" : "no measured relative"}, so the page cannot place it at a distance.</p>`;
     } else {
       if (st.fallback) {
         h += `<p class="notice">Fewer than ${S.min_n} measured domains in this species' stratum (${esc(st.relative.name)}, pLDDT ${esc(st.band_asked)}: ${num(st.n_asked)} domains). The tools below are ranked in the nearest stratum that has ${S.min_n} or more: pLDDT ${esc(st.band)}.</p>`;
@@ -445,13 +460,13 @@ ${card("Earth BioGenome Project target", !c.ebp ? "—" : c.ebp.on_list ? "on th
         h += `<p class="notice">Only ${num(st.models_counted)} AlphaFold models counted for this species, fewer than ${MIN_MODELS}, so the ranking uses all domains at this distance.</p>`;
       }
       const gap = v.length > 1 ? v[0].fmax - v[v.length - 1].fmax : null;
-      h += `<p class="small">How this was measured: ${num(S.n_queries)} human proteins were searched against the proteome of ${esc(st.relative.name)} (<i>${esc(st.relative.scientific)}</i>), whose lineage split from human ${num(st.relative.mya)} Mya. Of the ${S.relatives.filter((r) => r.mya !== null).length} relatives measured that have a TimeTree age, its split age is the closest to this species' ${mya} Mya. Split age is a stand-in for how much proteins have changed; lineages change at different speeds. Counted: ${num(st.n)} Pfam domains in human proteins ${st.band === "all" ? "of any AlphaFold confidence" : `whose mean AlphaFold confidence (pLDDT, 0–100; AlphaFold DB calls 70 to 90 confident and above 90 very high) is ${esc(st.band)}`}. Tools are ranked by Fmax, the best balance of finding domains (recall) and being right (precision), 1 being perfect${gap !== null ? `; the three differ by ${num(gap, 3)} in Fmax, a gap this one set of proteins cannot settle, so if cost matters pick the cheapest of them` : ""}.</p><ol class="verdict">`;
+      h += `<p class="small">How this was measured: ${num(S.n_queries)} human proteins were searched against the proteome of ${esc(st.relative.name)} (<i>${esc(st.relative.scientific)}</i>), whose lineage split from human ${num(st.relative.mya)} Mya. Of the ${S.relatives.filter((r) => r.mya !== null).length} relatives measured that have a TimeTree age, its split age is nearest to the ${mya} Mya estimate for this species and its selected reference. This is a benchmark comparison, not a measured result for this species. Split age is a stand-in for how much proteins have changed; lineages change at different speeds. Counted: ${num(st.n)} Pfam domains in human proteins ${st.band === "all" ? "of any AlphaFold confidence" : `whose mean AlphaFold confidence (pLDDT, 0–100; AlphaFold DB calls 70 to 90 confident and above 90 very high) is ${esc(st.band)}`}. Tools are ranked by Fmax, the best balance of finding domains (recall) and being right (precision), 1 being perfect${gap !== null ? `; the three differ by ${num(gap, 3)} in Fmax, a gap this one set of proteins cannot settle, so if cost matters pick the cheapest of them` : ""}.</p><ol class="verdict">`;
       v.forEach((x, i) => {
         const place = x.pileup && x.pileup.median_start_offset_aa !== null ? `; starts a found domain a median ${num(x.pileup.median_start_offset_aa)} residues from where the domain starts (measured at zebrafish, ${relMya(S, "zebrafish")} Mya)` : "; placement: not run";
         const sh = x.short_recall !== null ? `; finds ${pct(x.short_recall)} of short Swiss-Prot features 2–15 residues long, such as motifs and binding sites (${pct(x.short_precision)} of those calls right)` : "; short features: not run";
         const sameName = x.name.toLowerCase().includes(x.setting_label.split(",")[0].toLowerCase());
         h += `<li class="vtool"><h3>${legendMark(x)} ${i + 1}. ${esc(x.name)}${sameName ? "" : ` <span class="muted small">${esc(x.setting_label)}</span>`}</h3>
-<p>Finds ${pct(x.recall)} of Pfam domains at this distance, and ${pct(x.precision)} of the domains it reports (its calls) are right${place}${sh}.</p>
+<p>In this human-protein benchmark, finds ${pct(x.recall)} of Pfam domains, and ${pct(x.precision)} of the domains it reports (its calls) are right${place}${sh}.</p>
 <p class="small">Counted at the score cut-off that gives this tool its best Fmax: ${num(x.fmax, 3)} on ${num(x.n)} domains${x.short_n ? `; short features from ${num(x.short_n)} Swiss-Prot features` : ""}. A found domain and its call overlap over a median ${pct(x.overlap_median)} of the span they cover together.</p>
 <p class="small cost">Computer time per 1,000 proteins searched against one relative's proteome: ${x.cpu_h_per_1000 === null ? "— processor-hours (not run)" : num(x.cpu_h_per_1000, 2) + " processor-hours (CPU-h)"}${x.gpu_h_per_1000 ? ", " + num(x.gpu_h_per_1000, 2) + " GPU-hours" : ""}; cloud price ${x.cost_usd_est === null ? "—" : "$" + num(x.cost_usd_est, 3)} <span class="est">estimate</span> (cost_usd_est). Search step only; ${x.db_cpu_h_per_db === null ? "no database-building step was recorded for it" : "building the relative's database took " + num(x.db_cpu_h_per_db, 2) + " CPU-h more, once per relative"}.</p>
 ${thumb(x, i, S)}
@@ -462,9 +477,9 @@ ${thumb(x, i, S)}
     }
 
     // Dark box.
-    h += `<section class="darkbox"><h2 id="dark">What no tool on this board will find for you</h2>`;
+    h += `<section class="darkbox"><h2 id="dark">Proteins with no sequence-tool hit in measured organisms</h2>`;
     if (dark) {
-      h += `<p><b>${pct(dark.dark_fraction, 1)}</b> of ${num(dark.proteins)} proteins of ${esc(dark.name)} had no hit from any sequence tool, even at a loose E-value below 1 (the E-value is the number of hits that size expected by chance). They were searched against Swiss-Prot with the organism's own group removed; we call these proteins dark. Of the five organisms measured, this one is closest to this species: their lineages meet at ${esc(dark.shared_ancestor.name)}.</p>
+      h += `<p><b>${pct(dark.dark_fraction, 1)}</b> of ${num(dark.proteins)} proteins of ${esc(dark.name)} had no hit from any sequence tool, even at a loose E-value below 1 (the E-value is the number of hits that size expected by chance). They were searched against Swiss-Prot with the organism's own group removed; we call these proteins dark. This example shares the NCBI group ${esc(dark.shared_ancestor.name)} with this species. It does not establish a uniquely closest organism or predict this species’ unannotated fraction.</p>
 <table class="mini"><thead><tr><th>Part of the dark share</th><th>Measured</th></tr></thead><tbody>
 <tr><td>no relative in Swiss-Prot (no hit at all)</td><td>${pct(dark.no_relative_fraction, 1)}</td></tr>
 <tr><td>disordered (no stable fold)</td><td>— not run</td></tr>
@@ -542,9 +557,7 @@ ${thumb(x, i, S)}
       const nmc = T.reviewed.names[String(nr.taxid)] || [null, null];
       L.relative = { taxid: nr.taxid, name: nmc[0], common_name: nmc[1], entries: nr.entries,
                      shared_ancestor: { taxid: nr.shared_ancestor.taxid, name: nr.shared_ancestor.name, rank: nr.shared_ancestor.rank } };
-      const ag = T.mrca.ages[String(nr.shared_ancestor.taxid)];
-      L.mya = ag ? { value: ag[0], method: ag[1] === "node" ? "node" : "node_pair", node: nr.shared_ancestor.taxid,
-                     pair: ag[1] === "pair" ? [ag[2], ag[3]] : null } : null;
+      L.mya = pairAge(L.taxid, nr.taxid, T.pairs);
     } else { L.relative = null; L.mya = null; }
 
     progress("UniProt reference proteome");
@@ -589,7 +602,7 @@ ${thumb(x, i, S)}
     return L;
   }
 
-  const api = { BANDS, bandOf, plddtSummary, nearestReviewed, measuredRelative, computeAnswer, renderAnswer, lookupSpecies, command };
+  const api = { pairAge, supportedAge, BANDS, bandOf, plddtSummary, nearestReviewed, measuredRelative, computeAnswer, renderAnswer, lookupSpecies, command };
   root.Organism = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;
 })(typeof window !== "undefined" ? window : globalThis);

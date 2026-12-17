@@ -76,11 +76,15 @@
   },
   {
    "tag": "p",
-   "text": "The closest species with at least 100 curator-checked (Swiss-Prot) proteins is Yarrowia lipolytica; TimeTree has no age for when the two lineages split. No tool on this board was measured at this distance. In the measured organism closest to this one, baker's yeast (Saccharomyces cerevisiae), 21% of proteins had no hit from any sequence tool, so expect a share like that to stay without a label."
+   "text": "The selected reference with at least 100 curator-checked (Swiss-Prot) proteins is Yarrowia lipolytica; no pair-specific divergence estimate is available in the saved data. No distance-based tool ranking is shown without a supported estimate for this species pair. For comparison, 21% of proteins in baker's yeast (Saccharomyces cerevisiae) had no sequence-tool hit in the benchmark. This is not a prediction for Geotrichum candidum."
+  },
+  {
+   "tag": "p",
+   "text": "Reference selection: start with the smallest ancestral group in NCBI Taxonomy containing another species with at least 100 reviewed proteins; choose the species with the most reviewed entries in that group (ties: lowest taxon ID). This selects an annotation reference, not a uniquely closest evolutionary relative. Taxonomy may leave relationships unresolved."
   },
   {
    "tag": "pre",
-   "text": "# Geotrichum candidum # UniProt reference proteome UP000242525, 6,774 proteins curl -L -o proteome.fasta.gz 'https://rest.uniprot.org/uniprotkb/stream?query=proteome%3AUP000242525&format=fasta&compressed=true' # All reviewed Swiss-Prot proteins, the source of the labels (they include those of the nearest reviewed relative, Yarrowia lipolytica). # Swiss-Prot has about 575,000 proteins; the board measured cost against one relative's proteome of about 20,000, so expect longer runs. curl -L -o swissprot.fasta.gz 'https://ftp.uniprot.org/pub/databases/uniprot/current_release/knowledgebase/complete/uniprot_sprot.fasta.gz' # nf-core/proteinannotator 1.1.0: Pfam, FunFam and InterProScan on your proteome. # Version 1.1.0 has no option to run the tools below; their commands follow. printf 'id,fasta\\ngeotrichum_candidum,proteome.fasta.gz\\n' > samplesheet.csv nextflow run nf-core/proteinannotator -r 1.1.0 -profile docker --input samplesheet.csv --outdir results"
+   "text": "# Geotrichum candidum # UniProt reference proteome UP000242525, 6,774 proteins curl -L -o proteome.fasta.gz 'https://rest.uniprot.org/uniprotkb/stream?query=proteome%3AUP000242525&format=fasta&compressed=true' # All reviewed Swiss-Prot proteins, the source of the labels (they include those of the selected reviewed reference, Yarrowia lipolytica). # Swiss-Prot has about 575,000 proteins; the board measured cost against one relative's proteome of about 20,000, so expect longer runs. curl -L -o swissprot.fasta.gz 'https://ftp.uniprot.org/pub/databases/uniprot/current_release/knowledgebase/complete/uniprot_sprot.fasta.gz' # nf-core/proteinannotator 1.1.0: Pfam, FunFam and InterProScan on your proteome. # No distance-selected search tools: a supported species-pair estimate is unavailable. printf 'id,fasta\\ngeotrichum_candidum,proteome.fasta.gz\\n' > samplesheet.csv nextflow run nf-core/proteinannotator -r 1.1.0 -profile docker --input samplesheet.csv --outdir results"
   },
   {
    "tag": "h2",
@@ -88,19 +92,19 @@
   },
   {
    "tag": "h2",
-   "text": "Three tools, in the order to run them"
+   "text": "Tool ranking from the selected benchmark"
   },
   {
    "tag": "p",
-   "text": "No verdict: TimeTree gives no age between this species and its nearest reviewed relative, so the page cannot place it at a distance."
+   "text": "No verdict: no pair-specific divergence estimate is available in the saved data, so the page cannot place it at a distance."
   },
   {
    "tag": "h2",
-   "text": "What no tool on this board will find for you"
+   "text": "Proteins with no sequence-tool hit in measured organisms"
   },
   {
    "tag": "p",
-   "text": "21.5% of 6,049 proteins of baker's yeast (Saccharomyces cerevisiae) had no hit from any sequence tool, even at a loose E-value below 1 (the E-value is the number of hits that size expected by chance). They were searched against Swiss-Prot with the organism's own group removed; we call these proteins dark. Of the five organisms measured, this one is closest to this species: their lineages meet at Saccharomycotina."
+   "text": "21.5% of 6,049 proteins of baker's yeast (Saccharomyces cerevisiae) had no hit from any sequence tool, even at a loose E-value below 1 (the E-value is the number of hits that size expected by chance). They were searched against Swiss-Prot with the organism's own group removed; we call these proteins dark. This example shares the NCBI group Saccharomycotina with this species. It does not establish a uniquely closest organism or predict this species’ unannotated fraction."
   },
   {
    "tag": "th",
@@ -237,22 +241,6 @@
   {
    "tag": "td",
    "text": "https://rest.uniprot.org/uniprotkb/stream?query=reviewed:true&fields=organism_id&format=tsv&compressed=true"
-  },
-  {
-   "tag": "td",
-   "text": "timetree_mrca"
-  },
-  {
-   "tag": "td",
-   "text": "TimeTree 5, database version 20260820"
-  },
-  {
-   "tag": "td",
-   "text": "2026-10-16"
-  },
-  {
-   "tag": "td",
-   "text": "https://timetree.org/api/mrca/id/<NCBI taxon id>"
   },
   {
    "tag": "td",
@@ -575,7 +563,7 @@
     }
    ],
    "expected_label_fraction_est": null,
-   "command": "# Geotrichum candidum\n# UniProt reference proteome UP000242525, 6,774 proteins\ncurl -L -o proteome.fasta.gz 'https://rest.uniprot.org/uniprotkb/stream?query=proteome%3AUP000242525&format=fasta&compressed=true'\n# All reviewed Swiss-Prot proteins, the source of the labels (they include those of the nearest reviewed relative, Yarrowia lipolytica).\n# Swiss-Prot has about 575,000 proteins; the board measured cost against one relative's proteome of about 20,000, so expect longer runs.\ncurl -L -o swissprot.fasta.gz 'https://ftp.uniprot.org/pub/databases/uniprot/current_release/knowledgebase/complete/uniprot_sprot.fasta.gz'\n# nf-core/proteinannotator 1.1.0: Pfam, FunFam and InterProScan on your proteome.\n# Version 1.1.0 has no option to run the tools below; their commands follow.\nprintf 'id,fasta\\ngeotrichum_candidum,proteome.fasta.gz\\n' > samplesheet.csv\nnextflow run nf-core/proteinannotator -r 1.1.0 -profile docker --input samplesheet.csv --outdir results"
+   "command": "# Geotrichum candidum\n# UniProt reference proteome UP000242525, 6,774 proteins\ncurl -L -o proteome.fasta.gz 'https://rest.uniprot.org/uniprotkb/stream?query=proteome%3AUP000242525&format=fasta&compressed=true'\n# All reviewed Swiss-Prot proteins, the source of the labels (they include those of the selected reviewed reference, Yarrowia lipolytica).\n# Swiss-Prot has about 575,000 proteins; the board measured cost against one relative's proteome of about 20,000, so expect longer runs.\ncurl -L -o swissprot.fasta.gz 'https://ftp.uniprot.org/pub/databases/uniprot/current_release/knowledgebase/complete/uniprot_sprot.fasta.gz'\n# nf-core/proteinannotator 1.1.0: Pfam, FunFam and InterProScan on your proteome.\n# No distance-selected search tools: a supported species-pair estimate is unavailable.\nprintf 'id,fasta\\ngeotrichum_candidum,proteome.fasta.gz\\n' > samplesheet.csv\nnextflow run nf-core/proteinannotator -r 1.1.0 -profile docker --input samplesheet.csv --outdir results"
   }
  }
 }
