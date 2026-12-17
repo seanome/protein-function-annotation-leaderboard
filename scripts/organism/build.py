@@ -86,7 +86,7 @@ def build(data: Path, out: Path, bs) -> int:
     for rec, r in zip(recs, rendered):
         A, html_body = r["answer"], r["html"]
         name = f'{rec["common_name"]} ({rec["name"]})' if rec["common_name"] else rec["name"]
-        body = (f'<nav class="crumb" aria-label="Breadcrumb"><a href="../organism.html">Taxonomy</a> › {bs.esc(name)}</nav>\n'
+        body = (f'<nav class="crumb" aria-label="Breadcrumb"><a href="../organism.html">My organism</a> › {bs.esc(name)}</nav>\n'
                 + html_body + sources_html(S, src))
         af_source = (rec.get("alphafold") or {}).get("source")
         if af_source:
@@ -145,7 +145,7 @@ def strata_ex(S):
 def page_search(bs, src):
     body = """
 <section class="hero" aria-labelledby="iwork">
-<h1 id="iwork"><label for="species">Find a taxon</label></h1>
+<h1 id="iwork"><label for="species">My organism</label></h1>
 <div class="combo">
 <input id="species" type="text" autocomplete="off" spellcheck="false" placeholder="A species, group, common name, or NCBI taxon ID"
   role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="suggest">
@@ -165,7 +165,7 @@ Browse parents and children, then open annotation data for a species where avail
 The <a href="leaderboard.html">leaderboard</a> has every tool and setting.</p>
 </section>
 """
-    return bs.layout("Search NCBI Taxonomy", "organism", body, src, depth=0,
+    return bs.layout("My organism", "organism", body, src, depth=0,
                      head=head(0),
                      description="Type a species and get the annotation tools to run on its proteins, "
                                  "read from measured results.").replace(
@@ -173,7 +173,7 @@ The <a href="leaderboard.html">leaderboard</a> has every tool and setting.</p>
 
 
 def page_live(bs, src):
-    body = """<nav class="crumb" aria-label="Breadcrumb"><a href="../organism.html">Taxonomy</a> › built in this browser</nav>
+    body = """<nav class="crumb" aria-label="Breadcrumb"><a href="../organism.html">My organism</a> › built in this browser</nav>
 <p id="progress" class="small muted" aria-live="polite">Looking up…</p>
 <div id="answer"></div>
 <p class="small"><a id="json-link" hidden>This answer as JSON</a></p>
@@ -186,7 +186,7 @@ def page_live(bs, src):
 
 def page_list(bs, src, rows):
     items = "".join(f'<li><a href="{s}.html">{bs.esc(n)}</a></li>' for n, s, _ in sorted(rows, key=lambda x: x[0].lower()))
-    body = f"""<nav class="crumb" aria-label="Breadcrumb"><a href="../organism.html">Taxonomy</a> › all pre-built pages</nav>
+    body = f"""<nav class="crumb" aria-label="Breadcrumb"><a href="../organism.html">My organism</a> › all pre-built pages</nav>
 <h1>All pre-built organism pages</h1>
 <p class="lede">{len(rows):,} species: every species on the Earth BioGenome Project target list that has a UniProt
 reference proteome, and the five reference cases. Any other species is built in the browser from the box on

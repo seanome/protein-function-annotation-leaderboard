@@ -1,0 +1,1905 @@
+{
+  "checked": "2026-12-17",
+  "root": "/scratch/users/olgabot/2024-kmerseek-analysis/nextflow-runs/qfo-pfam-region-benchmark",
+  "trace": "run-midi-plus/qfo_pfam_region.2026-11-10.trace.txt",
+  "tasks": [
+    {
+      "tag": "ecoli / mmseqs2_iterative (1 arms x 3 truth)",
+      "status": "COMPLETED",
+      "hash": "86/9856e4",
+      "files": [
+        {
+          "path": "run-midi-plus/work/86/9856e473e107537dcb1e873ff02f0a/pfam.mmseqs2_iterative.s7.ecoli.calls.parquet",
+          "bytes": 25318,
+          "parquet_magic": true,
+          "metrics_present": true
+        },
+        {
+          "path": "run-midi-plus/work/86/9856e473e107537dcb1e873ff02f0a/pfam.mmseqs2_iterative.s7.ecoli.dedup.calls.parquet",
+          "bytes": 13348,
+          "parquet_magic": true,
+          "metrics_present": true
+        }
+      ],
+      "truth_present": false,
+      "maps": {
+        "map3": true,
+        "map2": false,
+        "map1": false
+      },
+      "exit": "0"
+    },
+    {
+      "tag": "ecoli / hmmer3_phmmer (1 arms x 3 truth)",
+      "status": "COMPLETED",
+      "hash": "e9/9ce251",
+      "files": [
+        {
+          "path": "run-midi-plus/work/e9/9ce251e0732c69069263a72700a3f6/pfam.hmmer3_phmmer.default.ecoli.dedup.calls.parquet",
+          "bytes": 15860,
+          "parquet_magic": true,
+          "metrics_present": true
+        },
+        {
+          "path": "run-midi-plus/work/e9/9ce251e0732c69069263a72700a3f6/pfam.hmmer3_phmmer.default.ecoli.calls.parquet",
+          "bytes": 30146,
+          "parquet_magic": true,
+          "metrics_present": true
+        }
+      ],
+      "truth_present": false,
+      "maps": {
+        "map3": true,
+        "map2": false,
+        "map1": false
+      },
+      "exit": "0"
+    },
+    {
+      "tag": "zebrafish / mmseqs2_iterative (1 arms x 3 truth)",
+      "status": "COMPLETED",
+      "hash": "3b/2f099c",
+      "files": [
+        {
+          "path": "run-midi-plus/work/3b/2f099c81daee5c6e101887a12977e5/pfam.mmseqs2_iterative.s7.zebrafish.calls.parquet",
+          "bytes": 748865,
+          "parquet_magic": true,
+          "metrics_present": true
+        },
+        {
+          "path": "run-midi-plus/work/3b/2f099c81daee5c6e101887a12977e5/pfam.mmseqs2_iterative.s7.zebrafish.dedup.calls.parquet",
+          "bytes": 144348,
+          "parquet_magic": true,
+          "metrics_present": true
+        }
+      ],
+      "truth_present": false,
+      "maps": {
+        "map3": true,
+        "map2": false,
+        "map1": false
+      },
+      "exit": "0"
+    },
+    {
+      "tag": "ecoli / hmmer3_jackhmmer (1 arms x 3 truth)",
+      "status": "COMPLETED",
+      "hash": "21/9cb2ba",
+      "files": [
+        {
+          "path": "run-midi-plus/work/21/9cb2ba2073d3c4442e01ba68d52f3a/pfam.hmmer3_jackhmmer.n3.ecoli.calls.parquet",
+          "bytes": 54754,
+          "parquet_magic": true,
+          "metrics_present": true
+        },
+        {
+          "path": "run-midi-plus/work/21/9cb2ba2073d3c4442e01ba68d52f3a/pfam.hmmer3_jackhmmer.n3.ecoli.dedup.calls.parquet",
+          "bytes": 19151,
+          "parquet_magic": true,
+          "metrics_present": true
+        }
+      ],
+      "truth_present": false,
+      "maps": {
+        "map3": true,
+        "map2": false,
+        "map1": false
+      },
+      "exit": "0"
+    },
+    {
+      "tag": "ecoli / mmseqs2_seqseq (1 arms x 3 truth)",
+      "status": "COMPLETED",
+      "hash": "a5/de79c6",
+      "files": [
+        {
+          "path": "run-midi-plus/work/a5/de79c63b3696ab30aca87236fa6786/pfam.mmseqs2_seqseq.s7.ecoli.dedup.calls.parquet",
+          "bytes": 18092,
+          "parquet_magic": true,
+          "metrics_present": true
+        },
+        {
+          "path": "run-midi-plus/work/a5/de79c63b3696ab30aca87236fa6786/pfam.mmseqs2_seqseq.s7.ecoli.calls.parquet",
+          "bytes": 28837,
+          "parquet_magic": true,
+          "metrics_present": true
+        }
+      ],
+      "truth_present": false,
+      "maps": {
+        "map3": true,
+        "map2": false,
+        "map1": false
+      },
+      "exit": "0"
+    },
+    {
+      "tag": "zebrafish / mmseqs2_seqseq (1 arms x 3 truth)",
+      "status": "COMPLETED",
+      "hash": "1b/edf754",
+      "files": [
+        {
+          "path": "run-midi-plus/work/1b/edf754c54ecaed4db3214e690dd6b8/pfam.mmseqs2_seqseq.s7.zebrafish.dedup.calls.parquet",
+          "bytes": 134298,
+          "parquet_magic": true,
+          "metrics_present": true
+        },
+        {
+          "path": "run-midi-plus/work/1b/edf754c54ecaed4db3214e690dd6b8/pfam.mmseqs2_seqseq.s7.zebrafish.calls.parquet",
+          "bytes": 584041,
+          "parquet_magic": true,
+          "metrics_present": true
+        }
+      ],
+      "truth_present": false,
+      "maps": {
+        "map3": true,
+        "map2": false,
+        "map1": false
+      },
+      "exit": "0"
+    },
+    {
+      "tag": "zebrafish / hmmer3_jackhmmer (1 arms x 3 truth)",
+      "status": "COMPLETED",
+      "hash": "a3/89f614",
+      "files": [
+        {
+          "path": "run-midi-plus/work/a3/89f614b7a309952e8e1c615b897881/pfam.hmmer3_jackhmmer.n3.zebrafish.calls.parquet",
+          "bytes": 1781138,
+          "parquet_magic": true,
+          "metrics_present": true
+        },
+        {
+          "path": "run-midi-plus/work/a3/89f614b7a309952e8e1c615b897881/pfam.hmmer3_jackhmmer.n3.zebrafish.dedup.calls.parquet",
+          "bytes": 283204,
+          "parquet_magic": true,
+          "metrics_present": true
+        }
+      ],
+      "truth_present": false,
+      "maps": {
+        "map3": true,
+        "map2": false,
+        "map1": false
+      },
+      "exit": "0"
+    },
+    {
+      "tag": "ecoli / foldseek (1 arms x 3 truth)",
+      "status": "COMPLETED",
+      "hash": "6a/061677",
+      "files": [
+        {
+          "path": "run-midi-plus/work/6a/061677da25a52910f2bc7f51b36315/pfam.foldseek.3di_aa.ecoli.calls.parquet",
+          "bytes": 1865622,
+          "parquet_magic": true,
+          "metrics_present": true
+        },
+        {
+          "path": "run-midi-plus/work/6a/061677da25a52910f2bc7f51b36315/pfam.foldseek.3di_aa.ecoli.dedup.calls.parquet",
+          "bytes": 1308282,
+          "parquet_magic": true,
+          "metrics_present": true
+        }
+      ],
+      "truth_present": false,
+      "maps": {
+        "map3": true,
+        "map2": false,
+        "map1": false
+      },
+      "exit": "0"
+    },
+    {
+      "tag": "worm / prostt5 (1 arms x 3 truth)",
+      "status": "COMPLETED",
+      "hash": "99/695410",
+      "files": [
+        {
+          "path": "run-midi-plus/work/99/695410988ab5afe2da0fa709ec8b7f/pfam.prostt5.3di_from_seq.worm.dedup.calls.parquet",
+          "bytes": 1433996,
+          "parquet_magic": true,
+          "metrics_present": true
+        },
+        {
+          "path": "run-midi-plus/work/99/695410988ab5afe2da0fa709ec8b7f/pfam.prostt5.3di_from_seq.worm.calls.parquet",
+          "bytes": 3280860,
+          "parquet_magic": true,
+          "metrics_present": true
+        }
+      ],
+      "truth_present": false,
+      "maps": {
+        "map3": true,
+        "map2": false,
+        "map1": false
+      },
+      "exit": "0"
+    },
+    {
+      "tag": "zebrafish / foldseek (1 arms x 3 truth)",
+      "status": "COMPLETED",
+      "hash": "24/2f7a39",
+      "files": [
+        {
+          "path": "run-midi-plus/work/24/2f7a39c969bf77680890b297f313e5/pfam.foldseek.3di_aa.zebrafish.dedup.calls.parquet",
+          "bytes": 855970,
+          "parquet_magic": true,
+          "metrics_present": true
+        },
+        {
+          "path": "run-midi-plus/work/24/2f7a39c969bf77680890b297f313e5/pfam.foldseek.3di_aa.zebrafish.calls.parquet",
+          "bytes": 2119671,
+          "parquet_magic": true,
+          "metrics_present": true
+        }
+      ],
+      "truth_present": false,
+      "maps": {
+        "map3": true,
+        "map2": false,
+        "map1": false
+      },
+      "exit": "0"
+    },
+    {
+      "tag": "ecoli / prostt5 (1 arms x 3 truth)",
+      "status": "COMPLETED",
+      "hash": "4b/da9436",
+      "files": [
+        {
+          "path": "run-midi-plus/work/4b/da94362ec92bf44647367d9e622a7f/pfam.prostt5.3di_from_seq.ecoli.calls.parquet",
+          "bytes": 2912765,
+          "parquet_magic": true,
+          "metrics_present": true
+        },
+        {
+          "path": "run-midi-plus/work/4b/da94362ec92bf44647367d9e622a7f/pfam.prostt5.3di_from_seq.ecoli.dedup.calls.parquet",
+          "bytes": 2096166,
+          "parquet_magic": true,
+          "metrics_present": true
+        }
+      ],
+      "truth_present": false,
+      "maps": {
+        "map3": true,
+        "map2": false,
+        "map1": false
+      },
+      "exit": "0"
+    },
+    {
+      "tag": "yeast / hmmer3_phmmer (1 arms x 3 truth)",
+      "status": "COMPLETED",
+      "hash": "a2/15533c",
+      "files": [
+        {
+          "path": "run-midi-plus/work/a2/15533cf6bd29ba5a71631027047073/pfam.hmmer3_phmmer.default.yeast.calls.parquet",
+          "bytes": 149476,
+          "parquet_magic": true,
+          "metrics_present": true
+        },
+        {
+          "path": "run-midi-plus/work/a2/15533cf6bd29ba5a71631027047073/pfam.hmmer3_phmmer.default.yeast.dedup.calls.parquet",
+          "bytes": 47042,
+          "parquet_magic": true,
+          "metrics_present": true
+        }
+      ],
+      "truth_present": false,
+      "maps": {
+        "map3": true,
+        "map2": false,
+        "map1": false
+      },
+      "exit": "0"
+    },
+    {
+      "tag": "arabidopsis / hmmer3_jackhmmer (1 arms x 3 truth)",
+      "status": "COMPLETED",
+      "hash": "2b/bb490e",
+      "files": [
+        {
+          "path": "run-midi-plus/work/2b/bb490e55b7eb3e098f472c2cc03ee7/pfam.hmmer3_jackhmmer.n3.arabidopsis.dedup.calls.parquet",
+          "bytes": 116483,
+          "parquet_magic": true,
+          "metrics_present": true
+        },
+        {
+          "path": "run-midi-plus/work/2b/bb490e55b7eb3e098f472c2cc03ee7/pfam.hmmer3_jackhmmer.n3.arabidopsis.calls.parquet",
+          "bytes": 905442,
+          "parquet_magic": true,
+          "metrics_present": true
+        }
+      ],
+      "truth_present": false,
+      "maps": {
+        "map3": true,
+        "map2": false,
+        "map1": false
+      },
+      "exit": "0"
+    },
+    {
+      "tag": "ciona / hmmer3_phmmer (1 arms x 3 truth)",
+      "status": "COMPLETED",
+      "hash": "9c/694010",
+      "files": [
+        {
+          "path": "run-midi-plus/work/9c/694010652f0eb22acbde7a9ec6cdb4/pfam.hmmer3_phmmer.default.ciona.calls.parquet",
+          "bytes": 640384,
+          "parquet_magic": true,
+          "metrics_present": true
+        },
+        {
+          "path": "run-midi-plus/work/9c/694010652f0eb22acbde7a9ec6cdb4/pfam.hmmer3_phmmer.default.ciona.dedup.calls.parquet",
+          "bytes": 131565,
+          "parquet_magic": true,
+          "metrics_present": true
+        }
+      ],
+      "truth_present": false,
+      "maps": {
+        "map3": true,
+        "map2": false,
+        "map1": false
+      },
+      "exit": "0"
+    },
+    {
+      "tag": "chicken / mmseqs2_seqseq (1 arms x 3 truth)",
+      "status": "COMPLETED",
+      "hash": "d0/adf882",
+      "files": [
+        {
+          "path": "run-midi-plus/work/d0/adf882e859090f8683ae60e966effa/pfam.mmseqs2_seqseq.s7.chicken.dedup.calls.parquet",
+          "bytes": 95412,
+          "parquet_magic": true,
+          "metrics_present": true
+        },
+        {
+          "path": "run-midi-plus/work/d0/adf882e859090f8683ae60e966effa/pfam.mmseqs2_seqseq.s7.chicken.calls.parquet",
+          "bytes": 309657,
+          "parquet_magic": true,
+          "metrics_present": true
+        }
+      ],
+      "truth_present": false,
+      "maps": {
+        "map3": true,
+        "map2": false,
+        "map1": false
+      },
+      "exit": "0"
+    },
+    {
+      "tag": "worm / hmmer3_phmmer (1 arms x 3 truth)",
+      "status": "COMPLETED",
+      "hash": "66/63f093",
+      "files": [
+        {
+          "path": "run-midi-plus/work/66/63f0934346775a51b67698b8cb648a/pfam.hmmer3_phmmer.default.worm.dedup.calls.parquet",
+          "bytes": 104263,
+          "parquet_magic": true,
+          "metrics_present": true
+        },
+        {
+          "path": "run-midi-plus/work/66/63f0934346775a51b67698b8cb648a/pfam.hmmer3_phmmer.default.worm.calls.parquet",
+          "bytes": 524034,
+          "parquet_magic": true,
+          "metrics_present": true
+        }
+      ],
+      "truth_present": false,
+      "maps": {
+        "map3": true,
+        "map2": false,
+        "map1": false
+      },
+      "exit": "0"
+    },
+    {
+      "tag": "chicken / mmseqs2_iterative (1 arms x 3 truth)",
+      "status": "COMPLETED",
+      "hash": "30/9afe47",
+      "files": [
+        {
+          "path": "run-midi-plus/work/30/9afe4749a61f6ee0260b727364bd87/pfam.mmseqs2_iterative.s7.chicken.dedup.calls.parquet",
+          "bytes": 100216,
+          "parquet_magic": true,
+          "metrics_present": true
+        },
+        {
+          "path": "run-midi-plus/work/30/9afe4749a61f6ee0260b727364bd87/pfam.mmseqs2_iterative.s7.chicken.calls.parquet",
+          "bytes": 378095,
+          "parquet_magic": true,
+          "metrics_present": true
+        }
+      ],
+      "truth_present": false,
+      "maps": {
+        "map3": true,
+        "map2": false,
+        "map1": false
+      },
+      "exit": "0"
+    },
+    {
+      "tag": "ciona / foldseek (1 arms x 3 truth)",
+      "status": "COMPLETED",
+      "hash": "2b/92f846",
+      "files": [
+        {
+          "path": "run-midi-plus/work/2b/92f84666343038e6bba1b34f5b616b/pfam.foldseek.3di_aa.ciona.calls.parquet",
+          "bytes": 3335972,
+          "parquet_magic": true,
+          "metrics_present": true
+        },
+        {
+          "path": "run-midi-plus/work/2b/92f84666343038e6bba1b34f5b616b/pfam.foldseek.3di_aa.ciona.dedup.calls.parquet",
+          "bytes": 1724274,
+          "parquet_magic": true,
+          "metrics_present": true
+        }
+      ],
+      "truth_present": false,
+      "maps": {
+        "map3": true,
+        "map2": false,
+        "map1": false
+      },
+      "exit": "0"
+    },
+    {
+      "tag": "ciona / prostt5 (1 arms x 3 truth)",
+      "status": "COMPLETED",
+      "hash": "25/742c2e",
+      "files": [
+        {
+          "path": "run-midi-plus/work/25/742c2eccd88d8072d53e24c6c9ce23/pfam.prostt5.3di_from_seq.ciona.calls.parquet",
+          "bytes": 3409148,
+          "parquet_magic": true,
+          "metrics_present": true
+        },
+        {
+          "path": "run-midi-plus/work/25/742c2eccd88d8072d53e24c6c9ce23/pfam.prostt5.3di_from_seq.ciona.dedup.calls.parquet",
+          "bytes": 1848533,
+          "parquet_magic": true,
+          "metrics_present": true
+        }
+      ],
+      "truth_present": false,
+      "maps": {
+        "map3": true,
+        "map2": false,
+        "map1": false
+      },
+      "exit": "0"
+    },
+    {
+      "tag": "worm / foldseek (1 arms x 3 truth)",
+      "status": "COMPLETED",
+      "hash": "ed/959a8a",
+      "files": [
+        {
+          "path": "run-midi-plus/work/ed/959a8ac921d735a1e2616dd826ccf1/pfam.foldseek.3di_aa.worm.calls.parquet",
+          "bytes": 2749821,
+          "parquet_magic": true,
+          "metrics_present": true
+        },
+        {
+          "path": "run-midi-plus/work/ed/959a8ac921d735a1e2616dd826ccf1/pfam.foldseek.3di_aa.worm.dedup.calls.parquet",
+          "bytes": 1092484,
+          "parquet_magic": true,
+          "metrics_present": true
+        }
+      ],
+      "truth_present": false,
+      "maps": {
+        "map3": true,
+        "map2": false,
+        "map1": false
+      },
+      "exit": "0"
+    },
+    {
+      "tag": "mouse / hmmer3_phmmer (1 arms x 3 truth)",
+      "status": "COMPLETED",
+      "hash": "6b/aca9fc",
+      "files": [
+        {
+          "path": "run-midi-plus/work/6b/aca9fc2c7d4a56210c7acdc9c34920/pfam.hmmer3_phmmer.default.mouse.dedup.calls.parquet",
+          "bytes": 201270,
+          "parquet_magic": true,
+          "metrics_present": true
+        },
+        {
+          "path": "run-midi-plus/work/6b/aca9fc2c7d4a56210c7acdc9c34920/pfam.hmmer3_phmmer.default.mouse.calls.parquet",
+          "bytes": 1566321,
+          "parquet_magic": true,
+          "metrics_present": true
+        }
+      ],
+      "truth_present": false,
+      "maps": {
+        "map3": true,
+        "map2": false,
+        "map1": false
+      },
+      "exit": "0"
+    },
+    {
+      "tag": "ecoli / reseek (1 arms x 3 truth)",
+      "status": "COMPLETED",
+      "hash": "ff/060e45",
+      "files": [
+        {
+          "path": "run-midi-plus/work/ff/060e453002608540ec644a7fccd54d/pfam.reseek.verysensitive.ecoli.dedup.calls.parquet",
+          "bytes": 27089853,
+          "parquet_magic": true,
+          "metrics_present": true
+        },
+        {
+          "path": "run-midi-plus/work/ff/060e453002608540ec644a7fccd54d/pfam.reseek.verysensitive.ecoli.calls.parquet",
+          "bytes": 39870139,
+          "parquet_magic": true,
+          "metrics_present": true
+        }
+      ],
+      "truth_present": false,
+      "maps": {
+        "map3": true,
+        "map2": false,
+        "map1": false
+      },
+      "exit": "0"
+    },
+    {
+      "tag": "yeast / mmseqs2_iterative (1 arms x 3 truth)",
+      "status": "COMPLETED",
+      "hash": "2c/c12a24",
+      "files": [
+        {
+          "path": "run-midi-plus/work/2c/c12a24870b72e76f70a56fec91b9e8/pfam.mmseqs2_iterative.s7.yeast.dedup.calls.parquet",
+          "bytes": 34763,
+          "parquet_magic": true,
+          "metrics_present": true
+        },
+        {
+          "path": "run-midi-plus/work/2c/c12a24870b72e76f70a56fec91b9e8/pfam.mmseqs2_iterative.s7.yeast.calls.parquet",
+          "bytes": 118131,
+          "parquet_magic": true,
+          "metrics_present": true
+        }
+      ],
+      "truth_present": false,
+      "maps": {
+        "map3": true,
+        "map2": false,
+        "map1": false
+      },
+      "exit": "0"
+    },
+    {
+      "tag": "worm / mmseqs2_seqseq (1 arms x 3 truth)",
+      "status": "COMPLETED",
+      "hash": "ba/faa997",
+      "files": [
+        {
+          "path": "run-midi-plus/work/ba/faa99745cff689725419ac07ca623f/pfam.mmseqs2_seqseq.s7.worm.calls.parquet",
+          "bytes": 348860,
+          "parquet_magic": true,
+          "metrics_present": true
+        },
+        {
+          "path": "run-midi-plus/work/ba/faa99745cff689725419ac07ca623f/pfam.mmseqs2_seqseq.s7.worm.dedup.calls.parquet",
+          "bytes": 100272,
+          "parquet_magic": true,
+          "metrics_present": true
+        }
+      ],
+      "truth_present": false,
+      "maps": {
+        "map3": true,
+        "map2": false,
+        "map1": false
+      },
+      "exit": "0"
+    },
+    {
+      "tag": "worm / mmseqs2_iterative (1 arms x 3 truth)",
+      "status": "COMPLETED",
+      "hash": "fb/cb2dc8",
+      "files": [
+        {
+          "path": "run-midi-plus/work/fb/cb2dc824e00f41054717793abe0fd8/pfam.mmseqs2_iterative.s7.worm.dedup.calls.parquet",
+          "bytes": 90485,
+          "parquet_magic": true,
+          "metrics_present": true
+        },
+        {
+          "path": "run-midi-plus/work/fb/cb2dc824e00f41054717793abe0fd8/pfam.mmseqs2_iterative.s7.worm.calls.parquet",
+          "bytes": 389212,
+          "parquet_magic": true,
+          "metrics_present": true
+        }
+      ],
+      "truth_present": false,
+      "maps": {
+        "map3": true,
+        "map2": false,
+        "map1": false
+      },
+      "exit": "0"
+    },
+    {
+      "tag": "arabidopsis / hmmer3_phmmer (1 arms x 3 truth)",
+      "status": "COMPLETED",
+      "hash": "b6/0ce790",
+      "files": [
+        {
+          "path": "run-midi-plus/work/b6/0ce7908e53ed78afe2670ba3b6917e/pfam.hmmer3_phmmer.default.arabidopsis.calls.parquet",
+          "bytes": 574160,
+          "parquet_magic": true,
+          "metrics_present": true
+        },
+        {
+          "path": "run-midi-plus/work/b6/0ce7908e53ed78afe2670ba3b6917e/pfam.hmmer3_phmmer.default.arabidopsis.dedup.calls.parquet",
+          "bytes": 79746,
+          "parquet_magic": true,
+          "metrics_present": true
+        }
+      ],
+      "truth_present": false,
+      "maps": {
+        "map3": true,
+        "map2": false,
+        "map1": false
+      },
+      "exit": "0"
+    },
+    {
+      "tag": "arabidopsis / mmseqs2_iterative (1 arms x 3 truth)",
+      "status": "COMPLETED",
+      "hash": "ef/bdacf9",
+      "files": [
+        {
+          "path": "run-midi-plus/work/ef/bdacf958ae170be306bf6e1c28c871/pfam.mmseqs2_iterative.s7.arabidopsis.calls.parquet",
+          "bytes": 422136,
+          "parquet_magic": true,
+          "metrics_present": true
+        },
+        {
+          "path": "run-midi-plus/work/ef/bdacf958ae170be306bf6e1c28c871/pfam.mmseqs2_iterative.s7.arabidopsis.dedup.calls.parquet",
+          "bytes": 65695,
+          "parquet_magic": true,
+          "metrics_present": true
+        }
+      ],
+      "truth_present": false,
+      "maps": {
+        "map3": true,
+        "map2": false,
+        "map1": false
+      },
+      "exit": "0"
+    },
+    {
+      "tag": "fly / hmmer3_jackhmmer (1 arms x 3 truth)",
+      "status": "COMPLETED",
+      "hash": "f3/d757ca",
+      "files": [
+        {
+          "path": "run-midi-plus/work/f3/d757caf32c639b53c3580fa8ae7fa9/pfam.hmmer3_jackhmmer.n3.fly.dedup.calls.parquet",
+          "bytes": 179783,
+          "parquet_magic": true,
+          "metrics_present": true
+        },
+        {
+          "path": "run-midi-plus/work/f3/d757caf32c639b53c3580fa8ae7fa9/pfam.hmmer3_jackhmmer.n3.fly.calls.parquet",
+          "bytes": 980451,
+          "parquet_magic": true,
+          "metrics_present": true
+        }
+      ],
+      "truth_present": false,
+      "maps": {
+        "map3": true,
+        "map2": false,
+        "map1": false
+      },
+      "exit": "0"
+    },
+    {
+      "tag": "mouse / mmseqs2_seqseq (1 arms x 3 truth)",
+      "status": "COMPLETED",
+      "hash": "6b/8efc7f",
+      "files": [
+        {
+          "path": "run-midi-plus/work/6b/8efc7f959a662e424cb3a1185f758e/pfam.mmseqs2_seqseq.s7.mouse.dedup.calls.parquet",
+          "bytes": 179289,
+          "parquet_magic": true,
+          "metrics_present": true
+        },
+        {
+          "path": "run-midi-plus/work/6b/8efc7f959a662e424cb3a1185f758e/pfam.mmseqs2_seqseq.s7.mouse.calls.parquet",
+          "bytes": 863550,
+          "parquet_magic": true,
+          "metrics_present": true
+        }
+      ],
+      "truth_present": false,
+      "maps": {
+        "map3": true,
+        "map2": false,
+        "map1": false
+      },
+      "exit": "0"
+    },
+    {
+      "tag": "mouse / hmmer3_jackhmmer (1 arms x 3 truth)",
+      "status": "COMPLETED",
+      "hash": "99/712fba",
+      "files": [
+        {
+          "path": "run-midi-plus/work/99/712fba8f233d4e9f0117a64fad94d2/pfam.hmmer3_jackhmmer.n3.mouse.dedup.calls.parquet",
+          "bytes": 370460,
+          "parquet_magic": true,
+          "metrics_present": true
+        },
+        {
+          "path": "run-midi-plus/work/99/712fba8f233d4e9f0117a64fad94d2/pfam.hmmer3_jackhmmer.n3.mouse.calls.parquet",
+          "bytes": 3009711,
+          "parquet_magic": true,
+          "metrics_present": true
+        }
+      ],
+      "truth_present": false,
+      "maps": {
+        "map3": true,
+        "map2": false,
+        "map1": false
+      },
+      "exit": "0"
+    },
+    {
+      "tag": "chicken / foldseek (1 arms x 3 truth)",
+      "status": "COMPLETED",
+      "hash": "f8/9f38e3",
+      "files": [
+        {
+          "path": "run-midi-plus/work/f8/9f38e337709c472f816b6988233b92/pfam.foldseek.3di_aa.chicken.dedup.calls.parquet",
+          "bytes": 1719985,
+          "parquet_magic": true,
+          "metrics_present": true
+        },
+        {
+          "path": "run-midi-plus/work/f8/9f38e337709c472f816b6988233b92/pfam.foldseek.3di_aa.chicken.calls.parquet",
+          "bytes": 3178344,
+          "parquet_magic": true,
+          "metrics_present": true
+        }
+      ],
+      "truth_present": false,
+      "maps": {
+        "map3": true,
+        "map2": false,
+        "map1": false
+      },
+      "exit": "0"
+    },
+    {
+      "tag": "mouse / prostt5 (1 arms x 3 truth)",
+      "status": "COMPLETED",
+      "hash": "ff/7a2a22",
+      "files": [
+        {
+          "path": "run-midi-plus/work/ff/7a2a2285b97657fb9ef9d92e61d34d/pfam.prostt5.3di_from_seq.mouse.dedup.calls.parquet",
+          "bytes": 2055512,
+          "parquet_magic": true,
+          "metrics_present": true
+        },
+        {
+          "path": "run-midi-plus/work/ff/7a2a2285b97657fb9ef9d92e61d34d/pfam.prostt5.3di_from_seq.mouse.calls.parquet",
+          "bytes": 4938194,
+          "parquet_magic": true,
+          "metrics_present": true
+        }
+      ],
+      "truth_present": false,
+      "maps": {
+        "map3": true,
+        "map2": false,
+        "map1": false
+      },
+      "exit": "0"
+    },
+    {
+      "tag": "fly / hmmer3_phmmer (1 arms x 3 truth)",
+      "status": "COMPLETED",
+      "hash": "6d/c04de4",
+      "files": [
+        {
+          "path": "run-midi-plus/work/6d/c04de4328778519eab8018419473c7/pfam.hmmer3_phmmer.default.fly.dedup.calls.parquet",
+          "bytes": 124830,
+          "parquet_magic": true,
+          "metrics_present": true
+        },
+        {
+          "path": "run-midi-plus/work/6d/c04de4328778519eab8018419473c7/pfam.hmmer3_phmmer.default.fly.calls.parquet",
+          "bytes": 612609,
+          "parquet_magic": true,
+          "metrics_present": true
+        }
+      ],
+      "truth_present": false,
+      "maps": {
+        "map3": true,
+        "map2": false,
+        "map1": false
+      },
+      "exit": "0"
+    },
+    {
+      "tag": "yeast / mmseqs2_seqseq (1 arms x 3 truth)",
+      "status": "COMPLETED",
+      "hash": "4b/ccde2d",
+      "files": [
+        {
+          "path": "run-midi-plus/work/4b/ccde2da9a1471cfa5c786af44bcd33/pfam.mmseqs2_seqseq.s7.yeast.calls.parquet",
+          "bytes": 122469,
+          "parquet_magic": true,
+          "metrics_present": true
+        },
+        {
+          "path": "run-midi-plus/work/4b/ccde2da9a1471cfa5c786af44bcd33/pfam.mmseqs2_seqseq.s7.yeast.dedup.calls.parquet",
+          "bytes": 41331,
+          "parquet_magic": true,
+          "metrics_present": true
+        }
+      ],
+      "truth_present": false,
+      "maps": {
+        "map3": true,
+        "map2": false,
+        "map1": false
+      },
+      "exit": "0"
+    },
+    {
+      "tag": "worm / hmmer3_jackhmmer (1 arms x 3 truth)",
+      "status": "COMPLETED",
+      "hash": "0f/5c608a",
+      "files": [
+        {
+          "path": "run-midi-plus/work/0f/5c608acf4d32274e56f779bb848287/pfam.hmmer3_jackhmmer.n3.worm.calls.parquet",
+          "bytes": 1072470,
+          "parquet_magic": true,
+          "metrics_present": true
+        },
+        {
+          "path": "run-midi-plus/work/0f/5c608acf4d32274e56f779bb848287/pfam.hmmer3_jackhmmer.n3.worm.dedup.calls.parquet",
+          "bytes": 162368,
+          "parquet_magic": true,
+          "metrics_present": true
+        }
+      ],
+      "truth_present": false,
+      "maps": {
+        "map3": true,
+        "map2": false,
+        "map1": false
+      },
+      "exit": "0"
+    },
+    {
+      "tag": "fly / foldseek (1 arms x 3 truth)",
+      "status": "COMPLETED",
+      "hash": "32/774118",
+      "files": [
+        {
+          "path": "run-midi-plus/work/32/774118d8524c52d21fae4d0d40b272/pfam.foldseek.3di_aa.fly.calls.parquet",
+          "bytes": 2894564,
+          "parquet_magic": true,
+          "metrics_present": true
+        },
+        {
+          "path": "run-midi-plus/work/32/774118d8524c52d21fae4d0d40b272/pfam.foldseek.3di_aa.fly.dedup.calls.parquet",
+          "bytes": 1409042,
+          "parquet_magic": true,
+          "metrics_present": true
+        }
+      ],
+      "truth_present": false,
+      "maps": {
+        "map3": true,
+        "map2": false,
+        "map1": false
+      },
+      "exit": "0"
+    },
+    {
+      "tag": "fly / prostt5 (1 arms x 3 truth)",
+      "status": "COMPLETED",
+      "hash": "c8/e003cf",
+      "files": [
+        {
+          "path": "run-midi-plus/work/c8/e003cf9e3a2bb5dc4f77b9088525d0/pfam.prostt5.3di_from_seq.fly.dedup.calls.parquet",
+          "bytes": 1886805,
+          "parquet_magic": true,
+          "metrics_present": true
+        },
+        {
+          "path": "run-midi-plus/work/c8/e003cf9e3a2bb5dc4f77b9088525d0/pfam.prostt5.3di_from_seq.fly.calls.parquet",
+          "bytes": 3623383,
+          "parquet_magic": true,
+          "metrics_present": true
+        }
+      ],
+      "truth_present": false,
+      "maps": {
+        "map3": true,
+        "map2": false,
+        "map1": false
+      },
+      "exit": "0"
+    },
+    {
+      "tag": "mouse / foldseek (1 arms x 3 truth)",
+      "status": "COMPLETED",
+      "hash": "42/99d60e",
+      "files": [
+        {
+          "path": "run-midi-plus/work/42/99d60e65942914e6ce8f23d180d714/pfam.foldseek.3di_aa.mouse.calls.parquet",
+          "bytes": 4381312,
+          "parquet_magic": true,
+          "metrics_present": true
+        },
+        {
+          "path": "run-midi-plus/work/42/99d60e65942914e6ce8f23d180d714/pfam.foldseek.3di_aa.mouse.dedup.calls.parquet",
+          "bytes": 1603492,
+          "parquet_magic": true,
+          "metrics_present": true
+        }
+      ],
+      "truth_present": false,
+      "maps": {
+        "map3": true,
+        "map2": false,
+        "map1": false
+      },
+      "exit": "0"
+    },
+    {
+      "tag": "chicken / hmmer3_phmmer (1 arms x 3 truth)",
+      "status": "COMPLETED",
+      "hash": "32/44bbce",
+      "files": [
+        {
+          "path": "run-midi-plus/work/32/44bbce27ca334fd3c60ae390adcdee/pfam.hmmer3_phmmer.default.chicken.dedup.calls.parquet",
+          "bytes": 113201,
+          "parquet_magic": true,
+          "metrics_present": true
+        },
+        {
+          "path": "run-midi-plus/work/32/44bbce27ca334fd3c60ae390adcdee/pfam.hmmer3_phmmer.default.chicken.calls.parquet",
+          "bytes": 490552,
+          "parquet_magic": true,
+          "metrics_present": true
+        }
+      ],
+      "truth_present": false,
+      "maps": {
+        "map3": true,
+        "map2": false,
+        "map1": false
+      },
+      "exit": "0"
+    },
+    {
+      "tag": "fly / mmseqs2_seqseq (1 arms x 3 truth)",
+      "status": "COMPLETED",
+      "hash": "17/fa4362",
+      "files": [
+        {
+          "path": "run-midi-plus/work/17/fa43628010288a8a55b4edee1d8f29/pfam.mmseqs2_seqseq.s7.fly.dedup.calls.parquet",
+          "bytes": 116156,
+          "parquet_magic": true,
+          "metrics_present": true
+        },
+        {
+          "path": "run-midi-plus/work/17/fa43628010288a8a55b4edee1d8f29/pfam.mmseqs2_seqseq.s7.fly.calls.parquet",
+          "bytes": 417978,
+          "parquet_magic": true,
+          "metrics_present": true
+        }
+      ],
+      "truth_present": false,
+      "maps": {
+        "map3": true,
+        "map2": false,
+        "map1": false
+      },
+      "exit": "0"
+    },
+    {
+      "tag": "yeast / hmmer3_jackhmmer (1 arms x 3 truth)",
+      "status": "COMPLETED",
+      "hash": "04/7bf737",
+      "files": [
+        {
+          "path": "run-midi-plus/work/04/7bf7377f666d50e08f37ea898eed9b/pfam.hmmer3_jackhmmer.n3.yeast.dedup.calls.parquet",
+          "bytes": 59146,
+          "parquet_magic": true,
+          "metrics_present": true
+        },
+        {
+          "path": "run-midi-plus/work/04/7bf7377f666d50e08f37ea898eed9b/pfam.hmmer3_jackhmmer.n3.yeast.calls.parquet",
+          "bytes": 223707,
+          "parquet_magic": true,
+          "metrics_present": true
+        }
+      ],
+      "truth_present": false,
+      "maps": {
+        "map3": true,
+        "map2": false,
+        "map1": false
+      },
+      "exit": "0"
+    },
+    {
+      "tag": "zebrafish / hmmer3_phmmer (1 arms x 3 truth)",
+      "status": "COMPLETED",
+      "hash": "d9/93a2e0",
+      "files": [
+        {
+          "path": "run-midi-plus/work/d9/93a2e0b0788047d21bc194e4ae3ee8/pfam.hmmer3_phmmer.default.zebrafish.calls.parquet",
+          "bytes": 1016264,
+          "parquet_magic": true,
+          "metrics_present": true
+        },
+        {
+          "path": "run-midi-plus/work/d9/93a2e0b0788047d21bc194e4ae3ee8/pfam.hmmer3_phmmer.default.zebrafish.dedup.calls.parquet",
+          "bytes": 158506,
+          "parquet_magic": true,
+          "metrics_present": true
+        }
+      ],
+      "truth_present": false,
+      "maps": {
+        "map3": true,
+        "map2": false,
+        "map1": false
+      },
+      "exit": "0"
+    },
+    {
+      "tag": "arabidopsis / mmseqs2_seqseq (1 arms x 3 truth)",
+      "status": "COMPLETED",
+      "hash": "13/3621a4",
+      "files": [
+        {
+          "path": "run-midi-plus/work/13/3621a4edd8518208019e1fa1a833fc/pfam.mmseqs2_seqseq.s7.arabidopsis.calls.parquet",
+          "bytes": 351775,
+          "parquet_magic": true,
+          "metrics_present": true
+        },
+        {
+          "path": "run-midi-plus/work/13/3621a4edd8518208019e1fa1a833fc/pfam.mmseqs2_seqseq.s7.arabidopsis.dedup.calls.parquet",
+          "bytes": 69090,
+          "parquet_magic": true,
+          "metrics_present": true
+        }
+      ],
+      "truth_present": false,
+      "maps": {
+        "map3": true,
+        "map2": false,
+        "map1": false
+      },
+      "exit": "0"
+    },
+    {
+      "tag": "ciona / hmmer3_jackhmmer (1 arms x 3 truth)",
+      "status": "COMPLETED",
+      "hash": "bb/5fb521",
+      "files": [
+        {
+          "path": "run-midi-plus/work/bb/5fb52110b51c7401e8d66cae7a68b4/pfam.hmmer3_jackhmmer.n3.ciona.dedup.calls.parquet",
+          "bytes": 174864,
+          "parquet_magic": true,
+          "metrics_present": true
+        },
+        {
+          "path": "run-midi-plus/work/bb/5fb52110b51c7401e8d66cae7a68b4/pfam.hmmer3_jackhmmer.n3.ciona.calls.parquet",
+          "bytes": 971153,
+          "parquet_magic": true,
+          "metrics_present": true
+        }
+      ],
+      "truth_present": false,
+      "maps": {
+        "map3": true,
+        "map2": false,
+        "map1": false
+      },
+      "exit": "0"
+    },
+    {
+      "tag": "fly / mmseqs2_iterative (1 arms x 3 truth)",
+      "status": "COMPLETED",
+      "hash": "9e/4663d4",
+      "files": [
+        {
+          "path": "run-midi-plus/work/9e/4663d49b512599daf73d6388c151d2/pfam.mmseqs2_iterative.s7.fly.calls.parquet",
+          "bytes": 462711,
+          "parquet_magic": true,
+          "metrics_present": true
+        },
+        {
+          "path": "run-midi-plus/work/9e/4663d49b512599daf73d6388c151d2/pfam.mmseqs2_iterative.s7.fly.dedup.calls.parquet",
+          "bytes": 109143,
+          "parquet_magic": true,
+          "metrics_present": true
+        }
+      ],
+      "truth_present": false,
+      "maps": {
+        "map3": true,
+        "map2": false,
+        "map1": false
+      },
+      "exit": "0"
+    },
+    {
+      "tag": "chicken / prostt5 (1 arms x 3 truth)",
+      "status": "COMPLETED",
+      "hash": "c6/1d2a25",
+      "files": [
+        {
+          "path": "run-midi-plus/work/c6/1d2a256b4b1734b02006836f2fa868/pfam.prostt5.3di_from_seq.chicken.dedup.calls.parquet",
+          "bytes": 931208,
+          "parquet_magic": true,
+          "metrics_present": true
+        },
+        {
+          "path": "run-midi-plus/work/c6/1d2a256b4b1734b02006836f2fa868/pfam.prostt5.3di_from_seq.chicken.calls.parquet",
+          "bytes": 1779318,
+          "parquet_magic": true,
+          "metrics_present": true
+        }
+      ],
+      "truth_present": false,
+      "maps": {
+        "map3": true,
+        "map2": false,
+        "map1": false
+      },
+      "exit": "0"
+    },
+    {
+      "tag": "zebrafish / prostt5 (1 arms x 3 truth)",
+      "status": "COMPLETED",
+      "hash": "43/46e3be",
+      "files": [
+        {
+          "path": "run-midi-plus/work/43/46e3beba4b1c46246d6baccd09c649/pfam.prostt5.3di_from_seq.zebrafish.dedup.calls.parquet",
+          "bytes": 1230285,
+          "parquet_magic": true,
+          "metrics_present": true
+        },
+        {
+          "path": "run-midi-plus/work/43/46e3beba4b1c46246d6baccd09c649/pfam.prostt5.3di_from_seq.zebrafish.calls.parquet",
+          "bytes": 2861200,
+          "parquet_magic": true,
+          "metrics_present": true
+        }
+      ],
+      "truth_present": false,
+      "maps": {
+        "map3": true,
+        "map2": false,
+        "map1": false
+      },
+      "exit": "0"
+    },
+    {
+      "tag": "ciona / mmseqs2_seqseq (1 arms x 3 truth)",
+      "status": "COMPLETED",
+      "hash": "21/fc3761",
+      "files": [
+        {
+          "path": "run-midi-plus/work/21/fc3761af98486a3af924ac6ba86ade/pfam.mmseqs2_seqseq.s7.ciona.dedup.calls.parquet",
+          "bytes": 123310,
+          "parquet_magic": true,
+          "metrics_present": true
+        },
+        {
+          "path": "run-midi-plus/work/21/fc3761af98486a3af924ac6ba86ade/pfam.mmseqs2_seqseq.s7.ciona.calls.parquet",
+          "bytes": 426723,
+          "parquet_magic": true,
+          "metrics_present": true
+        }
+      ],
+      "truth_present": false,
+      "maps": {
+        "map3": true,
+        "map2": false,
+        "map1": false
+      },
+      "exit": "0"
+    },
+    {
+      "tag": "chicken / hmmer3_jackhmmer (1 arms x 3 truth)",
+      "status": "COMPLETED",
+      "hash": "21/da4b3e",
+      "files": [
+        {
+          "path": "run-midi-plus/work/21/da4b3ea88e07a1a3c5f81b0ba47b24/pfam.hmmer3_jackhmmer.n3.chicken.calls.parquet",
+          "bytes": 916153,
+          "parquet_magic": true,
+          "metrics_present": true
+        },
+        {
+          "path": "run-midi-plus/work/21/da4b3ea88e07a1a3c5f81b0ba47b24/pfam.hmmer3_jackhmmer.n3.chicken.dedup.calls.parquet",
+          "bytes": 195630,
+          "parquet_magic": true,
+          "metrics_present": true
+        }
+      ],
+      "truth_present": false,
+      "maps": {
+        "map3": true,
+        "map2": false,
+        "map1": false
+      },
+      "exit": "0"
+    },
+    {
+      "tag": "mouse / mmseqs2_iterative (1 arms x 3 truth)",
+      "status": "COMPLETED",
+      "hash": "ce/5f0f7b",
+      "files": [
+        {
+          "path": "run-midi-plus/work/ce/5f0f7bfd47c17bb06e524ba05c6ba5/pfam.mmseqs2_iterative.s7.mouse.calls.parquet",
+          "bytes": 1110263,
+          "parquet_magic": true,
+          "metrics_present": true
+        },
+        {
+          "path": "run-midi-plus/work/ce/5f0f7bfd47c17bb06e524ba05c6ba5/pfam.mmseqs2_iterative.s7.mouse.dedup.calls.parquet",
+          "bytes": 185577,
+          "parquet_magic": true,
+          "metrics_present": true
+        }
+      ],
+      "truth_present": false,
+      "maps": {
+        "map3": true,
+        "map2": false,
+        "map1": false
+      },
+      "exit": "0"
+    },
+    {
+      "tag": "ciona / mmseqs2_iterative (1 arms x 3 truth)",
+      "status": "COMPLETED",
+      "hash": "36/d2702b",
+      "files": [
+        {
+          "path": "run-midi-plus/work/36/d2702bbbc7b1a12621092f1c87ecf4/pfam.mmseqs2_iterative.s7.ciona.dedup.calls.parquet",
+          "bytes": 117149,
+          "parquet_magic": true,
+          "metrics_present": true
+        },
+        {
+          "path": "run-midi-plus/work/36/d2702bbbc7b1a12621092f1c87ecf4/pfam.mmseqs2_iterative.s7.ciona.calls.parquet",
+          "bytes": 508726,
+          "parquet_magic": true,
+          "metrics_present": true
+        }
+      ],
+      "truth_present": false,
+      "maps": {
+        "map3": true,
+        "map2": false,
+        "map1": false
+      },
+      "exit": "0"
+    },
+    {
+      "tag": "yeast / foldseek (1 arms x 3 truth)",
+      "status": "COMPLETED",
+      "hash": "f9/66fd88",
+      "files": [
+        {
+          "path": "run-midi-plus/work/f9/66fd88c90ac2700dac1de36e4a7f13/pfam.foldseek.3di_aa.yeast.dedup.calls.parquet",
+          "bytes": 1317658,
+          "parquet_magic": true,
+          "metrics_present": true
+        },
+        {
+          "path": "run-midi-plus/work/f9/66fd88c90ac2700dac1de36e4a7f13/pfam.foldseek.3di_aa.yeast.calls.parquet",
+          "bytes": 1958423,
+          "parquet_magic": true,
+          "metrics_present": true
+        }
+      ],
+      "truth_present": false,
+      "maps": {
+        "map3": true,
+        "map2": false,
+        "map1": false
+      },
+      "exit": "0"
+    },
+    {
+      "tag": "yeast / hhblits (1 arms x 3 truth)",
+      "status": "COMPLETED",
+      "hash": "8b/3a0021",
+      "files": [
+        {
+          "path": "run-midi-plus/work/8b/3a00215bded3b7242e952180772e1e/pfam.hhblits.single_seq.yeast.dedup.calls.parquet",
+          "bytes": 1029183,
+          "parquet_magic": true,
+          "metrics_present": true
+        },
+        {
+          "path": "run-midi-plus/work/8b/3a00215bded3b7242e952180772e1e/pfam.hhblits.single_seq.yeast.calls.parquet",
+          "bytes": 1340176,
+          "parquet_magic": true,
+          "metrics_present": true
+        }
+      ],
+      "truth_present": false,
+      "maps": {
+        "map3": true,
+        "map2": false,
+        "map1": false
+      },
+      "exit": "0"
+    },
+    {
+      "tag": "arabidopsis / foldseek (1 arms x 3 truth)",
+      "status": "COMPLETED",
+      "hash": "e2/f8bf26",
+      "files": [
+        {
+          "path": "run-midi-plus/work/e2/f8bf266415a6e2208d5395f327d788/pfam.foldseek.3di_aa.arabidopsis.dedup.calls.parquet",
+          "bytes": 1189337,
+          "parquet_magic": true,
+          "metrics_present": true
+        },
+        {
+          "path": "run-midi-plus/work/e2/f8bf266415a6e2208d5395f327d788/pfam.foldseek.3di_aa.arabidopsis.calls.parquet",
+          "bytes": 3197938,
+          "parquet_magic": true,
+          "metrics_present": true
+        }
+      ],
+      "truth_present": false,
+      "maps": {
+        "map3": true,
+        "map2": false,
+        "map1": false
+      },
+      "exit": "0"
+    },
+    {
+      "tag": "yeast / prostt5 (1 arms x 3 truth)",
+      "status": "COMPLETED",
+      "hash": "3c/618521",
+      "files": [
+        {
+          "path": "run-midi-plus/work/3c/61852101d3083c548c193d180cb95c/pfam.prostt5.3di_from_seq.yeast.calls.parquet",
+          "bytes": 2727683,
+          "parquet_magic": true,
+          "metrics_present": true
+        },
+        {
+          "path": "run-midi-plus/work/3c/61852101d3083c548c193d180cb95c/pfam.prostt5.3di_from_seq.yeast.dedup.calls.parquet",
+          "bytes": 1991541,
+          "parquet_magic": true,
+          "metrics_present": true
+        }
+      ],
+      "truth_present": false,
+      "maps": {
+        "map3": true,
+        "map2": false,
+        "map1": false
+      },
+      "exit": "0"
+    },
+    {
+      "tag": "ecoli / hhblits (1 arms x 3 truth)",
+      "status": "COMPLETED",
+      "hash": "86/6070b1",
+      "files": [
+        {
+          "path": "run-midi-plus/work/86/6070b1381e3a26b049c14b1eb46289/pfam.hhblits.single_seq.ecoli.calls.parquet",
+          "bytes": 1057288,
+          "parquet_magic": true,
+          "metrics_present": true
+        },
+        {
+          "path": "run-midi-plus/work/86/6070b1381e3a26b049c14b1eb46289/pfam.hhblits.single_seq.ecoli.dedup.calls.parquet",
+          "bytes": 977059,
+          "parquet_magic": true,
+          "metrics_present": true
+        }
+      ],
+      "truth_present": false,
+      "maps": {
+        "map3": true,
+        "map2": false,
+        "map1": false
+      },
+      "exit": "0"
+    },
+    {
+      "tag": "yeast / reseek (1 arms x 3 truth)",
+      "status": "COMPLETED",
+      "hash": "88/ea6cb6",
+      "files": [
+        {
+          "path": "run-midi-plus/work/88/ea6cb62b67f8c8f357d00c4030e35e/pfam.reseek.verysensitive.yeast.dedup.calls.parquet",
+          "bytes": 34565352,
+          "parquet_magic": true,
+          "metrics_present": true
+        },
+        {
+          "path": "run-midi-plus/work/88/ea6cb62b67f8c8f357d00c4030e35e/pfam.reseek.verysensitive.yeast.calls.parquet",
+          "bytes": 49353736,
+          "parquet_magic": true,
+          "metrics_present": true
+        }
+      ],
+      "truth_present": false,
+      "maps": {
+        "map3": true,
+        "map2": false,
+        "map1": false
+      },
+      "exit": "0"
+    },
+    {
+      "tag": "ciona / hhblits (1 arms x 3 truth)",
+      "status": "COMPLETED",
+      "hash": "93/9b81c0",
+      "files": [
+        {
+          "path": "run-midi-plus/work/93/9b81c0e4f21fd612b6958905248828/pfam.hhblits.single_seq.ciona.calls.parquet",
+          "bytes": 3863608,
+          "parquet_magic": true,
+          "metrics_present": true
+        },
+        {
+          "path": "run-midi-plus/work/93/9b81c0e4f21fd612b6958905248828/pfam.hhblits.single_seq.ciona.dedup.calls.parquet",
+          "bytes": 2518983,
+          "parquet_magic": true,
+          "metrics_present": true
+        }
+      ],
+      "truth_present": false,
+      "maps": {
+        "map3": true,
+        "map2": false,
+        "map1": false
+      },
+      "exit": "0"
+    },
+    {
+      "tag": "fly / hhblits (1 arms x 3 truth)",
+      "status": "COMPLETED",
+      "hash": "ab/29d4d7",
+      "files": [
+        {
+          "path": "run-midi-plus/work/ab/29d4d7612e9298c860c6bbf33a2fb7/pfam.hhblits.single_seq.fly.calls.parquet",
+          "bytes": 3938772,
+          "parquet_magic": true,
+          "metrics_present": true
+        },
+        {
+          "path": "run-midi-plus/work/ab/29d4d7612e9298c860c6bbf33a2fb7/pfam.hhblits.single_seq.fly.dedup.calls.parquet",
+          "bytes": 2574373,
+          "parquet_magic": true,
+          "metrics_present": true
+        }
+      ],
+      "truth_present": false,
+      "maps": {
+        "map3": true,
+        "map2": false,
+        "map1": false
+      },
+      "exit": "0"
+    },
+    {
+      "tag": "worm / hhblits (1 arms x 3 truth)",
+      "status": "COMPLETED",
+      "hash": "16/442fca",
+      "files": [
+        {
+          "path": "run-midi-plus/work/16/442fca6cb33f4e5fda31f6812de1ec/pfam.hhblits.single_seq.worm.dedup.calls.parquet",
+          "bytes": 2477853,
+          "parquet_magic": true,
+          "metrics_present": true
+        },
+        {
+          "path": "run-midi-plus/work/16/442fca6cb33f4e5fda31f6812de1ec/pfam.hhblits.single_seq.worm.calls.parquet",
+          "bytes": 3836959,
+          "parquet_magic": true,
+          "metrics_present": true
+        }
+      ],
+      "truth_present": false,
+      "maps": {
+        "map3": true,
+        "map2": false,
+        "map1": false
+      },
+      "exit": "0"
+    },
+    {
+      "tag": "arabidopsis / prostt5 (1 arms x 3 truth)",
+      "status": "COMPLETED",
+      "hash": "12/dabd9a",
+      "files": [
+        {
+          "path": "run-midi-plus/work/12/dabd9a66c362e49f3e20653dbe8c60/pfam.prostt5.3di_from_seq.arabidopsis.calls.parquet",
+          "bytes": 3604307,
+          "parquet_magic": true,
+          "metrics_present": true
+        },
+        {
+          "path": "run-midi-plus/work/12/dabd9a66c362e49f3e20653dbe8c60/pfam.prostt5.3di_from_seq.arabidopsis.dedup.calls.parquet",
+          "bytes": 1517450,
+          "parquet_magic": true,
+          "metrics_present": true
+        }
+      ],
+      "truth_present": false,
+      "maps": {
+        "map3": true,
+        "map2": false,
+        "map1": false
+      },
+      "exit": "0"
+    },
+    {
+      "tag": "chicken / hhblits (1 arms x 3 truth)",
+      "status": "COMPLETED",
+      "hash": "e8/78aaef",
+      "files": [
+        {
+          "path": "run-midi-plus/work/e8/78aaefcab6984406316512fb7a973e/pfam.hhblits.single_seq.chicken.dedup.calls.parquet",
+          "bytes": 1798774,
+          "parquet_magic": true,
+          "metrics_present": true
+        },
+        {
+          "path": "run-midi-plus/work/e8/78aaefcab6984406316512fb7a973e/pfam.hhblits.single_seq.chicken.calls.parquet",
+          "bytes": 2677767,
+          "parquet_magic": true,
+          "metrics_present": true
+        }
+      ],
+      "truth_present": false,
+      "maps": {
+        "map3": true,
+        "map2": false,
+        "map1": false
+      },
+      "exit": "0"
+    },
+    {
+      "tag": "ciona / reseek (1 arms x 3 truth)",
+      "status": "COMPLETED",
+      "hash": "8d/0683f3",
+      "files": [
+        {
+          "path": "run-midi-plus/work/8d/0683f3929a2af3e41147f508b3e06a/pfam.reseek.verysensitive.ciona.dedup.calls.parquet",
+          "bytes": 22102184,
+          "parquet_magic": true,
+          "metrics_present": true
+        },
+        {
+          "path": "run-midi-plus/work/8d/0683f3929a2af3e41147f508b3e06a/pfam.reseek.verysensitive.ciona.calls.parquet",
+          "bytes": 31359654,
+          "parquet_magic": true,
+          "metrics_present": true
+        }
+      ],
+      "truth_present": false,
+      "maps": {
+        "map3": true,
+        "map2": false,
+        "map1": false
+      },
+      "exit": "0"
+    },
+    {
+      "tag": "mouse / hhblits (1 arms x 3 truth)",
+      "status": "COMPLETED",
+      "hash": "cb/03dfda",
+      "files": [
+        {
+          "path": "run-midi-plus/work/cb/03dfdad7d389cfa20cdb2b15a910bb/pfam.hhblits.single_seq.mouse.calls.parquet",
+          "bytes": 8225126,
+          "parquet_magic": true,
+          "metrics_present": true
+        },
+        {
+          "path": "run-midi-plus/work/cb/03dfdad7d389cfa20cdb2b15a910bb/pfam.hhblits.single_seq.mouse.dedup.calls.parquet",
+          "bytes": 4854054,
+          "parquet_magic": true,
+          "metrics_present": true
+        }
+      ],
+      "truth_present": false,
+      "maps": {
+        "map3": true,
+        "map2": false,
+        "map1": false
+      },
+      "exit": "0"
+    },
+    {
+      "tag": "zebrafish / hhblits (1 arms x 3 truth)",
+      "status": "COMPLETED",
+      "hash": "d3/ca9e52",
+      "files": [
+        {
+          "path": "run-midi-plus/work/d3/ca9e52ac0da8702ab2a63dd39bf9f0/pfam.hhblits.single_seq.zebrafish.dedup.calls.parquet",
+          "bytes": 3219707,
+          "parquet_magic": true,
+          "metrics_present": true
+        },
+        {
+          "path": "run-midi-plus/work/d3/ca9e52ac0da8702ab2a63dd39bf9f0/pfam.hhblits.single_seq.zebrafish.calls.parquet",
+          "bytes": 5206010,
+          "parquet_magic": true,
+          "metrics_present": true
+        }
+      ],
+      "truth_present": false,
+      "maps": {
+        "map3": true,
+        "map2": false,
+        "map1": false
+      },
+      "exit": "0"
+    },
+    {
+      "tag": "arabidopsis / hhblits (1 arms x 3 truth)",
+      "status": "COMPLETED",
+      "hash": "72/4911fa",
+      "files": [
+        {
+          "path": "run-midi-plus/work/72/4911faba1ad09cece6392a06fcd779/pfam.hhblits.single_seq.arabidopsis.calls.parquet",
+          "bytes": 7055179,
+          "parquet_magic": true,
+          "metrics_present": true
+        },
+        {
+          "path": "run-midi-plus/work/72/4911faba1ad09cece6392a06fcd779/pfam.hhblits.single_seq.arabidopsis.dedup.calls.parquet",
+          "bytes": 4546366,
+          "parquet_magic": true,
+          "metrics_present": true
+        }
+      ],
+      "truth_present": false,
+      "maps": {
+        "map3": true,
+        "map2": false,
+        "map1": false
+      },
+      "exit": "0"
+    },
+    {
+      "tag": "chicken / reseek (1 arms x 3 truth)",
+      "status": "COMPLETED",
+      "hash": "1f/c10dbc",
+      "files": [
+        {
+          "path": "run-midi-plus/work/1f/c10dbc33fd24360bede9d7736f57fa/pfam.reseek.verysensitive.chicken.calls.parquet",
+          "bytes": 62822277,
+          "parquet_magic": true,
+          "metrics_present": true
+        },
+        {
+          "path": "run-midi-plus/work/1f/c10dbc33fd24360bede9d7736f57fa/pfam.reseek.verysensitive.chicken.dedup.calls.parquet",
+          "bytes": 37661460,
+          "parquet_magic": true,
+          "metrics_present": true
+        }
+      ],
+      "truth_present": false,
+      "maps": {
+        "map3": true,
+        "map2": false,
+        "map1": false
+      },
+      "exit": "0"
+    },
+    {
+      "tag": "zebrafish / reseek (1 arms x 3 truth)",
+      "status": "COMPLETED",
+      "hash": "60/9d964d",
+      "files": [
+        {
+          "path": "run-midi-plus/work/60/9d964db72f67fe655f9ab7f7d91eb4/pfam.reseek.verysensitive.zebrafish.calls.parquet",
+          "bytes": 110294555,
+          "parquet_magic": true,
+          "metrics_present": true
+        },
+        {
+          "path": "run-midi-plus/work/60/9d964db72f67fe655f9ab7f7d91eb4/pfam.reseek.verysensitive.zebrafish.dedup.calls.parquet",
+          "bytes": 57618827,
+          "parquet_magic": true,
+          "metrics_present": true
+        }
+      ],
+      "truth_present": false,
+      "maps": {
+        "map3": true,
+        "map2": false,
+        "map1": false
+      },
+      "exit": "0"
+    },
+    {
+      "tag": "worm / reseek (1 arms x 3 truth)",
+      "status": "COMPLETED",
+      "hash": "b4/70fa53",
+      "files": [
+        {
+          "path": "run-midi-plus/work/b4/70fa5396f2d71a5307a4c060bb76b6/pfam.reseek.verysensitive.worm.calls.parquet",
+          "bytes": 120645814,
+          "parquet_magic": true,
+          "metrics_present": true
+        },
+        {
+          "path": "run-midi-plus/work/b4/70fa5396f2d71a5307a4c060bb76b6/pfam.reseek.verysensitive.worm.dedup.calls.parquet",
+          "bytes": 53412363,
+          "parquet_magic": true,
+          "metrics_present": true
+        }
+      ],
+      "truth_present": false,
+      "maps": {
+        "map3": true,
+        "map2": false,
+        "map1": false
+      },
+      "exit": "0"
+    },
+    {
+      "tag": "fly / reseek (1 arms x 3 truth)",
+      "status": "COMPLETED",
+      "hash": "1e/94ee3b",
+      "files": [
+        {
+          "path": "run-midi-plus/work/1e/94ee3b9283afae762649d6db37eb3d/pfam.reseek.verysensitive.fly.calls.parquet",
+          "bytes": 103168239,
+          "parquet_magic": true,
+          "metrics_present": true
+        },
+        {
+          "path": "run-midi-plus/work/1e/94ee3b9283afae762649d6db37eb3d/pfam.reseek.verysensitive.fly.dedup.calls.parquet",
+          "bytes": 55661701,
+          "parquet_magic": true,
+          "metrics_present": true
+        }
+      ],
+      "truth_present": false,
+      "maps": {
+        "map3": true,
+        "map2": false,
+        "map1": false
+      },
+      "exit": "0"
+    },
+    {
+      "tag": "mouse / reseek (1 arms x 3 truth)",
+      "status": "FAILED",
+      "hash": "5d/29f6bc",
+      "files": [
+        {
+          "path": "run-midi-plus/work/5d/29f6bc1a1540cde21bdc3b1b422159/pfam.reseek.verysensitive.mouse.dedup.calls.parquet",
+          "bytes": 92927022,
+          "parquet_magic": true,
+          "metrics_present": true
+        },
+        {
+          "path": "run-midi-plus/work/5d/29f6bc1a1540cde21bdc3b1b422159/pfam.reseek.verysensitive.mouse.calls.parquet",
+          "bytes": 199008915,
+          "parquet_magic": true,
+          "metrics_present": true
+        }
+      ],
+      "truth_present": false,
+      "maps": {
+        "map3": true,
+        "map2": false,
+        "map1": false
+      },
+      "exit": "137"
+    },
+    {
+      "tag": "arabidopsis / reseek (1 arms x 3 truth)",
+      "status": "COMPLETED",
+      "hash": "d2/791839",
+      "files": [
+        {
+          "path": "run-midi-plus/work/d2/7918399d64bfb35422513f3936ef65/pfam.reseek.verysensitive.arabidopsis.calls.parquet",
+          "bytes": 188842033,
+          "parquet_magic": true,
+          "metrics_present": true
+        },
+        {
+          "path": "run-midi-plus/work/d2/7918399d64bfb35422513f3936ef65/pfam.reseek.verysensitive.arabidopsis.dedup.calls.parquet",
+          "bytes": 66380034,
+          "parquet_magic": true,
+          "metrics_present": true
+        }
+      ],
+      "truth_present": false,
+      "maps": {
+        "map3": true,
+        "map2": false,
+        "map1": false
+      },
+      "exit": "0"
+    },
+    {
+      "tag": "mouse / reseek (1 arms x 3 truth)",
+      "status": "FAILED",
+      "hash": "26/942f45",
+      "files": [
+        {
+          "path": "run-midi-plus/work/26/942f45c20c4648634269fcfcde0578/pfam.reseek.verysensitive.mouse.dedup.calls.parquet",
+          "bytes": 92299241,
+          "parquet_magic": true,
+          "metrics_present": true
+        },
+        {
+          "path": "run-midi-plus/work/26/942f45c20c4648634269fcfcde0578/pfam.reseek.verysensitive.mouse.calls.parquet",
+          "bytes": 199035259,
+          "parquet_magic": true,
+          "metrics_present": true
+        }
+      ],
+      "truth_present": false,
+      "maps": {
+        "map3": true,
+        "map2": false,
+        "map1": false
+      },
+      "exit": "137"
+    }
+  ]
+}

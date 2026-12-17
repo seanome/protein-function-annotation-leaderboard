@@ -475,7 +475,7 @@ def mark_empty(rows: list[dict], res: pl.DataFrame) -> list[dict]:
 
 
 # The site's pages in reading order. The last two sit under "More" in the header.
-NAV = [("index.html", "Leaderboard", "leaderboard"), ("organism.html", "Taxonomy", "organism"), ("tools/index.html", "Tool cards", "tools"),
+NAV = [("index.html", "Leaderboard", "leaderboard"), ("organism.html", "My organism", "organism"), ("tools/index.html", "Tool cards", "tools"),
        ("cost.html", "Compare two columns", "cost"), ("explainers.html", "How the scores work", "explainers"),
        ("pileup.html", "Region pile-up", "pileup"), ("methods.html", "Methods", "methods"), ("why.html", "Why this project", "why")]
 NAV_MORE = [("failure-modes.html", "Known failure modes", "failure-modes"), ("alphabets.html", "Reduced alphabets", "alphabets"), ("scope40.html", "SCOPe40 ranking", "scope40"), ("known-cases.html", "Known cases", "known-cases"),
