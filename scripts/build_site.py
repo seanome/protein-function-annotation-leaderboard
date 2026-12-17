@@ -20,7 +20,12 @@ import polars as pl
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 ROOT_DIR = Path(__file__).resolve().parents[1]
-from tools import KINDS, SPECIES, TOOLS  # noqa: E402
+from tools import BASELINES, KINDS, SPECIES, TOOLS  # noqa: E402
+import best_hit  # noqa: E402
+# Search tools and no-search baselines, for anything that only needs a name, kind or shape.
+ALL_TOOLS = {**TOOLS, **BASELINES}
+import figures  # noqa: E402
+import pileup_figures  # noqa: E402
 
 SITE = "Protein annotation leaderboard"
 REPO = "seanome/protein-function-annotation-leaderboard"
@@ -142,6 +147,15 @@ SETTING_LABEL = {
     ("hmmscan", "direct"): "Pfam models",
 }
 KMER_SETTING = re.compile(r"(.+)_k(\d+)_lc(False|True)")
+# No-search baseline settings: what each one is called against.
+BASELINE_SETTING = {
+    "w19_t1.6_transmem": "window 19, above 1.6, called TRANSMEM",
+    "w19_t1.6_intramem": "window 19, above 1.6, called INTRAMEM",
+    "long_t0.5_min20_region": "above 0.5 for 20+ residues, called REGION",
+    "v3_t0.5_min20_region": "above 0.5 for 20+ residues, called REGION",
+    "segmasker_default_repeat": "default settings, called REPEAT",
+    "length_bin": "most common family of the length bin",
+}
 
 
 def setting_label(tool: str, setting: str) -> str:
@@ -399,7 +413,8 @@ def mark_empty(rows: list[dict], res: pl.DataFrame) -> list[dict]:
 NAV = [("index.html", "Leaderboard", "leaderboard"), ("tools/index.html", "Tool cards", "tools"),
        ("cost.html", "Compare two columns", "cost"), ("explainers.html", "How the scores work", "explainers"),
        ("pileup.html", "Region pile-up", "pileup"), ("methods.html", "Methods", "methods")]
-NAV_MORE = [("claims.html", "Claims", "claims"), ("coverage.html", "Coverage", "coverage")]
+NAV_MORE = [("claims.html", "Claims", "claims"), ("coverage.html", "Coverage", "coverage"),
+            ("proteins.html", "Protein map", "proteins")]
 
 
 def layout(title: str, page: str, body: str, src: dict, depth: int = 0,
@@ -471,7 +486,7 @@ def layout(title: str, page: str, body: str, src: dict, depth: int = 0,
 def legend_kinds(tools_used: set[str]) -> str:
     items = []
     for kind, k in KINDS.items():
-        names = [TOOLS[t]["name"] for t in TOOLS if TOOLS[t]["kind"] == kind and t in tools_used]
+        names = [ALL_TOOLS[t]["name"] for t in ALL_TOOLS if ALL_TOOLS[t]["kind"] == kind and t in tools_used]
         if names:
             items.append(f'<span class="item"><span class="kind k-{kind}" aria-hidden="true"></span>'
                          f'{esc(k["label"])}: {esc(", ".join(names))}</span>')
@@ -571,6 +586,61 @@ def load(data: Path):
     return res, comp, src, prov, cov
 
 
+NO_SEARCH = "no_search_baselines.parquet"
+NO_SEARCH_COMPUTE = "no_search_compute.parquet"
+
+
+def load_baselines(data: Path, res: pl.DataFrame) -> tuple[pl.DataFrame | None, list[dict]]:
+    """The no-search baseline rows, in the shape of `res`, plus their cost rows.
+
+    data/no_search_baselines.parquet (seanome/2024-kmerseek-analysis,
+    scripts/build_no_search_baseline_table.py) holds one row per baseline, setting, truth
+    set, stratum and metric. `applicable` False marks a cell the baseline cannot address;
+    its value is null and the page shows "not applicable". A baseline searches no relative
+    and makes no transfers to merge, so its row is the same under every relative and under
+    raw and dedup; it is copied to each so that it sits in every view of Table 1. Truth sets
+    the site does not offer (the two Swiss-Prot disorder tables) are left out here.
+    """
+    p = data / NO_SEARCH
+    if not p.exists():
+        return None, []
+    b = pl.read_parquet(p).filter((pl.col("experiment") == EXPERIMENT)
+                                  & pl.col("truth_source").is_in(list(TRUTH_FROM_LONG)))
+    unknown = set(b["tool"].unique()) - set(BASELINES)
+    if unknown:
+        raise SystemExit(f"{NO_SEARCH}: baselines with no entry in tools.BASELINES: {unknown}")
+    # A setting with no cell it can address on this site (IUPred and metapredict called
+    # Disordered or COMPBIAS, SEG called COMPBIAS: their truth sets have no chip here)
+    # would be a row of "not applicable" in every view, so it is left out.
+    useful = b.filter(pl.col("applicable")).select("tool", "setting").unique()
+    b = b.join(useful, on=["tool", "setting"], how="semi")
+    if b.filter(~pl.col("applicable") & pl.col("value").is_not_null()).height:
+        raise SystemExit(f"{NO_SEARCH}: a not-applicable row carries a value")
+    b = (b.filter(pl.col("metric").is_in(["fmax", "fmax_precision", "fmax_recall", "auprc", "median_iou_tp"]))
+         .with_columns(pl.col("truth_source").replace_strict(TRUTH_FROM_LONG).alias("truth_set"),
+                       pl.col("stratum_bin").alias("stratum"),
+                       pl.col("n_instances").alias("n_truth_instances"))
+         .pivot(on="metric", index=["truth_set", "tool", "setting", "stratum_axis", "stratum",
+                                    "n_truth_instances", "applicable"], values="value"))
+    rel = res.select("species", "species_mya").unique()
+    calls = pl.DataFrame({"calls": ["raw", "dedup"]})
+    base = (b.join(rel, how="cross").join(calls, how="cross")
+            .with_columns((pl.col("calls") == "dedup").alias("dedup"))
+            .sort("truth_set", "calls", "species", "stratum_axis", "stratum", "tool", "setting"))
+    comp_rows = []
+    pc = data / NO_SEARCH_COMPUTE
+    if pc.exists():
+        c = pl.read_parquet(pc)
+        for r in c.iter_rows(named=True):
+            for st in base.filter(pl.col("tool") == r["tool"])["setting"].unique().sort().to_list():
+                for sp in rel["species"].sort().to_list():
+                    comp_rows.append({"tool": r["tool"], "setting": st, "species": sp,
+                                      "cpu_h_per_1000": r["cpu_h"] * 1000 / r["n_queries"],
+                                      "wall_h_per_1000": r["wall_s"] / 3600 * 1000 / r["n_queries"],
+                                      "peak_rss_gb": r["peak_ram_gb"]})
+    return base, comp_rows
+
+
 def row_order(res: pl.DataFrame) -> list[dict]:
     kinds = list(KINDS)
     pairs = res.select("tool", "setting").unique().to_dicts()
@@ -585,19 +655,34 @@ def row_order(res: pl.DataFrame) -> list[dict]:
     return out
 
 
-def results_json(res: pl.DataFrame) -> dict:
+def results_json(res: pl.DataFrame, base: pl.DataFrame | None = None) -> dict:
     out: dict[str, dict] = {}
-    for r in res.iter_rows(named=True):
-        key = "|".join([r["truth_set"], r["calls"], r["species"], r["stratum_axis"], r["stratum"]])
-        k2 = f'{r["tool"]}|{r["setting"]}'
-        if k2 in out.setdefault(key, {}):
-            raise SystemExit(f"two rows for {key} {k2}")
-        out[key][k2] = [r["fmax"], r["auprc"], r["median_iou_tp"], r["n_truth_instances"]]
+    frames = [res] if base is None else [res, base]
+    for f in frames:
+        for r in f.iter_rows(named=True):
+            key = "|".join([r["truth_set"], r["calls"], r["species"], r["stratum_axis"], r["stratum"]])
+            k2 = f'{r["tool"]}|{r["setting"]}'
+            if k2 in out.setdefault(key, {}):
+                raise SystemExit(f"two rows for {key} {k2}")
+            if r.get("applicable", True):
+                out[key][k2] = [r["fmax"], r["auprc"], r["median_iou_tp"], r["n_truth_instances"]]
+            else:
+                # Not applicable: the baseline cannot address this cell. No score, ever.
+                out[key][k2] = [None, None, None, r["n_truth_instances"], "na"]
     return out
 
 
-def compute_json(comp: pl.DataFrame) -> dict:
+def compute_json(comp: pl.DataFrame, base_comp: list[dict] | None = None) -> dict:
     out = {}
+    for r in base_comp or []:
+        # A baseline's own seconds, from its run's task records; no relative is searched
+        # and no database is built, so there is no per-relative split and no build cost.
+        out[f'{r["tool"]}|{r["setting"]}|{r["species"]}'] = {
+            "cpu_h_per_1000": r["cpu_h_per_1000"], "cpu_h_reported_per_1000": None,
+            "peak_rss_gb": r["peak_rss_gb"], "gpu": "none", "gpu_h_per_1000": 0.0,
+            "hardware": HARDWARE, "n_relatives": 0, "cores": None,
+            "wall_h_per_1000": r["wall_h_per_1000"], "db_cpu_h_per_db": None, "db_n": None,
+        }
     for r in comp.iter_rows(named=True):
         rep = r["cpu_h_reported"]
         out[f'{r["tool"]}|{r["setting"]}|{r["species"]}'] = {
@@ -783,13 +868,14 @@ Scores: Fmax, AUPRC, median IoU.</span></li>
 def key_line(tools_used: set[str]) -> str:
     """One line above Table 1: the kind colours and the marks inside the table."""
     kinds = "".join(f'<span class="item"><span class="kind k-{k}" aria-hidden="true"></span>{esc(SHORT_KIND[k])}</span>'
-                    for k in KINDS if any(TOOLS[t]["kind"] == k for t in tools_used))
+                    for k in KINDS if any(ALL_TOOLS[t]["kind"] == k for t in tools_used))
     return (f'<div class="legend keyline" aria-label="Key to Table 1">{kinds}'
             '<span class="item"><span class="nr" aria-hidden="true">×</span> not run</span>'
             '<span class="item"><span class="tag warn">graded on its own models</span></span></div>')
 
 
-def page_leaderboard(meta_json: str, src: dict, n_queries: int, tools_used: set[str], dd: dict, tested: str) -> str:
+def page_leaderboard(meta_json: str, src: dict, n_queries: int, tools_used: set[str], dd: dict, tested: str,
+                     figs: str = "", besthit: str = "") -> str:
     body = f"""
 <h1>{SITE}</h1>
 <p class="lede">Which tool puts the known domains and features of human proteins in the right
@@ -838,7 +924,7 @@ set: Pfam's domains are defined by the models hmmscan runs, so read its row as a
 <span class="item">Cost and core-hours are measured on Stanford's Sherlock cluster, from the run's own task records {term_btn("measured", "key")}</span>
 </div>
 </details>
-<p class="prose oneline">In plain words: <b>Fmax</b> asks whether a tool finds the real domains
+{besthit}<p class="prose oneline">In plain words: <b>Fmax</b> asks whether a tool finds the real domains
 without adding wrong ones. <b>AUPRC</b> asks whether its correct calls stay at the top of its list.
 <b>Median IoU</b> asks how well the ends of its right calls line up with the real domain. All run
 0 to 1, and higher is better. Hover or tap a <b>?</b> for more, or see
@@ -856,10 +942,11 @@ protein. A domain reported many times counts against both. Dedup merges those co
 {dd['raw_fmax']:.3f} to {dd['dedup_fmax']:.3f} and AUPRC from {dd['raw_auprc']:.3f} to
 {dd['dedup_auprc']:.3f}. Definitions: <a href="methods.html#dedup">Methods</a>.</p></details>
 {tested}
+{figs}
 <script type="application/json" id="lb-data">{meta_json}</script>
 <script src="assets/app.js"></script>
 """
-    return layout(SITE, "leaderboard", body, src,
+    return layout(SITE, "leaderboard", body, src, head='<script defer src="assets/figures.js"></script>',
                   description="Protein annotation tools ranked by Fmax, AUPRC and boundary accuracy, with measured cost.")
 
 
@@ -1220,6 +1307,379 @@ proteins, against the best other tool on that subset ({where}; its best setting,
 </figure>"""
 
 
+# --------------------------------------------------------------------------- figures 11-14
+# Data steps: each shapes one table for one draw function in figures.py.
+
+def series_cols(df: pl.DataFrame) -> pl.DataFrame:
+    """Add name, label, kind, shape and a sort rank for each (tool, setting), as Table 1
+    shows them: kind of method first, then tool, then kmerseek alphabet size and k."""
+    def shape(t, s):
+        m = KMER_SETTING.fullmatch(s)
+        return KMERSEEK_SHAPES.get(m[1], "circle") if t == "kmerseek" and m else TOOLS[t]["shape"]
+    keys = sorted(df.select("tool", "setting").unique().iter_rows(),
+                  key=lambda ts: (list(KINDS).index(TOOLS[ts[0]]["kind"]), list(TOOLS).index(ts[0]),
+                                  setting_key(*ts)))
+    info = pl.DataFrame([{"tool": t, "setting": s, "name": TOOLS[t]["name"], "label": setting_label(t, s),
+                          "kind": TOOLS[t]["kind"], "shape": shape(t, s), "rank": i}
+                         for i, (t, s) in enumerate(keys)])
+    return df.join(info, on=["tool", "setting"], how="left")
+
+
+# The one kmerseek setting every figure draws in full: its best Fmax on the leaderboard's
+# default view (Pfam truth set, raw calls, zebrafish, all proteins), the setting its tool
+# card reports. Set in main() from the table; one setting across Figures 11-17 so they can
+# be compared, and not picked per figure on the figure's own numbers.
+KMER_PICK: str | None = None
+
+
+def kmerseek_pick(res: pl.DataFrame) -> str | None:
+    q = res.filter((pl.col("tool") == "kmerseek") & (pl.col("truth_set") == "pfam") & (pl.col("calls") == "raw")
+                   & (pl.col("species") == "zebrafish") & (pl.col("stratum_axis") == "all"))
+    return q.sort(["fmax", "setting"], descending=[True, False])["setting"][0] if q.height else None
+
+
+def best_kmerseek_setting(q: pl.DataFrame) -> str | None:
+    """KMER_PICK when the rows hold it, else kmerseek's setting with the highest mean Fmax."""
+    k = q.filter(pl.col("tool") == "kmerseek").group_by("setting").agg(pl.col("fmax").mean())
+    if KMER_PICK in k["setting"].to_list():
+        return KMER_PICK
+    return k.sort(["fmax", "setting"], descending=[True, False])["setting"][0] if k.height else None
+
+
+def distance_table(res: pl.DataFrame) -> pl.DataFrame:
+    """Figure 11: Pfam truth set, raw calls, all proteins, one row per tool, setting and
+    relative searched (hmmscan searches no relative and is left out). A relative with no
+    divergence time (E. coli: TimeTree 5 has none for human and a bacterium) has no place on the
+    x axis and is left out; no_age_relatives() names it for the caption."""
+    q = res.filter((pl.col("truth_set") == "pfam") & (pl.col("calls") == "raw") & (pl.col("stratum_axis") == "all")
+                   & (pl.col("species") != "all") & pl.col("fmax").is_not_null()
+                   & pl.col("species_mya").is_not_null())
+    ks = best_kmerseek_setting(q)
+    return (series_cols(q).with_columns(
+        pl.col("species").replace_strict(SPECIES).alias("organism"), pl.col("species_mya").alias("mya"),
+        pl.col("n_truth_instances").alias("n"),
+        ((pl.col("tool") != "kmerseek") | (pl.col("setting") == ks)).alias("highlight"))
+        .select("tool", "setting", "name", "label", "kind", "shape", "highlight", "organism", "mya", "fmax", "n", "rank")
+        .sort("rank", "mya"))
+
+
+def no_age_relatives(res: pl.DataFrame) -> list[str]:
+    """Relatives searched that have no divergence time from human in the tables."""
+    q = res.filter((pl.col("species") != "all") & pl.col("species_mya").is_null())
+    return [SPECIES[s] for s in sorted(q["species"].unique().to_list())]
+
+
+def identity_table(res: pl.DataFrame, species: str = "zebrafish") -> pl.DataFrame:
+    """Figure 12: Pfam truth set, raw calls, one relative, one row per tool, setting and identity bin."""
+    order = [v for v, _ in IDENTITY]
+    q = res.filter((pl.col("truth_set") == "pfam") & (pl.col("calls") == "raw") & (pl.col("species") == species)
+                   & (pl.col("stratum_axis") == "identity") & pl.col("fmax").is_not_null())
+    ks = best_kmerseek_setting(q)
+    return (series_cols(q).with_columns(
+        pl.col("stratum").alias("bin"),
+        pl.col("stratum").replace_strict({v: ("no same-family domain" if v == "no_homolog" else w)
+                                          for v, w in IDENTITY}).alias("bin_label"),
+        pl.col("stratum").replace_strict({v: i for i, v in enumerate(order)}).alias("bin_order"),
+        (pl.col("stratum") != "no_homolog").alias("joined"),
+        pl.col("n_truth_instances").alias("n"),
+        (pl.col("n_truth_instances") >= MIN_N).alias("enough"),
+        ((pl.col("tool") != "kmerseek") | (pl.col("setting") == ks)).alias("highlight"))
+        .select("tool", "setting", "name", "label", "kind", "shape", "highlight", "bin", "bin_label", "bin_order",
+                "joined", "fmax", "n", "enough", "rank", pl.lit(MIN_N).alias("min_n"))
+        .sort("rank", "bin_order"))
+
+
+# The feature types Figure 13 asks for, in this order, with the Swiss-Prot feature key each
+# is read from. Signal peptides and disordered regions are not bins of results.parquet;
+# their panels say so instead of borrowing another bin (REGION is every "region of
+# interest", not only disordered ones).
+FEATURE_PANELS = [("SIGNAL", "signal peptide"), ("TRANSMEM", "membrane-spanning segment"),
+                  ("ZN_FING", "zinc finger"), ("COILED", "coiled coil"), ("REPEAT", "repeat"),
+                  ("DOMAIN", "domain"), ("DISORDERED", "disordered region")]
+
+
+def feature_table(res: pl.DataFrame, species: str = "zebrafish") -> pl.DataFrame:
+    """Figure 13: Swiss-Prot truth set, raw calls, one relative; per feature type, each tool's
+    best setting there."""
+    q = res.filter((pl.col("truth_set") == "swissprot") & (pl.col("calls") == "raw") & (pl.col("species") == species)
+                   & (pl.col("stratum_axis") == "feature_type") & pl.col("fmax").is_not_null())
+    q = series_cols(q)
+    ks = best_kmerseek_setting(q)
+    q = q.filter((pl.col("tool") != "kmerseek") | (pl.col("setting") == ks))
+    n_set = q.group_by("tool", "stratum").agg(pl.col("setting").n_unique().alias("n_settings"))
+    q = q.join(n_set, on=["tool", "stratum"], how="left")
+    frames = []
+    for i, (key, word) in enumerate(FEATURE_PANELS):
+        g = q.filter(pl.col("stratum") == key)
+        if g.height == 0:
+            frames.append(pl.DataFrame({"panel": [key], "panel_label": [word], "panel_order": [i], "measured": [False]}))
+            continue
+        g = (g.sort(["fmax", "setting"], descending=[True, False]).group_by("tool", maintain_order=True).first()
+             .sort("rank"))
+        frames.append(g.select(pl.lit(key).alias("panel"), pl.lit(word).alias("panel_label"),
+                               pl.lit(i).alias("panel_order"), pl.lit(True).alias("measured"), "tool", "setting",
+                               "name", "label", "kind", "fmax", pl.col("n_truth_instances").alias("n"),
+                               "n_settings"))
+    return pl.concat(frames, how="diagonal_relaxed")
+
+
+def pr_points_table(tool: str, nums: dict, res: pl.DataFrame) -> pl.DataFrame:
+    """Figure 14 of a card: the tool's best setting, Pfam, raw, its relative; precision and
+    recall at the Fmax cutoff for all proteins and each identity and length bin with at
+    least MIN_N true domains."""
+    base = dict(tool=tool, setting=nums["best_setting"], truth_set="pfam", calls="raw", species=nums["species"])
+    rows = []
+    for axis, group in (("all", "all"), ("identity", "identity"), ("feature_length_bin", "length")):
+        for r in best_by(res, stratum_axis=axis, **base).iter_rows(named=True):
+            if axis != "all" and r["n_truth_instances"] < MIN_N:
+                continue
+            if r["fmax_precision"] is None or r["fmax_recall"] is None:
+                continue
+            rows.append({"name": TOOLS[tool]["name"], "label": setting_label(tool, nums["best_setting"]),
+                         "kind": TOOLS[tool]["kind"], "group": group,
+                         "stratum_label": "all proteins" if axis == "all" else stratum_words(axis, r["stratum"]),
+                         "precision": r["fmax_precision"], "recall": r["fmax_recall"], "fmax": r["fmax"],
+                         "n": r["n_truth_instances"]})
+    return pl.DataFrame(rows)
+
+
+def card_pr_figure(tool: str, nums: dict, res: pl.DataFrame) -> str:
+    """Figure 14 of a card, or nothing when the card has no best setting."""
+    if "best_setting" not in nums:
+        return ""
+    t = pr_points_table(tool, nums, res)
+    if t.height == 0:
+        return ""
+    body, s = figures.draw_pr_points(t)
+    where = ("Pfam truth set, raw calls, no relative" if nums["species"] == "all"
+             else "Pfam truth set, raw calls, zebrafish as the relative")
+    return fig_block(
+        14, f"Precision and recall of {esc(TOOLS[tool]['name'])} ({esc(setting_label(tool, nums['best_setting']))}) at "
+        "its Fmax cutoff, one point per subset of the proteins. The tables keep precision and recall at that one "
+        "cutoff only, so the curve through the other cutoffs cannot be drawn.",
+        f"{where}; subsets with at least {MIN_N} true domains. Up and to the right is better.", body, s, "fig-pr")
+
+
+def fig_block(num: int, title: str, where: str, body: str, sentence: str, fid: str) -> str:
+    return (f'<figure class="fgfig" id="{fid}"><figcaption><b>Figure {num}.</b> {title} '
+            f'<span class="muted">{where}</span></figcaption>{body}'
+            f'<p class="fg-sentence">{esc(sentence)}</p></figure>')
+
+
+def leaderboard_figures(res: pl.DataFrame, upset: str = "") -> str:
+    d, ds = figures.draw_distance(distance_table(res))
+    i, is_ = figures.draw_identity(identity_table(res))
+    f, fs = figures.draw_feature_types(feature_table(res))
+    return (
+        '<h2 id="figures">Where each tool stops</h2>'
+        '<p class="prose oneline">These figures are drawn at fixed filters, named in each caption. The filters '
+        'above change Table 1 only.</p>'
+        + fig_block(11, "Fmax against how long ago human and the relative shared an ancestor, one line per tool and "
+                    "setting, one dot per relative searched. The time axis is logarithmic: each tenfold step in "
+                    "time takes the same width.",
+                    "Pfam truth set, raw calls, all proteins. Divergence times are TimeTree 5's pairwise ages"
+                    + (f"; {' and '.join(no_age_relatives(res))} is left out, as TimeTree gives no age for human "
+                       "and a bacterium" if no_age_relatives(res) else "")
+                    + ". Hover or tap a dot for its numbers.", d, ds,
+                    "fig-distance")
+        + fig_block(12, "Fmax by how close the nearest same-family domain in the relative is, in % identity.",
+                    "Pfam truth set, raw calls, zebrafish as the relative. n = true domains in the bin, the same for "
+                    "every tool. The last bin is drawn apart: it has no identity value.", i, is_, "fig-identity")
+        + fig_block(13, "Fmax by Swiss-Prot feature type, one bar per tool (its best setting there). After each bar: "
+                    "its Fmax, and n, the true features of that type.",
+                    "Swiss-Prot truth set, raw calls, zebrafish as the relative; one shared Fmax scale. These are the "
+                    "seven types asked for; the table's other Swiss-Prot types are in Table 1's filters.", f, fs,
+                    "fig-features")
+        + upset + NOT_DRAWN)
+
+
+# --------------------------------------------------------------------------- figures 15-17
+# Data steps for the figures read from the region pile-up tables (data/pileup/).
+
+# A call finds a true region when it is correct (is_tp: the protein carries the family it
+# names) and overlaps this region with an IoU of at least 0.5, the benchmark's rule
+# (Methods, "From a search hit to a call"). is_tp alone is not enough here: on a protein
+# with two copies of a family, a call correct for one copy sits in the other's window too.
+IOU_FOUND = 0.5
+
+
+def pileup_sets(calls: pl.DataFrame, regions: pl.DataFrame) -> tuple[list[dict], pl.DataFrame]:
+    """The tools Figures 15-17 compare, in Table 1's order, and their calls, each with its
+    IoU against its own region and whether it finds that region (column hit).
+
+    hmmscan is left out: it scans Pfam's own models, which define these true regions, and
+    searches no relative. kmerseek enters with one setting, KMER_PICK, the one its card and
+    Figures 11-13 use (if the pile-up lacks it: the one that found the most regions here)."""
+    calls = with_iou(calls, regions).with_columns((pl.col("is_tp") & (pl.col("iou") >= IOU_FOUND)).alias("hit"))
+    found = (calls.filter(pl.col("hit")).group_by("tool", "setting")
+             .agg(pl.col("row_id").n_unique().alias("n")))
+    k = found.filter(pl.col("tool") == "kmerseek").sort(["n", "setting"], descending=[True, False])
+    ks = KMER_PICK if KMER_PICK in k["setting"].to_list() else (k["setting"][0] if k.height else None)
+    use = calls.filter((pl.col("tool") != "hmmscan") & ((pl.col("tool") != "kmerseek") | (pl.col("setting") == ks)))
+    pairs = sorted(use.select("tool", "setting").unique().iter_rows(),
+                   key=lambda ts: (list(KINDS).index(TOOLS[ts[0]]["kind"]), list(TOOLS).index(ts[0])))
+    sets = [{"key": f"{t}|{s}", "tool": t, "setting": s, "name": TOOLS[t]["name"], "label": setting_label(t, s),
+             "kind": TOOLS[t]["kind"]} for t, s in pairs]
+    return sets, use.with_columns((pl.col("tool") + "|" + pl.col("setting")).alias("key"))
+
+
+def upset_table(use: pl.DataFrame, regions: pl.DataFrame) -> pl.DataFrame:
+    """Figure 15: one row per true region, with the tools that made a correct call on it."""
+    f = use.filter(pl.col("hit")).group_by("row_id").agg(pl.col("key").unique().sort().alias("found_by"))
+    return (regions.join(f, on="row_id", how="left")
+            .with_columns(pl.col("found_by").fill_null(pl.lit([], dtype=pl.List(pl.String))),
+                          pl.col("window_seq").str.slice(pl.col("true_start") - pl.col("window_offset"),
+                                                         pl.col("true_end") - pl.col("true_start") + 1).alias("residues"))
+            .select("row_id", "accession", "symbol", "pfam_id", "true_start", "true_end", "residues", "found_by"))
+
+
+def with_iou(use: pl.DataFrame, regions: pl.DataFrame) -> pl.DataFrame:
+    """Each call with its IoU against its own true region: shared residues over residues in either."""
+    j = use.join(regions.select("row_id", "true_start", "true_end"), on="row_id", how="left")
+    inter = (pl.min_horizontal("call_end", "true_end") - pl.max_horizontal("call_start", "true_start") + 1).clip(0)
+    union = pl.max_horizontal("call_end", "true_end") - pl.min_horizontal("call_start", "true_start") + 1
+    return j.with_columns((inter / union).alias("iou"))
+
+
+def identity_bin(pident) -> str:
+    """The identity bin of a region's closest same-family domain, from best_pident. Bins
+    are [low, high) in %, the last one [60, 100]; no domain of the family is no_homolog."""
+    if pident is None or (isinstance(pident, float) and math.isnan(pident)):
+        return "no_homolog"
+    for v, lo, hi in (("0-20%", 0, 20), ("20-30%", 20, 30), ("30-40%", 30, 40), ("40-60%", 40, 60)):
+        if lo <= pident < hi:
+            return v
+    return "60-100%"
+
+
+def gallery_table(sets: list[dict], use: pl.DataFrame, regions: pl.DataFrame) -> pl.DataFrame:
+    """Figure 16: per identity bin, the region with the highest best-correct IoU, the one at
+    the middle of the bin's found regions (the lower of the two middle ones for an even
+    count; median_iou is the bin's true median), and a region no
+    tool found (the one with calls from the most tools, then the lowest row). Ties go to the
+    lowest row. One row per example and tool, with that tool's call of the highest IoU."""
+    c = use
+    best_tp = c.filter(pl.col("hit")).group_by("row_id").agg(pl.col("iou").max().alias("best_iou"))
+    n_tools = c.group_by("row_id").agg(pl.col("key").n_unique().alias("n_calling"))
+    r = (regions.join(best_tp, on="row_id", how="left").join(n_tools, on="row_id", how="left")
+         .with_columns(pl.col("n_calling").fill_null(0),
+                       pl.col("best_pident").map_elements(identity_bin, return_dtype=pl.String, skip_nulls=False)
+                       .alias("stratum")))
+    order = [v for v, _ in IDENTITY]
+    words = {v: ("no same-family domain in the relative" if v == "no_homolog" else f"{w} identity") for v, w in IDENTITY}
+    picks = []
+    for i, st in enumerate(order):
+        g = r.filter(pl.col("stratum") == st)
+        if g.height == 0:
+            continue
+        found = g.filter(pl.col("best_iou").is_not_null()).sort(["best_iou", "row_id"], descending=[True, False])
+        chosen = []
+        if found.height:
+            chosen.append(("best", found.row(0, named=True)))
+            asc = found.sort(["best_iou", "row_id"])
+            chosen.append(("median", asc.row((asc.height - 1) // 2, named=True)))
+        missed = g.filter(pl.col("best_iou").is_null()).sort(["n_calling", "row_id"], descending=[True, False])
+        if missed.height:
+            chosen.append(("missed", missed.row(0, named=True)))
+        for case, row in chosen:
+            calls = c.filter(pl.col("row_id") == row["row_id"]).sort(["iou", "score", "call_start"], descending=[True, True, False])
+            for s in sets:
+                cc = calls.filter(pl.col("key") == s["key"])
+                cr = cc.row(0, named=True) if cc.height else {}
+                picks.append({
+                    "stratum": st, "stratum_label": words[st], "stratum_order": i, "n_regions": g.height,
+                    "n_found": found.height, "median_iou": found["best_iou"].median(), "case": case,
+                    **{k: row[k] for k in ("row_id", "symbol", "accession", "pfam_id", "true_start", "true_end",
+                                           "window_seq", "window_offset", "best_iou")},
+                    "set_name": pileup_figures.set_name(s), "kind": s["kind"],
+                    "call_start": cr.get("call_start"), "call_end": cr.get("call_end"), "iou": cr.get("iou"),
+                    "is_tp": cr.get("hit"), "score": cr.get("score")})
+    return pl.DataFrame(picks, infer_schema_length=None)
+
+
+def proteome_table(sets: list[dict], use: pl.DataFrame, regions: pl.DataFrame) -> pl.DataFrame:
+    """Figure 17: one row per protein of the pile-up set; for each kind of tool, whether a
+    tool of that kind made a correct call on one of its regions; and the hover text."""
+    kind_of = {s["key"]: s["kind"] for s in sets}
+    per = (use.filter(pl.col("hit")).join(regions.select("row_id", "accession"), on="row_id")
+           .group_by("accession", "key").agg(pl.col("row_id").n_unique().alias("n")))
+    prot = regions.group_by("accession").agg(pl.col("symbol").first(), pl.len().alias("n_regions")).sort("accession")
+    rows = []
+    found = {}
+    for r in per.iter_rows(named=True):
+        found.setdefault(r["accession"], {})[r["key"]] = r["n"]
+    for r in prot.iter_rows(named=True):
+        f = found.get(r["accession"], {})
+        detail = (f'{r["symbol"] or r["accession"]} (UniProt {r["accession"]}), {r["n_regions"]} true Pfam '
+                  f'region{"s" if r["n_regions"] != 1 else ""}. Regions found: '
+                  + ", ".join(f'{pileup_figures.set_name(s)} {f.get(s["key"], 0)}' for s in sets) + ".")
+        rows.append({"accession": r["accession"], "symbol": r["symbol"], "n_regions": r["n_regions"],
+                     **{k: any(kind_of[key] == k for key in f) for k in ("letters", "profiles", "shapes", "kmers")},
+                     "detail": detail})
+    return pl.DataFrame(rows)
+
+
+def pileup_figures_html(data: Path) -> dict:
+    """Figures 15-17 and data/upset.json from the pile-up tables."""
+    calls = pl.read_parquet(data / "pileup/calls.parquet")
+    regions = pl.read_parquet(data / "pileup/regions.parquet")
+    sets, use = pileup_sets(calls, regions)
+    up = upset_table(use, regions)
+    u, us = pileup_figures.draw_upset(up, sets)
+    g, gs = pileup_figures.draw_gallery(gallery_table(sets, use, regions))
+    m, ms = pileup_figures.draw_proteome_map(proteome_table(sets, use, regions), {k: v["label"] for k, v in KINDS.items()})
+    ks = next(s for s in sets if s["tool"] == "kmerseek")
+    where = (f"The {regions.height:,} true Pfam regions on {regions['accession'].n_unique():,} human proteins of the "
+             "region pile-up page, zebrafish as the relative, raw calls. A region counts as found by a tool when the "
+             f"tool made a correct call that overlaps it with an IoU of at least {IOU_FOUND}. kmerseek is shown at one setting ({esc(ks['label'])}), the "
+             "one on its tool card. hmmscan is left out: Pfam's regions are defined by its models.")
+    return {
+        "upset": fig_block(15, "Which tools found which true regions, as an UpSet plot: each column is one combination "
+                           "of tools, and its bar counts the regions found by those tools and no other.", where, u, us,
+                           "fig-upset"),
+        "upset_json": pileup_figures.upset_lists(up),
+        "gallery": fig_block(16, "Three real regions per identity bin, with each tool's best call drawn under the protein. "
+                             "Identity is that of the closest same-family domain in zebrafish. The tables do not hold the "
+                             "aligned residues of each call, so the residues of the true region are shown instead.",
+                             where, g, gs, "fig-gallery"),
+        "map": fig_block(17, "Every protein of the pile-up set as a tile, coloured by which kinds of tool found one of "
+                         "its true regions. Tiles with more kinds come first.", where, m, ms, "fig-map"),
+    }
+
+
+def page_proteins(src: dict, fig: str) -> str:
+    body = f"""<h1>Protein map</h1>
+<p class="lede">Which proteins each kind of tool labels, one tile per protein.</p>
+<p class="prose">This page stands in for the organism page, which is being built separately; the
+same draw function (<span class="mono">draw_proteome_map</span> in
+<span class="mono">scripts/pileup_figures.py</span>) takes one row per protein of any organism. Here it
+shows the human proteins of the <a href="pileup.html">region pile-up</a>, searched against zebrafish:
+these are the only proteins the copied tables hold call by call.</p>
+{fig}
+"""
+    return layout("Protein map", "proteins", body, src, head='<script defer src="assets/figures.js"></script>',
+                  description="One tile per human protein, coloured by which kinds of tool found its Pfam regions.")
+
+
+# Figures asked for that the copied tables cannot support. Each names what is missing, so
+# nothing is drawn from a guess.
+NOT_DRAWN = """<details class="prose" id="not-drawn"><summary>Figures not drawn, and what the tables lack</summary>
+<ul>
+<li><b>Calibration</b> (a tool's own E-value or score against the share of its calls that are correct):
+the per-call table behind the region pile-up page keeps one score per call and no E-value. It also keeps
+only calls that name the true region's own family. Calls naming another family are not in it, so the
+share of calls that are correct cannot be counted.</li>
+<li><b>Wrong calls above the tool's recommended cutoff, per 1,000 proteins</b>: needs the same wrong-family
+calls, and each tool's recommended cutoff in the unit its documentation uses (an E-value).</li>
+<li><b>Precision when two tools agree</b>: needs the wrong-family calls too, for both tools.</li>
+<li><b>Precision-recall curves</b>: <span class="mono">results.parquet</span> keeps precision and recall at
+the Fmax cutoff only. The curve needs them at every cutoff tried. Each tool card shows the one point
+(Figure 14).</li>
+<li><b>Signal peptides and disordered regions</b> in Figure 13: the Swiss-Prot feature types in the table
+do not include them.</li>
+</ul></details>"""
+
+
 def questions(tool: str, nums: dict) -> list[str]:
     """Three yes/no questions. Each answer is the Fmax range the table shows for it."""
     t = TOOLS[tool]
@@ -1285,13 +1745,14 @@ def page_card(tool: str, md: tuple[str, str], src: dict, fig: str, cl: dict | No
             + f'<div class="card card-rest">{rest}</div>\n<p><a href="index.html">All tool cards</a> · '
             f'<a href="{tool}.md">this card as Markdown</a> · <a href="{tool}.json">as JSON</a></p>')
     return layout(f"{TOOLS[tool]['name']} card", "tools", body, src, depth=1,
+                  head='<script defer src="../assets/figures.js"></script>',
                   description=f"What {TOOLS[tool]['name']} compares, what it needs, where it is strong and weak, and what it costs.")
 
 
 # Licence categories a tool card can be filtered by; each tool's is set in scripts/tools.py.
 LICENCE_TAGS = ("permissive licence", "GPL-3.0")
 SHORT_KIND = {"letters": "aligns letters", "profiles": "family profiles", "shapes": "3-D shape letters",
-              "kmers": "reduced-alphabet k-mers", "models": "Pfam models"}
+              "kmers": "reduced-alphabet k-mers", "models": "Pfam models", "nosearch": "no search (baseline)"}
 
 
 def tool_filters(t: str) -> dict:
@@ -1559,7 +2020,51 @@ experiment's output came from, and which outputs were left out and why:
                   description="Which tool, subset and experiment combinations have been measured and which have not been run.")
 
 
-def page_methods(res: pl.DataFrame, comp: pl.DataFrame, src: dict, prov: dict) -> str:
+def no_search_section(base: pl.DataFrame | None) -> str:
+    """Methods: the no-search baselines, from data/no_search_baselines.parquet."""
+    if base is None:
+        return ('<h2 id="no-search">No-search baselines</h2>\n<p>Not in this build: '
+                f'<span class="mono">data/{NO_SEARCH}</span> was not copied.</p>')
+    one = base.filter((pl.col("calls") == "raw") & (pl.col("species") == base["species"].min()))
+    items = []
+    for t, b in BASELINES.items():
+        rows = one.filter((pl.col("tool") == t) & pl.col("applicable"))
+        if rows.height == 0:
+            items.append(f"<li><b>{esc(b['name'])}</b>: {esc(b['what'])} Can address: {esc(b['addresses'])}. "
+                         "Not in this build's table yet.</li>")
+            continue
+        cells = rows.filter(pl.col("stratum_axis").is_in(["all", "feature_type"])).sort("truth_set", "stratum")
+        shown = "; ".join(f"{TRUTH[r['truth_set']]}, {('all proteins' if r['stratum'] == 'all' else r['stratum'])}: "
+                          f"Fmax {r['fmax']:.3f} (n = {r['n_truth_instances']:,}"
+                          + (f", fewer than {MIN_N}: too few to read)" if r["n_truth_instances"] < MIN_N else ")")
+                          for r in cells.iter_rows(named=True))
+        items.append(f"<li><b>{esc(b['name'])}</b>: {esc(b['what'])} Can address: {esc(b['addresses'])}. "
+                     f"{esc(shown)}.</li>")
+    src_paths = sorted(set(pl.read_parquet(Path(DATA_DIR) / NO_SEARCH)["source_path"].to_list()))
+    return f"""<h2 id="no-search">No-search baselines</h2>
+<p>A baseline row reads only the query sequence: it searches no relative and copies nothing.
+It answers what score a reader gets with no database at all. Gillis and Pavlidis (2013) asked
+every function benchmark for such a row, after a method that gave every protein the same
+annotation scored well in the first CAFA. Each baseline is scored by the same code and
+against the same truth tables as the search tools.</p>
+<ul>{"".join(items)}</ul>
+<p>Each baseline can address only some cells: a hydropathy scan can call a membrane-spanning
+segment but not a Pfam family. Every other cell shows <i>not applicable</i>, never 0. In Table 1
+the baselines sit under the search tools, whatever the sort.</p>
+<p><b>Reading a tool below a baseline.</b> Where a search tool's Fmax is below a baseline's on
+the same truth set and subset, the search has found nothing there that the query sequence
+alone does not give. On Swiss-Prot TRANSMEM, for example, a tool below the Kyte-Doolittle scan
+calls membrane-spanning segments less well than a hydropathy average does, so its score there
+says nothing about whether it found related proteins. On Pfam, a tool below the Pfam family
+frequency row does no better than giving every protein the most common family of its length.</p>
+<p>A baseline row is the same under every relative and under raw and dedup, since it searches
+no relative and makes no copies to merge. Its cost is the run time of its own tasks per 1,000
+queries, from the run's task records; where the table holds none, the cost reads
+<i>not measured</i>. Source of these rows: {"; ".join(f"<span class=\"mono wrapany\">{esc(x)}</span>" for x in src_paths)}.</p>"""
+
+
+def page_methods(res: pl.DataFrame, comp: pl.DataFrame, src: dict, prov: dict, gallery: str = "",
+                 base: pl.DataFrame | None = None) -> str:
     ex = best_by(res, tool="hmmer3_phmmer", setting="default", truth_set="pfam", calls="raw",
                  species="zebrafish", stratum_axis="all", stratum="all").row(0, named=True)
     P, R = ex["fmax_precision"], ex["fmax_recall"]
@@ -1594,7 +2099,8 @@ how the truth sets were built.</p>
 <li><a href="#scores">The scores</a>: <a href="#fmax">Fmax</a>, <a href="#auprc">AUPRC</a>, <a href="#iou">median IoU</a>,
 <a href="#n">true instances</a>, <a href="#cpu">core-hours</a>, <a href="#cost">estimated cost</a></li>
 <li><a href="#truth">Truth sets</a></li><li><a href="#dedup">Dedup against raw</a></li>
-<li><a href="#subsets">Subsets of the proteins</a></li><li><a href="#checks">Checks on this site</a></li>
+<li><a href="#subsets">Subsets of the proteins</a></li><li><a href="#no-search">No-search baselines</a></li>
+<li><a href="#checks">Checks on this site</a></li>
 <li><a href="#experiments">Experiments in the tables</a></li></ol></nav>
 <div class="prose">
 <h2 id="data">The benchmark run</h2>
@@ -1644,6 +2150,8 @@ correct. A call of the right family that misses the region counts as wrong. The 
 bars on a protein line, with ends you can move, on <a href="explainers.html#iou">How the scores work</a>.</p>
 <p>A true annotation is <b>reachable</b> when its family occurs somewhere in the relative's
 proteome. A family the relative lacks cannot be copied from it by any tool.</p>
+
+{('<h3 id="examples">Real examples</h3>' + gallery) if gallery else ""}
 
 <h2 id="scores">The scores</h2>
 <h3 id="fmax">Fmax</h3>
@@ -1772,6 +2280,7 @@ marks regions without a fixed shape.</li>
 <p>The run computed each subset on its own, so two subsets cannot be combined; a combination with
 no row shows × and "not run".</p>
 
+{no_search_section(base)}
 <h2 id="checks">Checks on this site</h2>
 <p>A headless browser renders every filter combination and confirms that each × on the
 leaderboard is a missing row in results.parquet, and that every number matches the tables. The
@@ -1786,6 +2295,7 @@ them. Their ids: {", ".join(f'<span class="mono">{esc(e)}</span>' for e in exps)
  onload="renderMathInElement(document.body,{{delimiters:[{{left:'\\[',right:'\\]',display:true}},{{left:'\\(',right:'\\)',display:false}}]}})"></script>
 """
     return layout("Methods", "methods", body, src,
+                  head='<script defer src="assets/figures.js"></script>' if gallery else "",
                   description="How each score is defined and computed, how the truth sets were built, and what dedup means.")
 
 
@@ -2458,6 +2968,8 @@ def main() -> None:
     global DATA_DIR
     DATA_DIR = a.data
     res, comp, src, prov, cov = load(a.data)
+    global KMER_PICK
+    KMER_PICK = kmerseek_pick(res)
 
     unknown = set(res["tool"].unique()) - set(TOOLS)
     if unknown:
@@ -2470,9 +2982,18 @@ def main() -> None:
     DEFAULT_WORDS = (f"Pfam truth set, raw calls, zebrafish ({mya_label(species_mya['zebrafish'])} Mya) "
                      "as the relative searched")
     tools_used = set(res["tool"].unique())
+    base, base_comp = load_baselines(a.data, res)
     rows = row_order(res)
+    base_used = set() if base is None else set(base["tool"].unique())
+    if base is not None:
+        # Pinned under the search tools: their order continues after the last search row.
+        for p in sorted(base.select("tool", "setting").unique().iter_rows(named=True),
+                        key=lambda q: (list(BASELINES).index(q["tool"]), q["setting"])):
+            rows.append(dict(p, order=len(rows), label=BASELINE_SETTING.get(p["setting"], p["setting"]),
+                             words=BASELINE_SETTING.get(p["setting"], p["setting"]), shape="circle"))
     searched = sorted({f'{r["tool"]}|{r["setting"]}|{r["species"]}'
-                       for r in res.select("tool", "setting", "species").unique().iter_rows(named=True)})
+                       for f in ([res] if base is None else [res, base.filter(pl.col("applicable"))])
+                       for r in f.select("tool", "setting", "species").unique().iter_rows(named=True)})
     meta = {
         "defaults": DEFAULTS,
         "chiprows": mark_empty(chiprows(species_mya), res),
@@ -2480,7 +3001,9 @@ def main() -> None:
         "tools": {t: {"name": TOOLS[t]["name"], "kind": TOOLS[t]["kind"], "shape": TOOLS[t]["shape"],
                       "tags": [w for k, w in (("3D structure prediction", "needs 3D structure prediction"), ("GPU", "needs GPU"))
                                if TOOLS[t]["needs"][k]]}
-                  for t in sorted(tools_used)},
+                  for t in sorted(tools_used)}
+        | {t: {"name": BASELINES[t]["name"], "kind": "nosearch", "shape": "circle", "tags": []}
+           for t in sorted(base_used)},
         "kinds": KINDS,
         "species": {s: {"name": SPECIES[s], "mya": mya_label(species_mya[s]) if s in species_mya else None}
                     for s in SPECIES},
@@ -2494,7 +3017,7 @@ def main() -> None:
         "terms": {"th": {t: term_btn(t, "th") for t in TERMS}, "short": {t: PLAIN[t][0] for t in PLAIN}, "filters": {"calls": term_btn("calls", "filters")},
                   "axes": {a["id"]: term_btn(a["id"], "ax") for a in AXES if a["id"] in TERMS}},
     }
-    full = {"meta": meta, "results": results_json(res), "compute": compute_json(comp)}
+    full = {"meta": meta, "results": results_json(res, base), "compute": compute_json(comp, base_comp)}
     payload = json.dumps(full, separators=(",", ":"), allow_nan=False)
     payload = payload.replace("</", "<\\/")
     n_q = prov["n_queries"]
@@ -2513,10 +3036,23 @@ def main() -> None:
     gpu_tools = set(comp.filter((pl.col("gpu_h_per_1000_queries") > 0) | (pl.col("db_gpu_h") > 0))["tool"].unique())
     tested_mya = dict(real.select("species", "species_mya").unique().iter_rows())
     tested = diagram_tested(n_q, tools_used, n_settings, tested_mya, n_relatives, truth_sets, gpu_tools)
-    (out / "index.html").write_text(page_leaderboard(payload, src, n_q, tools_used, dd, tested))
-    (out / "cost.html").write_text(page_cost(payload, src, n_q, tools_used))
+    has_pileup = (a.data / "pileup/regions.parquet").exists()
+    pf = pileup_figures_html(a.data) if has_pileup else {}
+    bh = best_hit.values(a.data)
+    if bh is not None:
+        best_hit.copy_figures(a.data, out)
+    (out / "index.html").write_text(page_leaderboard(payload, src, n_q, tools_used | base_used, dd, tested,
+                                                     leaderboard_figures(res, pf.get("upset", "")),
+                                                     best_hit.section(bh, src)))
+    if pf:
+        (out / "data" / "upset.json").write_text(json.dumps(pf["upset_json"], separators=(",", ":")))
+        (out / "proteins.html").write_text(page_proteins(src, pf["map"]))
+    else:
+        for stale in ("proteins.html", "proteins.html.json", "data/upset.json"):
+            (out / stale).unlink(missing_ok=True)
+    (out / "cost.html").write_text(page_cost(payload, src, n_q, tools_used | base_used))
     (out / "coverage.html").write_text(page_coverage(cov, src, species_mya))
-    (out / "methods.html").write_text(page_methods(res, comp, src, prov))
+    (out / "methods.html").write_text(page_methods(res, comp, src, prov, pf.get("gallery", ""), base))
     (out / "explainers.html").write_text(page_explainers(src, comp))
     import claims as claims_mod
     schema = json.loads((ROOT_DIR / "claims/schema.json").read_text())
@@ -2564,7 +3100,8 @@ def main() -> None:
             "markdown": f"{t}.md",
         }
         (out / "tools" / f"{t}.json").write_text(json.dumps(card, indent=1, allow_nan=False) + "\n")
-        (out / "tools" / f"{t}.html").write_text(page_card(t, md, src, card_figure(t, nums, res), claims_by_tool.get(t)))
+        (out / "tools" / f"{t}.html").write_text(page_card(t, md, src, card_figure(t, nums, res) + card_pr_figure(t, nums, res),
+                                                         claims_by_tool.get(t)))
     (out / "data" / "SOURCE.json").write_text(json.dumps(src, indent=1) + "\n")
     if (a.data / "pileup/regions.parquet").exists():
         # The page credits its tables to this commit; without it, the copy is of unknown origin.
@@ -2606,6 +3143,10 @@ def main() -> None:
     else:
         (out / "data" / "inventory.md").unlink(missing_ok=True)
     page_json(out, "methods.html", src, None)
+    if pf:
+        page_json(out, "proteins.html", src, {"note": "Figure 17 is drawn from data/pileup/ (regions.parquet, "
+                                                   "calls.parquet); data/upset.json lists the regions behind each "
+                                                   "column of Figure 15."})
     page_json(out, "explainers.html", src, {"made_up_example": TOY, "terms": {
         k: {"name": n, "in_plain_words": PLAIN[k][1], "short": PLAIN[k][0], "explainer": h, "definition": w}
         for k, (n, h, w) in TERMS.items()}})

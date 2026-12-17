@@ -6,7 +6,7 @@
   "commit": "7eca428b763ccb5b4209d5b76ca2f7db1e0f6ab0",
   "commit_date": "2026-10-20T13:23:48Z",
   "path": "results/leaderboard",
-  "copied_at": "2026-10-20T13:27:30Z",
+  "copied_at": "2026-10-20T14:15:57Z",
   "sha256": {
    "results.parquet": "03cb81a169384868f2d51dd7f55839f47c771e515d0a4a83f81334c3ad6bdc74",
    "compute.parquet": "163c5b93ac32be77d95998462cf31f3fd7d25329bb1f93c194d2508fa34e4a2c",
@@ -15,7 +15,17 @@
    "inventory.md": "24402a32a0b75a1103fa3f9275e9191d2dfaa198075d93f12a0a11b94aea5e1c",
    "pileup/regions.parquet": "e97701d2fcb601babe25c7d5c6c82760ea19e460e9bc1d555fe5f8f69cb4d6d8",
    "pileup/calls.parquet": "41bc1f6db7bf54f00370b11db2ffed61031d90a42895aa1697be26fc449ea958",
-   "pileup/provenance.json": "5ed6e70dd9e82b5200f089b9da3afc62d0a10cc6a51da86715f5f26d3aac9b9e"
+   "pileup/provenance.json": "5ed6e70dd9e82b5200f089b9da3afc62d0a10cc6a51da86715f5f26d3aac9b9e",
+   "no_search_baselines.parquet": "977198351dda8a58becfc86819d6c6eba8cc3fb72522f5f7b4193675a8db3f2b",
+   "no_search_compute.parquet": "0b8ecdb9d27a499e5c6fa9f025cf63d347f637c4d7c03483b2b4e563f2bb5b81",
+   "best_hit/rows.parquet": "22492bed2e0b82895e18651a9d3148089f0dba5bf89fd2cc98e8ef6bd6458894",
+   "best_hit/compute.parquet": "af3dd9994ae2b7ab063ffd0faed3bc8dce3c00f5664fba1bff6b897f1b29caf7",
+   "best_hit/call_rules.parquet": "c4ec3c68d8924c8bf67848ba212f84496729a4b3ae871b0899a0636a9a53f25c",
+   "best_hit/cards/diamond_besthit.sensitive.json": "913553aad4f7a1c7f4af63b17fc66a902d2f37c46b6475209ef0c98475be696a",
+   "best_hit/cards/diamond_besthit.ultra-sensitive.json": "ba5121d09f559360f17c2518ccfe5f441507a3ffc66aa74b76087671ea3dea43",
+   "best_hit/cards/mmseqs2_besthit.s7.5.json": "a8437d4451f07dae114eb47eb96160fb0901344c09ac4ad69d331371a5718db6",
+   "best_hit/fmax_best_hit_vs_qfo_relatives_midi_plus.png": "7e52633f4c40cf7d65fd59f126fa03ac6946fc863ec4f2af23fe2fdd0d9588d9",
+   "best_hit/median_iou_best_hit_vs_qfo_relatives_midi_plus.png": "1ff5271264ae492e34f6fbe1e4222fbce67f75093b9b879267d8082020101948"
   },
   "pileup_commit": "39d81ec90815cacbf3744199d1fa8e99ab28c6f4",
   "supplements": [
@@ -32,7 +42,10 @@
      "trace.tsv": "4de746daabf4c87fc85b0892e30b33ca88731cc18fea09cdd36cfd05bd620b40"
     }
    }
-  ]
+  ],
+  "nosearch_commit": "5b644dc8195cba4535d06d59c6b15748a30874b0",
+  "nosearch_path": "results/leaderboard",
+  "besthit_commit": "f0802ebe12a15d752580798f37a32c0033d6a81a"
  },
  "text": [
   {
@@ -81,6 +94,10 @@
   },
   {
    "tag": "li",
+   "text": "No-search baselines"
+  },
+  {
+   "tag": "li",
    "text": "Checks on this site"
   },
   {
@@ -126,6 +143,186 @@
   {
    "tag": "p",
    "text": "A true annotation is reachable when its family occurs somewhere in the relative's proteome. A family the relative lacks cannot be copied from it by any tool."
+  },
+  {
+   "tag": "h3",
+   "text": "Real examples"
+  },
+  {
+   "tag": "figcaption",
+   "text": "Figure 16. Three real regions per identity bin, with each tool's best call drawn under the protein. Identity is that of the closest same-family domain in zebrafish. The tables do not hold the aligned residues of each call, so the residues of the true region are shown instead. The 2,435 true Pfam regions on 998 human proteins of the region pile-up page, zebrafish as the relative, raw calls. A region counts as found by a tool when the tool made a correct call that overlaps it with an IoU of at least 0.5. kmerseek is shown at one setting (gbmr4, k = 21), the one on its tool card. hmmscan is left out: Pfam's regions are defined by its models."
+  },
+  {
+   "tag": "summary",
+   "text": "0–20% identity (4 regions, 2 found by a tool)"
+  },
+  {
+   "tag": "p",
+   "text": "PGBD1 (UniProt Q96JS3), Pfam PF13843, residues 418-775; best correct overlap (IoU) 0.98"
+  },
+  {
+   "tag": "p",
+   "text": "Residues of the true region: NPVELFELFFDDETFNLIVNETNNYASQKNVSLEVTVQEMRCVFGVLLLSGFMRHPRREMYWEVSDTDQNLVRDAIRRDRFELIFSNLHFADNGHLDQKDKFTKLRPLIKQMNKNFLLYAPLEEYYCFDKSMCECFDSDQFLNGKPIRIGYKIWCGTTTQGYLVWFEPYQEESTMKVDEDPDLGLGGNLVMNFADVLLERGQYPYHLCFDSFFTSVKLLSALKKKGVRATGTIRENRTEKCPLMNVEHMKKMKRGYFDFRIEENNEIILCRWYGDGIISLCSNAVGIEPVNEVSCCDADNEEIPQISQPSIVKVYDECKEGVAKMDQIISKYRVRIRSKKWYSILVSYMIDVAMNNAW"
+  },
+  {
+   "tag": "p",
+   "text": "RARS2 (UniProt Q5T160), Pfam PF05746, residues 463-578; best correct overlap (IoU) 0.95"
+  },
+  {
+   "tag": "p",
+   "text": "Residues of the true region: LQYTHARLHSLEETFGCGYLNDFNTACLQEPQSVSILQHLLRFDEVLYKSSQDFQPRHIVSYLLTLSHLAAVAHKTLQIKDSPPEVAGARLHLFKAVRSVLANGMKLLGITPVCRM"
+  },
+  {
+   "tag": "p",
+   "text": "HLA-DMB (UniProt P28068), Pfam PF00969, residues 1-106"
+  },
+  {
+   "tag": "p",
+   "text": "Residues of the true region: MITFLPLLLGLSLGCTGAGGFVAHVESTCLLDDAGTPKDFTYCISFNKDLLTCWDPEENKMAPCEFGVLNSLANVLSQHLNQKDTLMQRLRNGLQNCATHTQPFWG"
+  },
+  {
+   "tag": "summary",
+   "text": "20–30% identity (93 regions, 72 found by a tool)"
+  },
+  {
+   "tag": "p",
+   "text": "RAET1L (UniProt Q5VY80), Pfam PF00129, residues 29-205; best correct overlap (IoU) 0.99"
+  },
+  {
+   "tag": "p",
+   "text": "Residues of the true region: DPHSLCYDITVIPKFRPGPRWCAVQGQVDEKTFLHYDCGNKTVTPVSPLGKKLNVTMAWKAQNPVLREVVDILTEQLLDIQLENYTPKEPLTLQARMSCEQKAEGHSSGSWQFSIDGQTFLLFDSEKRMWTTVHPGARKMKEKWENDKDVAMSFHYISMGDCIGWLEDFLMGMDSTL"
+  },
+  {
+   "tag": "p",
+   "text": "CUL9 (UniProt Q8IWT3), Pfam PF03256, residues 1,159-1,318; best correct overlap (IoU) 0.85"
+  },
+  {
+   "tag": "p",
+   "text": "Residues of the true region: GSSVEVKEDKCWEKVEVSSNPHRASKLTDHNPKTYWESNGSTGSHYITLHMHRGVLVRQLTLLVASEDSSYMPARVVVFGGDSTSCIGTELNTVNVMPSASRVILLENLNRFWPIIQIRIKRCQQGGIDTRVRGVEVLGPKPTFWPLFREQLCRRTCLFY"
+  },
+  {
+   "tag": "p",
+   "text": "LAMA2 (UniProt P24043), Pfam PF00052, residues 583-722"
+  },
+  {
+   "tag": "p",
+   "text": "Residues of the true region: YWSAPAPYLGNKLPAVGGQLTFTISYDLEEEEEDTERVLQLMIILEGNDLSISTAQDEVYLHPSEEHTNVLLLKEESFTIHGTHFPVRRKEFMTVLANLKRVLLQITYSFGMDAIFRLSSVNLESAVSYPTDGSIAAAVE"
+  },
+  {
+   "tag": "summary",
+   "text": "30–40% identity (165 regions, 120 found by a tool)"
+  },
+  {
+   "tag": "p",
+   "text": "MYCT1 (UniProt Q8N699), Pfam PF15179, residues 49-234; best correct overlap (IoU) 1.00"
+  },
+  {
+   "tag": "p",
+   "text": "Residues of the true region: MANNTTSLGSPWPENFWEDLIMSFTVSMAIGLVLGGFIWAVFICLSRRRRASAPISQWSSSRRSRSSYTHGLNRTGFYRHSGCERRSNLSLASLTFQRQASLEQANSFPRKSSFRASTFHPFLQCPPLPVETESQLVTLPSSNISPTISTSHSLSRPDYWSSNSLRVGLSTPPPPAYESIIKAFPD"
+  },
+  {
+   "tag": "p",
+   "text": "COL12A1 (UniProt Q99715), Pfam PF01391, residues 2,745-2,802; best correct overlap (IoU) 0.80"
+  },
+  {
+   "tag": "p",
+   "text": "Residues of the true region: SVGPPGPPGPAGGPGAKGPRGERGISGAIGPPGPRGDIGPPGPQGPPGPQGPNGLSIP"
+  },
+  {
+   "tag": "p",
+   "text": "ZC3H12D (UniProt A2A288), Pfam PF18039, residues 3-44"
+  },
+  {
+   "tag": "p",
+   "text": "Residues of the true region: HPSKMEFFQKLGYDREDVLRVLGKLGEGALVNDVLQELIRTG"
+  },
+  {
+   "tag": "summary",
+   "text": "40–60% identity (563 regions, 436 found by a tool)"
+  },
+  {
+   "tag": "p",
+   "text": "SCGN (UniProt O76038), Pfam PF00036, residues 109-137; best correct overlap (IoU) 1.00"
+  },
+  {
+   "tag": "p",
+   "text": "Residues of the true region: EFMQIWRKYDADSSGFISAAELRNFLRDL"
+  },
+  {
+   "tag": "p",
+   "text": "HLA-DRB5 (UniProt Q30154), Pfam PF07654, residues 128-209; best correct overlap (IoU) 0.80"
+  },
+  {
+   "tag": "p",
+   "text": "Residues of the true region: VTVYPARTQTLQHHNLLVCSVNGFYPGSIEVRWFRNSQEEKAGVVSTGLIQNGDWTFQTLVMLETVPRSGEVYTCQVEHPSV"
+  },
+  {
+   "tag": "p",
+   "text": "DHX16 (UniProt O60231), Pfam PF04408, residues 792-820"
+  },
+  {
+   "tag": "p",
+   "text": "Residues of the true region: ALEQLYALGALNHLGELTTSGRKMAELPV"
+  },
+  {
+   "tag": "summary",
+   "text": "60–100% identity (1,289 regions, 1,079 found by a tool)"
+  },
+  {
+   "tag": "p",
+   "text": "SASH1 (UniProt O94885), Pfam PF07653, residues 558-613; best correct overlap (IoU) 1.00"
+  },
+  {
+   "tag": "p",
+   "text": "Residues of the true region: RARVHTDFTPSPYDTDSLKLKKGDIIDIISKPPMGTWMGLLNNKVGTFKFIYVDVL"
+  },
+  {
+   "tag": "p",
+   "text": "EPHA7 (UniProt Q15375), Pfam PF25599, residues 206-265; best correct overlap (IoU) 0.80"
+  },
+  {
+   "tag": "p",
+   "text": "Residues of the true region: WSIIENLAIFPDTVTGSEFSSLVEVRGTCVSSAEEEAENAPRMHCSAEGEWLVPIGKCIC"
+  },
+  {
+   "tag": "p",
+   "text": "KPNA5 (UniProt O15131), Pfam PF00514, residues 201-242"
+  },
+  {
+   "tag": "p",
+   "text": "Residues of the true region: CRDFVLNCEILPPLLELLTNSNRLTTTRNAVWALSNLCRGKN"
+  },
+  {
+   "tag": "summary",
+   "text": "no same-family domain in the relative (321 regions, 33 found by a tool)"
+  },
+  {
+   "tag": "p",
+   "text": "GGNBP1 (UniProt Q5YKI7), Pfam PF14836, residues 7-108; best correct overlap (IoU) 0.99"
+  },
+  {
+   "tag": "p",
+   "text": "Residues of the true region: SFKLCVPGIVALQSPPNKAFRSTDTVGFLESELKKLLGMQQESRLWKLGSQEGRELLTRPEITVVEGEGYEVQRRLRHLPSPISVAQCLLLEEKGEMGNWPP"
+  },
+  {
+   "tag": "p",
+   "text": "GPSM3 (UniProt Q9Y4H4), Pfam PF02188, residues 133-155; best correct overlap (IoU) 0.80"
+  },
+  {
+   "tag": "p",
+   "text": "Residues of the true region: QELLELLLRVQGGGRMEEQRSRP"
+  },
+  {
+   "tag": "p",
+   "text": "ZSCAN12 (UniProt O43309), Pfam PF00096, residues 581-603"
+  },
+  {
+   "tag": "p",
+   "text": "Residues of the true region: PQAGVNLLLSSLIPEWQSCFRRD"
+  },
+  {
+   "tag": "p",
+   "text": "Median overlap (IoU) of the best correct call, by identity bin: 0–20% identity 0.96 (2 found); 20–30% identity 0.85 (72 found); 30–40% identity 0.80 (120 found); 40–60% identity 0.80 (436 found); 60–100% identity 0.80 (1,079 found); no same-family domain in the relative 0.80 (33 found)."
   },
   {
    "tag": "h2",
@@ -282,6 +479,46 @@
   {
    "tag": "p",
    "text": "The run computed each subset on its own, so two subsets cannot be combined; a combination with no row shows × and \"not run\"."
+  },
+  {
+   "tag": "h2",
+   "text": "No-search baselines"
+  },
+  {
+   "tag": "p",
+   "text": "A baseline row reads only the query sequence: it searches no relative and copies nothing. It answers what score a reader gets with no database at all. Gillis and Pavlidis (2013) asked every function benchmark for such a row, after a method that gave every protein the same annotation scored well in the first CAFA. Each baseline is scored by the same code and against the same truth tables as the search tools."
+  },
+  {
+   "tag": "li",
+   "text": "Kyte-Doolittle scan: Hydropathy (Kyte and Doolittle 1982) averaged over 19-residue windows; windows above 1.6 are called membrane-spanning. The scan of notebook 231. Can address: Swiss-Prot TRANSMEM and INTRAMEM features. Swiss-Prot features, INTRAMEM: Fmax 0.333 (n = 9, fewer than 30: too few to read); Swiss-Prot features, TRANSMEM: Fmax 0.777 (n = 1,124)."
+  },
+  {
+   "tag": "li",
+   "text": "IUPred long: IUPred 1.0, long mode; runs of 20 or more residues scoring above 0.5 are called disordered. Can address: Swiss-Prot REGION features (all, and those noted Disordered) and COMPBIAS. Swiss-Prot features, REGION: Fmax 0.617 (n = 1,849)."
+  },
+  {
+   "tag": "li",
+   "text": "metapredict: metapredict 3.0.1; runs of 20 or more residues scoring above 0.5 are called disordered. Can address: Swiss-Prot REGION features (all, and those noted Disordered) and COMPBIAS. Swiss-Prot features, REGION: Fmax 0.431 (n = 1,849)."
+  },
+  {
+   "tag": "li",
+   "text": "SEG: segmasker from BLAST+ 2.16.0 at its default settings (window 12, locut 2.2, hicut 2.5); each masked stretch is a call. Can address: Swiss-Prot COMPBIAS and REPEAT features. Swiss-Prot features, REPEAT: Fmax 0.040 (n = 589)."
+  },
+  {
+   "tag": "li",
+   "text": "Pfam family frequency: Every query gets, over its whole length, the Pfam family held by the most human proteins of its length, the queries themselves left out. Can address: Pfam and Pfam-N. Pfam, all proteins: Fmax 0.035 (n = 2,435)."
+  },
+  {
+   "tag": "p",
+   "text": "Each baseline can address only some cells: a hydropathy scan can call a membrane-spanning segment but not a Pfam family. Every other cell shows not applicable, never 0. In Table 1 the baselines sit under the search tools, whatever the sort."
+  },
+  {
+   "tag": "p",
+   "text": "Reading a tool below a baseline. Where a search tool's Fmax is below a baseline's on the same truth set and subset, the search has found nothing there that the query sequence alone does not give. On Swiss-Prot TRANSMEM, for example, a tool below the Kyte-Doolittle scan calls membrane-spanning segments less well than a hydropathy average does, so its score there says nothing about whether it found related proteins. On Pfam, a tool below the Pfam family frequency row does no better than giving every protein the most common family of its length."
+  },
+  {
+   "tag": "p",
+   "text": "A baseline row is the same under every relative and under raw and dedup, since it searches no relative and makes no copies to merge. Its cost is the run time of its own tasks per 1,000 queries, from the run's task records; where the table holds none, the cost reads not measured. Source of these rows: /scratch/users/olgabot/2024-kmerseek-analysis/nextflow-runs/qfo-pfam-region-benchmark/data/midi-plus/no-search-baselines/no_search/no_search_baseline_metrics.parquet."
   },
   {
    "tag": "h2",
