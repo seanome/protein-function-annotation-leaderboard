@@ -87,9 +87,9 @@ def build(data, out, layout, source):
 <p>Fmax averages over proteins with Pfam truth. AUPRC uses the existing scorer's denominator: domains whose family occurs in the reference proteome.</p>
 <p>Each group is scored across a set of thresholds. These are descriptive benchmark scores, not performance at a threshold selected on separate training data.</p>
 <p>Costs still describe the whole search run. They are not new measurements of searching only immune proteins.</p>
-<h2>Why toxin scores are unavailable</h2>
-<p>No query in this human benchmark carries the reviewed UniProt Toxin keyword. The toxin view therefore has no score; this is not zero performance.</p>
-<p>A toxin benchmark needs toxin query proteins, their reference annotations, and complete predictions from each tool. Existing toxin searches require a separate input audit.</p>
+<h2>Toxins use a separate query set</h2>
+<p>No query in this human benchmark carries the reviewed UniProt Toxin keyword. The <a href="gene-group-toxin.html">toxin page</a> instead uses toxin-labelled peptides from the saved venom retrieval pilot.</p>
+<p>Its scores measure retrieval of shared annotations, not Pfam domain boundaries. The page records which saved results were validated and which still need work.</p>
 <h2>Where membership comes from</h2>
 <p>Reviewed UniProt entries in release 2026_04, retrieved 17 December 2026: <a href="https://www.uniprot.org/keywords/KW-0391">Immunity (KW-0391)</a> and <a href="https://www.uniprot.org/keywords/KW-0800">Toxin (KW-0800)</a>.</p>
 <p>These labels were applied after the searches. This is a conservative keyword-based subset, not a complete inventory of immune genes.</p>
@@ -114,6 +114,10 @@ def build_detail_pages(data, out, layout, source, page_json):
     baseline = load_baselines(data)
     domains = pl.read_parquet(folder / 'pilot_truth.parquet').group_by('accession').len()
     for group, info in summary['groups'].items():
+        if group == 'toxin':
+            from toxin_page import build as build_toxin_page
+            build_toxin_page(data, out, layout, source, page_json)
+            continue
         chosen = members.filter(pl.col('group') == group).join(domains, on='accession', how='left').sort('symbol', 'accession')
         records = results.filter(pl.col('stratum_bin') == group).pivot(
             on='metric', index=['tool', 'setting', 'target_db', 'dedup_or_raw'], values='value').to_dicts()
@@ -144,7 +148,7 @@ def build_detail_pages(data, out, layout, source, page_json):
 </div>
 <p id="group-result-caption" aria-live="polite"></p>
 <p id="group-missing" class="small" aria-live="polite"></p>
-<div class="tablebox"><table id="group-results"><thead><tr><th scope="col">Tool and setting</th><th scope="col">Fmax</th><th scope="col">AUPRC</th><th scope="col">Median IoU</th></tr></thead><tbody></tbody></table></div>
+<div class="tablebox"><table id="group-results" data-sortable data-sort-column="1" data-sort-direction="descending"><thead><tr><th scope="col">Tool and setting</th><th scope="col" data-sort-type="number">Fmax</th><th scope="col" data-sort-type="number">AUPRC</th><th scope="col" data-sort-type="number">Median IoU</th></tr></thead><tbody></tbody></table></div>
 <details><summary>What the three scores measure</summary>
 <p>Fmax measures finding the known domains while limiting wrong calls. AUPRC measures how well correct calls stay above incorrect calls as the score threshold changes.</p>
 <p>Median IoU measures overlap between correct predictions and known domains, divided by their combined span. All three scores run from 0 to 1; higher is better.</p>
@@ -158,7 +162,7 @@ def build_detail_pages(data, out, layout, source, page_json):
             content += f'''<section aria-labelledby="group-members-title"><h2 id="group-members-title">The {info['n_queries']} immune proteins</h2>
 <label for="group-search">Find a gene or accession</label><input id="group-search" type="search" placeholder="e.g. HLA or CD1" autocomplete="off">
 <p id="group-member-count" role="status">{chosen.height} proteins</p>
-<div class="tablebox group-members"><table id="group-members"><thead><tr><th scope="col">Gene</th><th scope="col">UniProt accession</th><th scope="col">Known domains</th></tr></thead><tbody>{entries}</tbody></table></div>
+<div class="tablebox group-members"><table id="group-members" data-sortable><thead><tr><th scope="col">Gene</th><th scope="col">UniProt accession</th><th scope="col" data-sort-type="number">Known domains</th></tr></thead><tbody>{entries}</tbody></table></div>
 </section>'''
             intro = 'Which search settings find the known domains in these immune proteins?'
         else:
@@ -178,7 +182,7 @@ def build_detail_pages(data, out, layout, source, page_json):
         if records:
             body += '<script type="application/json" id="group-data">' + json.dumps(payload).replace('<', '\\u003c') + '</script>'
         filename = f'gene-group-{group}.html'
-        head = '<link rel="stylesheet" href="assets/gene-groups.css"><script defer src="assets/gene-groups.js"></script>'
+        head = '<link rel="stylesheet" href="assets/gene-groups.css"><script defer src="assets/sortable-tables.js"></script><script defer src="assets/gene-groups.js"></script>'
         (out / filename).write_text(layout(info['label'], 'gene-group', body, source, head=head,
                                          description=f"{info['label']}: benchmark proteins, domain-finding results and evidence."))
         page_json(out, filename, source, payload)

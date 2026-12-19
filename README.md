@@ -168,8 +168,9 @@ publishes the Zenodo record (DOI) and mirrors it to the Hugging Face dataset
 ## Gene groups
 
 The leaderboard opens a dedicated page for each gene group. Immune genes have species
-and call controls, a scores table, and a searchable protein list. Toxins have an explicit
-empty state. Membership uses reviewed UniProt keywords.
+and call controls, a sortable scores table, and a sortable, searchable protein list.
+Toxins use a separate saved peptide-retrieval pilot, with sortable scores and explicit
+annotation and reference choices.
 `data/gene_groups/` freezes the annotation responses, membership, complete December pilot
 calls, matching truth, and input hashes. The current human query set has 89 immune
 proteins with 217 Pfam domains and no toxin-labelled proteins.
@@ -181,7 +182,7 @@ Group results are a separate supplement; historical aggregate rows stay unchange
 
 The pilot supplement covers Pfam, mouse and zebrafish, four December settings, and raw
 or merged calls. The dedicated immune page adds validated baseline calls as described
-below. Toxins have no score because this query set contains none. `gene-groups.html` records membership rules and the input audit.
+below. The toxin page uses its own query labels and retrieval metrics. `gene-groups.html` records membership rules and the input audit.
 Run `python tests/test_gene_groups.py` to check empty groups, no hits, false positives and hashes.
 
 ### Immune scores from saved baseline calls
@@ -200,3 +201,21 @@ false-positive and no-hit denominators and rejects altered validation inputs.
 The original leaderboard aggregate rows stay unchanged; the dedicated immune
 page compares the November saved baseline calls with the December pilot using
 the same domain-transfer rule.
+
+### Toxin scores from saved per-query evaluations
+
+`data/toxins/` freezes the public venom pilot's per-query evaluations, original summaries,
+configuration and query metadata without sequences. `scripts/build_toxin_scores.py` checks
+input hashes, count arithmetic and identical query cohorts across methods. It reproduces
+1,768 original summary values before selecting toxin-labelled queries and recomputing scores.
+The same output was reproduced in place on Sherlock, without searches.
+
+Run `python scripts/build_toxin_scores.py`, then `make site`. The toxin page reports
+precision at ten hits, recall at ten hits and candidate recall, separately for four
+annotation comparisons and two reference policies. Queries with no positive in the
+reference are excluded and counted; queries with no hits remain zero. The k-mer rows
+are Python containment comparisons, not kmerseek binary searches.
+
+See [saved toxin results audit](data/toxins/reuse_audit.md) for other surviving searches
+and limitations. Tests check every displayed score and both sort directions for every
+column in the immune, toxin and immune-member tables.

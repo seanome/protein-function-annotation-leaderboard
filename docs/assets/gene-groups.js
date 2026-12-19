@@ -34,15 +34,17 @@
       for (const value of [r.tool_label + ' · ' + label, r.fmax, r.auprc, r.median_iou_tp]) {
         const td = document.createElement('td');
         td.textContent = typeof value === 'number' ? value.toFixed(3) : value;
+        if (typeof value === 'number') td.dataset.sortValue = String(value);
         tr.append(td);
       }
       tbody.append(tr);
     }
+    window.sortableTables.refresh(document.getElementById('group-results'));
     const label = Object.hasOwn(data.species_labels, species.value) ? data.species_labels[species.value] : species.value;
     document.getElementById('group-result-caption').textContent = rows.length
       ? `${data.summary.n_queries} human immune proteins searched against ${label} proteins. ` +
         `Fmax uses all ${data.summary.n_instances} known domains; AUPRC uses ${data.reachable_domains[species.value]} domains whose family occurs in this reference. ` +
-        `${rows.length} settings from ${new Set(rows.map(r => r.tool)).size} tools, sorted by Fmax.`
+        `${rows.length} settings from ${new Set(rows.map(r => r.tool)).size} tools.`
       : `No validated immune scores for ${label}. Choose a reference with scores; this is missing data, not zero performance.`;
     const present = new Set(rows.map(r => r.tool));
     const missing = Object.keys(data.tool_labels).filter(t => !present.has(t));

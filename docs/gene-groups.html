@@ -37,9 +37,9 @@
 <p>Fmax averages over proteins with Pfam truth. AUPRC uses the existing scorer's denominator: domains whose family occurs in the reference proteome.</p>
 <p>Each group is scored across a set of thresholds. These are descriptive benchmark scores, not performance at a threshold selected on separate training data.</p>
 <p>Costs still describe the whole search run. They are not new measurements of searching only immune proteins.</p>
-<h2>Why toxin scores are unavailable</h2>
-<p>No query in this human benchmark carries the reviewed UniProt Toxin keyword. The toxin view therefore has no score; this is not zero performance.</p>
-<p>A toxin benchmark needs toxin query proteins, their reference annotations, and complete predictions from each tool. Existing toxin searches require a separate input audit.</p>
+<h2>Toxins use a separate query set</h2>
+<p>No query in this human benchmark carries the reviewed UniProt Toxin keyword. The <a href="gene-group-toxin.html">toxin page</a> instead uses toxin-labelled peptides from the saved venom retrieval pilot.</p>
+<p>Its scores measure retrieval of shared annotations, not Pfam domain boundaries. The page records which saved results were validated and which still need work.</p>
 <h2>Where membership comes from</h2>
 <p>Reviewed UniProt entries in release 2026_04, retrieved 17 December 2026: <a href="https://www.uniprot.org/keywords/KW-0391">Immunity (KW-0391)</a> and <a href="https://www.uniprot.org/keywords/KW-0800">Toxin (KW-0800)</a>.</p>
 <p>These labels were applied after the searches. This is a conservative keyword-based subset, not a complete inventory of immune genes.</p>

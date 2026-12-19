@@ -43,6 +43,9 @@ jobs:
       - run: python scripts/build_gene_groups.py --check
       - run: python tests/test_gene_groups.py
       - run: python tests/test_saved_gene_groups.py
+      - run: python scripts/build_toxin_scores.py
+      - run: python tests/test_toxin_scores.py
+      - run: git diff --exit-code -- data/toxins
       - run: git diff --exit-code -- data/gene_groups
       - run: python scripts/build_site.py --data data --out docs
       - run: python tests/check_organism_pairs.py

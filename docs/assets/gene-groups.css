@@ -17,3 +17,11 @@ body[data-page="gene-group"] section {margin: 2rem 0}
 .group-empty {border-left: 4px solid var(--accent); padding: 0 1.25rem}
 .group-evidence {border-top: 1px solid var(--hair); padding-top: 1rem}
 @media(max-width: 600px) {.group-facts {gap: .5rem}.group-facts > div {min-width: 0; padding: .6rem}.group-facts dd {font-size: 1.7rem}.group-controls label {width: 100%}}
+
+table[data-sortable] th button {font: inherit; font-weight: 600; color: inherit; background: none; border: 0; padding: .2rem 0; cursor: pointer; text-align: inherit}
+table[data-sortable] th button:focus-visible {outline: 2px solid var(--accent); outline-offset: 3px}
+.sort-arrow {font-size: .8em; white-space: nowrap}
+#toxin-results {width: 100%; border-collapse: collapse}
+#toxin-results th, #toxin-results td {padding: .7rem; text-align: right; border-bottom: 1px solid var(--hair)}
+#toxin-results th:first-child, #toxin-results td:first-child {text-align: left}
+#toxin-results td:not(:first-child) {font-variant-numeric: tabular-nums}
