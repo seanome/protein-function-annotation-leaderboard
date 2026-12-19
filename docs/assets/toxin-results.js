@@ -25,7 +25,12 @@
     }
     window.sortableTables.refresh(table);
     const cohort = data.cohorts.find(r => r.endpoint === endpoint.value && r.reference_mode === reference.value);
-    document.getElementById('toxin-caption').textContent = `${cohort.n_scored} of ${cohort.n_requested} toxin queries scored; ${cohort.n_without_positive} excluded because the reference has no matching annotation. ${rows.length} methods and settings. Chance precision at 10: ${(rows[0].mean_chance_tp_at_budget/10).toFixed(3)}. Each query contributes equally.`;
+    const caption = document.getElementById('toxin-caption');
+    if (!cohort || !rows.length) {
+      caption.textContent = 'No saved scores for this choice.';
+    } else {
+      caption.textContent = `${cohort.n_scored} of ${cohort.n_requested} toxin queries scored; ${cohort.n_without_positive} excluded because the reference has no matching annotation. ${rows.length} methods and settings. Chance precision at 10: ${(rows[0].mean_chance_tp_at_budget/10).toFixed(3)}. Each query contributes equally.`;
+    }
     history.replaceState(null,'','#endpoint='+endpoint.value+'&reference='+reference.value);
   }
   endpoint.addEventListener('change',render); reference.addEventListener('change',render);
